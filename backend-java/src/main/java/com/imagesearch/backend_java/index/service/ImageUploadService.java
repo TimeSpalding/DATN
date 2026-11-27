@@ -6,6 +6,9 @@ import com.imagesearch.backend_java.image.dto.response.ImageUploadResponse;
 import com.imagesearch.backend_java.image.entity.ImageEntity;
 import com.imagesearch.backend_java.image.enums.ImageIndexStatus;
 import com.imagesearch.backend_java.image.repository.ImageRepository;
+import com.imagesearch.backend_java.image.security.ImageSecurityException;
+import com.imagesearch.backend_java.image.security.ImageUploadSecurityValidator;
+import com.imagesearch.backend_java.image.security.ValidatedImage;
 import com.imagesearch.backend_java.image.service.ImageThumbnailService;
 import com.imagesearch.backend_java.image.service.MinIOService;
 import com.imagesearch.backend_java.index.dto.IndexingJobResponse;
@@ -18,7 +21,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -33,6 +35,7 @@ public class ImageUploadService {
     private final MinIOService minIOService;
     private final IndexingJobService indexingJobService;
     private final ImageThumbnailService imageThumbnailService;
+    private final ImageUploadSecurityValidator imageUploadSecurityValidator;
 
     @Transactional
     public List<ImageUploadResponse> uploadImages(MultipartFile[] files) {
@@ -51,24 +54,31 @@ public class ImageUploadService {
 
         for (MultipartFile file : files) {
             try {
-                if (file == null || file.isEmpty()) {
-                    log.warn("Skipping empty file");
-                    continue;
-                }
+                ValidatedImage validated = imageUploadSecurityValidator.validateAndSanitize(file);
 
-                String checksum = generateChecksum(file);
-                
+                String checksum = UUID.nameUUIDFromBytes(validated.sanitizedBytes()).toString();
+
                 // Check if image already exists by checksum
                 if (imageRepository.findByChecksumAndDeletedFalse(checksum).isPresent()) {
                     log.warn("Image with checksum {} already exists", checksum);
                     continue;
                 }
 
-                String storagePath = minIOService.uploadFile(file);
-                ImageThumbnailService.ThumbnailResult thumbnail = imageThumbnailService.createThumbnail(file);
-                String originalFileName = file.getOriginalFilename();
-                String mimeType = file.getContentType();
-                Long fileSize = file.getSize();
+                String storagePath = minIOService.uploadBytesWithExtension(
+                        validated.sanitizedBytes(),
+                        validated.canonicalExtension(),
+                        validated.detectedMimeType()
+                );
+                ImageThumbnailService.ThumbnailResult thumbnail = imageThumbnailService.createThumbnail(
+                        validated.sanitizedBytes(),
+                        validated.width(),
+                        validated.height(),
+                        validated.sanitizedOriginalFilename(),
+                        validated.detectedMimeType()
+                );
+                String originalFileName = validated.sanitizedOriginalFilename();
+                String mimeType = validated.detectedMimeType();
+                Long fileSize = (long) validated.sanitizedBytes().length;
 
                 ImageEntity image = ImageEntity.builder()
                         .uploadedBy(uploadedBy)
@@ -77,23 +87,25 @@ public class ImageUploadService {
                         .thumbnailPath(thumbnail.thumbnailPath())
                         .mimeType(mimeType)
                         .fileSize(fileSize)
-                        .width(thumbnail.width())
-                        .height(thumbnail.height())
+                        .width(thumbnail.width() != null ? thumbnail.width() : validated.width())
+                        .height(thumbnail.height() != null ? thumbnail.height() : validated.height())
                         .checksum(checksum)
                         .indexStatus(ImageIndexStatus.PROCESSING)
                         .build();
 
                 ImageEntity savedImage = imageRepository.save(image);
-                    savedImages.add(savedImage);
+                savedImages.add(savedImage);
 
                 log.info("Image uploaded successfully: {} (size: {})", originalFileName, fileSize);
 
-            } catch (IOException ex) {
-                log.error("Error uploading file: {}", file.getOriginalFilename(), ex);
-                throw new ImageUploadFailedException("Failed to upload file: " + file.getOriginalFilename(), ex);
+            } catch (ImageSecurityException ex) {
+                log.warn("Image upload rejected by security validator: code={}, message={}", ex.getCode(), ex.getMessage());
+                throw ex;
             } catch (Exception ex) {
-                log.error("Unexpected error uploading file: {}", file.getOriginalFilename(), ex);
-                throw new ImageUploadFailedException("Failed to upload file: " + file.getOriginalFilename(), ex);
+                log.error("Unexpected error uploading file: {}",
+                        file == null ? "null" : file.getOriginalFilename(), ex);
+                throw new ImageUploadFailedException(
+                        "Failed to upload file: " + (file == null ? "null" : file.getOriginalFilename()), ex);
             }
         }
 
@@ -123,10 +135,5 @@ public class ImageUploadService {
         log.info("Uploaded {} images directly", responses.size());
 
         return responses;
-    }
-
-    private String generateChecksum(MultipartFile file) throws IOException {
-        byte[] fileBytes = file.getBytes();
-        return UUID.nameUUIDFromBytes(fileBytes).toString();
     }
 }

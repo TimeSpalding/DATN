@@ -23,11 +23,21 @@ public class ImageThumbnailService {
 
     public ThumbnailResult createThumbnail(MultipartFile file) {
         try {
-            BufferedImage original = ImageIO.read(file.getInputStream());
+            return createThumbnail(file.getBytes(), null, null, file.getOriginalFilename(), file.getContentType());
+        } catch (Exception e) {
+            log.warn("Could not read file bytes for thumbnail '{}': {}", file.getOriginalFilename(), e.getMessage());
+            return ThumbnailResult.empty();
+        }
+    }
+
+    public ThumbnailResult createThumbnail(byte[] imageBytes, Integer fallbackWidth, Integer fallbackHeight,
+                                           String filename, String contentType) {
+        try {
+            BufferedImage original = ImageIO.read(new ByteArrayInputStream(imageBytes));
             if (original == null) {
-                log.warn("Could not read image for thumbnail, filename={}, contentType={}",
-                        file.getOriginalFilename(), file.getContentType());
-                return ThumbnailResult.empty();
+                log.warn("Could not decode image for thumbnail, filename={}, contentType={}",
+                        filename, contentType);
+                return new ThumbnailResult(null, fallbackWidth, fallbackHeight);
             }
 
             int width = original.getWidth();
@@ -48,8 +58,8 @@ public class ImageThumbnailService {
 
             return new ThumbnailResult(thumbnailPath, width, height);
         } catch (Exception e) {
-            log.warn("Could not create thumbnail for file '{}': {}", file.getOriginalFilename(), e.getMessage());
-            return ThumbnailResult.empty();
+            log.warn("Could not create thumbnail for file '{}': {}", filename, e.getMessage());
+            return new ThumbnailResult(null, fallbackWidth, fallbackHeight);
         }
     }
 

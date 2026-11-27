@@ -69,6 +69,28 @@ def _image_attribute_filters(img_attrs: dict) -> dict[str, list[str]]:
     return result
 
 
+def _load_rgb_image_from_minio(storage_path: str):
+    """Tải và giải mã ảnh an toàn từ MinIO (chặn path traversal & decompression bomb)."""
+    import io
+    from PIL import Image, ImageOps, UnidentifiedImageError
+    from app.clients.minio_client import minio_client_wrapper
+    from app.security.file_validator import MAX_IMAGE_HEIGHT, MAX_IMAGE_PIXELS, MAX_IMAGE_WIDTH
+
+    Image.MAX_IMAGE_PIXELS = MAX_IMAGE_PIXELS
+    try:
+        image_bytes = minio_client_wrapper.download_image(storage_path)
+        with Image.open(io.BytesIO(image_bytes)) as img:
+            w, h = img.size
+            if w <= 0 or h <= 0 or w > MAX_IMAGE_WIDTH or h > MAX_IMAGE_HEIGHT or (w * h) > MAX_IMAGE_PIXELS:
+                raise HTTPException(status_code=400, detail=f"Image dimensions ({w}x{h}) exceed safe limits")
+            img.load()
+            return ImageOps.exif_transpose(img).convert("RGB")
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except (Image.DecompressionBombError, UnidentifiedImageError, OSError) as exc:
+        raise HTTPException(status_code=400, detail="Invalid or corrupted image file") from exc
+
+
 @router.post("/image", response_model=EmbeddingResponse)
 async def get_image_embedding(request: ImageEmbeddingRequest, background_tasks: BackgroundTasks):
     """
@@ -80,12 +102,7 @@ async def get_image_embedding(request: ImageEmbeddingRequest, background_tasks: 
         raise HTTPException(status_code=400, detail="storagePath is required")
 
     try:
-        from app.clients.minio_client import minio_client_wrapper
-        import io
-        from PIL import Image
-
-        image_bytes = minio_client_wrapper.download_image(request.storagePath)
-        pil_image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+        pil_image = _load_rgb_image_from_minio(request.storagePath)
 
         embedding = clip_model.get_image_embedding(pil_image)
 
@@ -96,6 +113,8 @@ async def get_image_embedding(request: ImageEmbeddingRequest, background_tasks: 
         filters = _image_attribute_filters(attrs)
 
         return {"embedding": embedding, "filters": filters if filters else None}
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error computing image embedding: {e}")
         raise HTTPException(status_code=500, detail="Internal server error")
@@ -188,9 +207,7 @@ async def get_composed_embedding(request: ComposedEmbeddingRequest):
             img_attrs = clip_model.predict_all_attributes(v_img)
         else:
             # Tải ảnh từ MinIO rồi encode qua FashionCLIP
-            from app.clients.minio_client import minio_client_wrapper
-            image_bytes = minio_client_wrapper.download_image(request.storagePath)
-            pil_image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+            pil_image = _load_rgb_image_from_minio(request.storagePath)
             v_img = clip_model.get_image_embedding(pil_image)
             img_attrs = clip_model.predict_all_attributes(v_img)
 
@@ -362,9 +379,7 @@ async def composed_search(request: ComposedSearchRequest):
             v_img = request.imageEmbedding
             img_attrs = clip_model.predict_all_attributes(v_img)
         else:
-            from app.clients.minio_client import minio_client_wrapper
-            image_bytes = minio_client_wrapper.download_image(request.storagePath)
-            pil_image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+            pil_image = _load_rgb_image_from_minio(request.storagePath)
             v_img = clip_model.get_image_embedding(pil_image)
             img_attrs = clip_model.predict_all_attributes(v_img)
 
@@ -568,6 +583,8 @@ async def composed_search(request: ComposedSearchRequest):
             textKeys=text_keys,
         )
 
+    except HTTPException:
+        raise
     except Exception as err:
         from fastapi import HTTPException
         logger.error("[ComposedSearch] Unexpected error: %s", err, exc_info=True)
@@ -628,11 +645,9 @@ async def search_by_image(request: ImageSearchRequest):
 
     try:
         # ── BƯỚC 1: Tải ảnh gốc ──────────────────────────────────────────────
-        pil_image: Image.Image | None = None
+        pil_image = None
         if request.storagePath:
-            from app.clients.minio_client import minio_client_wrapper
-            image_bytes = minio_client_wrapper.download_image(request.storagePath)
-            pil_image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
+            pil_image = _load_rgb_image_from_minio(request.storagePath)
 
         # ── BƯỚC 2: Phát hiện và cắt trang phục bằng YOLOv8n ────────────────
         # imageEmbedding đã có sẵn → không có ảnh gốc → bỏ qua bước detect,
@@ -781,6 +796,8 @@ async def search_by_image(request: ImageSearchRequest):
         results = [SearchResultRanked(imageId=i, score=round(s, 6)) for i, s in ranked]
         return ImageSearchResult(results=results, queryAttributes=query_filters)
 
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error("[SearchByImage] Error: %s", e, exc_info=True)
         raise HTTPException(status_code=500, detail="Internal server error")

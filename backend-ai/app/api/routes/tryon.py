@@ -1,10 +1,11 @@
-import io
 import os
 import logging
 import httpx
 
 from fastapi import APIRouter, File, UploadFile, Form, HTTPException
 from fastapi.responses import Response
+
+from app.security.file_validator import validate_and_sanitize_upload
 
 logger = logging.getLogger(__name__)
 
@@ -18,6 +19,13 @@ CATVTON_SERVICE_URL = os.environ.get(
 
 # Timeout dài vì CatVTON xử lý ~50-60s trên GPU Tesla T4
 CATVTON_TIMEOUT_SECONDS = int(os.environ.get("CATVTON_TIMEOUT_SECONDS", "180"))
+TRYON_MAX_UPLOAD_BYTES = int(os.environ.get("TRYON_MAX_IMAGE_SIZE_BYTES", str(10 * 1024 * 1024)))
+
+
+def _sanitize_log_value(value: str | None) -> str:
+    if not value:
+        return "unknown"
+    return value.replace("\r", "_").replace("\n", "_").replace("\t", "_")
 
 
 @router.post("")
@@ -31,29 +39,33 @@ async def try_on(
     mask_mode: str = Form("baseline", description="Chế độ mặt nạ: baseline (mặc định giữ phom áo) | refined (bảo vệ quần tối/túi xách)"),
 ):
     """
-    Nhận ảnh người + ảnh trang phục, forward sang Kaggle CatVTON service,
-    trả về ảnh kết quả thử đồ dạng binary PNG.
+    Nhận ảnh người + ảnh trang phục, kiểm duyệt bảo mật và làm sạch EXIF/metadata,
+    forward sang Kaggle CatVTON service, trả về ảnh kết quả thử đồ dạng binary PNG.
     """
-    if not person_image.content_type or not person_image.content_type.startswith("image/"):
-        raise HTTPException(status_code=400, detail="person_image phải là file ảnh")
-    if not cloth_image.content_type or not cloth_image.content_type.startswith("image/"):
-        raise HTTPException(status_code=400, detail="cloth_image phải là file ảnh")
-
     valid_categories = {"upper", "lower", "overall"}
     if category not in valid_categories:
         raise HTTPException(status_code=400, detail=f"category phải là một trong: {valid_categories}")
     if mask_mode not in {"refined", "baseline"}:
         raise HTTPException(status_code=400, detail="mask_mode phải là refined hoặc baseline")
 
+    validated_person = await validate_and_sanitize_upload(person_image, max_size_bytes=TRYON_MAX_UPLOAD_BYTES)
+    validated_cloth = await validate_and_sanitize_upload(cloth_image, max_size_bytes=TRYON_MAX_UPLOAD_BYTES)
+
     logger.info(
-        f"[TryOn] Nhận request: person={person_image.filename}, "
-        f"cloth={cloth_image.filename}, category={category}, "
-        f"seed={seed}, steps={steps}, cfg={guidance_scale}, mask={mask_mode}"
+        "[TryOn] Nhận request đã kiểm duyệt: person=%s (%dx%d), cloth=%s (%dx%d), category=%s, seed=%s, steps=%s, cfg=%s, mask=%s",
+        _sanitize_log_value(validated_person.sanitized_filename),
+        validated_person.width,
+        validated_person.height,
+        _sanitize_log_value(validated_cloth.sanitized_filename),
+        validated_cloth.width,
+        validated_cloth.height,
+        category,
+        seed,
+        steps,
+        guidance_scale,
+        mask_mode,
     )
     logger.info(f"[TryOn] Đang forward sang CatVTON service: {CATVTON_SERVICE_URL}")
-
-    person_bytes = await person_image.read()
-    cloth_bytes = await cloth_image.read()
 
     try:
         async with httpx.AsyncClient(timeout=CATVTON_TIMEOUT_SECONDS) as client:
@@ -61,8 +73,16 @@ async def try_on(
                 CATVTON_SERVICE_URL,
                 headers={"ngrok-skip-browser-warning": "69420"},
                 files={
-                    "person_image": (person_image.filename, person_bytes, person_image.content_type),
-                    "cloth_image": (cloth_image.filename, cloth_bytes, cloth_image.content_type),
+                    "person_image": (
+                        "person" + validated_person.canonical_extension,
+                        validated_person.sanitized_bytes,
+                        validated_person.detected_mime_type,
+                    ),
+                    "cloth_image": (
+                        "cloth" + validated_cloth.canonical_extension,
+                        validated_cloth.sanitized_bytes,
+                        validated_cloth.detected_mime_type,
+                    ),
                 },
                 data={
                     "category": category,

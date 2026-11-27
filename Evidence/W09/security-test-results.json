@@ -1,0 +1,143 @@
+{
+  "week": "W09",
+  "timestamp": "2026-11-27T15:05:03.832977+00:00",
+  "target": "backend-ai (FastAPI TestClient)",
+  "summary": {
+    "total": 13,
+    "passed": 13,
+    "failed": 0,
+    "passRate": 100.0
+  },
+  "cases": [
+    {
+      "caseId": "TC-01-test_script.php",
+      "name": "Disallowed extension/type (test_script.php)",
+      "expectedStatuses": [
+        415
+      ],
+      "actualStatus": 415,
+      "passed": true,
+      "detail": "Unsupported file extension. Only JPG, PNG and WebP are allowed"
+    },
+    {
+      "caseId": "TC-01-test_binary.exe",
+      "name": "Disallowed extension/type (test_binary.exe)",
+      "expectedStatuses": [
+        415
+      ],
+      "actualStatus": 415,
+      "passed": true,
+      "detail": "Unsupported file extension. Only JPG, PNG and WebP are allowed"
+    },
+    {
+      "caseId": "TC-02",
+      "name": "MIME Spoofing (non-image content claiming image/jpeg)",
+      "expectedStatuses": [
+        415
+      ],
+      "actualStatus": 415,
+      "passed": true,
+      "detail": "File binary signature does not match supported image formats (JPG, PNG, WebP)"
+    },
+    {
+      "caseId": "TC-03",
+      "name": "Polyglot JPEG with embedded PHP tag",
+      "expectedStatuses": [
+        415
+      ],
+      "actualStatus": 415,
+      "passed": true,
+      "detail": "Uploaded image contains prohibited active script signature"
+    },
+    {
+      "caseId": "TC-04-filename",
+      "name": "Path traversal upload filename",
+      "expectedStatuses": [
+        400
+      ],
+      "actualStatus": 400,
+      "passed": true,
+      "detail": "Filename contains unsafe path traversal or null-byte characters"
+    },
+    {
+      "caseId": "TC-04-storagePath",
+      "name": "MinIO storagePath traversal",
+      "expectedStatuses": [
+        400
+      ],
+      "actualStatus": 400,
+      "passed": true,
+      "detail": "Unsafe storagePath contains path traversal or invalid characters"
+    },
+    {
+      "caseId": "TC-05",
+      "name": "Oversized payload (>10MB)",
+      "expectedStatuses": [
+        413
+      ],
+      "actualStatus": 413,
+      "passed": true,
+      "detail": "File size exceeds maximum limit of 10485760 bytes"
+    },
+    {
+      "caseId": "TC-06",
+      "name": "Pixel flood / Decompression Bomb (50000x50000)",
+      "expectedStatuses": [
+        400
+      ],
+      "actualStatus": 400,
+      "passed": true,
+      "detail": "Image triggers decompression bomb safety limit"
+    },
+    {
+      "caseId": "TC-07",
+      "name": "SVG Stored XSS upload",
+      "expectedStatuses": [
+        415
+      ],
+      "actualStatus": 415,
+      "passed": true,
+      "detail": "Unsupported file extension. Only JPG, PNG and WebP are allowed"
+    },
+    {
+      "caseId": "TC-08",
+      "name": "Corrupted / truncated JPEG",
+      "expectedStatuses": [
+        400
+      ],
+      "actualStatus": 400,
+      "passed": true,
+      "detail": "Corrupted or malformed image payload"
+    },
+    {
+      "caseId": "TC-10-null",
+      "name": "Null-byte injection filename",
+      "expectedStatuses": [
+        400
+      ],
+      "actualStatus": 400,
+      "passed": true,
+      "detail": "Filename contains unsafe path traversal or null-byte characters"
+    },
+    {
+      "caseId": "TC-10-double",
+      "name": "Executable double-extension (upload.php.jpg)",
+      "expectedStatuses": [
+        415
+      ],
+      "actualStatus": 415,
+      "passed": true,
+      "detail": "Double-extension with executable or script suffix is not allowed"
+    },
+    {
+      "caseId": "PRIVACY-EXIF",
+      "name": "Legitimate JPEG accepted & EXIF GPS/device tags stripped cleanly",
+      "expectedStatuses": [
+        200
+      ],
+      "actualStatus": 200,
+      "passed": true,
+      "detail": "EXIF stripped and portrait orientation normalized"
+    }
+  ]
+}

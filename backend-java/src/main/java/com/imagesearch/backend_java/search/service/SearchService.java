@@ -6,6 +6,9 @@ import com.imagesearch.backend_java.auth.entity.User;
 import com.imagesearch.backend_java.auth.repository.UserRepository;
 import com.imagesearch.backend_java.image.entity.ImageEntity;
 import com.imagesearch.backend_java.image.repository.ImageRepository;
+import com.imagesearch.backend_java.image.security.ImageSecurityException;
+import com.imagesearch.backend_java.image.security.ImageUploadSecurityValidator;
+import com.imagesearch.backend_java.image.security.ValidatedImage;
 import com.imagesearch.backend_java.image.service.ImageThumbnailService;
 import com.imagesearch.backend_java.image.service.MinIOService;
 import com.imagesearch.backend_java.search.common.SearchType;
@@ -34,7 +37,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Function;
@@ -53,6 +55,7 @@ public class SearchService {
     private final AiEmbeddingClient aiEmbeddingClient;
     private final QdrantVectorService qdrantVectorService;
     private final SearchConfig searchConfig;
+    private final ImageUploadSecurityValidator imageUploadSecurityValidator;
 
     // Ngưỡng "rớt đài": nếu score giảm đột ngột hơn mức này so với điểm liền trước,
     // coi như phần còn lại là hàng dạt (AI phân loại nhầm bị ép lấy cho đủ limit).
@@ -64,24 +67,30 @@ public class SearchService {
 
     public ImageSearchResponse searchByImage(MultipartFile image, String username, Integer limit, Integer page, Integer pageSize) {
         long startTime = System.currentTimeMillis();
-        validateImage(image);
+        ValidatedImage validated = imageUploadSecurityValidator.validateAndSanitize(image, searchConfig.getMaxImageSizeBytes());
         SearchPageCriteria pageCriteria = resolvePageCriteria(limit, page, pageSize);
 
-        String storagePath = uploadQueryImage(image);
+        String storagePath = uploadQueryImage(validated);
         String imageUrl = minIOService.getPresignedFileUrl(storagePath);
 
         try {
-            ImageThumbnailService.ThumbnailResult thumbnail = imageThumbnailService.createThumbnail(image);
+            ImageThumbnailService.ThumbnailResult thumbnail = imageThumbnailService.createThumbnail(
+                    validated.sanitizedBytes(),
+                    validated.width(),
+                    validated.height(),
+                    validated.sanitizedOriginalFilename(),
+                    validated.detectedMimeType()
+            );
 
             ImageEntity queryImage = ImageEntity.builder()
                     .uploadedBy(resolveUser(username))
-                    .originalFileName(image.getOriginalFilename())
+                    .originalFileName(validated.sanitizedOriginalFilename())
                     .storagePath(storagePath)
                     .thumbnailPath(thumbnail.thumbnailPath())
-                    .mimeType(normalizeContentType(image.getContentType()))
-                    .fileSize(image.getSize())
-                    .width(thumbnail.width())
-                    .height(thumbnail.height())
+                    .mimeType(validated.detectedMimeType())
+                    .fileSize((long) validated.sanitizedBytes().length)
+                    .width(thumbnail.width() != null ? thumbnail.width() : validated.width())
+                    .height(thumbnail.height() != null ? thumbnail.height() : validated.height())
                     .indexStatus(null)
                     .indexedAt(null)
                     .build();
@@ -213,9 +222,9 @@ public class SearchService {
                 queryStoragePath = indexedImage.getStoragePath();
                 queryImageUrl = "/visual-search/v1/images/" + indexedImage.getId();
             } else {
-                // Dùng ảnh upload mới
-                validateImage(image);
-                queryStoragePath = uploadQueryImage(image);
+                // Dùng ảnh upload mới (đã kiểm duyệt bảo mật và làm sạch metadata EXIF)
+                ValidatedImage validated = imageUploadSecurityValidator.validateAndSanitize(image, searchConfig.getMaxImageSizeBytes());
+                queryStoragePath = uploadQueryImage(validated);
                 queryImageUrl = minIOService.getPresignedFileUrl(queryStoragePath);
 
                 composedReq = ComposedEmbeddingRequest.builder()
@@ -225,16 +234,22 @@ public class SearchService {
                         .build();
 
                 // Lưu ảnh query vào DB (không cần index vào Qdrant — đây chỉ là ảnh tham chiếu)
-                ImageThumbnailService.ThumbnailResult thumbnail = imageThumbnailService.createThumbnail(image);
+                ImageThumbnailService.ThumbnailResult thumbnail = imageThumbnailService.createThumbnail(
+                        validated.sanitizedBytes(),
+                        validated.width(),
+                        validated.height(),
+                        validated.sanitizedOriginalFilename(),
+                        validated.detectedMimeType()
+                );
                 ImageEntity queryImage = ImageEntity.builder()
                         .uploadedBy(resolveUser(username))
-                        .originalFileName(image.getOriginalFilename())
+                        .originalFileName(validated.sanitizedOriginalFilename())
                         .storagePath(queryStoragePath)
                         .thumbnailPath(thumbnail.thumbnailPath())
-                        .mimeType(normalizeContentType(image.getContentType()))
-                        .fileSize(image.getSize())
-                        .width(thumbnail.width())
-                        .height(thumbnail.height())
+                        .mimeType(validated.detectedMimeType())
+                        .fileSize((long) validated.sanitizedBytes().length)
+                        .width(thumbnail.width() != null ? thumbnail.width() : validated.width())
+                        .height(thumbnail.height() != null ? thumbnail.height() : validated.height())
                         .indexStatus(null)
                         .build();
                 imageRepository.save(queryImage);
@@ -268,7 +283,7 @@ public class SearchService {
             applyPage(response, results, pageCriteria);
             return response;
 
-        } catch (SearchException e) {
+        } catch (SearchException | ImageSecurityException e) {
             throw e;
         } catch (Exception e) {
             log.error("[Composed] Error: {}", e.getMessage(), e);
@@ -276,10 +291,13 @@ public class SearchService {
         }
     }
 
-    private String uploadQueryImage(MultipartFile image) {
+    private String uploadQueryImage(ValidatedImage validated) {
         try {
-            log.warn("start upload");
-            return minIOService.uploadFile(image);
+            return minIOService.uploadBytesWithExtension(
+                    validated.sanitizedBytes(),
+                    validated.canonicalExtension(),
+                    validated.detectedMimeType()
+            );
         } catch (Exception e) {
             log.error("Could not upload query image to MinIO", e);
             throw new ImageUploadException("Could not upload image", e);
@@ -457,20 +475,6 @@ public class SearchService {
         return totalElements == 0 ? 0 : (int) Math.ceil((double) totalElements / pageSize);
     }
 
-    private void validateImage(MultipartFile image) {
-        if (image == null || image.isEmpty()) {
-            throw new SearchException("IMAGE_REQUIRED", "Image is required", HttpStatus.BAD_REQUEST);
-        }
-        if (image.getSize() > searchConfig.getMaxImageSizeBytes()) {
-            throw new SearchException("FILE_TOO_LARGE", "Image size must not exceed 10MB", HttpStatus.PAYLOAD_TOO_LARGE);
-        }
-
-        String contentType = normalizeContentType(image.getContentType());
-        if (!searchConfig.getSupportedImageTypes().contains(contentType)) {
-            throw new SearchException("UNSUPPORTED_IMAGE_TYPE", "Only JPG, PNG and WebP images are supported", HttpStatus.UNSUPPORTED_MEDIA_TYPE);
-        }
-    }
-
     private void validateTextSearch(String query, String mode) {
         if (query == null || query.trim().isEmpty()) {
             throw new SearchException("QUERY_REQUIRED", "Query is required", HttpStatus.BAD_REQUEST);
@@ -478,14 +482,6 @@ public class SearchService {
         if (mode == null || (!"semantic".equalsIgnoreCase(mode) && !"ocr".equalsIgnoreCase(mode))) {
             throw new SearchException("INVALID_MODE", "Mode must be semantic or ocr", HttpStatus.BAD_REQUEST);
         }
-    }
-
-    private String normalizeContentType(String contentType) {
-        if (contentType == null) {
-            return "";
-        }
-        String normalized = contentType.toLowerCase(Locale.ROOT);
-        return "image/jpg".equals(normalized) ? "image/jpeg" : normalized;
     }
 
     private Long resolveUserId(String username) {

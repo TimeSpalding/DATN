@@ -2,6 +2,8 @@ import os
 import logging
 from minio import Minio
 
+from app.security.file_validator import validate_storage_path
+
 logger = logging.getLogger(__name__)
 
 class MinIOClientWrapper:
@@ -38,17 +40,18 @@ class MinIOClientWrapper:
     # Tải ảnh về từ MinIO
     def download_image(self, storage_path: str) -> bytes:
         """
-        Downloads a file directly from MinIO using the storage path.
+        Downloads a file directly from MinIO using the validated storage path.
         Returns the file content as bytes.
         """
+        safe_path = validate_storage_path(storage_path)
         try:
-            response = self.client.get_object(self.bucket, storage_path)
+            response = self.client.get_object(self.bucket, safe_path)
             data = response.read()
             response.close()
             response.release_conn()
             return data
         except Exception as e:
-            logger.error(f" Lỗi khi download {storage_path} từ MinIO: {e}")
+            logger.error(f" Lỗi khi download {safe_path} từ MinIO: {e}")
             raise
 
 minio_client_wrapper = MinIOClientWrapper()

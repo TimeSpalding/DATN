@@ -51,6 +51,31 @@ public class MinIOService {
     }
 
     
+    // Upload byte array với object name và content type đã kiểm duyệt
+    public String uploadBytes(byte[] data, String objectName, String contentType) throws Exception {
+        ensureBucketExists();
+
+        try (InputStream stream = new java.io.ByteArrayInputStream(data)) {
+            minioClient.putObject(
+                    PutObjectArgs.builder()
+                            .bucket(bucketName)
+                            .object(objectName)
+                            .stream(stream, data.length, -1)
+                            .contentType(contentType)
+                            .build()
+            );
+            log.info("File bytes uploaded successfully: {}", objectName);
+            return objectName;
+        }
+    }
+
+    // Upload byte array với object name UUID an toàn theo extension chuẩn
+    public String uploadBytesWithExtension(byte[] data, String canonicalExtension, String contentType) throws Exception {
+        String safeExt = sanitizeSafeExtension(canonicalExtension);
+        String objectName = java.util.UUID.randomUUID() + safeExt;
+        return uploadBytes(data, objectName, contentType);
+    }
+
     // Upload file với object name cụ thể
     
     public String uploadFile(MultipartFile file, String objectName) throws Exception {
@@ -105,6 +130,24 @@ public class MinIOService {
                         .build()
         );
         log.info("File deleted successfully: {}", objectName);
+    }
+
+    // Delete file an toàn cho tác vụ dọn dẹp privacy (bỏ qua nếu rỗng hoặc đã bị xóa trước đó)
+    public void deleteFileSafely(String objectName) {
+        if (objectName == null || objectName.isBlank()) {
+            return;
+        }
+        try {
+            deleteFile(objectName);
+        } catch (ErrorResponseException e) {
+            if ("NoSuchKey".equals(e.errorResponse().code())) {
+                log.debug("Object already absent in MinIO: {}", objectName);
+                return;
+            }
+            log.warn("Failed to delete MinIO object {}: {}", objectName, e.getMessage());
+        } catch (Exception e) {
+            log.warn("Failed to delete MinIO object {}: {}", objectName, e.getMessage());
+        }
     }
 
     // Delete multiple files từ MinIO
@@ -174,11 +217,29 @@ public class MinIOService {
         }
     }
 
-    // Tạo tên object duy nhất dựa trên timestamp và nanoTime
+    // Tạo tên object duy nhất bằng UUID và extension nằm trong whitelist (tránh dùng tên file gốc từ client)
     private String generateObjectName(String originalFileName) {
-        String timestamp = System.currentTimeMillis() + "_";
-        String extension = originalFileName.substring(originalFileName.lastIndexOf("."));
-        return timestamp + System.nanoTime() + extension;
+        String safeExt = ".jpg";
+        if (originalFileName != null) {
+            int dotIdx = originalFileName.lastIndexOf('.');
+            if (dotIdx >= 0 && dotIdx < originalFileName.length() - 1) {
+                safeExt = sanitizeSafeExtension(originalFileName.substring(dotIdx));
+            }
+        }
+        return java.util.UUID.randomUUID() + safeExt;
+    }
+
+    private String sanitizeSafeExtension(String extension) {
+        if (extension == null) {
+            return ".jpg";
+        }
+        String normalized = extension.trim().toLowerCase(java.util.Locale.ROOT);
+        return switch (normalized) {
+            case ".jpg", ".jpeg", "jpg", "jpeg" -> ".jpg";
+            case ".png", "png" -> ".png";
+            case ".webp", "webp" -> ".webp";
+            default -> ".jpg";
+        };
     }
 
     // Lấy URL của file
