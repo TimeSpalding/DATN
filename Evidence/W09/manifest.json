@@ -1,0 +1,11 @@
+{
+  "week": "W09",
+  "branch": "bc_tnd",
+  "issue": 24,
+  "milestone": "w09",
+  "status": "in_progress",
+  "scope": [
+    "Tiep tuc khac phuc loi bien tay ao va khe co ao tren refined_cloth_agnostic_mask (Issue #24)",
+    "Chuan bi bo sung mau trang phuc nhom lower va kiem chung lai tren Kaggle GPU"
+  ]
+}
