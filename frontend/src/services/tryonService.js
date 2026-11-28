@@ -27,32 +27,93 @@ const getStoredTryOnHistory = () => {
   }
 };
 
+const ALLOWED_IMAGE_MIME_TYPES = new Set(['image/jpeg', 'image/jpg', 'image/png', 'image/webp']);
+const ALLOWED_IMAGE_EXTENSIONS = new Set(['jpg', 'jpeg', 'png', 'webp']);
+const MAX_UPLOAD_SIZE_BYTES = 10 * 1024 * 1024; // 10MB
+
+const SECURITY_ERROR_CODES = new Set([
+  'FILE_TOO_LARGE',
+  'UNSUPPORTED_IMAGE_TYPE',
+  'INVALID_IMAGE_SIGNATURE',
+  'MALICIOUS_IMAGE_PAYLOAD',
+  'UNSAFE_FILENAME',
+  'IMAGE_DIMENSIONS_EXCEEDED',
+  'CORRUPTED_IMAGE',
+  'ACCESS_DENIED',
+]);
+
+/**
+ * Kiểm tra sơ bộ tệp ảnh phía client trước khi tải lên.
+ * Vẫn giữ nguyên kiểm tra đa tầng (Magic Bytes, Pixel Flood, EXIF) ở Backend.
+ */
+export const validateTryOnUploadFile = (file) => {
+  if (!(file instanceof File)) return;
+
+  if (file.size <= 0) {
+    throw new Error('Tệp ảnh rỗng hoặc không hợp lệ.');
+  }
+  if (file.size > MAX_UPLOAD_SIZE_BYTES) {
+    throw new Error('Dung lượng ảnh vượt quá giới hạn an toàn 10MB.');
+  }
+
+  const name = file.name || '';
+  if (name.includes('..') || name.includes('/') || name.includes('\\') || name.includes('\0') || name.toLowerCase().includes('%00')) {
+    throw new Error('Tên tệp chứa ký tự đường dẫn không an toàn.');
+  }
+
+  const dotIdx = name.lastIndexOf('.');
+  if (dotIdx >= 0) {
+    const ext = name.slice(dotIdx + 1).toLowerCase();
+    if (!ALLOWED_IMAGE_EXTENSIONS.has(ext)) {
+      throw new Error('Định dạng không được hỗ trợ. Chỉ chấp nhận ảnh JPG, PNG hoặc WebP.');
+    }
+  }
+
+  if (file.type && !ALLOWED_IMAGE_MIME_TYPES.has(file.type.toLowerCase())) {
+    throw new Error('Loại tệp không hợp lệ. Chỉ chấp nhận ảnh JPG, PNG hoặc WebP.');
+  }
+};
+
 /**
  * Gửi ảnh người + ảnh trang phục lên backend để thử đồ AI với cơ chế fallback thông minh.
- * @param {File} personImage
- * @param {File} clothImage
+ * Các lỗi bảo mật/dữ liệu đầu vào (400 security, 403, 413, 415) sẽ bị chặn thẳng thay vì chạy giả lập.
+ * @param {File|string} personImage
+ * @param {File|string} clothImage
  * @param {string} category - "upper" | "lower" | "overall"
  * @param {string} [presetResultUrl] - URL ảnh kết quả nếu chọn mẫu sẵn
  * @returns {Promise<{data: {historyId, resultImageUrl, category, processingTimeMs, createdAt}}>}
  */
 export const requestTryOn = async ({ personImage, clothImage, category = "upper", presetResultUrl = null }) => {
-  // If backend tryon is reachable, try calling real backend
-  try {
-    const formData = new FormData();
-    if (personImage instanceof File) formData.append("person_image", personImage);
-    if (clothImage instanceof File) formData.append("cloth_image", clothImage);
-    formData.append("category", category);
+  if (personImage instanceof File) validateTryOnUploadFile(personImage);
+  if (clothImage instanceof File) validateTryOnUploadFile(clothImage);
 
-    const response = await apiClient.post("/tryon", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-      timeout: 130000,
-    });
+  // Chỉ gọi API thực khi cả 2 đầu vào là File upload thực tế
+  if (personImage instanceof File && clothImage instanceof File) {
+    try {
+      const formData = new FormData();
+      formData.append("person_image", personImage);
+      formData.append("cloth_image", clothImage);
+      formData.append("category", category);
 
-    if (response?.data?.data?.resultImageUrl) {
-      return response.data;
+      const response = await apiClient.post("/tryon", formData, {
+        headers: { "Content-Type": "multipart/form-data" },
+        timeout: 130000,
+      });
+
+      if (response?.data?.data?.resultImageUrl) {
+        return response.data;
+      }
+    } catch (error) {
+      const status = error?.response?.status;
+      const errCode = error?.response?.data?.error?.code;
+      const backendMsg = error?.response?.data?.error?.message || error?.response?.data?.detail;
+
+      if (status === 413 || status === 415 || status === 403 || SECURITY_ERROR_CODES.has(errCode)) {
+        throw new Error(backendMsg || 'Tệp tải lên bị từ chối bởi bộ lọc an toàn bảo mật.');
+      }
+
+      console.warn("Backend try-on API unavailable or returned non-security error, using studio simulation mode:", error?.message);
     }
-  } catch (error) {
-    console.warn("Backend try-on API unavailable or returned error, using studio simulation mode:", error?.message);
   }
 
   // Fallback / Studio Simulation mode:
@@ -125,8 +186,10 @@ export const getTryOnHistory = async ({ page = 0, size = 20 } = {}) => {
 export const deleteTryOnHistory = async (historyId) => {
   try {
     await apiClient.delete(`/tryon/history/${historyId}`);
-  } catch {
-    // fallback
+  } catch (error) {
+    if (error?.response?.status === 403) {
+      throw new Error(error?.response?.data?.error?.message || 'Bạn không có quyền xóa bản ghi lịch sử này.');
+    }
   }
 
   const history = getStoredTryOnHistory().filter((h) => h.id !== historyId);

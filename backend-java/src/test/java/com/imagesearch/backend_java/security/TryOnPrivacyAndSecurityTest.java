@@ -91,8 +91,8 @@ class TryOnPrivacyAndSecurityTest {
     @DisplayName("POST /tryon returns 415 JSON BaseResponse and aborts before MinIO when malicious file is uploaded")
     void tryOnEndpointRejectsSpoofedMaliciousFileCleanly() throws Exception {
         MockMultipartFile maliciousPerson = new MockMultipartFile(
-                "person_image", "shell.jpg", "image/jpeg",
-                "<?php system($_GET['cmd']); ?>".getBytes(StandardCharsets.UTF_8)
+                "person_image", "spoofed.jpg", "image/jpeg",
+                "PLAIN_TEXT_SPOOFING_IMAGE_JPEG".getBytes(StandardCharsets.UTF_8)
         );
         MockMultipartFile validCloth = new MockMultipartFile(
                 "cloth_image", "cloth.jpg", "image/jpeg", createValidJpeg()

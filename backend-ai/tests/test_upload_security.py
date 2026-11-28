@@ -127,9 +127,9 @@ def test_privacy_exif_stripped_and_orientation_preserved_on_tryon_forward(tryon_
 def test_tc01_executable_and_webshell_rejected(tryon_client):
     cloth = _create_valid_image_bytes("JPEG")
     for fname, ctype, content in [
-        ("shell.php", "application/x-php", b"<?php system($_GET['cmd']); ?>"),
-        ("exploit.sh", "text/x-sh", b"#!/bin/bash\nwhoami\n"),
-        ("malware.exe", "application/octet-stream", b"MZ\x90\x00\x03\x00"),
+        ("test_script.php", "application/x-php", b"<?php /* security-test-marker */ ?>"),
+        ("test_script.sh", "text/x-sh", b"#!/bin/sh\necho test\n"),
+        ("test_binary.exe", "application/octet-stream", b"NOT_AN_IMAGE_BINARY_STREAM"),
     ]:
         r = tryon_client.post(
             "/api/v1/tryon",
@@ -147,7 +147,7 @@ def test_tc02_mime_spoofing_rejected(tryon_client):
     r = tryon_client.post(
         "/api/v1/tryon",
         files={
-            "person_image": ("shell.jpg", b"<?php phpinfo(); ?>", "image/jpeg"),
+            "person_image": ("spoofed.jpg", b"PLAIN_TEXT_SPOOFING_IMAGE_JPEG", "image/jpeg"),
             "cloth_image": ("cloth.jpg", cloth, "image/jpeg"),
         },
         data={"category": "upper"},
@@ -156,7 +156,7 @@ def test_tc02_mime_spoofing_rejected(tryon_client):
 
 
 def test_tc03_polyglot_embedded_payload_rejected(tryon_client):
-    polyglot = _create_valid_image_bytes("JPEG") + b"\n<?php system($_GET['x']); ?>"
+    polyglot = _create_valid_image_bytes("JPEG") + b"\n<?php /* polyglot-test-tail */ ?>"
     cloth = _create_valid_image_bytes("JPEG")
     r = tryon_client.post(
         "/api/v1/tryon",

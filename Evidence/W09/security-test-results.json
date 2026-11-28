@@ -1,143 +1,436 @@
 {
   "week": "W09",
-  "timestamp": "2026-11-27T15:05:03.832977+00:00",
-  "target": "backend-ai (FastAPI TestClient)",
-  "summary": {
+  "timestamp": "2026-11-28T05:14:43.034032+00:00",
+  "backendAiMatrix": {
+    "target": "backend-ai (FastAPI TestClient)",
     "total": 13,
     "passed": 13,
     "failed": 0,
-    "passRate": 100.0
+    "passRate": 100.0,
+    "cases": [
+      {
+        "caseId": "TC-01-test_script.php",
+        "layer": "backend-ai (FastAPI)",
+        "name": "Disallowed extension/type (test_script.php)",
+        "expectedStatuses": [
+          415
+        ],
+        "actualStatus": 415,
+        "passed": true,
+        "detail": "Unsupported file extension. Only JPG, PNG and WebP are allowed"
+      },
+      {
+        "caseId": "TC-01-test_binary.exe",
+        "layer": "backend-ai (FastAPI)",
+        "name": "Disallowed extension/type (test_binary.exe)",
+        "expectedStatuses": [
+          415
+        ],
+        "actualStatus": 415,
+        "passed": true,
+        "detail": "Unsupported file extension. Only JPG, PNG and WebP are allowed"
+      },
+      {
+        "caseId": "TC-02",
+        "layer": "backend-ai (FastAPI)",
+        "name": "MIME Spoofing (non-image content claiming image/jpeg)",
+        "expectedStatuses": [
+          415
+        ],
+        "actualStatus": 415,
+        "passed": true,
+        "detail": "File binary signature does not match supported image formats (JPG, PNG, WebP)"
+      },
+      {
+        "caseId": "TC-03",
+        "layer": "backend-ai (FastAPI)",
+        "name": "Polyglot JPEG with embedded PHP tag",
+        "expectedStatuses": [
+          415
+        ],
+        "actualStatus": 415,
+        "passed": true,
+        "detail": "Uploaded image contains prohibited active script signature"
+      },
+      {
+        "caseId": "TC-04-filename",
+        "layer": "backend-ai (FastAPI)",
+        "name": "Path traversal upload filename",
+        "expectedStatuses": [
+          400
+        ],
+        "actualStatus": 400,
+        "passed": true,
+        "detail": "Filename contains unsafe path traversal or null-byte characters"
+      },
+      {
+        "caseId": "TC-04-storagePath",
+        "layer": "backend-ai (FastAPI)",
+        "name": "MinIO storagePath traversal",
+        "expectedStatuses": [
+          400
+        ],
+        "actualStatus": 400,
+        "passed": true,
+        "detail": "Unsafe storagePath contains path traversal or invalid characters"
+      },
+      {
+        "caseId": "TC-05",
+        "layer": "backend-ai (FastAPI)",
+        "name": "Oversized payload (>10MB)",
+        "expectedStatuses": [
+          413
+        ],
+        "actualStatus": 413,
+        "passed": true,
+        "detail": "File size exceeds maximum limit of 10485760 bytes"
+      },
+      {
+        "caseId": "TC-06",
+        "layer": "backend-ai (FastAPI)",
+        "name": "Pixel flood / Decompression Bomb (50000x50000)",
+        "expectedStatuses": [
+          400
+        ],
+        "actualStatus": 400,
+        "passed": true,
+        "detail": "Image triggers decompression bomb safety limit"
+      },
+      {
+        "caseId": "TC-07",
+        "layer": "backend-ai (FastAPI)",
+        "name": "SVG Stored XSS upload",
+        "expectedStatuses": [
+          415
+        ],
+        "actualStatus": 415,
+        "passed": true,
+        "detail": "Unsupported file extension. Only JPG, PNG and WebP are allowed"
+      },
+      {
+        "caseId": "TC-08",
+        "layer": "backend-ai (FastAPI)",
+        "name": "Corrupted / truncated JPEG",
+        "expectedStatuses": [
+          400
+        ],
+        "actualStatus": 400,
+        "passed": true,
+        "detail": "Corrupted or malformed image payload"
+      },
+      {
+        "caseId": "TC-10-null",
+        "layer": "backend-ai (FastAPI)",
+        "name": "Null-byte injection filename",
+        "expectedStatuses": [
+          400
+        ],
+        "actualStatus": 400,
+        "passed": true,
+        "detail": "Filename contains unsafe path traversal or null-byte characters"
+      },
+      {
+        "caseId": "TC-10-double",
+        "layer": "backend-ai (FastAPI)",
+        "name": "Executable double-extension (upload.php.jpg)",
+        "expectedStatuses": [
+          415
+        ],
+        "actualStatus": 415,
+        "passed": true,
+        "detail": "Double-extension with executable or script suffix is not allowed"
+      },
+      {
+        "caseId": "PRIVACY-EXIF",
+        "layer": "backend-ai (FastAPI)",
+        "name": "Legitimate JPEG accepted & EXIF GPS/device tags stripped cleanly",
+        "expectedStatuses": [
+          200
+        ],
+        "actualStatus": 200,
+        "passed": true,
+        "detail": "EXIF stripped and portrait orientation normalized"
+      }
+    ]
   },
-  "cases": [
+  "backendJavaSurefire": {
+    "executed": true,
+    "totalSuites": 7,
+    "totalTests": 39,
+    "passed": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suites": [
+      {
+        "suite": "com.imagesearch.backend_java.BackendJavaApplicationTests",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timeSec": 0.017
+      },
+      {
+        "suite": "com.imagesearch.backend_java.auth.controller.AdminUserControllerTest",
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timeSec": 2.986
+      },
+      {
+        "suite": "com.imagesearch.backend_java.auth.controller.AuthControllerTest",
+        "tests": 9,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timeSec": 1.044
+      },
+      {
+        "suite": "com.imagesearch.backend_java.auth.service.AuthServiceTest",
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timeSec": 0.902
+      },
+      {
+        "suite": "com.imagesearch.backend_java.security.ImageUploadSecurityValidatorTest",
+        "tests": 14,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timeSec": 0.166
+      },
+      {
+        "suite": "com.imagesearch.backend_java.security.SearchUploadAndHistoryPrivacyTest",
+        "tests": 3,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timeSec": 0.502
+      },
+      {
+        "suite": "com.imagesearch.backend_java.security.TryOnPrivacyAndSecurityTest",
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0,
+        "timeSec": 0.337
+      }
+    ],
+    "securityCases": [
+      {
+        "suite": "ImageUploadSecurityValidatorTest",
+        "testMethod": "stripsJpegExifApp1Segment",
+        "passed": true,
+        "timeMs": 73.0
+      },
+      {
+        "suite": "ImageUploadSecurityValidatorTest",
+        "testMethod": "acceptsValidWebpAndMislabeledJpegWithWebpExtension",
+        "passed": true,
+        "timeMs": 9.0
+      },
+      {
+        "suite": "ImageUploadSecurityValidatorTest",
+        "testMethod": "rejectsOversizedFile",
+        "passed": true,
+        "timeMs": 6.0
+      },
+      {
+        "suite": "ImageUploadSecurityValidatorTest",
+        "testMethod": "rejectsNullByteAndDoubleExtension",
+        "passed": true,
+        "timeMs": 16.0
+      },
+      {
+        "suite": "ImageUploadSecurityValidatorTest",
+        "testMethod": "rejectsPolyglotJpegWithEmbeddedPayload",
+        "passed": true,
+        "timeMs": 4.0
+      },
+      {
+        "suite": "ImageUploadSecurityValidatorTest",
+        "testMethod": "rejectsMimeSpoofedScript",
+        "passed": true,
+        "timeMs": 3.0
+      },
+      {
+        "suite": "ImageUploadSecurityValidatorTest",
+        "testMethod": "rejectsExecutableAndScriptFiles",
+        "passed": true,
+        "timeMs": 2.0
+      },
+      {
+        "suite": "ImageUploadSecurityValidatorTest",
+        "testMethod": "sanitizesDownloadFilename",
+        "passed": true,
+        "timeMs": 1.0
+      },
+      {
+        "suite": "ImageUploadSecurityValidatorTest",
+        "testMethod": "rejectsCorruptedTruncatedImage",
+        "passed": true,
+        "timeMs": 6.0
+      },
+      {
+        "suite": "ImageUploadSecurityValidatorTest",
+        "testMethod": "rejectsSvgXss",
+        "passed": true,
+        "timeMs": 2.0
+      },
+      {
+        "suite": "ImageUploadSecurityValidatorTest",
+        "testMethod": "rejectsDecompressionBombDimensions",
+        "passed": true,
+        "timeMs": 8.0
+      },
+      {
+        "suite": "ImageUploadSecurityValidatorTest",
+        "testMethod": "acceptsValidPngAndStripsMetadataChunks",
+        "passed": true,
+        "timeMs": 7.0
+      },
+      {
+        "suite": "ImageUploadSecurityValidatorTest",
+        "testMethod": "acceptsValidJpeg",
+        "passed": true,
+        "timeMs": 9.0
+      },
+      {
+        "suite": "ImageUploadSecurityValidatorTest",
+        "testMethod": "rejectsPathTraversalFilename",
+        "passed": true,
+        "timeMs": 3.0
+      },
+      {
+        "suite": "SearchUploadAndHistoryPrivacyTest",
+        "testMethod": "searchImageRejectsSpoofedPayload",
+        "passed": true,
+        "timeMs": 440.0
+      },
+      {
+        "suite": "SearchUploadAndHistoryPrivacyTest",
+        "testMethod": "searchComposedRejectsSvgXssWith415",
+        "passed": true,
+        "timeMs": 31.0
+      },
+      {
+        "suite": "SearchUploadAndHistoryPrivacyTest",
+        "testMethod": "searchHistoryPurgesTransientQueryImageOnlyAndPreventsIdor",
+        "passed": true,
+        "timeMs": 28.0
+      },
+      {
+        "suite": "TryOnPrivacyAndSecurityTest",
+        "testMethod": "ownerDeletePurgesPrivateMinioObjects",
+        "passed": true,
+        "timeMs": 207.0
+      },
+      {
+        "suite": "TryOnPrivacyAndSecurityTest",
+        "testMethod": "idorAttemptIsBlockedWith403Forbidden",
+        "passed": true,
+        "timeMs": 37.0
+      },
+      {
+        "suite": "TryOnPrivacyAndSecurityTest",
+        "testMethod": "scheduledRetentionPurgeCleansExpiredHistory",
+        "passed": true,
+        "timeMs": 15.0
+      },
+      {
+        "suite": "TryOnPrivacyAndSecurityTest",
+        "testMethod": "deleteHistoryDoesNotDeleteSharedCatalogGarments",
+        "passed": true,
+        "timeMs": 12.0
+      },
+      {
+        "suite": "TryOnPrivacyAndSecurityTest",
+        "testMethod": "tryOnEndpointRejectsOversizedFileWith413",
+        "passed": true,
+        "timeMs": 19.0
+      },
+      {
+        "suite": "TryOnPrivacyAndSecurityTest",
+        "testMethod": "tryOnEndpointRejectsSpoofedMaliciousFileCleanly",
+        "passed": true,
+        "timeMs": 27.0
+      },
+      {
+        "suite": "TryOnPrivacyAndSecurityTest",
+        "testMethod": "missingRecordThrowsNotFound",
+        "passed": true,
+        "timeMs": 15.0
+      }
+    ]
+  },
+  "validatorLatencyBenchmark": [
     {
-      "caseId": "TC-01-test_script.php",
-      "name": "Disallowed extension/type (test_script.php)",
-      "expectedStatuses": [
-        415
-      ],
-      "actualStatus": 415,
-      "passed": true,
-      "detail": "Unsupported file extension. Only JPG, PNG and WebP are allowed"
+      "sample": "model-1.jpg",
+      "declaredMime": "image/jpeg",
+      "resolution": "962x1500",
+      "inputBytes": 48231,
+      "sanitizedBytes": 95147,
+      "warmupRuns": 5,
+      "measuredRuns": 50,
+      "meanMs": 11.84,
+      "p50Ms": 11.49,
+      "p95Ms": 14.44,
+      "maxMs": 21.99
     },
     {
-      "caseId": "TC-01-test_binary.exe",
-      "name": "Disallowed extension/type (test_binary.exe)",
-      "expectedStatuses": [
-        415
-      ],
-      "actualStatus": 415,
-      "passed": true,
-      "detail": "Unsupported file extension. Only JPG, PNG and WebP are allowed"
+      "sample": "cloth-1.jpg",
+      "declaredMime": "image/jpeg",
+      "resolution": "1200x1500",
+      "inputBytes": 91339,
+      "sanitizedBytes": 166480,
+      "warmupRuns": 5,
+      "measuredRuns": 50,
+      "meanMs": 16.15,
+      "p50Ms": 16.35,
+      "p95Ms": 20.16,
+      "maxMs": 21.74
     },
     {
-      "caseId": "TC-02",
-      "name": "MIME Spoofing (non-image content claiming image/jpeg)",
-      "expectedStatuses": [
-        415
-      ],
-      "actualStatus": 415,
-      "passed": true,
-      "detail": "File binary signature does not match supported image formats (JPG, PNG, WebP)"
+      "sample": "cloth-2.webp",
+      "declaredMime": "image/webp",
+      "resolution": "1735x1735",
+      "inputBytes": 536250,
+      "sanitizedBytes": 272126,
+      "warmupRuns": 5,
+      "measuredRuns": 50,
+      "meanMs": 24.74,
+      "p50Ms": 24.81,
+      "p95Ms": 26.89,
+      "maxMs": 27.78
     },
     {
-      "caseId": "TC-03",
-      "name": "Polyglot JPEG with embedded PHP tag",
-      "expectedStatuses": [
-        415
-      ],
-      "actualStatus": 415,
-      "passed": true,
-      "detail": "Uploaded image contains prohibited active script signature"
+      "sample": "malicious_mime_spoof.jpg",
+      "declaredMime": "image/jpeg",
+      "resolution": "blocked_pre_decode",
+      "inputBytes": 30,
+      "sanitizedBytes": 0,
+      "warmupRuns": 0,
+      "measuredRuns": 50,
+      "meanMs": 0.004,
+      "p50Ms": 0.003,
+      "p95Ms": 0.005,
+      "maxMs": 0.061
     },
     {
-      "caseId": "TC-04-filename",
-      "name": "Path traversal upload filename",
-      "expectedStatuses": [
-        400
-      ],
-      "actualStatus": 400,
-      "passed": true,
-      "detail": "Filename contains unsafe path traversal or null-byte characters"
-    },
-    {
-      "caseId": "TC-04-storagePath",
-      "name": "MinIO storagePath traversal",
-      "expectedStatuses": [
-        400
-      ],
-      "actualStatus": 400,
-      "passed": true,
-      "detail": "Unsafe storagePath contains path traversal or invalid characters"
-    },
-    {
-      "caseId": "TC-05",
-      "name": "Oversized payload (>10MB)",
-      "expectedStatuses": [
-        413
-      ],
-      "actualStatus": 413,
-      "passed": true,
-      "detail": "File size exceeds maximum limit of 10485760 bytes"
-    },
-    {
-      "caseId": "TC-06",
-      "name": "Pixel flood / Decompression Bomb (50000x50000)",
-      "expectedStatuses": [
-        400
-      ],
-      "actualStatus": 400,
-      "passed": true,
-      "detail": "Image triggers decompression bomb safety limit"
-    },
-    {
-      "caseId": "TC-07",
-      "name": "SVG Stored XSS upload",
-      "expectedStatuses": [
-        415
-      ],
-      "actualStatus": 415,
-      "passed": true,
-      "detail": "Unsupported file extension. Only JPG, PNG and WebP are allowed"
-    },
-    {
-      "caseId": "TC-08",
-      "name": "Corrupted / truncated JPEG",
-      "expectedStatuses": [
-        400
-      ],
-      "actualStatus": 400,
-      "passed": true,
-      "detail": "Corrupted or malformed image payload"
-    },
-    {
-      "caseId": "TC-10-null",
-      "name": "Null-byte injection filename",
-      "expectedStatuses": [
-        400
-      ],
-      "actualStatus": 400,
-      "passed": true,
-      "detail": "Filename contains unsafe path traversal or null-byte characters"
-    },
-    {
-      "caseId": "TC-10-double",
-      "name": "Executable double-extension (upload.php.jpg)",
-      "expectedStatuses": [
-        415
-      ],
-      "actualStatus": 415,
-      "passed": true,
-      "detail": "Double-extension with executable or script suffix is not allowed"
-    },
-    {
-      "caseId": "PRIVACY-EXIF",
-      "name": "Legitimate JPEG accepted & EXIF GPS/device tags stripped cleanly",
-      "expectedStatuses": [
-        200
-      ],
-      "actualStatus": 200,
-      "passed": true,
-      "detail": "EXIF stripped and portrait orientation normalized"
+      "sample": "pixel_flood_bomb_50kx50k.png",
+      "declaredMime": "image/png",
+      "resolution": "blocked_pre_decode",
+      "inputBytes": 69,
+      "sanitizedBytes": 0,
+      "warmupRuns": 0,
+      "measuredRuns": 50,
+      "meanMs": 0.021,
+      "p50Ms": 0.016,
+      "p95Ms": 0.033,
+      "maxMs": 0.182
     }
   ]
 }

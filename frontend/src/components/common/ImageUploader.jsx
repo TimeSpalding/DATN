@@ -61,9 +61,13 @@ export default function ImageUploader({
         <input
           ref={inputRef}
           type="file"
-          accept="image/*"
+          accept="image/jpeg,image/png,image/webp"
           className="hidden"
-          onChange={(e) => onFileChange(e.target.files?.[0])}
+          onChange={(e) => {
+            const selected = e.target.files?.[0];
+            e.target.value = '';
+            if (selected) onFileChange(selected);
+          }}
         />
 
         {preview ? (

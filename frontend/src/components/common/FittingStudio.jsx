@@ -4,7 +4,7 @@ import ImageUploader from './ImageUploader';
 import ResultViewer from './ResultViewer';
 import TryOnButton from './TryOnButton';
 import { PRESET_MODELS, CATALOG_PRODUCTS } from '../../mocks/catalogData';
-import { requestTryOn } from '../../services/tryonService';
+import { requestTryOn, validateTryOnUploadFile } from '../../services/tryonService';
 import { useCart } from '../../contexts/CartContext';
 
 export default function FittingStudio({ initialGarment = null }) {
@@ -91,6 +91,13 @@ export default function FittingStudio({ initialGarment = null }) {
 
   const handleCustomModelUpload = (file) => {
     if (!file) return;
+    try {
+      validateTryOnUploadFile(file);
+    } catch (err) {
+      setErrorMsg(err.message);
+      return;
+    }
+    setErrorMsg('');
     setPersonImg(file);
     setPersonPreview(setObjectPreview(personObjectUrlRef, file));
     setIsCustomModel(true);
@@ -100,6 +107,13 @@ export default function FittingStudio({ initialGarment = null }) {
 
   const handleCustomClothUpload = (file) => {
     if (!file) return;
+    try {
+      validateTryOnUploadFile(file);
+    } catch (err) {
+      setErrorMsg(err.message);
+      return;
+    }
+    setErrorMsg('');
     setClothImg(file);
     setClothPreview(setObjectPreview(clothObjectUrlRef, file));
     setSelectedGarment({
@@ -223,9 +237,13 @@ export default function FittingStudio({ initialGarment = null }) {
                     <span>Tải ảnh</span>
                     <input
                       type="file"
-                      accept="image/*"
+                      accept="image/jpeg,image/png,image/webp"
                       className="hidden"
-                      onChange={(e) => e.target.files?.[0] && handleCustomModelUpload(e.target.files[0])}
+                      onChange={(e) => {
+                        const selected = e.target.files?.[0];
+                        e.target.value = '';
+                        if (selected) handleCustomModelUpload(selected);
+                      }}
                     />
                   </label>
                 </div>

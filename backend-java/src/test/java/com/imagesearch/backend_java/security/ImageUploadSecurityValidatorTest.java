@@ -92,10 +92,10 @@ class ImageUploadSecurityValidatorTest {
     @Test
     @DisplayName("TC-01: Blocks executable/web-shell extensions (.php, .exe, .sh)")
     void rejectsExecutableAndScriptFiles() {
-        byte[] phpBytes = "<?php system($_GET['cmd']); ?>".getBytes(StandardCharsets.UTF_8);
-        MockMultipartFile phpFile = new MockMultipartFile("image", "shell.php", "application/x-php", phpBytes);
-        MockMultipartFile exeFile = new MockMultipartFile("image", "trojan.exe", "application/octet-stream", new byte[]{0x4D, 0x5A, 0x00, 0x00});
-        MockMultipartFile shFile = new MockMultipartFile("image", "exploit.sh", "text/x-sh", "#!/bin/bash\nid\n".getBytes(StandardCharsets.UTF_8));
+        byte[] phpBytes = "<?php /* security-test-marker */ ?>".getBytes(StandardCharsets.UTF_8);
+        MockMultipartFile phpFile = new MockMultipartFile("image", "test_script.php", "application/x-php", phpBytes);
+        MockMultipartFile exeFile = new MockMultipartFile("image", "test_binary.exe", "application/octet-stream", "NON_IMAGE_BINARY".getBytes(StandardCharsets.UTF_8));
+        MockMultipartFile shFile = new MockMultipartFile("image", "test_script.sh", "text/x-sh", "#!/bin/sh\necho test\n".getBytes(StandardCharsets.UTF_8));
 
         for (MockMultipartFile malicious : new MockMultipartFile[]{phpFile, exeFile, shFile}) {
             assertThatThrownBy(() -> validator.validateAndSanitize(malicious))
@@ -108,8 +108,8 @@ class ImageUploadSecurityValidatorTest {
     @Test
     @DisplayName("TC-02: Blocks MIME spoofing (PHP/executable disguised as .jpg and image/jpeg)")
     void rejectsMimeSpoofedScript() {
-        byte[] fakeJpg = "<?php system($_GET['cmd']); ?>".getBytes(StandardCharsets.UTF_8);
-        MockMultipartFile spoofed = new MockMultipartFile("image", "shell.jpg", "image/jpeg", fakeJpg);
+        byte[] fakeJpg = "PLAIN_TEXT_SPOOFING_IMAGE_JPEG".getBytes(StandardCharsets.UTF_8);
+        MockMultipartFile spoofed = new MockMultipartFile("image", "spoofed.jpg", "image/jpeg", fakeJpg);
 
         assertThatThrownBy(() -> validator.validateAndSanitize(spoofed))
                 .isInstanceOf(ImageSecurityException.class)
@@ -124,7 +124,7 @@ class ImageUploadSecurityValidatorTest {
     @DisplayName("TC-03: Blocks polyglot JPEG with embedded PHP or XSS payload")
     void rejectsPolyglotJpegWithEmbeddedPayload() throws Exception {
         byte[] validJpeg = createValidImage("jpg", 16, 16);
-        byte[] tail = "<?php phpinfo(); ?>".getBytes(StandardCharsets.US_ASCII);
+        byte[] tail = "<?php /* polyglot-test-tail */ ?>".getBytes(StandardCharsets.US_ASCII);
         byte[] polyglot = ByteBuffer.allocate(validJpeg.length + tail.length).put(validJpeg).put(tail).array();
 
         MockMultipartFile file = new MockMultipartFile("image", "polyglot.jpg", "image/jpeg", polyglot);

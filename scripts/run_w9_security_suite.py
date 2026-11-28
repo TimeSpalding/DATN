@@ -1,21 +1,28 @@
 """
-W9 Security Verification & Evidence Generator.
-Runs the automated malicious upload & privacy test matrix against backend-ai (FastAPI TestClient)
-and outputs structured verification results to Evidence/W09/security-test-results.json.
+W9 Security Verification, Java Surefire Parser & Validator Latency Benchmark.
+1. Runs the automated malicious upload & privacy test matrix against backend-ai (FastAPI TestClient).
+2. Benchmarks real CPU overhead (ms) of image upload validation & EXIF sanitization (N=50, 5 warm-ups).
+3. Collects JUnit Surefire XML results from backend-java/target/surefire-reports (after `mvn test`).
+4. Outputs structured verification artifacts into Evidence/W09/.
 """
 
 from __future__ import annotations
 
 import argparse
+import csv
+import glob
 import io
 import json
 import os
 import struct
 import sys
+import time
+import xml.etree.ElementTree as ET
 import zlib
 from datetime import datetime, timezone
 from unittest.mock import AsyncMock, MagicMock, patch
 
+import numpy as np
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 from PIL import Image
@@ -25,7 +32,11 @@ BACKEND_AI_DIR = os.path.join(ROOT_DIR, "backend-ai")
 sys.path.insert(0, BACKEND_AI_DIR)
 
 from app.api.routes import tryon  # noqa: E402
-from app.security.file_validator import DEFAULT_MAX_IMAGE_SIZE_BYTES, validate_storage_path  # noqa: E402
+from app.security.file_validator import (  # noqa: E402
+    DEFAULT_MAX_IMAGE_SIZE_BYTES,
+    sanitize_image_bytes,
+    validate_storage_path,
+)
 
 
 def _make_jpeg(size=(32, 32), exif: Image.Exif | None = None) -> bytes:
@@ -61,6 +72,7 @@ def run_backend_ai_matrix() -> list[dict]:
     def record(case_id: str, name: str, expected_statuses: list[int], actual_status: int, detail: str):
         results.append({
             "caseId": case_id,
+            "layer": "backend-ai (FastAPI)",
             "name": name,
             "expectedStatuses": expected_statuses,
             "actualStatus": actual_status,
@@ -221,43 +233,200 @@ def run_backend_ai_matrix() -> list[dict]:
     return results
 
 
+def parse_java_surefire_reports(surefire_dir: str) -> dict:
+    xml_files = sorted(glob.glob(os.path.join(surefire_dir, "TEST-*.xml")))
+    suites = []
+    total_tests = 0
+    total_failures = 0
+    total_errors = 0
+    total_skipped = 0
+    security_cases = []
+
+    for xml_path in xml_files:
+        tree = ET.parse(xml_path)
+        root = tree.getroot()
+        suite_name = root.attrib.get("name", os.path.basename(xml_path))
+        tests = int(root.attrib.get("tests", "0"))
+        failures = int(root.attrib.get("failures", "0"))
+        errors = int(root.attrib.get("errors", "0"))
+        skipped = int(root.attrib.get("skipped", "0"))
+        time_s = float(root.attrib.get("time", "0.0"))
+
+        total_tests += tests
+        total_failures += failures
+        total_errors += errors
+        total_skipped += skipped
+
+        suites.append({
+            "suite": suite_name,
+            "tests": tests,
+            "failures": failures,
+            "errors": errors,
+            "skipped": skipped,
+            "timeSec": round(time_s, 4),
+        })
+
+        if ".security." in suite_name:
+            for tc in root.findall("testcase"):
+                tc_name = tc.attrib.get("name", "")
+                tc_time = float(tc.attrib.get("time", "0.0"))
+                failed = (tc.find("failure") is not None) or (tc.find("error") is not None)
+                security_cases.append({
+                    "suite": suite_name.split(".")[-1],
+                    "testMethod": tc_name,
+                    "passed": not failed,
+                    "timeMs": round(tc_time * 1000.0, 2),
+                })
+
+    passed = total_tests - total_failures - total_errors - total_skipped
+    return {
+        "executed": len(xml_files) > 0,
+        "totalSuites": len(suites),
+        "totalTests": total_tests,
+        "passed": passed,
+        "failures": total_failures,
+        "errors": total_errors,
+        "skipped": total_skipped,
+        "suites": suites,
+        "securityCases": security_cases,
+    }
+
+
+def benchmark_validator_latency(warmup: int = 5, runs: int = 50) -> list[dict]:
+    samples_dir = os.path.join(ROOT_DIR, "frontend", "public", "samples")
+    targets = [
+        ("model-1.jpg", "image/jpeg"),
+        ("cloth-1.jpg", "image/jpeg"),
+        ("cloth-2.webp", "image/webp"),
+    ]
+    rows = []
+
+    for fname, mime in targets:
+        fpath = os.path.join(samples_dir, fname)
+        if not os.path.exists(fpath):
+            continue
+        with open(fpath, "rb") as f:
+            raw = f.read()
+
+        for _ in range(warmup):
+            sanitize_image_bytes(raw, fname, mime)
+
+        timings_ms = []
+        out_size = 0
+        dims = (0, 0)
+        for _ in range(runs):
+            t0 = time.perf_counter()
+            res = sanitize_image_bytes(raw, fname, mime)
+            timings_ms.append((time.perf_counter() - t0) * 1000.0)
+            out_size = len(res.sanitized_bytes)
+            dims = (res.width, res.height)
+
+        arr = np.array(timings_ms, dtype=np.float64)
+        rows.append({
+            "sample": fname,
+            "declaredMime": mime,
+            "resolution": f"{dims[0]}x{dims[1]}",
+            "inputBytes": len(raw),
+            "sanitizedBytes": out_size,
+            "warmupRuns": warmup,
+            "measuredRuns": runs,
+            "meanMs": round(float(np.mean(arr)), 2),
+            "p50Ms": round(float(np.percentile(arr, 50)), 2),
+            "p95Ms": round(float(np.percentile(arr, 95)), 2),
+            "maxMs": round(float(np.max(arr)), 2),
+        })
+
+    # Also measure fast-fail rejection latency on malicious/bomb inputs (N=50)
+    bomb_bytes = _make_png_bomb(50_000, 50_000)
+    spoof_bytes = b"PLAIN_TEXT_SPOOFING_IMAGE_JPEG"
+    for label, raw, fname, mime in [
+        ("malicious_mime_spoof.jpg", spoof_bytes, "spoof.jpg", "image/jpeg"),
+        ("pixel_flood_bomb_50kx50k.png", bomb_bytes, "bomb.png", "image/png"),
+    ]:
+        timings_ms = []
+        for _ in range(runs):
+            t0 = time.perf_counter()
+            try:
+                sanitize_image_bytes(raw, fname, mime)
+            except Exception:
+                pass
+            timings_ms.append((time.perf_counter() - t0) * 1000.0)
+        arr = np.array(timings_ms, dtype=np.float64)
+        rows.append({
+            "sample": label,
+            "declaredMime": mime,
+            "resolution": "blocked_pre_decode",
+            "inputBytes": len(raw),
+            "sanitizedBytes": 0,
+            "warmupRuns": 0,
+            "measuredRuns": runs,
+            "meanMs": round(float(np.mean(arr)), 3),
+            "p50Ms": round(float(np.percentile(arr, 50)), 3),
+            "p95Ms": round(float(np.percentile(arr, 95)), 3),
+            "maxMs": round(float(np.max(arr)), 3),
+        })
+
+    return rows
+
+
 def main():
     parser = argparse.ArgumentParser(description="Run W9 security verification suite")
     parser.add_argument(
-        "--out",
-        default=os.path.join(ROOT_DIR, "Evidence", "W09", "security-test-results.json"),
-        help="Path to write JSON results",
+        "--out-dir",
+        default=os.path.join(ROOT_DIR, "Evidence", "W09"),
+        help="Directory to write W09 evidence files",
     )
     args = parser.parse_args()
 
-    os.makedirs(os.path.dirname(args.out), exist_ok=True)
-    cases = run_backend_ai_matrix()
-    passed = sum(1 for c in cases if c["passed"])
-    total = len(cases)
+    os.makedirs(args.out_dir, exist_ok=True)
+    ai_cases = run_backend_ai_matrix()
+    surefire_dir = os.path.join(ROOT_DIR, "backend-java", "target", "surefire-reports")
+    java_summary = parse_java_surefire_reports(surefire_dir)
+    latency_rows = benchmark_validator_latency(warmup=5, runs=50)
 
+    ai_passed = sum(1 for c in ai_cases if c["passed"])
+    ai_total = len(ai_cases)
+
+    csv_path = os.path.join(args.out_dir, "validator-latency-metrics.csv")
+    if latency_rows:
+        with open(csv_path, "w", newline="", encoding="utf-8") as cf:
+            writer = csv.DictWriter(cf, fieldnames=list(latency_rows[0].keys()))
+            writer.writeheader()
+            writer.writerows(latency_rows)
+
+    out_json = os.path.join(args.out_dir, "security-test-results.json")
     report = {
         "week": "W09",
         "timestamp": datetime.now(timezone.utc).isoformat(),
-        "target": "backend-ai (FastAPI TestClient)",
-        "summary": {
-            "total": total,
-            "passed": passed,
-            "failed": total - passed,
-            "passRate": round(100.0 * passed / total, 2) if total else 0.0,
+        "backendAiMatrix": {
+            "target": "backend-ai (FastAPI TestClient)",
+            "total": ai_total,
+            "passed": ai_passed,
+            "failed": ai_total - ai_passed,
+            "passRate": round(100.0 * ai_passed / ai_total, 2) if ai_total else 0.0,
+            "cases": ai_cases,
         },
-        "cases": cases,
+        "backendJavaSurefire": java_summary,
+        "validatorLatencyBenchmark": latency_rows,
     }
 
-    with open(args.out, "w", encoding="utf-8") as f:
+    with open(out_json, "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, ensure_ascii=False)
 
-    print(f"Security test suite completed: {passed}/{total} passed ({report['summary']['passRate']}%)")
-    print(f"Report written to: {args.out}")
-    for c in cases:
-        flag = "PASS" if c["passed"] else "FAIL"
-        print(f"  [{flag}] {c['caseId']:<18} HTTP {c['actualStatus']} - {c['name']}")
+    print(f"[Python FastAPI Matrix] {ai_passed}/{ai_total} passed")
+    if java_summary["executed"]:
+        print(
+            f"[Java JUnit Surefire]   {java_summary['passed']}/{java_summary['totalTests']} passed "
+            f"across {java_summary['totalSuites']} suites "
+            f"({len(java_summary['securityCases'])} W09 security/privacy tests)"
+        )
+    else:
+        print("[Java JUnit Surefire]   Not yet executed (no XML files in target/surefire-reports)")
 
-    if passed != total:
+    print(f"Latency CSV written to: {csv_path}")
+    print(f"JSON report written to: {out_json}")
+
+    if ai_passed != ai_total or java_summary["failures"] > 0 or java_summary["errors"] > 0:
         sys.exit(1)
 
 

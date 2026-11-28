@@ -88,8 +88,8 @@ class SearchUploadAndHistoryPrivacyTest {
     @DisplayName("POST /search/image blocks MIME-spoofed malicious payload with 415 and skips MinIO/AI")
     void searchImageRejectsSpoofedPayload() throws Exception {
         MockMultipartFile spoofed = new MockMultipartFile(
-                "image", "shell.jpg", "image/jpeg",
-                "<?php eval($_POST['x']); ?>".getBytes(StandardCharsets.UTF_8)
+                "image", "spoofed.jpg", "image/jpeg",
+                "PLAIN_TEXT_SPOOFING_IMAGE_JPEG".getBytes(StandardCharsets.UTF_8)
         );
 
         mockMvc.perform(multipart("/search/image").file(spoofed))

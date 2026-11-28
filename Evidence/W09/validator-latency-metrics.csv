@@ -1,0 +1,6 @@
+sample,declaredMime,resolution,inputBytes,sanitizedBytes,warmupRuns,measuredRuns,meanMs,p50Ms,p95Ms,maxMs
+model-1.jpg,image/jpeg,962x1500,48231,95147,5,50,11.84,11.49,14.44,21.99
+cloth-1.jpg,image/jpeg,1200x1500,91339,166480,5,50,16.15,16.35,20.16,21.74
+cloth-2.webp,image/webp,1735x1735,536250,272126,5,50,24.74,24.81,26.89,27.78
+malicious_mime_spoof.jpg,image/jpeg,blocked_pre_decode,30,0,0,50,0.004,0.003,0.005,0.061
+pixel_flood_bomb_50kx50k.png,image/png,blocked_pre_decode,69,0,0,50,0.021,0.016,0.033,0.182
