@@ -22,5 +22,7 @@ public interface SearchHistoryRepository extends JpaRepository<SearchHistory, Lo
 
     long countByUserId(Long userId);
 
+    long countByQueryImagePath(String queryImagePath);
+
     void deleteByUserId(Long userId);
 }

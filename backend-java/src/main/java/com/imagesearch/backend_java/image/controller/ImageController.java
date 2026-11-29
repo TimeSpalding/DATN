@@ -3,6 +3,8 @@ package com.imagesearch.backend_java.image.controller;
 import com.imagesearch.backend_java.auth.dto.BaseResponse;
 import com.imagesearch.backend_java.image.dto.response.ImageUploadResponse;
 import com.imagesearch.backend_java.image.dto.response.URLResponse;
+import com.imagesearch.backend_java.image.security.ImageSecurityException;
+import com.imagesearch.backend_java.image.security.ImageUploadSecurityValidator;
 import com.imagesearch.backend_java.image.service.ImageService;
 import com.imagesearch.backend_java.index.service.ImageUploadService;
 import lombok.RequiredArgsConstructor;
@@ -26,6 +28,7 @@ public class ImageController {
 
     private final ImageService imageService;
     private final ImageUploadService imageUploadService;
+    private final ImageUploadSecurityValidator imageUploadSecurityValidator;
 
     @PostMapping("/upload")
     public ResponseEntity<BaseResponse<List<ImageUploadResponse>>> uploadImages(
@@ -47,6 +50,10 @@ public class ImageController {
             List<ImageUploadResponse> responses = imageUploadService.uploadImages(filesToUpload);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(BaseResponse.success(responses, "Images uploaded successfully. Indexing has started."));
+        } catch (ImageSecurityException ex) {
+            log.warn("Rejected unsafe upload in /images/upload: code={}, message={}", ex.getCode(), ex.getMessage());
+            return ResponseEntity.status(ex.getHttpStatus())
+                    .body(BaseResponse.error(ex.getCode(), ex.getMessage()));
         } catch (Exception ex) {
             log.error("Error uploading images", ex);
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
@@ -59,7 +66,9 @@ public class ImageController {
     public ResponseEntity<Resource> downloadImage(@PathVariable Long imageId) {
         try {
             InputStreamResource resource = imageService.downloadImage(imageId);
-            String originalFileName = imageService.getImageFileName(imageId);
+            String originalFileName = imageUploadSecurityValidator.sanitizeDownloadFilename(
+                    imageService.getImageFileName(imageId)
+            );
 
             return ResponseEntity.ok()
                     .contentType(MediaType.APPLICATION_OCTET_STREAM)

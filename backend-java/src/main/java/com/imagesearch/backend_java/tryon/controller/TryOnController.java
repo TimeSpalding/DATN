@@ -9,6 +9,8 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
@@ -37,7 +39,9 @@ public class TryOnController {
             Authentication authentication
     ) {
         log.info("POST /tryon: person={}, cloth={}, category={}",
-                personImage.getOriginalFilename(), clothImage.getOriginalFilename(), category);
+                sanitizeForLog(personImage.getOriginalFilename()),
+                sanitizeForLog(clothImage.getOriginalFilename()),
+                sanitizeForLog(category));
         TryOnResponse result = tryOnService.requestTryOn(username(authentication), personImage, clothImage, category);
         return BaseResponse.success(result);
     }
@@ -57,10 +61,36 @@ public class TryOnController {
         return BaseResponse.success(result);
     }
 
+    @GetMapping("/history/{historyId}/image/{imageType}")
+    @Operation(
+            summary = "Download private try-on image",
+            description = "Streams person, cloth, or result image only for the owning authenticated user."
+    )
+    public ResponseEntity<byte[]> getHistoryImage(
+            @PathVariable Long historyId,
+            @PathVariable String imageType,
+            Authentication authentication
+    ) {
+        byte[] bytes = tryOnService.getPrivateHistoryImage(username(authentication), historyId, imageType);
+        MediaType contentType = resolveMediaTypeFromBytes(bytes, imageType);
+        return ResponseEntity.ok().contentType(contentType).body(bytes);
+    }
+
+    private MediaType resolveMediaTypeFromBytes(byte[] bytes, String imageType) {
+        if (bytes.length >= 8 && (bytes[0] & 0xFF) == 0x89 && bytes[1] == 0x50 && bytes[2] == 0x4E && bytes[3] == 0x47) {
+            return MediaType.IMAGE_PNG;
+        }
+        if (bytes.length >= 12 && bytes[0] == 'R' && bytes[1] == 'I' && bytes[2] == 'F' && bytes[3] == 'F'
+                && bytes[8] == 'W' && bytes[9] == 'E' && bytes[10] == 'B' && bytes[11] == 'P') {
+            return MediaType.parseMediaType("image/webp");
+        }
+        return "result".equalsIgnoreCase(imageType) ? MediaType.IMAGE_PNG : MediaType.IMAGE_JPEG;
+    }
+
     @DeleteMapping("/history/{historyId}")
     @Operation(
             summary = "Delete a try-on history record",
-            description = "Deletes a single try-on history record belonging to the authenticated user."
+            description = "Deletes a single try-on history record belonging to the authenticated user and purges its MinIO files."
     )
     public BaseResponse<Void> deleteHistory(
             @PathVariable Long historyId,
@@ -71,7 +101,22 @@ public class TryOnController {
         return BaseResponse.success(null);
     }
 
+    @DeleteMapping("/history")
+    @Operation(
+            summary = "Delete all try-on history records",
+            description = "Deletes all try-on history records and purges all private try-on images from MinIO for the authenticated user."
+    )
+    public BaseResponse<Long> deleteAllHistory(Authentication authentication) {
+        log.info("DELETE /tryon/history");
+        long deleted = tryOnService.deleteAllHistory(username(authentication));
+        return BaseResponse.success(deleted);
+    }
+
     private String username(Authentication authentication) {
         return authentication == null ? null : authentication.getName();
+    }
+
+    private String sanitizeForLog(String value) {
+        return value == null ? "null" : value.replaceAll("[\\r\\n\\t]", "_");
     }
 }

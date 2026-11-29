@@ -1,6 +1,7 @@
 package com.imagesearch.backend_java.auth.exception;
 
 import com.imagesearch.backend_java.auth.dto.BaseResponse;
+import com.imagesearch.backend_java.image.security.ImageSecurityException;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.media.ExampleObject;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -16,6 +17,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.HttpRequestMethodNotSupportedException;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import java.time.OffsetDateTime;
 
@@ -233,6 +235,30 @@ public class GlobalExceptionHandler {
 
         return ResponseEntity
                 .status(HttpStatus.METHOD_NOT_ALLOWED)
+                .body(response);
+    }
+
+    @ExceptionHandler(ImageSecurityException.class)
+    public ResponseEntity<BaseResponse<Void>> handleImageSecurityException(ImageSecurityException exception) {
+        log.warn("Image upload security rejection: status={}, code={}, message={}",
+                exception.getHttpStatus(), exception.getCode(), exception.getMessage());
+        BaseResponse<Void> response = buildErrorResponse(exception.getCode(), exception.getMessage());
+        return ResponseEntity
+                .status(exception.getHttpStatus())
+                .body(response);
+    }
+
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ResponseEntity<BaseResponse<Void>> handleMaxUploadSizeExceededException(
+            MaxUploadSizeExceededException exception
+    ) {
+        log.warn("Multipart upload exceeded configured size limit: {}", exception.getMessage());
+        BaseResponse<Void> response = buildErrorResponse(
+                "FILE_TOO_LARGE",
+                "Uploaded file exceeds maximum allowed size"
+        );
+        return ResponseEntity
+                .status(HttpStatus.PAYLOAD_TOO_LARGE)
                 .body(response);
     }
 

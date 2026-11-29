@@ -2,6 +2,8 @@ package com.imagesearch.backend_java.search.service;
 
 import com.imagesearch.backend_java.auth.entity.User;
 import com.imagesearch.backend_java.auth.repository.UserRepository;
+import com.imagesearch.backend_java.image.entity.ImageEntity;
+import com.imagesearch.backend_java.image.repository.ImageRepository;
 import com.imagesearch.backend_java.image.service.MinIOService;
 import com.imagesearch.backend_java.search.common.SearchType;
 import com.imagesearch.backend_java.search.dto.response.DeleteAllSearchHistoryResponse;
@@ -27,6 +29,7 @@ public class SearchHistoryService {
     private final SearchHistoryRepository searchHistoryRepository;
     private final UserRepository userRepository;
     private final MinIOService minIOService;
+    private final ImageRepository imageRepository;
 
     public SearchHistoryListResponse getHistoryList(String username, String type, int page, int size) {
         Long userId = resolveUserId(username);
@@ -62,7 +65,10 @@ public class SearchHistoryService {
     public DeleteSearchHistoryResponse deleteHistory(String username, Long historyId) {
         Long userId = resolveUserId(username);
         SearchHistory history = findOwnedHistory(historyId, userId);
+        String queryImagePath = history.getQueryImagePath();
         searchHistoryRepository.delete(history);
+        searchHistoryRepository.flush();
+        purgeTransientQueryImageIfUnreferenced(queryImagePath);
         return DeleteSearchHistoryResponse.builder()
                 .id(historyId)
                 .deleted(true)
@@ -72,11 +78,41 @@ public class SearchHistoryService {
     @Transactional
     public DeleteAllSearchHistoryResponse deleteAllHistory(String username) {
         Long userId = resolveUserId(username);
-        long deletedCount = searchHistoryRepository.countByUserId(userId);
+        java.util.List<SearchHistory> histories = searchHistoryRepository.findByUserId(userId);
+        long deletedCount = histories.size();
+        java.util.Set<String> queryPaths = new java.util.HashSet<>();
+        for (SearchHistory h : histories) {
+            if (h.getQueryImagePath() != null) {
+                queryPaths.add(h.getQueryImagePath());
+            }
+        }
         searchHistoryRepository.deleteByUserId(userId);
+        searchHistoryRepository.flush();
+        for (String path : queryPaths) {
+            purgeTransientQueryImageIfUnreferenced(path);
+        }
         return DeleteAllSearchHistoryResponse.builder()
                 .deletedCount(deletedCount)
                 .build();
+    }
+
+    private void purgeTransientQueryImageIfUnreferenced(String queryImagePath) {
+        if (queryImagePath == null || queryImagePath.isBlank()) {
+            return;
+        }
+        if (searchHistoryRepository.countByQueryImagePath(queryImagePath) > 0) {
+            return;
+        }
+        imageRepository.findByStoragePath(queryImagePath).ifPresent(img -> {
+            // Only purge user-uploaded transient query images (indexStatus == null), never shared catalog images
+            if (img.getIndexStatus() == null) {
+                minIOService.deleteFileSafely(img.getStoragePath());
+                minIOService.deleteFileSafely(img.getThumbnailPath());
+                img.setDeleted(true);
+                img.setDeletedAt(java.time.LocalDateTime.now());
+                imageRepository.save(img);
+            }
+        });
     }
 
     private SearchHistory findOwnedHistory(Long historyId, Long userId) {

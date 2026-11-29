@@ -49,6 +49,10 @@ app:
   trash:
     retention-days: ${APP_TRASH_RETENTION_DAYS:30}
     purge-cron: ${APP_TRASH_PURGE_CRON:0 0 3 * * *}
+  tryon:
+    retention-days: ${APP_TRYON_RETENTION_DAYS:7}
+    purge-cron: ${APP_TRYON_PURGE_CRON:0 30 3 * * *}
+    max-image-size-bytes: ${APP_TRYON_MAX_IMAGE_SIZE_BYTES:10485760}
 
 springdoc:
   api-docs:
