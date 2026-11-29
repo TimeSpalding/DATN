@@ -288,6 +288,26 @@ def refined_cloth_agnostic_mask(
     # 5. Tru lai toan bo vung bao ve o buoc CUOI CUNG sau khi mo rong bien va lam muot
     final_mask = mask_area & (~all_protect)
 
+    # Han khe ho chu U phia tren xuong quai xanh giua hai vai (S01, S04) ma khong bac cau qua khuyu tay
+    if part in ("upper", "overall", "outer") and final_mask.any():
+        ys_m = np.where(final_mask)[0]
+        y_top, y_bot = int(ys_m.min()), int(ys_m.max())
+        y_band_end = min(h, y_top + max(8, int(0.18 * (y_bot - y_top))))
+        horiz_k = max(11, min(65, w // 5))
+        if horiz_k % 2 == 0:
+            horiz_k += 1
+        top_band = final_mask[y_top:y_band_end, :]
+        if cv2 is not None:
+            k_h = np.ones((3, horiz_k), np.uint8)
+            bridged = cv2.morphologyEx(top_band.astype(np.uint8), cv2.MORPH_CLOSE, k_h) > 0
+        else:
+            bridged = ndimage.binary_closing(top_band, structure=np.ones((3, horiz_k), dtype=bool))
+        final_mask[y_top:y_band_end, :] = (top_band | bridged) & (~all_protect[y_top:y_band_end, :])
+
+    # Giu phan mo rong nhe chi lan ra Background quanh co tay/gau ao sau khi feather (tranh hao hut vien khi lam muot)
+    bg_margin = _dilate(final_mask, dilate_small_k, iterations=1) & background
+    final_mask = (final_mask | bg_margin) & (~all_protect)
+
     return Image.fromarray((final_mask.astype(np.uint8)) * 255)
 
 

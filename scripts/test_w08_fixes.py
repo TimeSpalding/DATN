@@ -123,6 +123,34 @@ class TestW08ReproAndMaskRefiner(unittest.TestCase):
         self.assertGreater(m[90:115, 33:35].mean(), 0.5, "Outer sleeve margin into Background should be included")
         self.assertEqual(m[200:225, 65:125].sum(), 0, "Thigh region below coat should stay unmasked")
 
+    def test_w09_upper_collar_bridge_and_background_cuff_margin(self):
+        h, w = 256, 192
+        dp = np.zeros((h, w), dtype=np.uint8)
+        lip = np.zeros((h, w), dtype=np.uint8)
+        atr = np.zeros((h, w), dtype=np.uint8)
+
+        # Hai vai ao va than ao o phia duoi, co khe ho chu U o vung xuong quai xanh (S01/S04)
+        dp[75:155, 50:140] = 1
+        lip[75:155, 50:140] = LIP_MAPPING["Upper-clothes"]
+        atr[75:155, 50:140] = ATR_MAPPING["Upper-clothes"]
+        lip[55:75, 50:78] = LIP_MAPPING["Upper-clothes"]
+        atr[55:75, 50:78] = ATR_MAPPING["Upper-clothes"]
+        lip[55:75, 110:140] = LIP_MAPPING["Upper-clothes"]
+        atr[55:75, 110:140] = ATR_MAPPING["Upper-clothes"]
+
+        # Giu nguyen khuon mat phia tren khe ho
+        lip[20:52, 78:112] = LIP_MAPPING["Face"]
+        atr[20:52, 78:112] = ATR_MAPPING["Face"]
+
+        out = refined_cloth_agnostic_mask(
+            Image.fromarray(dp), Image.fromarray(lip), Image.fromarray(atr), part="upper"
+        )
+        m = np.asarray(out) > 127
+
+        self.assertGreater(m[60:73, 82:106].mean(), 0.8, "Upper collarbone U-notch between shoulders should be bridged")
+        self.assertEqual(m[25:48, 82:108].sum(), 0, "Face above neckline bridge must remain protected")
+        self.assertGreater(m[100:130, 46:49].mean(), 0.5, "Post-feather cuff margin into Background should stay masked")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
