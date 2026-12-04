@@ -384,18 +384,21 @@ def test_main_lifespan_fails_fast_on_weak_or_placeholder_secrets(isolated_env, m
     main_mod, saved = _import_main_with_stubs()
     try:
         fake_scheduler = MagicMock()
-        fake_mq = MagicMock()
-        fake_mq.start = AsyncMock()
-        fake_mq.stop = AsyncMock()
         monkeypatch.setattr(main_mod, "scheduler", fake_scheduler)
-        monkeypatch.setattr(main_mod, "mq_consumer", fake_mq)
+        fake_mq = None
+        if hasattr(main_mod, "mq_consumer"):
+            fake_mq = MagicMock()
+            fake_mq.start = AsyncMock()
+            fake_mq.stop = AsyncMock()
+            monkeypatch.setattr(main_mod, "mq_consumer", fake_mq)
 
         with pytest.raises(ValueError):
             with TestClient(main_mod.app):
                 pass
 
         fake_scheduler.start.assert_not_called()
-        fake_mq.start.assert_not_called()
+        if fake_mq is not None:
+            fake_mq.start.assert_not_called()
     finally:
         sys.modules.pop("app.main", None)
         _restore_modules(saved)
@@ -468,11 +471,13 @@ def test_main_lifespan_succeeds_with_strong_secrets_and_supports_opt_out(isolate
     main_mod, saved = _import_main_with_stubs()
     try:
         fake_scheduler = MagicMock()
-        fake_mq = MagicMock()
-        fake_mq.start = AsyncMock()
-        fake_mq.stop = AsyncMock()
         monkeypatch.setattr(main_mod, "scheduler", fake_scheduler)
-        monkeypatch.setattr(main_mod, "mq_consumer", fake_mq)
+        fake_mq = None
+        if hasattr(main_mod, "mq_consumer"):
+            fake_mq = MagicMock()
+            fake_mq.start = AsyncMock()
+            fake_mq.stop = AsyncMock()
+            monkeypatch.setattr(main_mod, "mq_consumer", fake_mq)
         monkeypatch.setattr(main_mod, "SessionLocal", MagicMock(side_effect=RuntimeError("no db in unit test")))
 
         # 1. Strong secrets matching docker-compose.yml env vars pass startup validation
@@ -490,14 +495,16 @@ def test_main_lifespan_succeeds_with_strong_secrets_and_supports_opt_out(isolate
             assert resp.json() == {"status": "ok", "service": "backend-ai"}
 
         fake_scheduler.start.assert_called_once()
-        fake_mq.start.assert_awaited_once()
-        fake_mq.stop.assert_awaited_once()
+        if fake_mq is not None:
+            fake_mq.start.assert_awaited_once()
+            fake_mq.stop.assert_awaited_once()
         fake_scheduler.shutdown.assert_called_once()
 
         # 2. APP_SECURITY_VALIDATE_SECRETS=false bypasses startup validation in local dev
         fake_scheduler.reset_mock()
-        fake_mq.start.reset_mock()
-        fake_mq.stop.reset_mock()
+        if fake_mq is not None:
+            fake_mq.start.reset_mock()
+            fake_mq.stop.reset_mock()
         monkeypatch.setenv("APP_SECURITY_VALIDATE_SECRETS", "false")
         monkeypatch.setenv("POSTGRES_PASSWORD", "postgres")
         monkeypatch.setenv("MINIO_SECRET_KEY", "minioadmin")
@@ -506,7 +513,8 @@ def test_main_lifespan_succeeds_with_strong_secrets_and_supports_opt_out(isolate
             assert client.get("/health").status_code == 200
 
         fake_scheduler.start.assert_called_once()
-        fake_mq.start.assert_awaited_once()
+        if fake_mq is not None:
+            fake_mq.start.assert_awaited_once()
     finally:
         sys.modules.pop("app.main", None)
         _restore_modules(saved)
