@@ -4,7 +4,7 @@ Tài liệu này tóm tắt các bước cấu hình thủ công trên GitHub v�
 
 ## 1. Nguyên tắc an toàn hạ tầng hiện tại
 
-- Máy chủ EC2 `i-0e32edd033a8e4f4c` tại vùng `ap-southeast-1` (IP `54.254.216.166`, loại `t3.large`, ổ đĩa `vol-08fea3e826e4bf342` 40 GB) đang ở trạng thái dừng (`stopped`) từ ngày 02/12/2026 để tiết kiệm chi phí.
+- Máy chủ EC2 `i-0e32edd033a8e4f4c` tại vùng `ap-southeast-1` (loại `t3.large`, ổ đĩa `vol-08fea3e826e4bf342` 40 GB) đang ở trạng thái dừng (`stopped`) từ ngày 02/12/2026 để tiết kiệm chi phí.
 - Trong tệp `.github/workflows/docker-build.yml`, job `deploy-aws-ec2` được khóa sau điều kiện `if: vars.AWS_DEPLOY_ENABLED == 'true'`. Khi biến này chưa được bật, các lượt đẩy mã nguồn hoặc mở pull request chỉ chạy kiểm thử (`ci-verify`) và không tác động đến máy chủ EC2.
 
 ## 2. Danh sách GitHub Variables cần khai báo

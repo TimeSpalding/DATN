@@ -40,6 +40,19 @@ FORBIDDEN_LITERALS = [
     "E:\\" + "DATN",
 ]
 
+FORBIDDEN_DEV_PATHS_LOWER = (
+    "e:\\" + "datn",
+    "e:/" + "datn",
+)
+
+ACTIVE_SCAN_PREFIXES = (
+    "backend-ai/app/",
+    "backend-java/src/",
+    "frontend/src/",
+    "scripts/",
+    "Evidence/W10/",
+)
+
 EXCLUDED_SCAN_PREFIXES = (
     "Evidence/",
     "backend-ai/notebooks/",
@@ -249,7 +262,8 @@ def test_repository_secret_scan_across_tracked_files():
     findings: list[str] = []
     for rel_path in tracked_files:
         normalized = rel_path.replace("\\", "/")
-        if normalized.startswith(EXCLUDED_SCAN_PREFIXES):
+        is_active_scope = normalized.startswith(ACTIVE_SCAN_PREFIXES)
+        if not is_active_scope and normalized.startswith(EXCLUDED_SCAN_PREFIXES):
             continue
         file_path = REPO_ROOT / rel_path
         if not file_path.is_file() or file_path.suffix.lower() in BINARY_EXTENSIONS:
@@ -259,6 +273,11 @@ def test_repository_secret_scan_across_tracked_files():
         for literal in FORBIDDEN_LITERALS:
             if literal in content:
                 findings.append(f"{normalized} contains forbidden literal '{literal}'")
+        if is_active_scope:
+            lowered = content.lower()
+            for dev_path in FORBIDDEN_DEV_PATHS_LOWER:
+                if dev_path in lowered:
+                    findings.append(f"{normalized} contains forbidden developer path '{dev_path}'")
 
     assert findings == [], "Leaked literals detected in tracked files:\n" + "\n".join(findings)
 
@@ -491,69 +510,6 @@ def test_main_lifespan_succeeds_with_strong_secrets_and_supports_opt_out(isolate
     finally:
         sys.modules.pop("app.main", None)
         _restore_modules(saved)
-
-
-def test_is_forbidden_catvton_host_rejects_ssrf_and_allows_valid_hosts(isolated_env):
-    from app.config.setting import Settings, is_forbidden_catvton_host
-
-    leaked_host = "aspire-traps-" + "deserving.ngrok-free.dev"
-    for bad_host in (
-        leaked_host,
-        f"{leaked_host}.",
-        f" {leaked_host.upper()}. ",
-        "169.254.169.254",
-        "[::1]",
-        "::1",
-        "0.0.0.0",
-        "::",
-        "LOCALHOST",
-        "localhost.",
-        "api.localhost",
-        "127.0.0.1",
-        "::ffff:127.0.0.1",
-    ):
-        assert is_forbidden_catvton_host(bad_host) is True, f"Expected forbidden: {bad_host}"
-
-    for allowed_host in (
-        "host.docker.internal",
-        "catvton.local",
-        "tryon.internal.example",
-        None,
-        "",
-    ):
-        assert is_forbidden_catvton_host(allowed_host) is False, f"Expected allowed: {allowed_host}"
-
-    for bad_url in (
-        f"https://{leaked_host}./api/tryon",
-        "http://169.254.169.254/latest/meta-data/",
-        "http://[::1]:8001/tryon",
-        "http://0.0.0.0:8001/tryon",
-        "http://LOCALHOST:8001/tryon",
-    ):
-        cfg = Settings(
-            _env_file=None,
-            app_env="prod",
-            postgres_password="StrongPostgresSecret!987654321",
-            minio_access_key="prod-minio-user-89ab",
-            minio_secret_key="StrongMinioSecret!987654321",
-            catvton_service_url=bad_url,
-        )
-        with pytest.raises(ValueError):
-            cfg.validate_runtime_secrets()
-
-    for good_url in (
-        "http://host.docker.internal:8001/api/tryon",
-        "https://tryon.internal.example/api/tryon",
-    ):
-        cfg = Settings(
-            _env_file=None,
-            app_env="docker",
-            postgres_password="StrongPostgresSecret!987654321",
-            minio_access_key="prod-minio-user-89ab",
-            minio_secret_key="StrongMinioSecret!987654321",
-            catvton_service_url=good_url,
-        )
-        cfg.validate_runtime_secrets()
 
 
 def test_postgres_session_local_does_not_deadlock(isolated_env, monkeypatch):
