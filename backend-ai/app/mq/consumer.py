@@ -6,11 +6,13 @@ import os
 import time
 import uuid
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 
 import aio_pika
 import httpx
 from aio_pika.abc import AbstractIncomingMessage
+
+from app.config.setting import is_forbidden_catvton_host
 
 from app.services.search_pipeline import (
     MAX_PAGE_SIZE,
@@ -203,7 +205,7 @@ async def process_tryon_job_payload(payload: dict[str, Any]) -> dict[str, Any]:
     catvton_url = os.environ.get("CATVTON_SERVICE_URL", "").strip()
     timeout_sec = int(os.environ.get("CATVTON_TIMEOUT_SECONDS", "180"))
 
-    if not catvton_url or not (catvton_url.startswith("http://") or catvton_url.startswith("https://")):
+    if not catvton_url:
         return {
             "jobId": job_id,
             "historyId": history_id,
@@ -212,6 +214,14 @@ async def process_tryon_job_payload(payload: dict[str, Any]) -> dict[str, Any]:
             "errorCode": "CATVTON_UNCONFIGURED",
             "errorMessage": "CATVTON_SERVICE_URL is not configured",
         }
+
+    parsed_catvton = urlparse(catvton_url)
+    if parsed_catvton.scheme not in {"http", "https"} or not parsed_catvton.netloc:
+        raise ValueError("CATVTON_SERVICE_URL must be a valid http/https URL.")
+    if is_forbidden_catvton_host(parsed_catvton.hostname):
+        raise ValueError(
+            "CATVTON_SERVICE_URL uses an unconfigured placeholder or disallowed host."
+        )
 
     try:
         person_bytes = await asyncio.to_thread(minio_client_wrapper.download_image, person_path)
@@ -222,10 +232,14 @@ async def process_tryon_job_payload(payload: dict[str, Any]) -> dict[str, Any]:
         person_mime = "image/png" if person_ext == ".png" else ("image/webp" if person_ext == ".webp" else "image/jpeg")
         cloth_mime = "image/png" if cloth_ext == ".png" else ("image/webp" if cloth_ext == ".webp" else "image/jpeg")
 
+        forward_headers = {}
+        if parsed_catvton.hostname and "ngrok" in parsed_catvton.hostname.lower():
+            forward_headers["ngrok-skip-browser-warning"] = "69420"
+
         async with httpx.AsyncClient(timeout=timeout_sec) as client:
             response = await client.post(
                 catvton_url,
-                headers={"ngrok-skip-browser-warning": "69420"},
+                headers=forward_headers,
                 files={
                     "person_image": ("person" + person_ext, person_bytes, person_mime),
                     "cloth_image": ("cloth" + cloth_ext, cloth_bytes, cloth_mime),
@@ -423,6 +437,25 @@ class RabbitMQConsumerManager:
 
         try:
             result = await process_tryon_job_payload(payload)
+        except ValueError as exc:
+            logger.error("[TryOnWorker] Non-retryable validation/config error for jobId=%s: %s", payload.get("jobId"), exc)
+            failed_result = {
+                "jobId": payload.get("jobId"),
+                "historyId": payload.get("historyId"),
+                "status": "FAILED",
+                "processingTimeMs": 0,
+                "errorCode": "CATVTON_UNCONFIGURED",
+                "errorMessage": str(exc)[:500],
+            }
+            try:
+                await self.publish_tryon_result(failed_result)
+                await message.ack()
+            except Exception as pub_exc:
+                logger.error("[TryOnWorker] Failed publishing non-retryable error for jobId=%s: %s", payload.get("jobId"), pub_exc)
+                await message.nack(requeue=False)
+            return
+
+        try:
             await self.publish_tryon_result(result)
             await message.ack()
         except Exception as exc:

@@ -90,6 +90,7 @@ services:
     image: ${REGISTRY}/${BACKEND_AI_IMAGE}:${IMAGE_TAG}
     environment:
       APP_ENV: docker
+      APP_SECURITY_VALIDATE_SECRETS: ${APP_SECURITY_VALIDATE_SECRETS:-true}
       APP_HOST: 0.0.0.0
       APP_PORT: ${BACKEND_AI_PORT:-8000}
       PYTHONUNBUFFERED: "1"

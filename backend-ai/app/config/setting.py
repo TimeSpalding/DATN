@@ -1,5 +1,6 @@
 import hashlib
 from urllib.parse import urlparse
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # SHA-256 hex digests (computed on lowercased trimmed values) of known
@@ -64,8 +65,16 @@ class Settings(BaseSettings):
     )
 
     app_env: str = "docker"
+    app_security_validate_secrets: bool = True
     app_host: str = "0.0.0.0"
     app_port: int = 8000
+
+    @field_validator("app_security_validate_secrets", mode="before")
+    @classmethod
+    def _default_validate_secrets_if_blank(cls, value):
+        if value is None or (isinstance(value, str) and not value.strip()):
+            return True
+        return value
 
     postgres_host: str = "postgres"
     postgres_port: int = 5432

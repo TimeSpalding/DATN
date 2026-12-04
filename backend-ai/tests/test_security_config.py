@@ -13,7 +13,10 @@ from __future__ import annotations
 import importlib
 import io
 import subprocess
+import sys
+import types
 from pathlib import Path
+from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 from fastapi import FastAPI
@@ -65,6 +68,7 @@ def isolated_env(monkeypatch):
     """Clear sensitive backend-ai env vars for isolated configuration tests."""
     for key in (
         "APP_ENV",
+        "APP_SECURITY_VALIDATE_SECRETS",
         "DATABASE_URL",
         "POSTGRES_HOST",
         "POSTGRES_PORT",
@@ -80,6 +84,9 @@ def isolated_env(monkeypatch):
         "QDRANT_COLLECTION_V2",
         "QDRANT_API_KEY",
         "CATVTON_SERVICE_URL",
+        "RABBITMQ_ENABLED",
+        "RABBITMQ_PASSWORD",
+        "RABBITMQ_URL",
     ):
         monkeypatch.delenv(key, raising=False)
     return monkeypatch
@@ -253,3 +260,170 @@ def test_repository_secret_scan_across_tracked_files():
                 findings.append(f"{normalized} contains forbidden literal '{literal}'")
 
     assert findings == [], "Leaked literals detected in tracked files:\n" + "\n".join(findings)
+
+
+def test_postgres_and_minio_clients_reject_weak_secrets(isolated_env, monkeypatch):
+    from app.clients import postgres_client
+    from app.clients.minio_client import MinIOClientWrapper
+
+    for weak_pg in ("postgres", "postgres_" + "secure_password_123", "changeme", "change-this-postgres-password"):
+        monkeypatch.setenv("POSTGRES_PASSWORD", weak_pg)
+        with pytest.raises(RuntimeError):
+            postgres_client.get_database_url()
+
+    monkeypatch.setenv("POSTGRES_PASSWORD", "StrongPostgresSecret!987654321")
+    db_url = postgres_client.get_database_url()
+    assert "StrongPostgresSecret!987654321" in db_url
+
+    for weak_secret in ("minioadmin", "minioadmin_" + "secure_password_123", "changeme"):
+        monkeypatch.setenv("MINIO_ACCESS_KEY", "prod-minio-user-89ab")
+        monkeypatch.setenv("MINIO_SECRET_KEY", weak_secret)
+        wrapper = MinIOClientWrapper()
+        with pytest.raises(RuntimeError):
+            wrapper._ensure_initialized()
+
+    monkeypatch.setenv("MINIO_ACCESS_KEY", "change-this-minio-user")
+    monkeypatch.setenv("MINIO_SECRET_KEY", "StrongMinioSecret!987654321")
+    wrapper_bad_key = MinIOClientWrapper()
+    with pytest.raises(RuntimeError):
+        wrapper_bad_key._ensure_initialized()
+
+    monkeypatch.setenv("MINIO_ACCESS_KEY", "prod-minio-user-89ab")
+    monkeypatch.setenv("MINIO_SECRET_KEY", "StrongMinioSecret!987654321")
+    wrapper_ok = MinIOClientWrapper()
+    wrapper_ok._ensure_initialized()
+    assert wrapper_ok._client is not None
+
+
+def _import_main_with_stubs():
+    """Import app.main with lightweight stubs for heavy ML/infra modules."""
+    saved = {}
+
+    def _stub(name: str, mod: types.ModuleType) -> None:
+        saved[name] = sys.modules.get(name)
+        sys.modules[name] = mod
+
+    clip_mod = types.ModuleType("app.embedding.clip_model")
+    clip_mod.clip_model = MagicMock()
+    clip_mod.NO_SLEEVE_NECK = set()
+    clip_mod.expand_category_group = lambda cats: list(cats)
+    _stub("app.embedding.clip_model", clip_mod)
+
+    det_mod = types.ModuleType("app.detector.garment_detector")
+    det_mod.garment_detector = MagicMock(is_stub=True)
+    det_mod.GarmentLabel = MagicMock()
+    _stub("app.detector.garment_detector", det_mod)
+
+    q_mod = types.ModuleType("app.qdrant.client")
+    q_mod.qdrant_client_wrapper = MagicMock()
+    _stub("app.qdrant.client", q_mod)
+
+    q_v2_mod = types.ModuleType("app.qdrant.images_v2_client")
+    q_v2_mod.images_v2_client = MagicMock()
+    _stub("app.qdrant.images_v2_client", q_v2_mod)
+
+    idx_mod = types.ModuleType("app.services.indexing_service")
+    idx_mod.process_pending_images = MagicMock()
+    _stub("app.services.indexing_service", idx_mod)
+
+    llm_mod = types.ModuleType("app.services.llm_intent_parser")
+    llm_mod.parse_fashion_intent = AsyncMock(return_value={})
+    _stub("app.services.llm_intent_parser", llm_mod)
+
+    if "app.main" in sys.modules:
+        main_mod = importlib.reload(sys.modules["app.main"])
+    else:
+        main_mod = importlib.import_module("app.main")
+
+    return main_mod, saved
+
+
+def _restore_modules(saved: dict) -> None:
+    for name, prev in saved.items():
+        if prev is None:
+            sys.modules.pop(name, None)
+        else:
+            sys.modules[name] = prev
+
+
+@pytest.mark.parametrize(
+    "bad_env",
+    [
+        {"POSTGRES_PASSWORD": "postgres", "MINIO_ACCESS_KEY": "prod-minio-user-89ab", "MINIO_SECRET_KEY": "StrongMinioSecret!987654321"},
+        {"POSTGRES_PASSWORD": "StrongPostgresSecret!987654321", "MINIO_ACCESS_KEY": "prod-minio-user-89ab", "MINIO_SECRET_KEY": "minioadmin"},
+        {"POSTGRES_PASSWORD": "change-this-postgres-password", "MINIO_ACCESS_KEY": "prod-minio-user-89ab", "MINIO_SECRET_KEY": "StrongMinioSecret!987654321"},
+    ],
+)
+def test_main_lifespan_fails_fast_on_weak_or_placeholder_secrets(isolated_env, monkeypatch, bad_env):
+    for k, v in bad_env.items():
+        monkeypatch.setenv(k, v)
+    monkeypatch.setenv("APP_ENV", "docker")
+    monkeypatch.setenv("APP_SECURITY_VALIDATE_SECRETS", "true")
+    monkeypatch.setenv("RABBITMQ_ENABLED", "false")
+
+    main_mod, saved = _import_main_with_stubs()
+    try:
+        fake_scheduler = MagicMock()
+        fake_mq = MagicMock()
+        fake_mq.start = AsyncMock()
+        fake_mq.stop = AsyncMock()
+        monkeypatch.setattr(main_mod, "scheduler", fake_scheduler)
+        monkeypatch.setattr(main_mod, "mq_consumer", fake_mq)
+
+        with pytest.raises(ValueError):
+            with TestClient(main_mod.app):
+                pass
+
+        fake_scheduler.start.assert_not_called()
+        fake_mq.start.assert_not_called()
+    finally:
+        sys.modules.pop("app.main", None)
+        _restore_modules(saved)
+
+
+def test_main_lifespan_succeeds_with_strong_secrets_and_supports_opt_out(isolated_env, monkeypatch):
+    main_mod, saved = _import_main_with_stubs()
+    try:
+        fake_scheduler = MagicMock()
+        fake_mq = MagicMock()
+        fake_mq.start = AsyncMock()
+        fake_mq.stop = AsyncMock()
+        monkeypatch.setattr(main_mod, "scheduler", fake_scheduler)
+        monkeypatch.setattr(main_mod, "mq_consumer", fake_mq)
+        monkeypatch.setattr(main_mod, "SessionLocal", MagicMock(side_effect=RuntimeError("no db in unit test")))
+
+        # 1. Strong secrets matching docker-compose.yml env vars pass startup validation
+        monkeypatch.setenv("APP_ENV", "docker")
+        monkeypatch.setenv("APP_SECURITY_VALIDATE_SECRETS", "true")
+        monkeypatch.setenv("POSTGRES_PASSWORD", "StrongPostgresSecret!987654321")
+        monkeypatch.setenv("MINIO_ACCESS_KEY", "prod-minio-user-89ab")
+        monkeypatch.setenv("MINIO_SECRET_KEY", "StrongMinioSecret!987654321")
+        monkeypatch.setenv("CATVTON_SERVICE_URL", "")
+        monkeypatch.setenv("RABBITMQ_ENABLED", "false")
+
+        with TestClient(main_mod.app) as client:
+            resp = client.get("/health")
+            assert resp.status_code == 200
+            assert resp.json() == {"status": "ok", "service": "backend-ai"}
+
+        fake_scheduler.start.assert_called_once()
+        fake_mq.start.assert_awaited_once()
+        fake_mq.stop.assert_awaited_once()
+        fake_scheduler.shutdown.assert_called_once()
+
+        # 2. APP_SECURITY_VALIDATE_SECRETS=false bypasses startup validation in local dev
+        fake_scheduler.reset_mock()
+        fake_mq.start.reset_mock()
+        fake_mq.stop.reset_mock()
+        monkeypatch.setenv("APP_SECURITY_VALIDATE_SECRETS", "false")
+        monkeypatch.setenv("POSTGRES_PASSWORD", "postgres")
+        monkeypatch.setenv("MINIO_SECRET_KEY", "minioadmin")
+
+        with TestClient(main_mod.app) as client:
+            assert client.get("/health").status_code == 200
+
+        fake_scheduler.start.assert_called_once()
+        fake_mq.start.assert_awaited_once()
+    finally:
+        sys.modules.pop("app.main", None)
+        _restore_modules(saved)
