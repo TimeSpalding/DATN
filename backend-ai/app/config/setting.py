@@ -1,4 +1,5 @@
 import hashlib
+import ipaddress
 from urllib.parse import urlparse
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -54,7 +55,22 @@ def is_placeholder_key(value: str | None) -> bool:
 def is_forbidden_catvton_host(hostname: str | None) -> bool:
     if not hostname:
         return False
-    return _sha256_hex(hostname.strip().lower()) in _FORBIDDEN_CATVTON_HOST_HASHES
+    normalized = hostname.strip().lower().rstrip(".")
+    if not normalized:
+        return False
+    if normalized.startswith("[") and normalized.endswith("]"):
+        normalized = normalized[1:-1]
+    if _sha256_hex(normalized) in _FORBIDDEN_CATVTON_HOST_HASHES:
+        return True
+    if normalized == "localhost" or normalized.endswith(".localhost"):
+        return True
+    try:
+        ip_obj = ipaddress.ip_address(normalized)
+    except ValueError:
+        return False
+    if isinstance(ip_obj, ipaddress.IPv6Address) and ip_obj.ipv4_mapped is not None:
+        ip_obj = ip_obj.ipv4_mapped
+    return ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_unspecified
 
 
 class Settings(BaseSettings):

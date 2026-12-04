@@ -25,7 +25,7 @@ def normalize_pagination(
     resolved_page_size = (
         min(max(int(page_size), 1), MAX_PAGE_SIZE)
         if page_size is not None
-        else effective_limit
+        else min(effective_limit, MAX_PAGE_SIZE)
     )
     return effective_limit, resolved_offset, resolved_page_size
 
@@ -513,10 +513,11 @@ def composed_rank_sync(
         qdrant_filter = Filter(must=[FieldCondition(key="category", match=MatchAny(any=hard_category))])
 
     rerank_window = min(effective_limit, MAX_RERANK_WINDOW)
+    search_limit = rerank_window + 1 if excluded_image_id is not None else rerank_window
     qdrant_hits = qdrant_wrapper.client.search(
         collection_name=qdrant_wrapper.collection_name,
         query_vector=v_composed,
-        limit=rerank_window,
+        limit=search_limit,
         query_filter=qdrant_filter,
         with_payload=False,
         with_vectors=False,
@@ -532,6 +533,8 @@ def composed_rank_sync(
                 seen.add(hid)
                 ids.append(hid)
                 scores[hid] = float(h.score)
+                if len(ids) >= rerank_window:
+                    break
         return ids, scores
 
     candidate_ids, cosine_scores = _dedup(qdrant_hits)
@@ -539,7 +542,7 @@ def composed_rank_sync(
         qdrant_hits = qdrant_wrapper.client.search(
             collection_name=qdrant_wrapper.collection_name,
             query_vector=v_composed,
-            limit=rerank_window,
+            limit=search_limit,
             with_payload=False,
             with_vectors=False,
         )

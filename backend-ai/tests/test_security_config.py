@@ -382,6 +382,69 @@ def test_main_lifespan_fails_fast_on_weak_or_placeholder_secrets(isolated_env, m
         _restore_modules(saved)
 
 
+def test_is_forbidden_catvton_host_rejects_ssrf_and_allows_valid_hosts(isolated_env):
+    from app.config.setting import Settings, is_forbidden_catvton_host
+
+    leaked_host = "aspire-traps-" + "deserving.ngrok-free.dev"
+    for bad_host in (
+        leaked_host,
+        f"{leaked_host}.",
+        f" {leaked_host.upper()}. ",
+        "169.254.169.254",
+        "[::1]",
+        "::1",
+        "0.0.0.0",
+        "::",
+        "LOCALHOST",
+        "localhost.",
+        "api.localhost",
+        "127.0.0.1",
+        "::ffff:127.0.0.1",
+    ):
+        assert is_forbidden_catvton_host(bad_host) is True, f"Expected forbidden: {bad_host}"
+
+    for allowed_host in (
+        "host.docker.internal",
+        "catvton.local",
+        "tryon.internal.example",
+        None,
+        "",
+    ):
+        assert is_forbidden_catvton_host(allowed_host) is False, f"Expected allowed: {allowed_host}"
+
+    for bad_url in (
+        f"https://{leaked_host}./api/tryon",
+        "http://169.254.169.254/latest/meta-data/",
+        "http://[::1]:8001/tryon",
+        "http://0.0.0.0:8001/tryon",
+        "http://LOCALHOST:8001/tryon",
+    ):
+        cfg = Settings(
+            _env_file=None,
+            app_env="prod",
+            postgres_password="StrongPostgresSecret!987654321",
+            minio_access_key="prod-minio-user-89ab",
+            minio_secret_key="StrongMinioSecret!987654321",
+            catvton_service_url=bad_url,
+        )
+        with pytest.raises(ValueError):
+            cfg.validate_runtime_secrets()
+
+    for good_url in (
+        "http://host.docker.internal:8001/api/tryon",
+        "https://tryon.internal.example/api/tryon",
+    ):
+        cfg = Settings(
+            _env_file=None,
+            app_env="docker",
+            postgres_password="StrongPostgresSecret!987654321",
+            minio_access_key="prod-minio-user-89ab",
+            minio_secret_key="StrongMinioSecret!987654321",
+            catvton_service_url=good_url,
+        )
+        cfg.validate_runtime_secrets()
+
+
 def test_main_lifespan_succeeds_with_strong_secrets_and_supports_opt_out(isolated_env, monkeypatch):
     main_mod, saved = _import_main_with_stubs()
     try:
@@ -428,6 +491,69 @@ def test_main_lifespan_succeeds_with_strong_secrets_and_supports_opt_out(isolate
     finally:
         sys.modules.pop("app.main", None)
         _restore_modules(saved)
+
+
+def test_is_forbidden_catvton_host_rejects_ssrf_and_allows_valid_hosts(isolated_env):
+    from app.config.setting import Settings, is_forbidden_catvton_host
+
+    leaked_host = "aspire-traps-" + "deserving.ngrok-free.dev"
+    for bad_host in (
+        leaked_host,
+        f"{leaked_host}.",
+        f" {leaked_host.upper()}. ",
+        "169.254.169.254",
+        "[::1]",
+        "::1",
+        "0.0.0.0",
+        "::",
+        "LOCALHOST",
+        "localhost.",
+        "api.localhost",
+        "127.0.0.1",
+        "::ffff:127.0.0.1",
+    ):
+        assert is_forbidden_catvton_host(bad_host) is True, f"Expected forbidden: {bad_host}"
+
+    for allowed_host in (
+        "host.docker.internal",
+        "catvton.local",
+        "tryon.internal.example",
+        None,
+        "",
+    ):
+        assert is_forbidden_catvton_host(allowed_host) is False, f"Expected allowed: {allowed_host}"
+
+    for bad_url in (
+        f"https://{leaked_host}./api/tryon",
+        "http://169.254.169.254/latest/meta-data/",
+        "http://[::1]:8001/tryon",
+        "http://0.0.0.0:8001/tryon",
+        "http://LOCALHOST:8001/tryon",
+    ):
+        cfg = Settings(
+            _env_file=None,
+            app_env="prod",
+            postgres_password="StrongPostgresSecret!987654321",
+            minio_access_key="prod-minio-user-89ab",
+            minio_secret_key="StrongMinioSecret!987654321",
+            catvton_service_url=bad_url,
+        )
+        with pytest.raises(ValueError):
+            cfg.validate_runtime_secrets()
+
+    for good_url in (
+        "http://host.docker.internal:8001/api/tryon",
+        "https://tryon.internal.example/api/tryon",
+    ):
+        cfg = Settings(
+            _env_file=None,
+            app_env="docker",
+            postgres_password="StrongPostgresSecret!987654321",
+            minio_access_key="prod-minio-user-89ab",
+            minio_secret_key="StrongMinioSecret!987654321",
+            catvton_service_url=good_url,
+        )
+        cfg.validate_runtime_secrets()
 
 
 def test_postgres_session_local_does_not_deadlock(isolated_env, monkeypatch):
