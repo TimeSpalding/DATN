@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -29,10 +30,10 @@ public class TryOnController {
 
     @PostMapping(consumes = "multipart/form-data")
     @Operation(
-            summary = "Try on a garment",
-            description = "Uploads person and garment images, runs CatVTON AI model, saves result to MinIO and records history."
+            summary = "Try on a garment (async)",
+            description = "Validates and uploads person and garment images to MinIO, enqueues an async CatVTON job via RabbitMQ, and returns 202 Accepted with jobId."
     )
-    public BaseResponse<TryOnResponse> tryOn(
+    public ResponseEntity<BaseResponse<TryOnResponse>> tryOn(
             @RequestParam("person_image") MultipartFile personImage,
             @RequestParam("cloth_image") MultipartFile clothImage,
             @RequestParam(value = "category", defaultValue = "overall") String category,
@@ -43,6 +44,20 @@ public class TryOnController {
                 sanitizeForLog(clothImage.getOriginalFilename()),
                 sanitizeForLog(category));
         TryOnResponse result = tryOnService.requestTryOn(username(authentication), personImage, clothImage, category);
+        return ResponseEntity.status(HttpStatus.ACCEPTED).body(BaseResponse.success(result));
+    }
+
+    @GetMapping("/jobs/{jobId}")
+    @Operation(
+            summary = "Get try-on job status",
+            description = "Returns the current async processing status and result URL (when COMPLETED) for the owning authenticated user."
+    )
+    public BaseResponse<TryOnResponse> getJobStatus(
+            @PathVariable String jobId,
+            Authentication authentication
+    ) {
+        log.info("GET /tryon/jobs/{}", sanitizeForLog(jobId));
+        TryOnResponse result = tryOnService.getTryOnJobStatus(username(authentication), jobId);
         return BaseResponse.success(result);
     }
 

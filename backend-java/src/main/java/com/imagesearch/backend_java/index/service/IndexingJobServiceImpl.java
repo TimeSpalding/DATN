@@ -54,6 +54,7 @@ public class IndexingJobServiceImpl implements IndexingJobService {
     private final UserRepository userRepository;
     private final QdrantVectorService qdrantVectorService;
     private final MinIOService minIOService;
+    private final IndexingMqPublisher indexingMqPublisher;
 
     @Value("${app.indexing.processing-timeout-minutes:15}")
     private long processingTimeoutMinutes;
@@ -77,6 +78,7 @@ public class IndexingJobServiceImpl implements IndexingJobService {
 
         IndexingJobEntity job = createJob(validImages, JobStatus.RUNNING, true, JobType.UPLOAD);
         refreshJobProgress(job);
+        publishIndexingAfterCommit(job.getId(), extractImageIds(validImages), JobType.UPLOAD);
         return toResponse(job);
     }
 
@@ -96,6 +98,7 @@ public class IndexingJobServiceImpl implements IndexingJobService {
         }
 
         refreshJobProgress(job);
+        publishIndexingAfterCommit(job.getId(), List.of(image.getId()), JobType.RESTORE);
         return toResponse(job);
     }
 
@@ -111,7 +114,7 @@ public class IndexingJobServiceImpl implements IndexingJobService {
         IndexingJobEntity job = createJob(images, startImmediately ? JobStatus.RUNNING : JobStatus.PENDING, startImmediately, JobType.UPLOAD);
 
         if (startImmediately) {
-            scheduleAsyncIndexing(images);
+            scheduleAsyncIndexing(job, images);
         }
 
         refreshJobProgress(job);
@@ -196,7 +199,7 @@ public class IndexingJobServiceImpl implements IndexingJobService {
         job.setErrorMessage(null);
         indexingJobRepository.save(job);
 
-        scheduleAsyncIndexing(images);
+        scheduleAsyncIndexing(job, images);
         refreshJobProgress(job);
         return toResponse(job);
     }
@@ -283,6 +286,13 @@ public class IndexingJobServiceImpl implements IndexingJobService {
         indexingJobRepository.save(job);
 
         refreshJobProgress(job);
+        List<Long> retriedIds = failedItems.stream()
+                .map(IndexingJobItemEntity::getImage)
+                .filter(img -> img != null && img.getId() != null)
+                .map(ImageEntity::getId)
+                .distinct()
+                .toList();
+        publishIndexingAfterCommit(job.getId(), retriedIds, job.getJobType());
         return toResponse(job);
     }
 
@@ -495,18 +505,20 @@ public class IndexingJobServiceImpl implements IndexingJobService {
         }
     }
 
-    private void scheduleAsyncIndexing(List<ImageEntity> images) {
-        List<Long> imageIds = images.stream()
-                .filter(image -> image != null && image.getId() != null)
-                .map(ImageEntity::getId)
-                .distinct()
-                .collect(Collectors.toList());
-
+    private void scheduleAsyncIndexing(IndexingJobEntity job, List<ImageEntity> images) {
+        List<Long> imageIds = extractImageIds(images);
         if (imageIds.isEmpty()) {
             return;
         }
 
-        Runnable dispatch = () -> triggerAsyncIndexing(imageRepository.findAllByIdInAndDeletedFalse(imageIds));
+        Runnable dispatch = () -> {
+            triggerAsyncIndexing(imageRepository.findAllByIdInAndDeletedFalse(imageIds));
+            indexingMqPublisher.publishIndexingTask(
+                    job != null ? job.getId() : null,
+                    imageIds,
+                    job != null && job.getJobType() != null ? job.getJobType().name() : JobType.UPLOAD.name()
+            );
+        };
         if (!TransactionSynchronizationManager.isSynchronizationActive()) {
             dispatch.run();
             return;
@@ -518,6 +530,34 @@ public class IndexingJobServiceImpl implements IndexingJobService {
                 dispatch.run();
             }
         });
+    }
+
+    private void publishIndexingAfterCommit(Long jobId, List<Long> imageIds, JobType jobType) {
+        if (imageIds == null || imageIds.isEmpty()) {
+            return;
+        }
+        String typeName = jobType != null ? jobType.name() : JobType.UPLOAD.name();
+        if (!TransactionSynchronizationManager.isSynchronizationActive()) {
+            indexingMqPublisher.publishIndexingTask(jobId, imageIds, typeName);
+            return;
+        }
+        TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+            @Override
+            public void afterCommit() {
+                indexingMqPublisher.publishIndexingTask(jobId, imageIds, typeName);
+            }
+        });
+    }
+
+    private List<Long> extractImageIds(List<ImageEntity> images) {
+        if (images == null) {
+            return List.of();
+        }
+        return images.stream()
+                .filter(image -> image != null && image.getId() != null)
+                .map(ImageEntity::getId)
+                .distinct()
+                .collect(Collectors.toList());
     }
 
     private List<ImageEntity> jobImages(IndexingJobEntity job) {

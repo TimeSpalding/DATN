@@ -88,13 +88,19 @@ def test_valid_jpeg_png_webp_and_repo_samples_accepted(tryon_client):
         assert res.detected_mime_type == mime
 
 
-def test_privacy_exif_stripped_and_orientation_preserved_on_tryon_forward(tryon_client):
+def test_privacy_exif_stripped_and_orientation_preserved_on_tryon_forward(tryon_client, monkeypatch):
+    test_url = "https://catvton-test.internal.local/api/tryon"
+    monkeypatch.setattr(tryon, "CATVTON_SERVICE_URL", test_url)
+    monkeypatch.setenv("CATVTON_SERVICE_URL", test_url)
+
     person_with_exif = _create_jpeg_with_gps_and_orientation(orientation=6)
     cloth_jpg = _create_valid_image_bytes("JPEG")
 
     captured_files = {}
+    captured_urls = []
 
     async def fake_post(url, headers=None, files=None, data=None):
+        captured_urls.append(url)
         captured_files.update(files)
         resp = MagicMock()
         resp.status_code = 200
@@ -117,11 +123,48 @@ def test_privacy_exif_stripped_and_orientation_preserved_on_tryon_forward(tryon_
         )
 
     assert resp.status_code == 200
+    assert captured_urls == [test_url]
     forwarded_bytes = captured_files["person_image"][1]
     with Image.open(io.BytesIO(forwarded_bytes)) as clean_im:
         assert len(clean_im.getexif()) == 0
         # 40x20 image with EXIF Orientation 6 becomes 20x40 upright portrait after exif_transpose
         assert clean_im.size == (20, 40)
+
+
+def test_tryon_returns_503_when_catvton_service_url_unset(tryon_client, monkeypatch):
+    monkeypatch.setattr(tryon, "CATVTON_SERVICE_URL", "")
+    monkeypatch.delenv("CATVTON_SERVICE_URL", raising=False)
+
+    person = _create_valid_image_bytes("JPEG")
+    cloth = _create_valid_image_bytes("JPEG")
+
+    resp = tryon_client.post(
+        "/api/v1/tryon",
+        files={
+            "person_image": ("person.jpg", person, "image/jpeg"),
+            "cloth_image": ("cloth.jpg", cloth, "image/jpeg"),
+        },
+        data={"category": "upper"},
+    )
+    assert resp.status_code == 503
+
+
+def test_tryon_returns_502_when_catvton_service_url_has_invalid_scheme(tryon_client, monkeypatch):
+    monkeypatch.setattr(tryon, "CATVTON_SERVICE_URL", "ftp://invalid-catvton-host/api/tryon")
+    monkeypatch.setenv("CATVTON_SERVICE_URL", "ftp://invalid-catvton-host/api/tryon")
+
+    person = _create_valid_image_bytes("JPEG")
+    cloth = _create_valid_image_bytes("JPEG")
+
+    resp = tryon_client.post(
+        "/api/v1/tryon",
+        files={
+            "person_image": ("person.jpg", person, "image/jpeg"),
+            "cloth_image": ("cloth.jpg", cloth, "image/jpeg"),
+        },
+        data={"category": "upper"},
+    )
+    assert resp.status_code == 502
 
 
 def test_tc01_executable_and_webshell_rejected(tryon_client):

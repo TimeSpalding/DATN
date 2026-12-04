@@ -29,3 +29,6 @@ sacremoses
 
 # LLM Fallback — Gemini API để suy luận ngữ nghĩa cho các truy vấn trừu tượng
 google-generativeai>=0.8.0
+
+# Async Message Queue (RabbitMQ)
+aio-pika>=9.4.0

@@ -3,26 +3,11 @@ app/qdrant/images_v2_client.py
 -------------------------------
 Qdrant client dành riêng cho collection `images_v2` — lưu vector crop từng
 món đồ được phát hiện bởi YOLOv8n.
-
-Schema 1 Point trong images_v2:
-  id      : int   — Dạng: image_id * 100 + box_index (tránh trùng với images_full)
-  vector  : [512] — FashionCLIP embedding của ảnh CÂY crop
-  payload :
-    image_id    : int    — ID ảnh gốc trong bảng `images` PostgreSQL
-    box_index   : int    — Thứ tự BBox trong ảnh đó (0, 1, 2, ...)
-    label       : str    — "upper_clothes" | "lower_clothes" | "dress"
-    confidence  : float  — Score YOLO
-    is_fallback : bool   — True nếu không phát hiện được box, dùng toàn ảnh
-    area_ratio  : float  — Diện tích BBox / diện tích ảnh gốc
-
-Lý do dùng client riêng thay vì sửa QdrantClientWrapper gốc:
-  - Tránh phá vỡ collection `images` (images_full) đang chạy production.
-  - Cấu hình collection độc lập, có thể xóa / rebuild images_v2 mà không
-    ảnh hưởng gì đến Text Search và Composed Search.
 """
 
 import logging
 import os
+import threading
 
 from qdrant_client import QdrantClient
 from qdrant_client.http.models import (
@@ -33,13 +18,7 @@ from qdrant_client.http.models import (
 
 logger = logging.getLogger(__name__)
 
-_QDRANT_URL       = os.environ.get("QDRANT_URL", "http://qdrant:6333")
-_QDRANT_API_KEY   = os.environ.get("QDRANT_API_KEY", None)
-_COLLECTION_V2    = os.environ.get("QDRANT_COLLECTION_V2", "images_v2")
-_VECTOR_DIM       = 512   # FashionCLIP ViT-B/32
-
-# Point ID encoding: image_id * 100 + box_index
-# Giả sử tối đa 99 boxes / ảnh — đủ dùng thực tế.
+_VECTOR_DIM = 512  # FashionCLIP ViT-B/32
 _BOX_STRIDE = 100
 
 
@@ -54,15 +33,32 @@ def decode_point_id(point_id: int) -> tuple[int, int]:
 class ImagesV2Client:
     """
     Wrapper quanh Qdrant cho collection images_v2.
-    Tự động tạo collection nếu chưa tồn tại (lần đầu khởi động).
+    Khởi tạo kết nối Qdrant theo cơ chế lazy để tránh crash khi import trong môi trường test/CI.
     """
 
     def __init__(self):
-        self._client = QdrantClient(url=_QDRANT_URL, api_key=_QDRANT_API_KEY)
-        self._col = _COLLECTION_V2
-        self._ensure_collection()
+        self._lock = threading.Lock()
+        self._client: QdrantClient | None = None
+        self._col = os.environ.get("QDRANT_COLLECTION_V2", "images_v2")
+        self._collection_ensured = False
+
+    def _get_client(self) -> QdrantClient:
+        if self._client is not None and self._collection_ensured:
+            return self._client
+        with self._lock:
+            if self._client is None:
+                qdrant_url = os.environ.get("QDRANT_URL", "http://qdrant:6333")
+                qdrant_api_key = os.environ.get("QDRANT_API_KEY", None)
+                self._col = os.environ.get("QDRANT_COLLECTION_V2", self._col)
+                self._client = QdrantClient(url=qdrant_url, api_key=qdrant_api_key)
+            if not self._collection_ensured:
+                self._ensure_collection()
+                self._collection_ensured = True
+        return self._client
 
     def _ensure_collection(self):
+        if self._client is None:
+            return
         try:
             existing = [c.name for c in self._client.get_collections().collections]
             if self._col not in existing:
@@ -86,16 +82,17 @@ class ImagesV2Client:
         is_fallback: bool,
         area_ratio: float,
     ) -> None:
+        client = self._get_client()
         point_id = encode_point_id(image_id, box_index)
         payload = {
-            "image_id":   image_id,
-            "box_index":  box_index,
-            "label":      label,
+            "image_id": image_id,
+            "box_index": box_index,
+            "label": label,
             "confidence": confidence,
             "is_fallback": is_fallback,
             "area_ratio": area_ratio,
         }
-        self._client.upsert(
+        client.upsert(
             collection_name=self._col,
             points=[PointStruct(id=point_id, vector=vector, payload=payload)],
             wait=True,
@@ -105,7 +102,8 @@ class ImagesV2Client:
         """Đẩy nhiều points cùng lúc."""
         if not points:
             return
-        self._client.upsert(
+        client = self._get_client()
+        client.upsert(
             collection_name=self._col,
             points=points,
             wait=True,
@@ -115,9 +113,10 @@ class ImagesV2Client:
         """
         Xóa tất cả Point thuộc image_id (khi ảnh bị xóa hoặc re-index).
         """
+        client = self._get_client()
         ids_to_delete = [encode_point_id(image_id, i) for i in range(max_boxes + 1)]
         try:
-            self._client.delete(
+            client.delete(
                 collection_name=self._col,
                 points_selector=ids_to_delete,
             )
@@ -133,20 +132,17 @@ class ImagesV2Client:
         """
         Tìm kiếm vector trong images_v2.
         Trả về list of (image_id_original, score, payload).
-
-        label_filter: nếu truyền ("upper_clothes"|"lower_clothes"|"dress")
-                      sẽ chỉ tìm trong nhóm đó (Soft Filter — không dùng
-                      qdrant FieldCondition cứng để tránh bỏ sót khi fallback).
         """
-        from qdrant_client.http.models import Filter, FieldCondition, MatchValue
+        from qdrant_client.http.models import FieldCondition, Filter, MatchValue
 
+        client = self._get_client()
         qdrant_filter = None
         if label_filter:
             qdrant_filter = Filter(
                 must=[FieldCondition(key="label", match=MatchValue(value=label_filter))]
             )
 
-        hits = self._client.search(
+        hits = client.search(
             collection_name=self._col,
             query_vector=query_vector,
             limit=limit,
@@ -167,5 +163,4 @@ class ImagesV2Client:
         return self._col
 
 
-# ─── SINGLETON ────────────────────────────────────────────────────────────────
 images_v2_client = ImagesV2Client()

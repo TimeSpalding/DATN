@@ -40,6 +40,40 @@ services:
       - minio-data:/data
     restart: unless-stopped
 
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-visualsearch}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD must be set}
+    ports:
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: >
+      /bin/sh -c 'if [ -n "$REDIS_PASSWORD" ]; then exec redis-server --requirepass "$REDIS_PASSWORD"; else exec redis-server; fi'
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: [ "CMD-SHELL", "if [ -n \"$$REDIS_PASSWORD\" ]; then redis-cli -a \"$$REDIS_PASSWORD\" ping; else redis-cli ping; fi" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
   createbuckets:
     image: cgr.dev/chainguard/minio-client:latest-dev
     depends_on:
@@ -81,6 +115,10 @@ services:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       CATVTON_SERVICE_URL: ${CATVTON_SERVICE_URL:-}
       CATVTON_TIMEOUT_SECONDS: ${CATVTON_TIMEOUT_SECONDS:-120}
+      RABBITMQ_ENABLED: ${RABBITMQ_ENABLED:-true}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-visualsearch}:${RABBITMQ_PASSWORD}@rabbitmq:5672/
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
     depends_on:
       postgres:
         condition: service_healthy
@@ -90,6 +128,8 @@ services:
         condition: service_started
       createbuckets:
         condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
     ports:
       - "${BACKEND_AI_PORT:-8000}:8000"
     healthcheck:
@@ -123,6 +163,15 @@ services:
       MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
       MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
       MINIO_BUCKET: ${MINIO_BUCKET}
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: ${RABBITMQ_USER:-visualsearch}
+      SPRING_RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      INTEGRATION_MQ_ENABLED: ${INTEGRATION_MQ_ENABLED:-true}
+      APP_TRYON_JOB_TIMEOUT_MINUTES: ${APP_TRYON_JOB_TIMEOUT_MINUTES:-10}
     depends_on:
       postgres:
         condition: service_healthy
@@ -130,6 +179,10 @@ services:
         condition: service_started
       createbuckets:
         condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
     ports:
       - "${BACKEND_JAVA_PORT:-8080}:8080"
     restart: unless-stopped
@@ -152,5 +205,7 @@ volumes:
   postgres-data:
   qdrant-data:
   minio-data:
+  rabbitmq-data:
+  redis-data:
   base-model-cache:
   ocr-model-cache:

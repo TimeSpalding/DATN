@@ -10,8 +10,11 @@ import java.time.LocalDateTime;
 @Builder
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class TryOnResponse {
+    private String jobId;
     private Long historyId;
+    private String status;
     private String resultImageUrl;
+    private String errorMessage;
     private String category;
     private Long processingTimeMs;
     private LocalDateTime createdAt;
