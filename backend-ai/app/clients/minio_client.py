@@ -4,7 +4,7 @@ import os
 import threading
 from minio import Minio
 
-from app.config.setting import is_placeholder_key
+from app.config.setting import is_placeholder_key, is_placeholder_or_weak_secret
 from app.security.file_validator import validate_storage_path
 
 logger = logging.getLogger(__name__)
@@ -28,9 +28,9 @@ class MinIOClientWrapper:
             secret_key = os.environ.get("MINIO_SECRET_KEY", "").strip()
             self._bucket = os.environ.get("MINIO_BUCKET", "images").strip() or "images"
 
-            if is_placeholder_key(access_key) or is_placeholder_key(secret_key):
+            if is_placeholder_key(access_key) or is_placeholder_or_weak_secret(secret_key):
                 raise RuntimeError(
-                    "MINIO_ACCESS_KEY and MINIO_SECRET_KEY must be configured with non-placeholder values"
+                    "MINIO_ACCESS_KEY and MINIO_SECRET_KEY must be configured with non-placeholder, non-weak values"
                 )
 
             if endpoint.startswith("http://"):

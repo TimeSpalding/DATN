@@ -16,7 +16,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
-from app.config.setting import is_placeholder_key
+from app.config.setting import is_placeholder_or_weak_secret
 
 Base = declarative_base()
 
@@ -66,7 +66,7 @@ class ImageOcrEntity(Base):
     )
 
 
-_db_lock = threading.Lock()
+_db_lock = threading.RLock()
 _engine = None
 _session_factory = None
 
@@ -82,9 +82,9 @@ def get_database_url() -> str:
     user = os.environ.get("POSTGRES_USER", "postgres").strip() or "postgres"
     password = os.environ.get("POSTGRES_PASSWORD", "").strip()
 
-    if is_placeholder_key(password):
+    if is_placeholder_or_weak_secret(password):
         raise RuntimeError(
-            "POSTGRES_PASSWORD must be configured with a non-placeholder value"
+            "POSTGRES_PASSWORD must be configured with a non-placeholder, non-weak value"
         )
 
     return f"postgresql+psycopg://{user}:{password}@{host}:{port}/{db}"
@@ -104,12 +104,13 @@ def get_session_factory():
     global _session_factory
     if _session_factory is not None:
         return _session_factory
+    engine = get_engine()
     with _db_lock:
         if _session_factory is None:
             _session_factory = sessionmaker(
                 autocommit=False,
                 autoflush=False,
-                bind=get_engine(),
+                bind=engine,
             )
     return _session_factory
 

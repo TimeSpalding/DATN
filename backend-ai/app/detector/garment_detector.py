@@ -103,7 +103,6 @@ class GarmentDetector:
             self._model_path,
             os.path.join(os.path.dirname(__file__), "..", "..", "models", "yolov8n_garment.onnx"),
             os.path.join(os.getcwd(), "models", "yolov8n_garment.onnx"),
-            "e:/DATN/backend-ai/models/yolov8n_garment.onnx",
             "/models/yolov8n_garment.onnx",
         ]
         for c in candidates:
