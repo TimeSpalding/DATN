@@ -1,28 +1,28 @@
 import apiClient from "./apiClient";
 
-export const searchByText = async ({ query, mode, page = 1, size = 20 }) => {
+export const searchByText = async ({ query, mode, page = 1, pageSize, size = 20, limit = 100 }) => {
   const response = await apiClient.get("/search/text", {
     params: {
       q: query,
       mode,
       page,
-      size,
-      limit: 100,
+      pageSize: pageSize ?? size,
+      limit,
     },
   });
 
   return response.data;
 };
 
-export const searchByImage = async ({ image, page = 1, size = 20 }) => {
+export const searchByImage = async ({ image, page = 1, pageSize, size = 20, limit = 100 }) => {
   const formData = new FormData();
   formData.append("image", image);
 
   const response = await apiClient.post("/search/image", formData, {
     params: {
       page,
-      size,
-      limit: 100,
+      pageSize: pageSize ?? size,
+      limit,
     },
     headers: {
       "Content-Type": "multipart/form-data",
@@ -38,7 +38,9 @@ export const searchByComposed = async ({
   modificationText,
   imageWeight = 0.6,
   page = 1,
+  pageSize,
   size = 20,
+  limit = 100,
 }) => {
   const formData = new FormData();
   if (image) {
@@ -55,8 +57,8 @@ export const searchByComposed = async ({
   const response = await apiClient.post("/search/composed", formData, {
     params: {
       page,
-      size,
-      limit: 100,
+      pageSize: pageSize ?? size,
+      limit,
     },
     headers: {
       "Content-Type": "multipart/form-data",

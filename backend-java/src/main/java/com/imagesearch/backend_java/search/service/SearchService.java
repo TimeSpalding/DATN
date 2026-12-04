@@ -102,7 +102,7 @@ public class SearchService {
                     pageCriteria.offset(),
                     pageCriteria.pageSize()
             );
-            long totalElements = resolveTotalElements(searchResult.getTotalElements(), results.size());
+            long totalElements = resolveTotalElements(searchResult.getTotalElements(), pageCriteria.offset(), results.size());
 
             SearchHistory history = pageCriteria.page() == 0 ? saveHistory(
                     username,
@@ -152,7 +152,7 @@ public class SearchService {
                     pageCriteria.offset(),
                     pageCriteria.pageSize()
             );
-            long totalElements = resolveTotalElements(searchResult.getTotalElements(), results.size());
+            long totalElements = resolveTotalElements(searchResult.getTotalElements(), pageCriteria.offset(), results.size());
 
             SearchHistory history = pageCriteria.page() == 0 ? saveHistory(
                     username,
@@ -273,7 +273,7 @@ public class SearchService {
                     pageCriteria.offset(),
                     pageCriteria.pageSize()
             );
-            long totalElements = resolveTotalElements(searchResult.getTotalElements(), results.size());
+            long totalElements = resolveTotalElements(searchResult.getTotalElements(), pageCriteria.offset(), results.size());
 
             SearchHistory history = pageCriteria.page() == 0 ? saveHistory(
                     username, SearchType.COMPOSED,
@@ -340,7 +340,7 @@ public class SearchService {
                     pageCriteria.offset(),
                     pageCriteria.pageSize()
             );
-            long totalElements = resolveTotalElements(searchResult.getTotalElements(), results.size());
+            long totalElements = resolveTotalElements(searchResult.getTotalElements(), pageCriteria.offset(), results.size());
 
             SearchHistory history = pageCriteria.page() == 0
                     ? saveHistory(username, SearchType.TEXT_SEMANTIC, query, null, null, startTime)
@@ -444,7 +444,7 @@ public class SearchService {
     }
 
     private SearchPageCriteria resolvePageCriteria(Integer limit, Integer page, Integer pageSize) {
-        int resolvedLimit = limit == null ? searchConfig.getDefaultSearchLimit() : limit;
+        int resolvedLimit = limit == null ? searchConfig.getMaxSearchLimit() : limit;
         int requestedPage = page == null ? searchConfig.getDefaultPage() : page;
         int resolvedPageSize = pageSize == null ? searchConfig.getDefaultPageSize() : pageSize;
 
@@ -493,8 +493,11 @@ public class SearchService {
         return totalElements <= 0 ? 0 : (int) Math.ceil((double) totalElements / pageSize);
     }
 
-    private long resolveTotalElements(Long reportedTotal, int fallbackCount) {
-        return reportedTotal != null ? Math.max(0L, reportedTotal) : fallbackCount;
+    private long resolveTotalElements(Long reportedTotal, int offset, int fallbackCount) {
+        if (reportedTotal != null) {
+            return Math.max(0L, reportedTotal);
+        }
+        return fallbackCount <= 0 ? 0L : (long) offset + fallbackCount;
     }
 
     private void validateTextSearch(String query, String mode) {
