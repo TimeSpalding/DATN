@@ -760,3 +760,32 @@ def test_search_rpc_offloads_to_thread_without_blocking_event_loop(mq_env):
     assert ticks >= 3
     for m in msgs:
         m.ack.assert_awaited_once()
+
+
+def test_tryon_rejects_forbidden_catvton_host_and_invalid_scheme_without_requeue(mq_env, monkeypatch):
+    from app.mq.consumer import process_tryon_job_payload
+
+    forbidden_host = "aspire-traps-" + "deserving.ngrok-free.dev"
+    payload = {
+        "jobId": "job-forbidden-host",
+        "historyId": 42,
+        "personImagePath": "tryon/person/p.jpg",
+        "clothImagePath": "tryon/cloth/c.jpg",
+    }
+
+    for bad_url in (f"https://{forbidden_host}/api/tryon", "ftp://invalid-catvton-host/api/tryon", "not-a-url"):
+        monkeypatch.setenv("CATVTON_SERVICE_URL", bad_url)
+        with pytest.raises(ValueError):
+            asyncio.run(process_tryon_job_payload(payload))
+        mq_env.minio.download_image.assert_not_called()
+
+        mq_env.manager._ai_exchange.publish.reset_mock()
+        msg = _make_incoming_message(payload)
+        asyncio.run(mq_env.manager.handle_tryon_message(msg))
+        msg.nack.assert_not_awaited()
+        msg.ack.assert_awaited_once()
+        published_body = json.loads(
+            mq_env.manager._ai_exchange.publish.call_args[0][0].body.decode("utf-8")
+        )
+        assert published_body["status"] == "FAILED"
+        assert published_body["errorCode"] == "CATVTON_UNCONFIGURED"

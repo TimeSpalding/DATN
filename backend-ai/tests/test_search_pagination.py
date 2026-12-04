@@ -601,3 +601,56 @@ def test_pagination_bounds_and_invalid_offset(search_env):
     data = oversized.json()
     assert data["totalElements"] == 500
     assert len(data["results"]) == 100
+
+
+def test_normalize_pagination_clamps_page_size_when_none(search_env):
+    from app.services.search_pipeline import MAX_PAGE_SIZE, normalize_pagination
+
+    eff_limit, offset, page_size = normalize_pagination(limit=500, offset=0, page_size=None)
+    assert eff_limit == 500
+    assert offset == 0
+    assert page_size == MAX_PAGE_SIZE == 100
+
+    # End-to-end route without pageSize also caps response at MAX_PAGE_SIZE (100)
+    resp = search_env.client.post(
+        "/api/v1/search/by-text",
+        json={"query": "streetwear", "limit": 500, "offset": 0},
+    )
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["totalElements"] == 500
+    assert len(body["results"]) == 100
+
+
+def test_composed_excluded_image_id_returns_200_candidates_when_201_exist(search_env):
+    from app.services.search_pipeline import composed_rank_sync
+
+    # In _build_10k_dataset, id=5 has category="áo sơ mi" (5 % 5 == 0), matching hard_category.
+    # Requesting limit=200 with excludedImageId=5 must fetch 201 and return 200 candidates.
+    res_with_excluded = composed_rank_sync(
+        v_img=[0.05] * 8,
+        img_attrs={"category": "áo sơ mi", "color": "trắng"},
+        text_filters={"color": ["xanh dương"]},
+        image_weight=0.6,
+        excluded_image_id=5,
+        effective_limit=200,
+        offset=180,
+        page_size=20,
+    )
+    assert res_with_excluded["totalElements"] == 200
+    assert len(res_with_excluded["results"]) == 20
+    assert all(r["imageId"] != 5 for r in res_with_excluded["results"])
+
+    # When excluded_image_id is NOT among the 201 Qdrant hits, candidates are still capped at 200.
+    res_not_in_hits = composed_rank_sync(
+        v_img=[0.05] * 8,
+        img_attrs={"category": "áo sơ mi", "color": "trắng"},
+        text_filters={"color": ["xanh dương"]},
+        image_weight=0.6,
+        excluded_image_id=1,
+        effective_limit=200,
+        offset=0,
+        page_size=20,
+    )
+    assert res_not_in_hits["totalElements"] == 200
+    assert len(res_not_in_hits["results"]) == 20

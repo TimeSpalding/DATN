@@ -7,6 +7,7 @@ from sqlalchemy import text
 
 from app.api.routes import search, indexing, tryon
 from app.api.routes.search import search_router
+from app.config.setting import get_settings
 from app.services.indexing_service import process_pending_images
 from app.clients.postgres_client import SessionLocal
 from app.embedding.clip_model import clip_model
@@ -34,6 +35,13 @@ async def run_indexing_job():
 
 @contextlib.asynccontextmanager
 async def lifespan(app: FastAPI):
+    runtime_settings = get_settings()
+    if runtime_settings.app_security_validate_secrets:
+        require_all = (runtime_settings.app_env or "").strip().lower() in {"docker", "prod", "production"}
+        runtime_settings.validate_runtime_secrets(require_all=require_all)
+    else:
+        logger.warning("Startup secret validation is disabled (APP_SECURITY_VALIDATE_SECRETS=false).")
+
     # Startup: start the background scheduler
     logger.info("Starting up FastAPI and background indexing scheduler...")
 
