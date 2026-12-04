@@ -7,13 +7,24 @@ from PIL import Image
 from minio import Minio
 
 # Configuration
-CSV_PATH = r"D:\neit_ng\prjs_i\ptit_s9_pj\DATN\datacard\datacard.csv"
-IMAGES_DIR = r"D:\neit_ng\prjs_i\ptit_s9_pj\DATN\datacard\test_color"
-MINIO_ENDPOINT = "localhost:9000"
-MINIO_ACCESS_KEY = "minioadmin"
-MINIO_SECRET_KEY = "minioadmin_secure_password_123"
-MINIO_BUCKET = "images"
-SQL_OUTPUT_PATH = r"D:\neit_ng\prjs_i\ptit_s9_pj\DATN\scripts\import_datacard.sql"
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+CSV_PATH = os.environ.get("DATACARD_CSV_PATH", os.path.join(ROOT_DIR, "datacard", "datacard.csv"))
+IMAGES_DIR = os.environ.get("DATACARD_IMAGES_DIR", os.path.join(ROOT_DIR, "datacard", "test_color"))
+MINIO_ENDPOINT = os.environ.get("MINIO_ENDPOINT", "localhost:9000")
+MINIO_BUCKET = os.environ.get("MINIO_BUCKET", "images")
+MINIO_PUBLIC_URL = os.environ.get("MINIO_PUBLIC_URL", "http://localhost:9000").rstrip("/")
+SQL_OUTPUT_PATH = os.environ.get("SQL_OUTPUT_PATH", os.path.join(ROOT_DIR, "scripts", "import_datacard.sql"))
+
+
+def _get_minio_credentials() -> tuple[str, str]:
+    access_key = os.environ.get("MINIO_ACCESS_KEY") or os.environ.get("MINIO_ROOT_USER", "")
+    secret_key = os.environ.get("MINIO_SECRET_KEY") or os.environ.get("MINIO_ROOT_PASSWORD", "")
+    if not access_key.strip() or not secret_key.strip():
+        raise RuntimeError(
+            "MINIO_ACCESS_KEY (or MINIO_ROOT_USER) and MINIO_SECRET_KEY (or MINIO_ROOT_PASSWORD) "
+            "environment variables must be set before running import_datacard.py"
+        )
+    return access_key.strip(), secret_key.strip()
 
 CATEGORY_MAP = {
     'áo': (1, 'Áo thun & Áo kiểu'),
@@ -183,12 +194,21 @@ def main():
     print(f"1. Đã đọc file datacard.csv: {total_records} bản ghi.")
 
     # 2. Kết nối MinIO & chuẩn bị upload
-    print("2. Đang kết nối MinIO và chuẩn bị tải lên bucket 'images'...")
+    print("2. Đang kết nối MinIO và chuẩn bị tải lên bucket...")
+    access_key, secret_key = _get_minio_credentials()
+    endpoint = MINIO_ENDPOINT
+    secure = False
+    if endpoint.startswith("https://"):
+        endpoint = endpoint[8:]
+        secure = True
+    elif endpoint.startswith("http://"):
+        endpoint = endpoint[7:]
+        secure = False
     minio_client = Minio(
-        MINIO_ENDPOINT,
-        access_key=MINIO_ACCESS_KEY,
-        secret_key=MINIO_SECRET_KEY,
-        secure=False
+        endpoint,
+        access_key=access_key,
+        secret_key=secret_key,
+        secure=secure,
     )
     if not minio_client.bucket_exists(MINIO_BUCKET):
         minio_client.make_bucket(MINIO_BUCKET)
@@ -317,7 +337,7 @@ BEGIN
     INSERT INTO product_images (
         product_id, image_id, image_url, is_primary, sort_order
     ) VALUES (
-        v_product_id, v_image_id, {escape_sql('http://localhost:9000/images/' + img_name)}, TRUE, 0
+        v_product_id, v_image_id, {escape_sql(f"{MINIO_PUBLIC_URL}/{MINIO_BUCKET}/{img_name}")}, TRUE, 0
     );
 
     -- 4. Insert Variants (S, M, L, XL)

@@ -34,10 +34,12 @@ jwt:
   refresh-token-expiration-ms: ${JWT_REFRESH_TOKEN_EXPIRATION_MS:604800000}
 
 app:
+  security:
+    validate-secrets: ${APP_SECURITY_VALIDATE_SECRETS:true}
   admin:
-    username: ${APP_ADMIN_USERNAME}
-    email: ${APP_ADMIN_EMAIL}
-    password: ${APP_ADMIN_PASSWORD}
+    username: ${APP_ADMIN_USERNAME:}
+    email: ${APP_ADMIN_EMAIL:}
+    password: ${APP_ADMIN_PASSWORD:}
   bookmark:
     cleanup:
       enabled: ${BOOKMARK_CLEANUP_ENABLED:true}

@@ -19,7 +19,8 @@ import io
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, r"e:\DATN\backend-ai")
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.join(ROOT_DIR, "backend-ai"))
 
 from app.detector.garment_detector import garment_detector, GarmentLabel
 from app.embedding.clip_model import clip_model
@@ -146,5 +147,5 @@ def run_benchmarks(sample_path: str, num_runs: int = 50):
     print("\nBenchmark hoàn tất.")
 
 if __name__ == "__main__":
-    sample = r"e:\DATN\frontend\public\samples\model-1.jpg"
+    sample = os.path.join(ROOT_DIR, "frontend", "public", "samples", "model-1.jpg")
     run_benchmarks(sample, num_runs=50)
