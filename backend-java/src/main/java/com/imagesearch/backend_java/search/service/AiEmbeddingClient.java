@@ -86,12 +86,24 @@ public class AiEmbeddingClient {
             int fetchLimit,
             Long excludedImageId
     ) throws IOException {
+        return getComposedSearchResults(composedRequest, fetchLimit, 0, fetchLimit, excludedImageId);
+    }
+
+    public ComposedSearchResult getComposedSearchResults(
+            ComposedEmbeddingRequest composedRequest,
+            int limit,
+            int offset,
+            int pageSize,
+            Long excludedImageId
+    ) throws IOException {
         java.util.Map<String, Object> body = new java.util.LinkedHashMap<>();
         if (composedRequest.getImageEmbedding() != null) body.put("imageEmbedding", composedRequest.getImageEmbedding());
         if (composedRequest.getStoragePath() != null) body.put("storagePath", composedRequest.getStoragePath());
         body.put("modificationText", composedRequest.getModificationText());
         body.put("imageWeight", composedRequest.getImageWeight());
-        body.put("limit", fetchLimit);
+        body.put("limit", limit);
+        body.put("offset", offset);
+        body.put("pageSize", pageSize);
         if (excludedImageId != null) body.put("excludedImageId", excludedImageId);
 
         ComposedSearchResult result = okHttpHelper.httpPost(
@@ -108,6 +120,8 @@ public class AiEmbeddingClient {
     @lombok.Data
     public static class ComposedSearchResult {
         private java.util.List<RankedItem> results;
+        private Long totalElements;
+        private Integer offset;
         private java.util.Map<String, java.util.List<String>> targetAttributes;
         private java.util.List<String> textKeys;
     }
@@ -119,34 +133,63 @@ public class AiEmbeddingClient {
     }
 
 
-    /** Tìm kiếm bằng ảnh upload mới — Python gọi Qdrant + rerank, Java chỉ fetch DB. */
+    /** Tìm kiếm bằng ảnh upload mới — Python gọi Qdrant + rerank + phân trang, Java chỉ fetch DB trang hiện tại. */
     public ImageSearchResult searchByImage(String storagePath, List<Float> imageEmbedding, int fetchLimit) throws IOException {
+        return searchByImage(storagePath, imageEmbedding, fetchLimit, 0, fetchLimit);
+    }
+
+    public ImageSearchResult searchByImage(
+            String storagePath,
+            List<Float> imageEmbedding,
+            int limit,
+            int offset,
+            int pageSize
+    ) throws IOException {
         java.util.Map<String, Object> body = new java.util.LinkedHashMap<>();
         if (imageEmbedding != null) body.put("imageEmbedding", imageEmbedding);
         if (storagePath != null)    body.put("storagePath", storagePath);
-        body.put("limit", fetchLimit);
+        body.put("limit", limit);
+        body.put("offset", offset);
+        body.put("pageSize", pageSize);
         ImageSearchResult result = okHttpHelper.httpPost(
                 buildUrl(searchConfig.getImageSearchPath()), null, body, ImageSearchResult.class, null, null);
         if (result == null) throw new IOException("searchByImage response is null");
         return result;
     }
 
-    /** Tìm ảnh tương tự theo imageId đã index — Python lấy vector từ Qdrant + rerank. */
+    /** Tìm ảnh tương tự theo imageId đã index — Python lấy vector từ Qdrant + rerank + phân trang. */
     public ImageSearchResult searchByImageId(Long imageId, int fetchLimit) throws IOException {
+        return searchByImageId(imageId, fetchLimit, 0, fetchLimit);
+    }
+
+    public ImageSearchResult searchByImageId(
+            Long imageId,
+            int limit,
+            int offset,
+            int pageSize
+    ) throws IOException {
         java.util.Map<String, Object> body = new java.util.LinkedHashMap<>();
         body.put("imageId", imageId);
-        body.put("limit", fetchLimit);
+        body.put("limit", limit);
+        body.put("offset", offset);
+        body.put("pageSize", pageSize);
         ImageSearchResult result = okHttpHelper.httpPost(
                 buildUrl(searchConfig.getImageByIdSearchPath()), null, body, ImageSearchResult.class, null, null);
         if (result == null) throw new IOException("searchByImageId response is null");
         return result;
     }
 
-    /** Text semantic search — Python tính embedding, gọi Qdrant, fallback 2 lớp. */
+    /** Text semantic search — Python tính embedding, gọi Qdrant có offset/limit, fallback 2 lớp khi total_count == 0. */
     public TextSearchResult searchByText(String query, int limit) throws IOException {
+        return searchByText(query, limit, 0, limit);
+    }
+
+    public TextSearchResult searchByText(String query, int limit, int offset, int pageSize) throws IOException {
         java.util.Map<String, Object> body = new java.util.LinkedHashMap<>();
         body.put("query", query);
         body.put("limit", limit);
+        body.put("offset", offset);
+        body.put("pageSize", pageSize);
         TextSearchResult result = okHttpHelper.httpPost(
                 buildUrl(searchConfig.getTextSearchPath()), null, body, TextSearchResult.class, null, null);
         if (result == null) throw new IOException("searchByText response is null");
@@ -156,12 +199,16 @@ public class AiEmbeddingClient {
     @lombok.Data
     public static class ImageSearchResult {
         private java.util.List<RankedItem> results;
+        private Long totalElements;
+        private Integer offset;
         private java.util.Map<String, java.util.List<String>> queryAttributes;
     }
 
     @lombok.Data
     public static class TextSearchResult {
         private java.util.List<RankedItem> results;
+        private Long totalElements;
+        private Integer offset;
     }
 
     private List<Float> getEmbedding(String url, EmbeddingRequest request, String mockSeed) throws IOException {

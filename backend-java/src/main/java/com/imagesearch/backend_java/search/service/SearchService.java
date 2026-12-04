@@ -1,7 +1,5 @@
 package com.imagesearch.backend_java.search.service;
 
-import com.google.gson.JsonElement;
-import com.google.gson.JsonObject;
 import com.imagesearch.backend_java.auth.entity.User;
 import com.imagesearch.backend_java.auth.repository.UserRepository;
 import com.imagesearch.backend_java.image.entity.ImageEntity;
@@ -14,8 +12,6 @@ import com.imagesearch.backend_java.image.service.MinIOService;
 import com.imagesearch.backend_java.search.common.SearchType;
 import com.imagesearch.backend_java.search.config.SearchConfig;
 import com.imagesearch.backend_java.search.dto.request.ComposedEmbeddingRequest;
-import com.imagesearch.backend_java.search.dto.request.EmbeddingRequest;
-import com.imagesearch.backend_java.search.dto.response.EmbeddingResponse;
 import com.imagesearch.backend_java.search.dto.response.ImageSearchResponse;
 import com.imagesearch.backend_java.search.dto.response.SearchResultItem;
 import com.imagesearch.backend_java.search.dto.response.TextSearchResponse;
@@ -27,6 +23,7 @@ import com.imagesearch.backend_java.search.repository.ImageOcrRepository;
 import com.imagesearch.backend_java.search.repository.SearchHistoryRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -38,6 +35,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Collectors;
@@ -56,14 +54,6 @@ public class SearchService {
     private final QdrantVectorService qdrantVectorService;
     private final SearchConfig searchConfig;
     private final ImageUploadSecurityValidator imageUploadSecurityValidator;
-
-    // Ngưỡng "rớt đài": nếu score giảm đột ngột hơn mức này so với điểm liền trước,
-    // coi như phần còn lại là hàng dạt (AI phân loại nhầm bị ép lấy cho đủ limit).
-    // Đã hạ xuống 0.08f (FashionCLIP có khoảng cách score hẹp).
-    private static final float ELBOW_DROP_THRESHOLD = 0.08f;
-    // Ngưỡng tuyệt đối: score thấp hơn mức này thì luôn bị loại dù không rớt đột ngột.
-    // Đã hạ xuống 0.12f để không lỡ mất kết quả đúng khi có Hard Filter.
-    private static final float MIN_ABSOLUTE_SCORE = 0.12f;
 
     public ImageSearchResponse searchByImage(MultipartFile image, String username, Integer limit, Integer page, Integer pageSize) {
         long startTime = System.currentTimeMillis();
@@ -96,13 +86,24 @@ public class SearchService {
                     .build();
             queryImage = imageRepository.save(queryImage);
 
-            // Python backend-ai: tính embedding, gọi Qdrant, re-rank, trả về imageId đã xếp hạng
-            int fetchLimit = Math.max(pageCriteria.limit() * 10, 200);
-            AiEmbeddingClient.ImageSearchResult searchResult =
-                    aiEmbeddingClient.searchByImage(storagePath, null, fetchLimit);
-            log.info("[SearchByImage] Python returned {} results", 
-                searchResult.getResults() != null ? searchResult.getResults().size() : 0);
-            List<SearchResultItem> results = buildResultsFromRanked(searchResult.getResults());
+            AiEmbeddingClient.ImageSearchResult searchResult = aiEmbeddingClient.searchByImage(
+                    storagePath,
+                    null,
+                    pageCriteria.limit(),
+                    pageCriteria.offset(),
+                    pageCriteria.pageSize()
+            );
+            log.info("[SearchByImage] Python returned {} page items (totalElements={})",
+                    searchResult.getResults() != null ? searchResult.getResults().size() : 0,
+                    searchResult.getTotalElements());
+
+            List<SearchResultItem> results = buildResultsFromRanked(
+                    searchResult.getResults(),
+                    pageCriteria.offset(),
+                    pageCriteria.pageSize()
+            );
+            long totalElements = resolveTotalElements(searchResult.getTotalElements(), results.size());
+
             SearchHistory history = pageCriteria.page() == 0 ? saveHistory(
                     username,
                     SearchType.IMAGE_TO_IMAGE,
@@ -117,7 +118,7 @@ public class SearchService {
             response.setSearchType(SearchType.IMAGE_TO_IMAGE.name());
             response.setQueryImageUrl(imageUrl);
             response.setProcessingTimeMs(history == null ? System.currentTimeMillis() - startTime : history.getProcessingTimeMs());
-            applyPage(response, results, pageCriteria);
+            applyDbPagedMetadata(response, results, pageCriteria, totalElements);
             return response;
         } catch (IOException e) {
             throw new SearchException("VECTOR_SEARCH_ERROR", "Could not search vectors", HttpStatus.INTERNAL_SERVER_ERROR, e);
@@ -136,13 +137,22 @@ public class SearchService {
                 .orElseThrow(() -> new SearchException("IMAGE_NOT_FOUND", "Image not found", HttpStatus.NOT_FOUND));
 
         try {
-            // Python backend-ai: lấy vector từ Qdrant theo imageId, re-rank, trả về danh sách
-            int fetchLimit = Math.max(pageCriteria.limit() * 10, 200);
-            AiEmbeddingClient.ImageSearchResult searchResult =
-                    aiEmbeddingClient.searchByImageId(imageId, fetchLimit);
-            log.info("[SearchSimilar] Python returned {} results",
-                searchResult.getResults() != null ? searchResult.getResults().size() : 0);
-            List<SearchResultItem> results = buildResultsFromRanked(searchResult.getResults());
+            AiEmbeddingClient.ImageSearchResult searchResult = aiEmbeddingClient.searchByImageId(
+                    imageId,
+                    pageCriteria.limit(),
+                    pageCriteria.offset(),
+                    pageCriteria.pageSize()
+            );
+            log.info("[SearchSimilar] Python returned {} page items (totalElements={})",
+                    searchResult.getResults() != null ? searchResult.getResults().size() : 0,
+                    searchResult.getTotalElements());
+
+            List<SearchResultItem> results = buildResultsFromRanked(
+                    searchResult.getResults(),
+                    pageCriteria.offset(),
+                    pageCriteria.pageSize()
+            );
+            long totalElements = resolveTotalElements(searchResult.getTotalElements(), results.size());
 
             SearchHistory history = pageCriteria.page() == 0 ? saveHistory(
                     username,
@@ -158,7 +168,7 @@ public class SearchService {
             response.setSearchType(SearchType.IMAGE_TO_IMAGE.name());
             response.setQueryImageUrl("/visual-search/v1/images/" + queryImage.getId());
             response.setProcessingTimeMs(history == null ? System.currentTimeMillis() - startTime : history.getProcessingTimeMs());
-            applyPage(response, results, pageCriteria);
+            applyDbPagedMetadata(response, results, pageCriteria, totalElements);
             return response;
         } catch (IOException e) {
             throw new SearchException("VECTOR_SEARCH_ERROR", "Could not search vectors", HttpStatus.INTERNAL_SERVER_ERROR, e);
@@ -167,11 +177,6 @@ public class SearchService {
 
     /**
      * Tìm kiếm lai (Composed Search): Kết hợp kiểu dáng từ ảnh + thuộc tính điều chỉnh từ text.
-     *
-     * @param image           File ảnh upload (nullable nếu dùng imageId)
-     * @param imageId         ID ảnh đã indexed trong catalog (nullable nếu dùng file upload)
-     * @param modificationText Text mô tả điều chỉnh ("áo kẻ, màu xanh rêu")
-     * @param imageWeight     Trọng số ảnh [0–1]; text nhận 1 - imageWeight. Mặc định 0.6
      */
     public ImageSearchResponse searchByComposed(
             MultipartFile image,
@@ -198,11 +203,9 @@ public class SearchService {
             String queryStoragePath;
 
             if (imageId != null) {
-                // Dùng ảnh đã indexed — lấy vector sẵn từ Qdrant để tránh encode lại
                 ImageEntity indexedImage = imageRepository.findByIdAndDeletedFalse(imageId)
                         .orElseThrow(() -> new SearchException("IMAGE_NOT_FOUND", "Image not found", HttpStatus.NOT_FOUND));
 
-                // Lấy vector sẵn từ Qdrant theo point ID; nếu không có (chưa indexed) thì fallback sang storagePath
                 List<Float> existingEmbedding = qdrantVectorService.getEmbeddingByPointId(imageId);
 
                 if (existingEmbedding != null && !existingEmbedding.isEmpty()) {
@@ -222,7 +225,6 @@ public class SearchService {
                 queryStoragePath = indexedImage.getStoragePath();
                 queryImageUrl = "/visual-search/v1/images/" + indexedImage.getId();
             } else {
-                // Dùng ảnh upload mới (đã kiểm duyệt bảo mật và làm sạch metadata EXIF)
                 ValidatedImage validated = imageUploadSecurityValidator.validateAndSanitize(image, searchConfig.getMaxImageSizeBytes());
                 queryStoragePath = uploadQueryImage(validated);
                 queryImageUrl = minIOService.getPresignedFileUrl(queryStoragePath);
@@ -233,7 +235,6 @@ public class SearchService {
                         .imageWeight(imageWeight != null ? imageWeight : 0.6f)
                         .build();
 
-                // Lưu ảnh query vào DB (không cần index vào Qdrant — đây chỉ là ảnh tham chiếu)
                 ImageThumbnailService.ThumbnailResult thumbnail = imageThumbnailService.createThumbnail(
                         validated.sanitizedBytes(),
                         validated.width(),
@@ -255,19 +256,25 @@ public class SearchService {
                 imageRepository.save(queryImage);
             }
 
-            // Gọi Python backend-ai — tự gọi Qdrant, đọc metadata_ai, re-rank
-            // và trả về danh sách imageId đã xếp hạng. Java chỉ cần fetch DB theo ID.
-            int fetchLimit = Math.max(pageCriteria.limit() * 10, 200);
-            AiEmbeddingClient.ComposedSearchResult searchResult =
-                    aiEmbeddingClient.getComposedSearchResults(composedReq, fetchLimit, imageId);
+            AiEmbeddingClient.ComposedSearchResult searchResult = aiEmbeddingClient.getComposedSearchResults(
+                    composedReq,
+                    pageCriteria.limit(),
+                    pageCriteria.offset(),
+                    pageCriteria.pageSize(),
+                    imageId
+            );
 
-            log.info("[Composed] Python re-ranked {} candidates", 
-                searchResult.getResults() != null ? searchResult.getResults().size() : 0);
+            log.info("[Composed] Python returned {} page items (totalElements={})",
+                    searchResult.getResults() != null ? searchResult.getResults().size() : 0,
+                    searchResult.getTotalElements());
 
-            // Chuyển kết quả Python sang SearchResultItem (Java chỉ fetch DB theo imageId)
-            List<SearchResultItem> results = buildResultsFromRanked(searchResult.getResults());
+            List<SearchResultItem> results = buildResultsFromRanked(
+                    searchResult.getResults(),
+                    pageCriteria.offset(),
+                    pageCriteria.pageSize()
+            );
+            long totalElements = resolveTotalElements(searchResult.getTotalElements(), results.size());
 
-            // Lưu lịch sử
             SearchHistory history = pageCriteria.page() == 0 ? saveHistory(
                     username, SearchType.COMPOSED,
                     modificationText.trim(), queryStoragePath, imageId, startTime
@@ -280,7 +287,7 @@ public class SearchService {
             response.setProcessingTimeMs(history == null
                     ? System.currentTimeMillis() - startTime
                     : history.getProcessingTimeMs());
-            applyPage(response, results, pageCriteria);
+            applyDbPagedMetadata(response, results, pageCriteria, totalElements);
             return response;
 
         } catch (SearchException | ImageSecurityException e) {
@@ -317,20 +324,28 @@ public class SearchService {
 
     private TextSearchResponse searchTextSemantic(String query, String username, long startTime, SearchPageCriteria pageCriteria) {
         try {
-            log.info("[TextSemantic] Delegating to Python search pipeline");
-            // Python: tính embedding, gọi Qdrant với hard filter, fallback 2 lớp
-            AiEmbeddingClient.TextSearchResult searchResult =
-                    aiEmbeddingClient.searchByText(query, pageCriteria.limit());
-            log.info("[TextSemantic] Python returned {} results",
-                searchResult.getResults() != null ? searchResult.getResults().size() : 0);
+            log.info("[TextSemantic] Delegating to Python paginated search pipeline");
+            AiEmbeddingClient.TextSearchResult searchResult = aiEmbeddingClient.searchByText(
+                    query,
+                    pageCriteria.limit(),
+                    pageCriteria.offset(),
+                    pageCriteria.pageSize()
+            );
+            log.info("[TextSemantic] Python returned {} page items (totalElements={})",
+                    searchResult.getResults() != null ? searchResult.getResults().size() : 0,
+                    searchResult.getTotalElements());
 
-            // Fetch thông tin đầy đủ từ DB theo imageId trả về
-            List<SearchResultItem> results = buildResultsFromRanked(searchResult.getResults());
+            List<SearchResultItem> results = buildResultsFromRanked(
+                    searchResult.getResults(),
+                    pageCriteria.offset(),
+                    pageCriteria.pageSize()
+            );
+            long totalElements = resolveTotalElements(searchResult.getTotalElements(), results.size());
 
             SearchHistory history = pageCriteria.page() == 0
                     ? saveHistory(username, SearchType.TEXT_SEMANTIC, query, null, null, startTime)
                     : null;
-            return buildTextResponse(query, "semantic", SearchType.TEXT_SEMANTIC, history, results, pageCriteria);
+            return buildTextResponse(query, "semantic", SearchType.TEXT_SEMANTIC, history, results, pageCriteria, totalElements);
         } catch (IOException e) {
             throw new SearchException("AI_SERVICE_ERROR", "Could not create text embedding", HttpStatus.INTERNAL_SERVER_ERROR, e);
         }
@@ -338,49 +353,39 @@ public class SearchService {
 
     private TextSearchResponse searchTextOcr(String query, String username, long startTime, SearchPageCriteria pageCriteria) {
         log.info("search OCR with query: {}", query);
-        List<ImageOcr> ocrMatches = imageOcrRepository.findByExtractedTextContainingIgnoreCaseOrderByCreatedAtDesc(
+        Page<ImageOcr> ocrPage = imageOcrRepository.findByExtractedTextContainingIgnoreCaseOrderByCreatedAtDesc(
                 query,
-                PageRequest.of(0, pageCriteria.limit())
+                PageRequest.of(pageCriteria.page(), pageCriteria.pageSize())
         );
-        List<Long> imageIds = ocrMatches.stream()
+
+        List<Long> imageIds = ocrPage.getContent().stream()
                 .map(ImageOcr::getImageId)
+                .filter(Objects::nonNull)
                 .distinct()
                 .toList();
-        Map<Long, ImageEntity> imagesById = imageRepository.findAllByIdInAndDeletedFalse(imageIds).stream()
-                .collect(Collectors.toMap(ImageEntity::getId, Function.identity()));
 
-        List<SearchResultItem> results = new ArrayList<>();
-        int rank = 1;
-        Set<Long> added = new HashSet<>();
-        for (Long imageId : imageIds) {
-            ImageEntity image = imagesById.get(imageId);
-            if (image != null && added.add(imageId)) {
-                results.add(toSearchResultItem(image, null, rank++));
+        List<SearchResultItem> results;
+        if (imageIds.isEmpty()) {
+            results = Collections.emptyList();
+        } else {
+            Map<Long, ImageEntity> imagesById = imageRepository.findAllByIdInAndDeletedFalse(imageIds).stream()
+                    .collect(Collectors.toMap(ImageEntity::getId, Function.identity()));
+
+            results = new ArrayList<>(imageIds.size());
+            int rank = pageCriteria.offset() + 1;
+            Set<Long> added = new HashSet<>();
+            for (Long imageId : imageIds) {
+                ImageEntity image = imagesById.get(imageId);
+                if (image != null && added.add(imageId)) {
+                    results.add(toSearchResultItem(image, null, rank++));
+                }
             }
         }
 
         SearchHistory history = pageCriteria.page() == 0
                 ? saveHistory(username, SearchType.TEXT_OCR, query, null, null, startTime)
                 : null;
-        return buildTextResponse(query, "ocr", SearchType.TEXT_OCR, history, results, pageCriteria);
-    }
-
-    private Long readPointId(JsonObject point) {
-        if (!point.has("id")) {
-            return null;
-        }
-        JsonElement id = point.get("id");
-        if (id.isJsonPrimitive() && id.getAsJsonPrimitive().isNumber()) {
-            return id.getAsLong();
-        }
-        if (id.isJsonPrimitive() && id.getAsJsonPrimitive().isString()) {
-            try {
-                return Long.parseLong(id.getAsString());
-            } catch (NumberFormatException ignored) {
-                return null;
-            }
-        }
-        return null;
+        return buildTextResponse(query, "ocr", SearchType.TEXT_OCR, history, results, pageCriteria, ocrPage.getTotalElements());
     }
 
     private SearchResultItem toSearchResultItem(ImageEntity image, Float score, int rank) {
@@ -389,8 +394,8 @@ public class SearchService {
         return SearchResultItem.builder()
                 .imageId(image.getId())
                 .originalFilename(image.getOriginalFileName())
-            .imageUrl(imageProxyUrl)
-            .thumbnailUrl(imageProxyUrl)
+                .imageUrl(imageProxyUrl)
+                .thumbnailUrl(imageProxyUrl)
                 .similarityScore(score)
                 .rankPosition(rank)
                 .width(image.getWidth())
@@ -424,8 +429,9 @@ public class SearchService {
             String mode,
             SearchType searchType,
             SearchHistory history,
-            List<SearchResultItem> results,
-            SearchPageCriteria pageCriteria
+            List<SearchResultItem> pageResults,
+            SearchPageCriteria pageCriteria,
+            long totalElements
     ) {
         TextSearchResponse response = new TextSearchResponse();
         response.setSearchId(history == null ? null : history.getId());
@@ -433,7 +439,7 @@ public class SearchService {
         response.setQueryText(query);
         response.setMode(mode);
         response.setProcessingTimeMs(history == null ? null : history.getProcessingTimeMs());
-        applyPage(response, results, pageCriteria);
+        applyDbPagedMetadata(response, pageResults, pageCriteria, totalElements);
         return response;
     }
 
@@ -448,21 +454,33 @@ public class SearchService {
         if (requestedPage < 0) {
             throw new SearchException("INVALID_PAGE", "Page must be greater than or equal to 0", HttpStatus.BAD_REQUEST);
         }
-        if (resolvedPageSize <= 0) {
-            throw new SearchException("INVALID_PAGE_SIZE", "Page size must be greater than 0", HttpStatus.BAD_REQUEST);
+        if (resolvedPageSize <= 0 || resolvedPageSize > searchConfig.getMaxPageSize()) {
+            throw new SearchException(
+                    "INVALID_PAGE_SIZE",
+                    "Page size must be between 1 and " + searchConfig.getMaxPageSize(),
+                    HttpStatus.BAD_REQUEST
+            );
         }
 
+        int boundedLimit = Math.min(resolvedLimit, searchConfig.getMaxSearchLimit());
         int zeroBasedPage = requestedPage <= 1 ? 0 : requestedPage - 1;
-        return new SearchPageCriteria(resolvedLimit, zeroBasedPage, resolvedPageSize);
+        long rawOffset = (long) zeroBasedPage * resolvedPageSize;
+        if (rawOffset > Integer.MAX_VALUE) {
+            throw new SearchException("INVALID_PAGE", "Page offset exceeds supported bounds", HttpStatus.BAD_REQUEST);
+        }
+
+        return new SearchPageCriteria(boundedLimit, zeroBasedPage, resolvedPageSize, (int) rawOffset);
     }
 
-    private void applyPage(ImageSearchResponse response, List<SearchResultItem> results, SearchPageCriteria pageCriteria) {
-        int totalElements = results.size();
+    private void applyDbPagedMetadata(
+            ImageSearchResponse response,
+            List<SearchResultItem> pageResults,
+            SearchPageCriteria pageCriteria,
+            long totalElements
+    ) {
         int totalPages = calculateTotalPages(totalElements, pageCriteria.pageSize());
-        int fromIndex = Math.min(pageCriteria.page() * pageCriteria.pageSize(), totalElements);
-        int toIndex = Math.min(fromIndex + pageCriteria.pageSize(), totalElements);
 
-        response.setResults(results.subList(fromIndex, toIndex));
+        response.setResults(pageResults);
         response.setPage(pageCriteria.page());
         response.setSize(pageCriteria.pageSize());
         response.setTotalElements(totalElements);
@@ -471,8 +489,12 @@ public class SearchService {
         response.setLast(totalPages == 0 || pageCriteria.page() >= totalPages - 1);
     }
 
-    private int calculateTotalPages(int totalElements, int pageSize) {
-        return totalElements == 0 ? 0 : (int) Math.ceil((double) totalElements / pageSize);
+    private int calculateTotalPages(long totalElements, int pageSize) {
+        return totalElements <= 0 ? 0 : (int) Math.ceil((double) totalElements / pageSize);
+    }
+
+    private long resolveTotalElements(Long reportedTotal, int fallbackCount) {
+        return reportedTotal != null ? Math.max(0L, reportedTotal) : fallbackCount;
     }
 
     private void validateTextSearch(String query, String mode) {
@@ -500,29 +522,38 @@ public class SearchService {
         return userRepository.findByUsername(username).orElse(null);
     }
 
-    private record QdrantHit(Long imageId, Float score) {
+    private record SearchPageCriteria(int limit, int page, int pageSize, int offset) {
     }
-
-    private record SearchPageCriteria(int limit, int page, int pageSize) {
-    }
-
 
     /**
-     * Chuyển danh sách {imageId, score} từ Python sang SearchResultItem
-     * bằng cách batch-fetch thông tin đầy đủ từ PostgreSQL.
+     * Hydrate CHỈ tối đa pageSize bản ghi ImageEntity cho trang hiện tại từ PostgreSQL.
      */
     private List<SearchResultItem> buildResultsFromRanked(
-            List<AiEmbeddingClient.RankedItem> ranked
+            List<AiEmbeddingClient.RankedItem> ranked,
+            int offset,
+            int pageSize
     ) {
-        if (ranked == null || ranked.isEmpty()) return Collections.emptyList();
+        if (ranked == null || ranked.isEmpty() || pageSize <= 0) {
+            return Collections.emptyList();
+        }
 
-        List<Long> imageIds = ranked.stream()
-                .map(AiEmbeddingClient.RankedItem::getImageId)
-                .filter(java.util.Objects::nonNull)
+        List<AiEmbeddingClient.RankedItem> boundedPage = ranked.stream()
+                .filter(Objects::nonNull)
+                .filter(r -> r.getImageId() != null)
+                .limit(pageSize)
                 .toList();
 
-        Map<Long, Float> scoreById = ranked.stream()
-                .filter(r -> r.getImageId() != null && r.getScore() != null)
+        if (boundedPage.isEmpty()) {
+            return Collections.emptyList();
+        }
+
+        List<Long> imageIds = boundedPage.stream()
+                .map(AiEmbeddingClient.RankedItem::getImageId)
+                .distinct()
+                .toList();
+
+        Map<Long, Float> scoreById = boundedPage.stream()
+                .filter(r -> r.getScore() != null)
                 .collect(Collectors.toMap(
                         AiEmbeddingClient.RankedItem::getImageId,
                         AiEmbeddingClient.RankedItem::getScore,
@@ -533,8 +564,8 @@ public class SearchService {
                 .stream()
                 .collect(Collectors.toMap(ImageEntity::getId, Function.identity()));
 
-        List<SearchResultItem> results = new ArrayList<>();
-        int rank = 1;
+        List<SearchResultItem> results = new ArrayList<>(imageIds.size());
+        int rank = offset + 1;
         for (Long imgId : imageIds) {
             ImageEntity img = imagesById.get(imgId);
             if (img != null) {
@@ -542,15 +573,5 @@ public class SearchService {
             }
         }
         return results;
-    }
-
-    private String extractFirstString(Object val) {
-        if (val == null) return null;
-        if (val instanceof String s) return s;
-        if (val instanceof List<?> l && !l.isEmpty()) {
-            Object first = l.get(0);
-            return first != null ? first.toString() : null;
-        }
-        return val.toString();
     }
 }

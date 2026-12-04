@@ -53,6 +53,10 @@ app:
     retention-days: ${APP_TRYON_RETENTION_DAYS:7}
     purge-cron: ${APP_TRYON_PURGE_CRON:0 30 3 * * *}
     max-image-size-bytes: ${APP_TRYON_MAX_IMAGE_SIZE_BYTES:10485760}
+  search:
+    max-page-size: ${APP_SEARCH_MAX_PAGE_SIZE:100}
+    max-search-limit: ${APP_SEARCH_MAX_SEARCH_LIMIT:500}
+    max-rerank-window: ${APP_SEARCH_MAX_RERANK_WINDOW:200}
 
 springdoc:
   api-docs:
