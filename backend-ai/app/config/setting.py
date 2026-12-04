@@ -1,5 +1,7 @@
 import hashlib
+import ipaddress
 from urllib.parse import urlparse
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # SHA-256 hex digests (computed on lowercased trimmed values) of known
@@ -53,7 +55,22 @@ def is_placeholder_key(value: str | None) -> bool:
 def is_forbidden_catvton_host(hostname: str | None) -> bool:
     if not hostname:
         return False
-    return _sha256_hex(hostname.strip().lower()) in _FORBIDDEN_CATVTON_HOST_HASHES
+    normalized = hostname.strip().lower().rstrip(".")
+    if not normalized:
+        return False
+    if normalized.startswith("[") and normalized.endswith("]"):
+        normalized = normalized[1:-1]
+    if _sha256_hex(normalized) in _FORBIDDEN_CATVTON_HOST_HASHES:
+        return True
+    if normalized == "localhost" or normalized.endswith(".localhost"):
+        return True
+    try:
+        ip_obj = ipaddress.ip_address(normalized)
+    except ValueError:
+        return False
+    if isinstance(ip_obj, ipaddress.IPv6Address) and ip_obj.ipv4_mapped is not None:
+        ip_obj = ip_obj.ipv4_mapped
+    return ip_obj.is_loopback or ip_obj.is_link_local or ip_obj.is_unspecified
 
 
 class Settings(BaseSettings):
@@ -64,8 +81,16 @@ class Settings(BaseSettings):
     )
 
     app_env: str = "docker"
+    app_security_validate_secrets: bool = True
     app_host: str = "0.0.0.0"
     app_port: int = 8000
+
+    @field_validator("app_security_validate_secrets", mode="before")
+    @classmethod
+    def _default_validate_secrets_if_blank(cls, value):
+        if value is None or (isinstance(value, str) and not value.strip()):
+            return True
+        return value
 
     postgres_host: str = "postgres"
     postgres_port: int = 5432
