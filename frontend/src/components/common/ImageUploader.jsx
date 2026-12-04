@@ -4,7 +4,6 @@ import { Upload, User, Shirt, X, RefreshCw } from 'lucide-react';
 export default function ImageUploader({ 
   label, 
   icon: iconType, 
-  file, 
   preview, 
   onFileChange, 
   onClear,

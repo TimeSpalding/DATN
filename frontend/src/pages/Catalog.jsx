@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import {
   SlidersHorizontal,
@@ -16,12 +16,13 @@ const PAGE_SIZE = 24;
 
 export default function Catalog() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const categoryParam = searchParams.get('category') || 'all';
+  const category = searchParams.get('category') || 'all';
 
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [category, setCategory] = useState(categoryParam);
+  const [prevCategory, setPrevCategory] = useState(category);
   const [searchTerm, setSearchTerm] = useState('');
+  const [appliedSearch, setAppliedSearch] = useState('');
   const [sort, setSort] = useState('popular');
   const [selectedSize, setSelectedSize] = useState('all');
   const [priceRange, setPriceRange] = useState('all');
@@ -30,6 +31,11 @@ export default function Catalog() {
   const [totalCount, setTotalCount] = useState(0);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [categoriesData, setCategoriesData] = useState([]);
+
+  if (category !== prevCategory) {
+    setPrevCategory(category);
+    setPage(1);
+  }
 
   // Fetch available categories from API
   useEffect(() => {
@@ -46,14 +52,7 @@ export default function Catalog() {
     fetchCats();
   }, []);
 
-  useEffect(() => {
-    if (categoryParam !== category) {
-      setCategory(categoryParam);
-      setPage(1);
-    }
-  }, [categoryParam]);
-
-  const loadProducts = async (targetPage = page) => {
+  const loadProducts = useCallback(async (targetPage = page) => {
     setLoading(true);
     let minPrice = 0;
     let maxPrice = 5000000;
@@ -70,7 +69,7 @@ export default function Catalog() {
     try {
       const res = await catalogService.getProducts({
         category,
-        search: searchTerm,
+        search: appliedSearch,
         sort,
         size: selectedSize,
         minPrice,
@@ -89,15 +88,22 @@ export default function Catalog() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [appliedSearch, category, page, priceRange, selectedSize, sort]);
 
   useEffect(() => {
-    loadProducts(page);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled) {
+        loadProducts(page);
+      }
+    });
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, [category, sort, selectedSize, priceRange, page]);
+    return () => {
+      cancelled = true;
+    };
+  }, [loadProducts, page]);
 
   const handleCategoryChange = (newCat) => {
-    setCategory(newCat);
     setPage(1);
     setSearchParams(newCat === 'all' ? {} : { category: newCat });
     if (mobileFilterOpen) setMobileFilterOpen(false);
@@ -106,14 +112,14 @@ export default function Catalog() {
   const handleSearchSubmit = (e) => {
     e.preventDefault();
     setPage(1);
-    loadProducts(1);
+    setAppliedSearch(searchTerm);
   };
 
   const handleResetFilters = () => {
-    setCategory('all');
     setPriceRange('all');
     setSelectedSize('all');
     setSearchTerm('');
+    setAppliedSearch('');
     setSort('popular');
     setPage(1);
     setSearchParams({});

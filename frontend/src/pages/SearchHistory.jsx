@@ -1,11 +1,9 @@
-import { useMemo, useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useMemo, useState } from "react";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { FaChevronLeft, FaChevronRight, FaTrash, FaArrowLeft, FaHome } from "react-icons/fa";
+import { FaTrash } from "react-icons/fa";
 import { SearchHistoryCard } from "../components/ui/SearchHistoryCard";
 import { deleteAllSearchHistory, getSearchHistory } from "../services/searchHistoryService";
 import { SearchHistoryDetailModal } from "../components/common/SearchHistoryDetail";
-import AOS from 'aos';
 
 const PAGE_SIZE = 20;
 
@@ -31,7 +29,6 @@ const normalizeHistoryResponse = (response) => {
 
 export const SearchHistory = () => {
   const queryClient = useQueryClient();
-  const navigate = useNavigate();
   const [activeFilter, setActiveFilter] = useState("");
   const [page, setPage] = useState(0);
 

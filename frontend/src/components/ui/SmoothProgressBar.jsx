@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 
 export const SmoothProgressBar = ({ jobId, actualProgress, status }) => {
   const [displayProgress, setDisplayProgress] = useState(actualProgress || 0);
+  const isCompleted = actualProgress >= 100 || status === "COMPLETED";
 
   useEffect(() => {
-    if (actualProgress >= 100 || status === "COMPLETED") {
-      setDisplayProgress(100);
+    if (isCompleted) {
       return;
     }
 
@@ -28,10 +28,10 @@ export const SmoothProgressBar = ({ jobId, actualProgress, status }) => {
     }, 50);
 
     return () => clearInterval(interval);
-  }, [actualProgress, status]);
+  }, [actualProgress, isCompleted, status]);
 
-  const renderPercentage =
-    status === "COMPLETED" ? 100 : Math.floor(Math.min(displayProgress, 99));
+  const effectiveProgress = isCompleted ? 100 : Math.min(displayProgress, 99);
+  const renderPercentage = isCompleted ? 100 : Math.floor(effectiveProgress);
 
   return (
     <div className="mb-4 overflow-hidden border border-[#E5E0D8] bg-white p-4">
@@ -47,7 +47,7 @@ export const SmoothProgressBar = ({ jobId, actualProgress, status }) => {
         <div
           className="absolute bottom-0 left-0 top-0 bg-[#161514] transition-all duration-75 ease-linear"
           style={{
-            width: `${status === "COMPLETED" ? 100 : Math.min(displayProgress, 99)}%`,
+            width: `${effectiveProgress}%`,
           }}
         />
       </div>

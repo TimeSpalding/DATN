@@ -144,12 +144,15 @@ export const pollTryOnJob = async (
     const status = jobData?.status || 'QUEUED';
     onStatusChange?.(status, jobData);
 
-    if (status === 'COMPLETED' && jobData?.resultImageUrl) {
-      return pollResponse.data;
+    if (status === 'COMPLETED') {
+      if (jobData?.resultImageUrl) {
+        return pollResponse.data;
+      }
+      throw new Error('Phiên thử đồ đã hoàn tất nhưng không tìm thấy ảnh kết quả. Vui lòng thử lại hoặc kiểm tra nhật ký thử đồ.');
     }
 
     if (status === 'FAILED') {
-      throw new Error(jobData?.errorMessage || 'Quá trình thử đồ thất bại. Vui lòng thử lại.');
+      throw new Error(jobData?.errorMessage || 'Quá trình thử đồ thất bại. Vui lòng kiểm tra ảnh đầu vào và thử lại.');
     }
   }
 
@@ -194,6 +197,12 @@ export const requestTryOn = async ({
       const errCode = error?.response?.data?.error?.code;
       const backendMsg = extractBackendErrorMessage(error, '');
 
+      if (status === 401) {
+        throw new Error('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để sử dụng phòng thử đồ.', { cause: error });
+      }
+      if (status === 400) {
+        throw new Error(backendMsg || 'Ảnh đầu vào không hợp lệ. Vui lòng chọn ảnh chân dung và trang phục định dạng JPG, PNG hoặc WebP.', { cause: error });
+      }
       if (status === 413 || status === 415 || status === 403 || SECURITY_ERROR_CODES.has(errCode)) {
         throw new Error(backendMsg || 'Tệp tải lên bị từ chối bởi bộ lọc an toàn bảo mật.', { cause: error });
       }
@@ -204,6 +213,9 @@ export const requestTryOn = async ({
     }
 
     const payload = response?.data?.data;
+    if (payload?.status === 'FAILED') {
+      throw new Error(payload?.errorMessage || 'Quá trình thử đồ thất bại. Vui lòng thử lại.');
+    }
     if (payload?.resultImageUrl && (!payload?.status || payload.status === 'COMPLETED')) {
       onStatusChange?.('COMPLETED', payload);
       return response.data;

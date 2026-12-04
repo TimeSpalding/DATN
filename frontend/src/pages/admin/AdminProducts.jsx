@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { Plus, Search, Trash2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { catalogService } from '../../services/catalogService';
 import { resolveImageUrl } from '../../utils/imageUrl';
@@ -24,7 +24,7 @@ export default function AdminProducts() {
     description: '',
   });
 
-  const loadProducts = async (targetPage = page) => {
+  const loadProducts = useCallback(async (targetPage = page) => {
     setLoading(true);
     try {
       const res = await catalogService.getProducts({ page: targetPage, limit: 20, search: searchTerm });
@@ -38,16 +38,19 @@ export default function AdminProducts() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [page, searchTerm]);
 
   useEffect(() => {
-    setPage(1);
-    loadProducts(1);
-  }, [searchTerm]);
-
-  useEffect(() => {
-    loadProducts(page);
-  }, [page]);
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled) {
+        loadProducts(page);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [loadProducts, page]);
 
   useEffect(() => {
     const dialog = addDialogRef.current;
@@ -131,7 +134,10 @@ export default function AdminProducts() {
             type="text"
             placeholder="Tìm theo tên thiết kế, mã SKU, chất liệu..."
             value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+            onChange={(e) => {
+              setSearchTerm(e.target.value);
+              setPage(1);
+            }}
             className="w-full pl-9 pr-4 py-2.5 bg-white border border-[#D8D2C5] text-xs text-[#161514] placeholder-[#8C8476] focus:outline-none focus:border-[#161514]"
           />
           <Search className="w-4 h-4 text-[#8C8476] absolute left-3 top-2.5" />

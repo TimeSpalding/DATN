@@ -1,4 +1,3 @@
-import React from 'react';
 import { ArrowRight, Loader2 } from 'lucide-react';
 
 export default function TryOnButton({ loading, disabled, elapsedTime }) {

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import {
   FiBarChart2,
   FiDatabase,
@@ -25,8 +25,14 @@ export const SidebarAdmin = ({ isOpen = false, onClose = () => {} }) => {
   const { user } = useAuth();
   const location = useLocation();
 
+  const onCloseRef = useRef(onClose);
+
   useEffect(() => {
-    onClose();
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    onCloseRef.current();
   }, [location.pathname]);
 
   return (

@@ -18,6 +18,8 @@ __pycache__
 uploads
 models
 notebooks
+tests
+scripts
 
 # Local docs and compose files not needed for image build
 README.md

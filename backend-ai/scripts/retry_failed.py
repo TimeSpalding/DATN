@@ -2,7 +2,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-from app.db.postgres_client import get_db, ImageEntity
+from app.clients.postgres_client import get_db, ImageEntity
 
 def main():
     db = next(get_db())

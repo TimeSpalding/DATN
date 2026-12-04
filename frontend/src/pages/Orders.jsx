@@ -25,7 +25,25 @@ export default function Orders() {
   };
 
   useEffect(() => {
-    fetchOrders();
+    let cancelled = false;
+    orderService
+      .getOrders()
+      .then((res) => {
+        if (!cancelled) {
+          setOrders(res?.data || []);
+        }
+      })
+      .catch((e) => {
+        console.error('Failed to load orders', e);
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {

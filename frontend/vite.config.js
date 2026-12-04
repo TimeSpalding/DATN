@@ -8,6 +8,31 @@ export default defineConfig({
     react(),
     tailwindcss()
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined;
+          if (id.includes('react-dom') || id.includes('react-router') || /[/\\]react[/\\]/.test(id)) {
+            return 'vendor-react';
+          }
+          if (id.includes('@tanstack')) {
+            return 'vendor-query';
+          }
+          if (id.includes('lucide-react') || id.includes('react-icons')) {
+            return 'vendor-icons';
+          }
+          if (id.includes('sweetalert2')) {
+            return 'vendor-swal';
+          }
+          if (id.includes('axios') || id.includes('aos') || id.includes('react-image-crop') || id.includes('react-masonry-css') || id.includes('react-intersection-observer')) {
+            return 'vendor-ui';
+          }
+          return 'vendor-misc';
+        }
+      }
+    }
+  },
   server: {
     proxy: {
       '/api': {

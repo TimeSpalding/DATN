@@ -353,11 +353,11 @@ export default function FittingStudio({ initialGarment = null }) {
             {/* 3. Fitting Result Column */}
             <ResultViewer
               loading={loading}
+              jobStatus={jobStatus}
               resultImgUrl={resultImgUrl}
               originalModelUrl={personPreview}
               elapsedTime={elapsedTime}
               onAddToCart={handleAddToCartResult}
-              selectedGarment={selectedGarment}
               headerRight={resultHeaderRight}
             />
           </div>

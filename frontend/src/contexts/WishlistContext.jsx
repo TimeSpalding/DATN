@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { createContext, useContext, useState, useEffect } from 'react';
 
 const WishlistContext = createContext();
 const WISHLIST_STORAGE_KEY = 'latelier_wishlist';
@@ -47,6 +47,7 @@ export const WishlistProvider = ({ children }) => {
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useWishlist = () => {
   const context = useContext(WishlistContext);
   if (!context) {

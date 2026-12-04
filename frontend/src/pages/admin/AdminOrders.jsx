@@ -22,7 +22,25 @@ export default function AdminOrders() {
   };
 
   useEffect(() => {
-    fetchOrders();
+    let cancelled = false;
+    orderService
+      .getAllOrdersAdmin()
+      .then((res) => {
+        if (!cancelled) {
+          setOrders(res?.data || []);
+        }
+      })
+      .catch((e) => {
+        console.error(e);
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {

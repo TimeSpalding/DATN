@@ -29,6 +29,68 @@ services:
       - qdrant-data:/qdrant/storage
     restart: unless-stopped
 
+  minio:
+    image: cgr.dev/chainguard/minio:latest
+    container_name: visualsearch-minio
+    ports:
+      - "${MINIO_API_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER must be set}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD must be set}
+    command: server /data --console-address ":9001"
+    volumes:
+      - minio-data:/data
+    restart: unless-stopped
+
+  createbuckets:
+    image: cgr.dev/chainguard/minio-client:latest-dev
+    depends_on:
+      minio:
+        condition: service_started
+    entrypoint: >
+      /bin/sh -c " until mc alias set local ${MINIO_BOOTSTRAP_ENDPOINT:-http://minio:9000} ${MINIO_ROOT_USER} ${MINIO_ROOT_PASSWORD}; do
+        echo 'waiting for minio...';
+        sleep 2;
+      done; mc mb local/${MINIO_BUCKET:-images} || true; mc anonymous set download local/${MINIO_BUCKET:-images}; exit 0; "
+    restart: "no"
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: visualsearch-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-visualsearch}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD must be set}
+    ports:
+      - "${RABBITMQ_PORT:-5672}:5672"
+      - "${RABBITMQ_MANAGEMENT_PORT:-15672}:15672"
+    volumes:
+      - rabbitmq-data:/var/lib/rabbitmq
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "-q", "ping" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: visualsearch-redis
+    command: >
+      /bin/sh -c 'if [ -n "$REDIS_PASSWORD" ]; then exec redis-server --requirepass "$REDIS_PASSWORD"; else exec redis-server; fi'
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: [ "CMD-SHELL", "if [ -n \"$$REDIS_PASSWORD\" ]; then redis-cli -a \"$$REDIS_PASSWORD\" ping; else redis-cli ping; fi" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
   backend-ai:
     build:
       context: .
@@ -45,6 +107,8 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
       QDRANT_URL: http://qdrant:6333
       QDRANT_COLLECTION: ${QDRANT_COLLECTION:-images}
+      QDRANT_COLLECTION_V2: ${QDRANT_COLLECTION_V2:-images_v2}
+      ENABLE_IMAGES_V2: ${ENABLE_IMAGES_V2:-true}
       BACKEND_JAVA_URL: http://backend-java:8080
       MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://minio:9000}
       MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:?MINIO_ROOT_USER must be set}
@@ -53,11 +117,27 @@ services:
       LORA_WEIGHTS_DIR: ${LORA_WEIGHTS_DIR:-/app/lora-weights}
       CATVTON_SERVICE_URL: ${CATVTON_SERVICE_URL:-}
       CATVTON_TIMEOUT_SECONDS: ${CATVTON_TIMEOUT_SECONDS:-180}
+      TRYON_MAX_IMAGE_SIZE_BYTES: ${APP_TRYON_MAX_IMAGE_SIZE_BYTES:-10485760}
+      RABBITMQ_ENABLED: ${RABBITMQ_ENABLED:-true}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:-visualsearch}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD must be set}
+      RABBITMQ_URL: amqp://${RABBITMQ_USER:-visualsearch}:${RABBITMQ_PASSWORD}@rabbitmq:5672/
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-}
     depends_on:
       postgres:
         condition: service_healthy
       qdrant:
         condition: service_started
+      minio:
+        condition: service_started
+      createbuckets:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
     ports:
       - "${BACKEND_AI_PORT:-8000}:8000"
     healthcheck:
@@ -88,12 +168,37 @@ services:
       APP_ADMIN_PASSWORD: ${APP_ADMIN_PASSWORD:?APP_ADMIN_PASSWORD must be set}
       BACKEND_AI_BASE_URL: http://backend-ai:8000
       QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION_NAME: ${QDRANT_COLLECTION:-images}
       MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://minio:9000}
+      MINIO_PUBLIC_URL: ${MINIO_PUBLIC_URL:-http://localhost:9000}
       MINIO_ACCESS_KEY: ${MINIO_ROOT_USER:?MINIO_ROOT_USER must be set}
       MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD must be set}
       MINIO_BUCKET: ${MINIO_BUCKET:-images}
+      SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: ${RABBITMQ_USER:-visualsearch}
+      SPRING_RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?RABBITMQ_PASSWORD must be set}
+      SPRING_RABBITMQ_VIRTUAL_HOST: ${RABBITMQ_VHOST:-/}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      INTEGRATION_MQ_ENABLED: ${INTEGRATION_MQ_ENABLED:-true}
+      INTEGRATION_MQ_SEARCH_REPLY_TIMEOUT_MS: ${INTEGRATION_MQ_SEARCH_REPLY_TIMEOUT_MS:-12000}
+      APP_TRYON_JOB_TIMEOUT_MINUTES: ${APP_TRYON_JOB_TIMEOUT_MINUTES:-10}
+      APP_TRYON_MAX_IMAGE_SIZE_BYTES: ${APP_TRYON_MAX_IMAGE_SIZE_BYTES:-10485760}
+      APP_SEARCH_MAX_PAGE_SIZE: ${APP_SEARCH_MAX_PAGE_SIZE:-100}
+      APP_SEARCH_MAX_SEARCH_LIMIT: ${APP_SEARCH_MAX_SEARCH_LIMIT:-500}
+      APP_SEARCH_MAX_RERANK_WINDOW: ${APP_SEARCH_MAX_RERANK_WINDOW:-200}
     depends_on:
       postgres:
+        condition: service_healthy
+      minio:
+        condition: service_started
+      createbuckets:
+        condition: service_completed_successfully
+      rabbitmq:
+        condition: service_healthy
+      redis:
         condition: service_healthy
       backend-ai:
         condition: service_healthy
@@ -104,4 +209,7 @@ services:
 volumes:
   postgres-data:
   qdrant-data:
+  minio-data:
+  rabbitmq-data:
+  redis-data:
   base-model-cache:

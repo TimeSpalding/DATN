@@ -1,13 +1,13 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Download, ShoppingBag, Eye, EyeOff } from 'lucide-react';
 
 export default function ResultViewer({ 
   loading, 
+  jobStatus = null,
   resultImgUrl, 
   originalModelUrl, 
   elapsedTime,
   onAddToCart,
-  selectedGarment,
   headerRight = null
 }) {
   const [showOriginal, setShowOriginal] = useState(false);
@@ -67,14 +67,16 @@ export default function ResultViewer({
 
             <div>
               <p className="text-[11px] font-medium text-[#161514] tracking-[0.2em] uppercase">
-                Mô Phỏng Độ Rủ Sợi Vải
+                {jobStatus === 'QUEUED' ? 'Đang Xếp Hàng Chờ Xử Lý' : 'Mô Phỏng Độ Rủ Sợi Vải'}
               </p>
               <p className="text-[11px] text-[#8C8476] mt-1.5 max-w-[220px] leading-relaxed">
-                {elapsedTime < 5 
-                  ? 'Đang phân tích tỷ lệ giải phẫu học vóc dáng...' 
-                  : elapsedTime < 15 
-                    ? 'Đang tính toán nếp gấp & độ rủ theo thớ dệt...' 
-                    : 'Đang kết xuất phản chiếu ánh sáng tự nhiên...'}
+                {jobStatus === 'QUEUED'
+                  ? 'Yêu cầu đã vào hàng đợi AI và sẽ tự động xử lý ngay khi tới lượt...'
+                  : elapsedTime < 5
+                    ? 'Đang phân tích tỷ lệ giải phẫu học vóc dáng...'
+                    : elapsedTime < 15
+                      ? 'Đang tính toán nếp gấp & độ rủ theo thớ dệt...'
+                      : 'Đang kết xuất phản chiếu ánh sáng tự nhiên...'}
               </p>
               <p className="text-[11px] font-mono text-[#C05A39] mt-2 font-semibold">
                 {elapsedTime}s

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Clock, Trash2, AlertCircle, Loader2 } from 'lucide-react';
+import { Clock, Trash2, AlertCircle, Loader2, RefreshCw, ImageOff } from 'lucide-react';
 import FittingStudio from '../components/common/FittingStudio';
 import GarmentCatalog from '../components/common/GarmentCatalog';
 import StudioBenefits from '../components/common/StudioBenefits';
@@ -70,13 +70,27 @@ export default function TryOn() {
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={handleToggleHistory}
-            className="px-4 py-2 text-[10.5px] font-medium tracking-wider uppercase border border-[#161514] text-[#161514] hover:bg-[#161514] hover:text-[#FAF8F5] transition-all cursor-pointer"
-          >
-            {showHistory ? 'Thu gọn nhật ký' : 'Mở nhật ký thử đồ'}
-          </button>
+          <div className="flex items-center gap-2">
+            {showHistory && (
+              <button
+                type="button"
+                onClick={fetchHistory}
+                disabled={loadingHistory}
+                className="px-3 py-2 text-[10.5px] font-medium tracking-wider uppercase border border-[#E5E0D8] text-[#6B655D] hover:border-[#161514] hover:text-[#161514] transition-all cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50"
+                title="Làm mới nhật ký thử đồ"
+              >
+                <RefreshCw className={`w-3 h-3 ${loadingHistory ? 'animate-spin' : ''}`} />
+                <span>Làm mới</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={handleToggleHistory}
+              className="px-4 py-2 text-[10.5px] font-medium tracking-wider uppercase border border-[#161514] text-[#161514] hover:bg-[#161514] hover:text-[#FAF8F5] transition-all cursor-pointer"
+            >
+              {showHistory ? 'Thu gọn nhật ký' : 'Mở nhật ký thử đồ'}
+            </button>
+          </div>
         </div>
 
         {/* History Accordion Body */}
@@ -121,6 +135,13 @@ export default function TryOn() {
                             <Loader2 className="w-6 h-6 animate-spin" />
                             <span className="text-[10.5px] font-medium uppercase tracking-wider">
                               Đang xử lý...
+                            </span>
+                          </div>
+                        ) : status === 'COMPLETED' ? (
+                          <div className="flex flex-col items-center justify-center text-center p-4 gap-2 text-[#8C8476]">
+                            <ImageOff className="w-6 h-6" />
+                            <span className="text-[10.5px] font-medium uppercase tracking-wider">
+                              Ảnh kết quả không khả dụng
                             </span>
                           </div>
                         ) : (
