@@ -15,7 +15,8 @@ import json
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, r"e:\DATN\backend-ai")
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.join(ROOT_DIR, "backend-ai"))
 
 def main():
     print("=" * 70)
@@ -26,7 +27,7 @@ def main():
     # 1. KIỂM TRA MÔ HÌNH VẬT LÝ VÀ ĐỊNH DẠNG
     # -------------------------------------------------------------
     print("\n[PHẦN 1] KIỂM TRA MÔ HÌNH YOLOV8N ONNX:")
-    model_path = r"e:\DATN\backend-ai\models\yolov8n_garment.onnx"
+    model_path = os.path.join(ROOT_DIR, "backend-ai", "models", "yolov8n_garment.onnx")
     if not os.path.exists(model_path):
         print(f"  [LỖI] Không tìm thấy file tại: {model_path}")
         return
@@ -42,7 +43,7 @@ def main():
     # 2. ĐO ĐẠC LẠI ĐỘ TRỄ CPU TRỰC TIẾP (10 VÒNG LẶP)
     # -------------------------------------------------------------
     print("\n[PHẦN 2] ĐO ĐẠC TRỰC TIẾP ĐỘ TRỄ CPU (10 runs thực tế):")
-    sample_path = r"e:\DATN\frontend\public\samples\model-1.jpg"
+    sample_path = os.path.join(ROOT_DIR, "frontend", "public", "samples", "model-1.jpg")
     img = Image.open(sample_path).convert("RGB")
 
     from app.embedding.clip_model import clip_model
@@ -79,7 +80,7 @@ def main():
     # 3. TRUY XUẤT NGUỒN GỐC SỐ LIỆU RECALL@K
     # -------------------------------------------------------------
     print("\n[PHẦN 3] NGUỒN GỐC SỐ LIỆU TRUY XUẤT (RECALL@K / MRR):")
-    res_path = r"e:\DATN\Evidence\W04\test-results.json"
+    res_path = os.path.join(ROOT_DIR, "Evidence", "W04", "test-results.json")
     if os.path.exists(res_path):
         with open(res_path, "r", encoding="utf-8") as f:
             data = json.load(f)

@@ -150,8 +150,9 @@ def mq_env(monkeypatch):
         saved[name] = sys.modules.get(name)
         sys.modules[name] = mod
 
-    # Stub heavy optional libs only if not installed in this environment
-    if "torch" not in sys.modules:
+    # Stub heavy optional libs only if not installed (or only partially stubbed by conftest)
+    existing_torch = sys.modules.get("torch")
+    if existing_torch is None:
         try:
             import torch  # noqa: F401
         except ImportError:
@@ -159,6 +160,11 @@ def mq_env(monkeypatch):
             _override("torch", t_mod)
             _override("torch.nn", nn_mod)
             _override("torch.nn.functional", f_mod)
+    elif not hasattr(existing_torch, "tensor"):
+        t_mod, nn_mod, f_mod = _build_torch_stub()
+        _override("torch", t_mod)
+        _override("torch.nn", nn_mod)
+        _override("torch.nn.functional", f_mod)
 
     if "open_clip" not in sys.modules:
         try:
@@ -221,15 +227,22 @@ def mq_env(monkeypatch):
     fake_db.execute.return_value.fetchone.return_value = None
     pg_mod.SessionLocal = MagicMock(return_value=fake_db)
 
-    class _PgImageEntity:
-        id = MagicMock()
-        metadata_ai = MagicMock()
-        is_deleted = MagicMock()
+    sa_mod = sys.modules.get("sqlalchemy")
+    if sa_mod is not None and hasattr(sa_mod, "column"):
+        class _PgImageEntity:
+            id = sa_mod.column("id")
+            metadata_ai = sa_mod.column("metadata_ai")
+            is_deleted = sa_mod.column("is_deleted")
+    else:
+        class _PgImageEntity:
+            id = MagicMock()
+            metadata_ai = MagicMock()
+            is_deleted = MagicMock()
 
-        def __init__(self):
-            pass
+            def __init__(self):
+                pass
 
-    _PgImageEntity.id.in_ = lambda vals: ("id", "in", vals)
+        _PgImageEntity.id.in_ = lambda vals: ("id", "in", vals)
     pg_mod.ImageEntity = _PgImageEntity
     _override("app.clients.postgres_client", pg_mod)
 

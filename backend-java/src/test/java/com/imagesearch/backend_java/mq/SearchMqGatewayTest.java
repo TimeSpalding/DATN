@@ -244,7 +244,7 @@ class SearchMqGatewayTest {
         assertThat(searchQueue.getName()).isEqualTo(RabbitMQConfig.SEARCH_REQUEST_QUEUE);
         assertThat(searchQueue.isDurable()).isFalse();
         assertThat(searchQueue.getArguments())
-                .containsEntry("x-max-length", 200)
+                .containsEntry("x-max-length", 200L)
                 .containsEntry("x-overflow", "reject-publish")
                 .containsEntry("x-message-ttl", 15000);
     }

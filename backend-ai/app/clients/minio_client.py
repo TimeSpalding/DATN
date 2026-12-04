@@ -1,45 +1,73 @@
 import io
-import io
-import os
 import logging
+import os
+import threading
 from minio import Minio
 
+from app.config.setting import is_placeholder_key
 from app.security.file_validator import validate_storage_path
 
 logger = logging.getLogger(__name__)
 
+
 class MinIOClientWrapper:
     def __init__(self):
-        # Read from environment variables
-        endpoint = os.environ.get("MINIO_ENDPOINT", "http://minio:9000")
-        access_key = os.environ["MINIO_ACCESS_KEY"]
-        secret_key = os.environ["MINIO_SECRET_KEY"]
-        self.bucket = os.environ.get("MINIO_BUCKET", "images")
-        
-        # Remove http:// or https:// from endpoint for the python minio client
-        if endpoint.startswith("http://"):
-            endpoint = endpoint[7:]
-            secure = False
-        elif endpoint.startswith("https://"):
-            endpoint = endpoint[8:]
-            secure = True
-        else:
-            secure = False
-            
-        logger.info(f" Kết nối tới MinIO tại địa chỉ:{endpoint}...")
-        import urllib3
-        self.client = Minio(
-            endpoint,
-            access_key=access_key,
-            secret_key=secret_key,
-            secure=secure,
-            http_client=urllib3.PoolManager(
-                maxsize=20,        # tăng pool từ 10 lên 20, đủ cho 16 download workers
-                timeout=urllib3.Timeout(connect=5, read=30),
+        self._lock = threading.Lock()
+        self._client: Minio | None = None
+        self._bucket: str | None = None
+
+    def _ensure_initialized(self) -> None:
+        if self._client is not None:
+            return
+        with self._lock:
+            if self._client is not None:
+                return
+
+            endpoint = os.environ.get("MINIO_ENDPOINT", "http://minio:9000").strip()
+            access_key = os.environ.get("MINIO_ACCESS_KEY", "").strip()
+            secret_key = os.environ.get("MINIO_SECRET_KEY", "").strip()
+            self._bucket = os.environ.get("MINIO_BUCKET", "images").strip() or "images"
+
+            if is_placeholder_key(access_key) or is_placeholder_key(secret_key):
+                raise RuntimeError(
+                    "MINIO_ACCESS_KEY and MINIO_SECRET_KEY must be configured with non-placeholder values"
+                )
+
+            if endpoint.startswith("http://"):
+                endpoint = endpoint[7:]
+                secure = False
+            elif endpoint.startswith("https://"):
+                endpoint = endpoint[8:]
+                secure = True
+            else:
+                secure = False
+
+            logger.info("Connecting to MinIO at %s...", endpoint)
+            import urllib3
+
+            self._client = Minio(
+                endpoint,
+                access_key=access_key,
+                secret_key=secret_key,
+                secure=secure,
+                http_client=urllib3.PoolManager(
+                    maxsize=20,
+                    timeout=urllib3.Timeout(connect=5, read=30),
+                ),
             )
-        )
-    
-    # Tải ảnh về từ MinIO
+
+    @property
+    def client(self) -> Minio:
+        self._ensure_initialized()
+        assert self._client is not None
+        return self._client
+
+    @property
+    def bucket(self) -> str:
+        if self._bucket is None:
+            self._bucket = os.environ.get("MINIO_BUCKET", "images").strip() or "images"
+        return self._bucket
+
     def download_image(self, storage_path: str) -> bytes:
         """
         Downloads a file directly from MinIO using the validated storage path.
@@ -53,7 +81,7 @@ class MinIOClientWrapper:
             response.release_conn()
             return data
         except Exception as e:
-            logger.error(f" Lỗi khi download {safe_path} từ MinIO: {e}")
+            logger.error("Failed to download %s from MinIO: %s", safe_path, e)
             raise
 
     def upload_bytes(self, data: bytes, object_name: str, content_type: str = "image/png") -> str:

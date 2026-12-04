@@ -10,10 +10,7 @@ from PIL import Image
 from skimage.metrics import peak_signal_noise_ratio as psnr
 from skimage.metrics import structural_similarity as ssim
 
-DEFAULT_API_URL = os.environ.get(
-    "CATVTON_SERVICE_URL",
-    "https://aspire-traps-deserving.ngrok-free.dev/api/tryon",
-)
+DEFAULT_API_URL = os.environ.get("CATVTON_SERVICE_URL", "")
 DEFAULT_MANIFEST = "Evidence/W08/frozen_pairs_w08.json"
 HEADERS = {"ngrok-skip-browser-warning": "true"}
 
@@ -84,6 +81,9 @@ def run_profiling(
     mask_mode: str = "refined",
     override_seed: int | None = None,
 ):
+    if not api_url or not api_url.strip():
+        raise ValueError("CatVTON service URL is required via --url or CATVTON_SERVICE_URL env var")
+
     pairs = load_frozen_manifest(manifest_path)
     total_pairs = len(pairs)
     print(f"=== CHAY PROFILING {total_pairs} CAP CO DINH ({manifest_path}) ===")
@@ -227,7 +227,7 @@ def run_profiling(
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="CatVTON Reproducible API Benchmark")
-    parser.add_argument("--url", default=DEFAULT_API_URL)
+    parser.add_argument("--url", default=DEFAULT_API_URL, help="CatVTON API URL (or set CATVTON_SERVICE_URL)")
     parser.add_argument("--manifest", default=DEFAULT_MANIFEST)
     parser.add_argument("--out", default="Evidence/W08/results/api_profiling.csv")
     parser.add_argument("--steps", type=int, default=20)
@@ -235,6 +235,8 @@ if __name__ == "__main__":
     parser.add_argument("--mask-mode", choices=["refined", "baseline"], default="refined")
     parser.add_argument("--seed", type=int, default=None)
     args = parser.parse_args()
+    if not args.url or not args.url.strip():
+        parser.error("--url or CATVTON_SERVICE_URL environment variable is required")
     run_profiling(
         api_url=args.url,
         manifest_path=args.manifest,
