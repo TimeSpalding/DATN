@@ -1,0 +1,171 @@
+{
+  "generated_at_utc": "2026-12-04T18:26:41.119904+00:00",
+  "api_base": "http://127.0.0.1:8080/visual-search/v1",
+  "frontend_base": "http://127.0.0.1:3000",
+  "notes": [
+    "Virtual Try-On E2E queue benchmark uses a local HTTP CatVTON stub because host GPU (4 GB RTX 3050 Ti) has insufficient VRAM for CatVTON FP16/BF16 inference (~4.33 GB peak in W08 Kaggle T4 runs).",
+    "Search, Indexing, RabbitMQ RPC, Qdrant, MinIO, Redis, PostgreSQL, and Frontend run natively in Docker Compose."
+  ],
+  "health": {
+    "backend_ai_status": 200,
+    "backend_ai_body": {
+      "status": "ok",
+      "service": "backend-ai"
+    },
+    "frontend_status": 200,
+    "frontend_index_cache_control": "no-cache, no-cache, no-store, must-revalidate",
+    "frontend_asset_sample": "/assets/index-DVOScGqh.js",
+    "frontend_asset_cache_control": "max-age=31536000, public, max-age=31536000, immutable"
+  },
+  "indexing": {
+    "uploaded_count": 10,
+    "job_id": 1,
+    "final_status": "COMPLETED",
+    "upload_ms": 75.97,
+    "async_indexing_wait_ms": 30.28,
+    "processed_images": null,
+    "failed_images": null
+  },
+  "search_e2e": {
+    "text_semantic": {
+      "count": 10,
+      "mean_ms": 39.21,
+      "p50_ms": 38.7,
+      "p95_ms": 43.56,
+      "min_ms": 35.99,
+      "max_ms": 43.8,
+      "p1_page": 0,
+      "p1_size": 5,
+      "p1_items": 5,
+      "p1_total": 25,
+      "p2_page": 1,
+      "p2_items": 5
+    },
+    "image_search": {
+      "count": 10,
+      "mean_ms": 124.44,
+      "p50_ms": 121.96,
+      "p95_ms": 138.47,
+      "min_ms": 110.93,
+      "max_ms": 143.6,
+      "p1_items": 5,
+      "p1_total": 25,
+      "p2_page": 1,
+      "p2_items": 5
+    },
+    "similar_image_search": {
+      "count": 10,
+      "mean_ms": 82.51,
+      "p50_ms": 82.83,
+      "p95_ms": 90.07,
+      "min_ms": 74.12,
+      "max_ms": 90.88,
+      "p1_items": 5,
+      "p1_total": 24
+    },
+    "composed_search": {
+      "count": 10,
+      "mean_ms": 305.99,
+      "p50_ms": 304.91,
+      "p95_ms": 324.09,
+      "min_ms": 290.27,
+      "max_ms": 325.7,
+      "p1_items": 5,
+      "p1_total": 24
+    },
+    "text_ocr": {
+      "count": 10,
+      "mean_ms": 11.94,
+      "p50_ms": 11.13,
+      "p95_ms": 14.68,
+      "min_ms": 10.68,
+      "max_ms": 15.94,
+      "p1_items": 0,
+      "p1_total": 0
+    }
+  },
+  "tryon_async_e2e": {
+    "single_submit_202_ms": 53.42,
+    "single_roundtrip_ms": 325.06,
+    "single_worker_processing_ms": 185,
+    "spike_concurrency": 12,
+    "spike_tryon_202_count": 12,
+    "spike_tryon_submit_stats": {
+      "count": 12,
+      "mean_ms": 134.31,
+      "p50_ms": 140.21,
+      "p95_ms": 184.93,
+      "min_ms": 55.71,
+      "max_ms": 204.99
+    },
+    "spike_tryon_completed": 12,
+    "spike_tryon_failed": 0,
+    "spike_tryon_total_drain_ms": 4423.78,
+    "spike_search_200_count": 12,
+    "spike_search_stats": {
+      "count": 12,
+      "mean_ms": 309.71,
+      "p50_ms": 322.87,
+      "p95_ms": 354.25,
+      "min_ms": 241.35,
+      "max_ms": 360.56
+    }
+  },
+  "demo_rehearsal": {
+    "customer_username": "demo_1507e911",
+    "catalog_total_elements": 0,
+    "created_product_id": 9,
+    "initial_stock": 20,
+    "stock_after_checkout": 18,
+    "order_number": "ORD-104286",
+    "order_status_after_admin_update": "confirmed",
+    "bookmark_cycle_ok": true,
+    "admin_dashboard_ok": true,
+    "admin_stats": {
+      "totalImages": 38,
+      "pending": 0,
+      "processing": 0,
+      "indexed": 25,
+      "failed": 0,
+      "totalUsers": 2
+    },
+    "rabbitmq_queues": [
+      {
+        "name": "ai.indexing.dlq",
+        "messages": 0,
+        "consumers": 0,
+        "durable": true
+      },
+      {
+        "name": "ai.indexing.requests",
+        "messages": 0,
+        "consumers": 1,
+        "durable": true
+      },
+      {
+        "name": "ai.search.requests",
+        "messages": 0,
+        "consumers": 1,
+        "durable": false
+      },
+      {
+        "name": "ai.tryon.dlq",
+        "messages": 0,
+        "consumers": 0,
+        "durable": true
+      },
+      {
+        "name": "ai.tryon.requests",
+        "messages": 0,
+        "consumers": 1,
+        "durable": true
+      },
+      {
+        "name": "ai.tryon.results",
+        "messages": 0,
+        "consumers": 1,
+        "durable": true
+      }
+    ]
+  }
+}

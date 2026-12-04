@@ -14,6 +14,7 @@ import importlib
 import io
 import subprocess
 import sys
+import threading
 import types
 from pathlib import Path
 from unittest.mock import AsyncMock, MagicMock
@@ -427,3 +428,35 @@ def test_main_lifespan_succeeds_with_strong_secrets_and_supports_opt_out(isolate
     finally:
         sys.modules.pop("app.main", None)
         _restore_modules(saved)
+
+
+def test_postgres_session_local_does_not_deadlock(isolated_env, monkeypatch):
+    from app.clients import postgres_client
+
+    monkeypatch.setenv("DATABASE_URL", "sqlite:///:memory:")
+    postgres_client._engine = None
+    postgres_client._session_factory = None
+
+    result: dict[str, object] = {}
+
+    def _open_session() -> None:
+        try:
+            result["session"] = postgres_client.SessionLocal()
+        except BaseException as exc:  # pragma: no cover
+            result["error"] = exc
+
+    thread = threading.Thread(target=_open_session, daemon=True)
+    try:
+        thread.start()
+        thread.join(timeout=3.0)
+        assert not thread.is_alive(), "SessionLocal() deadlocked during lazy engine/session initialization"
+        assert "error" not in result, f"SessionLocal() failed: {result.get('error')}"
+        assert result.get("session") is not None
+    finally:
+        session = result.get("session")
+        if session is not None:
+            session.close()
+        if postgres_client._engine is not None:
+            postgres_client._engine.dispose()
+        postgres_client._engine = None
+        postgres_client._session_factory = None
