@@ -81,7 +81,7 @@ def _text_prepare_sync(query: str):
 async def execute_search_rpc(payload: dict[str, Any]) -> dict[str, Any]:
     action = (payload.get("action") or "").strip().lower()
     effective_limit, offset, page_size = normalize_pagination(
-        payload.get("limit") or 100,
+        payload.get("limit"),
         payload.get("offset"),
         payload.get("pageSize"),
         default_limit=100,

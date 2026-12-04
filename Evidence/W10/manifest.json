@@ -7,7 +7,8 @@
   "pull_requests": [
     {"number": 30, "branch": "fix/w10-28-security-hardening", "issue": 28},
     {"number": 31, "branch": "feat/w10-27-async-mq-architecture", "issue": 27},
-    {"number": 32, "branch": "perf/w10-29-vector-db-pagination", "issue": 29}
+    {"number": 32, "branch": "perf/w10-29-vector-db-pagination", "issue": 29},
+    {"number": 33, "branch": "chore/w10-cicd-sweep-evidence", "issues": [27, 28, 29]}
   ],
   "artifacts": [
     "Evidence/W10/Báo cáo tuần 10.docx",
