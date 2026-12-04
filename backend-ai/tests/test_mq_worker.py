@@ -290,33 +290,34 @@ def mq_env(monkeypatch):
     llm_mod.parse_fashion_intent = AsyncMock(return_value={})
     _override("app.services.llm_intent_parser", llm_mod)
 
-    from app.mq.consumer import RabbitMQConsumerManager
+    try:
+        from app.mq.consumer import RabbitMQConsumerManager
 
-    manager = RabbitMQConsumerManager()
-    manager._ai_exchange = MagicMock()
-    manager._ai_exchange.publish = AsyncMock()
-    manager._publish_channel = MagicMock()
-    manager._publish_channel.default_exchange = MagicMock()
-    manager._publish_channel.default_exchange.publish = AsyncMock()
+        manager = RabbitMQConsumerManager()
+        manager._ai_exchange = MagicMock()
+        manager._ai_exchange.publish = AsyncMock()
+        manager._publish_channel = MagicMock()
+        manager._publish_channel.default_exchange = MagicMock()
+        manager._publish_channel.default_exchange.publish = AsyncMock()
 
-    yield SimpleNamespace(
-        manager=manager,
-        minio=fake_minio,
-        qdrant=fake_qdrant_wrapper.client,
-        v2=fake_v2,
-        clip=fake_clip,
-        detector=fake_detector,
-        db=fake_db,
-        session_factory=pg_mod.SessionLocal,
-        process_pending=fake_process_pending,
-        sample_jpeg=sample_jpeg,
-    )
-
-    for name, prev in saved.items():
-        if prev is None:
-            sys.modules.pop(name, None)
-        else:
-            sys.modules[name] = prev
+        yield SimpleNamespace(
+            manager=manager,
+            minio=fake_minio,
+            qdrant=fake_qdrant_wrapper.client,
+            v2=fake_v2,
+            clip=fake_clip,
+            detector=fake_detector,
+            db=fake_db,
+            session_factory=pg_mod.SessionLocal,
+            process_pending=fake_process_pending,
+            sample_jpeg=sample_jpeg,
+        )
+    finally:
+        for name, prev in saved.items():
+            if prev is None:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = prev
 
 
 def _make_incoming_message(payload, reply_to=None, correlation_id=None):
@@ -712,3 +713,32 @@ def test_search_rpc_offloads_to_thread_without_blocking_event_loop(mq_env):
     assert ticks >= 3
     for m in msgs:
         m.ack.assert_awaited_once()
+
+
+def test_tryon_rejects_forbidden_catvton_host_and_invalid_scheme_without_requeue(mq_env, monkeypatch):
+    from app.mq.consumer import process_tryon_job_payload
+
+    forbidden_host = "aspire-traps-" + "deserving.ngrok-free.dev"
+    payload = {
+        "jobId": "job-forbidden-host",
+        "historyId": 42,
+        "personImagePath": "tryon/person/p.jpg",
+        "clothImagePath": "tryon/cloth/c.jpg",
+    }
+
+    for bad_url in (f"https://{forbidden_host}/api/tryon", "ftp://invalid-catvton-host/api/tryon", "not-a-url"):
+        monkeypatch.setenv("CATVTON_SERVICE_URL", bad_url)
+        with pytest.raises(ValueError):
+            asyncio.run(process_tryon_job_payload(payload))
+        mq_env.minio.download_image.assert_not_called()
+
+        mq_env.manager._ai_exchange.publish.reset_mock()
+        msg = _make_incoming_message(payload)
+        asyncio.run(mq_env.manager.handle_tryon_message(msg))
+        msg.nack.assert_not_awaited()
+        msg.ack.assert_awaited_once()
+        published_body = json.loads(
+            mq_env.manager._ai_exchange.publish.call_args[0][0].body.decode("utf-8")
+        )
+        assert published_body["status"] == "FAILED"
+        assert published_body["errorCode"] == "CATVTON_UNCONFIGURED"
