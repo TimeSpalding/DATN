@@ -2,9 +2,11 @@ package com.imagesearch.backend_java.tryon.service;
 
 import com.imagesearch.backend_java.auth.entity.User;
 import com.imagesearch.backend_java.auth.repository.UserRepository;
+import com.imagesearch.backend_java.config.RabbitMQConfig;
 import com.imagesearch.backend_java.image.security.ImageUploadSecurityValidator;
 import com.imagesearch.backend_java.image.security.ValidatedImage;
 import com.imagesearch.backend_java.image.service.MinIOService;
+import com.imagesearch.backend_java.tryon.dto.message.TryOnJobMessage;
 import com.imagesearch.backend_java.tryon.dto.response.TryOnHistoryItem;
 import com.imagesearch.backend_java.tryon.dto.response.TryOnHistoryListResponse;
 import com.imagesearch.backend_java.tryon.dto.response.TryOnResponse;
@@ -13,21 +15,19 @@ import com.imagesearch.backend_java.tryon.exception.TryOnException;
 import com.imagesearch.backend_java.tryon.repository.TryOnHistoryRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.amqp.AmqpException;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.ByteArrayResource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
-import org.springframework.http.*;
-import org.springframework.http.client.MultipartBodyBuilder;
+import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.util.MultiValueMap;
-import org.springframework.web.client.ResourceAccessException;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.io.ByteArrayInputStream;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Locale;
@@ -42,11 +42,8 @@ public class TryOnService {
     private final TryOnHistoryRepository tryOnHistoryRepository;
     private final UserRepository userRepository;
     private final MinIOService minIOService;
-    private final RestTemplate restTemplate;
+    private final RabbitTemplate rabbitTemplate;
     private final ImageUploadSecurityValidator imageUploadSecurityValidator;
-
-    @Value("${backend.ai.base-url:http://localhost:8000}")
-    private String backendAiBaseUrl;
 
     @Value("${app.tryon.retention-days:7}")
     private int retentionDays;
@@ -54,8 +51,15 @@ public class TryOnService {
     @Value("${app.tryon.max-image-size-bytes:10485760}")
     private long maxImageSizeBytes;
 
+    @Value("${app.tryon.job-timeout-minutes:10}")
+    private long jobTimeoutMinutes;
+
     private static final Set<String> VALID_CATEGORIES = Set.of("upper", "lower", "overall");
     private static final String TRYON_OBJECT_PREFIX = "tryon/";
+    private static final int DEFAULT_SEED = 42;
+    private static final int DEFAULT_STEPS = 12;
+    private static final double DEFAULT_GUIDANCE_SCALE = 2.5;
+    private static final String DEFAULT_MASK_MODE = "baseline";
 
     @Transactional
     public TryOnResponse requestTryOn(
@@ -69,44 +73,104 @@ public class TryOnService {
                     "category must be one of: upper, lower, overall", HttpStatus.BAD_REQUEST);
         }
 
-        // Validate and sanitize BOTH uploaded images BEFORE persisting to MinIO
+        // Validate and sanitize BOTH uploaded images BEFORE persisting to MinIO or MQ
         ValidatedImage validatedPerson = imageUploadSecurityValidator.validateAndSanitize(personImage, maxImageSizeBytes);
         ValidatedImage validatedCloth = imageUploadSecurityValidator.validateAndSanitize(clothImage, maxImageSizeBytes);
 
         Long userId = resolveUserId(username);
-        long startTime = System.currentTimeMillis();
 
         // 1. Upload EXIF-stripped, validated person + cloth images to MinIO under UUID keys
         String personPath = uploadValidatedToMinio(validatedPerson, "tryon/person/");
-        String clothPath = uploadValidatedToMinio(validatedCloth, "tryon/cloth/");
+        String clothPath;
+        try {
+            clothPath = uploadValidatedToMinio(validatedCloth, "tryon/cloth/");
+        } catch (RuntimeException ex) {
+            deleteIfPrivateTryOnPath(personPath);
+            throw ex;
+        }
 
-        // 2. Forward validated clean images to AI Gateway -> /api/v1/tryon
-        byte[] resultImageBytes = callAiService(validatedPerson, validatedCloth, category);
-
-        long processingTimeMs = System.currentTimeMillis() - startTime;
-
-        // 3. Upload result image to MinIO
-        String resultPath = uploadResultToMinio(resultImageBytes);
-
-        // 4. Persist history record
+        // 2. Persist QUEUED job history record BEFORE publishing to MQ
+        String jobId = UUID.randomUUID().toString();
         TryOnHistory history = TryOnHistory.builder()
+                .jobId(jobId)
                 .userId(userId)
                 .personImagePath(personPath)
                 .clothImagePath(clothPath)
-                .resultImagePath(resultPath)
+                .resultImagePath(null)
+                .status(TryOnHistory.STATUS_QUEUED)
                 .category(category)
-                .processingTimeMs(processingTimeMs)
                 .build();
-        tryOnHistoryRepository.save(history);
+        TryOnHistory savedHistory = tryOnHistoryRepository.save(history);
+        if (savedHistory != null) {
+            history = savedHistory;
+        }
 
-        log.info("Try-on thành công: userId={}, historyId={}, processingTime={}ms",
-                userId, history.getId(), processingTimeMs);
+        TryOnJobMessage jobMessage = TryOnJobMessage.builder()
+                .jobId(jobId)
+                .historyId(history.getId())
+                .userId(userId)
+                .personImagePath(personPath)
+                .clothImagePath(clothPath)
+                .category(category)
+                .seed(DEFAULT_SEED)
+                .steps(DEFAULT_STEPS)
+                .guidanceScale(DEFAULT_GUIDANCE_SCALE)
+                .maskMode(DEFAULT_MASK_MODE)
+                .build();
+
+        // 3. Publish to RabbitMQ only after transaction commit (or immediately in non-tx unit tests)
+        publishAfterCommitOrNow(history, jobMessage);
+
+        log.info("Try-on job queued: userId={}, historyId={}, jobId={}",
+                userId, history.getId(), jobId);
 
         return TryOnResponse.builder()
+                .jobId(jobId)
                 .historyId(history.getId())
-                .resultImageUrl(minIOService.getFileUrl(resultPath))
+                .status(TryOnHistory.STATUS_QUEUED)
                 .category(category)
-                .processingTimeMs(processingTimeMs)
+                .createdAt(history.getCreatedAt() != null ? history.getCreatedAt() : LocalDateTime.now())
+                .build();
+    }
+
+    @Transactional(readOnly = true)
+    public TryOnResponse getTryOnJobStatus(String username, String jobId) {
+        Long userId = resolveUserId(username);
+        return getTryOnJobStatus(jobId, userId);
+    }
+
+    @Transactional(readOnly = true)
+    public TryOnResponse getTryOnJobStatus(String jobId, Long userId) {
+        if (userId == null) {
+            throw new TryOnException("UNAUTHORIZED", "Unauthorized", HttpStatus.UNAUTHORIZED);
+        }
+        TryOnHistory history = tryOnHistoryRepository.findByJobId(jobId)
+                .orElseThrow(() -> new TryOnException("NOT_FOUND",
+                        "Try-on job not found", HttpStatus.NOT_FOUND));
+
+        if (!history.getUserId().equals(userId)) {
+            log.warn("[Privacy] IDOR attempt blocked: userId={} tried accessing jobId={} owned by userId={}",
+                    userId, jobId, history.getUserId());
+            throw new TryOnException("ACCESS_DENIED",
+                    "You do not have permission to access this try-on job", HttpStatus.FORBIDDEN);
+        }
+
+        String normalizedStatus = history.getStatus() != null
+                ? history.getStatus()
+                : TryOnHistory.STATUS_COMPLETED;
+        String resultImageUrl = TryOnHistory.STATUS_COMPLETED.equalsIgnoreCase(normalizedStatus)
+                && history.getResultImagePath() != null
+                ? minIOService.getFileUrl(history.getResultImagePath())
+                : null;
+
+        return TryOnResponse.builder()
+                .jobId(history.getJobId())
+                .historyId(history.getId())
+                .status(normalizedStatus)
+                .resultImageUrl(resultImageUrl)
+                .errorMessage(history.getErrorMessage())
+                .category(history.getCategory())
+                .processingTimeMs(history.getProcessingTimeMs())
                 .createdAt(history.getCreatedAt())
                 .build();
     }
@@ -193,7 +257,66 @@ public class TryOnService {
                 expired.size(), retentionDays);
     }
 
+    @Scheduled(fixedDelayString = "${app.tryon.reaper-interval-ms:60000}")
+    @Transactional
+    public void failStaleActiveJobs() {
+        if (jobTimeoutMinutes <= 0) {
+            return;
+        }
+        LocalDateTime threshold = LocalDateTime.now().minusMinutes(jobTimeoutMinutes);
+        List<TryOnHistory> staleJobs = tryOnHistoryRepository.findStaleActiveJobs(
+                List.of(TryOnHistory.STATUS_QUEUED, TryOnHistory.STATUS_PROCESSING),
+                threshold
+        );
+        if (staleJobs.isEmpty()) {
+            return;
+        }
+        for (TryOnHistory job : staleJobs) {
+            job.setStatus(TryOnHistory.STATUS_FAILED);
+            job.setErrorMessage("Try-on job timed out");
+        }
+        tryOnHistoryRepository.saveAll(staleJobs);
+        log.warn("[TryOn] Reaped {} stale active jobs older than {} minutes",
+                staleJobs.size(), jobTimeoutMinutes);
+    }
+
     // ───────────── Private helpers ─────────────
+
+    private void publishAfterCommitOrNow(TryOnHistory history, TryOnJobMessage jobMessage) {
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    publishTryOnJob(history, jobMessage);
+                }
+            });
+            return;
+        }
+        publishTryOnJob(history, jobMessage);
+    }
+
+    private void publishTryOnJob(TryOnHistory history, TryOnJobMessage jobMessage) {
+        try {
+            rabbitTemplate.convertAndSend(
+                    RabbitMQConfig.AI_EXCHANGE,
+                    RabbitMQConfig.TRYON_REQUEST_ROUTING_KEY,
+                    jobMessage
+            );
+            log.info("[TryOn] Published async jobId={} to RabbitMQ", jobMessage.getJobId());
+        } catch (AmqpException e) {
+            log.error("[TryOn] Failed to publish jobId={} to RabbitMQ: {}", jobMessage.getJobId(), e.getMessage());
+            history.setStatus(TryOnHistory.STATUS_FAILED);
+            history.setErrorMessage("Failed to enqueue try-on job");
+            tryOnHistoryRepository.save(history);
+            deleteIfPrivateTryOnPath(history.getPersonImagePath());
+            deleteIfPrivateTryOnPath(history.getClothImagePath());
+            throw new TryOnException(
+                    "AI_QUEUE_UNAVAILABLE",
+                    "Virtual try-on queue is temporarily unavailable",
+                    HttpStatus.SERVICE_UNAVAILABLE
+            );
+        }
+    }
 
     private TryOnHistory resolveOwnedHistory(Long historyId, Long userId) {
         TryOnHistory history = tryOnHistoryRepository.findById(historyId)
@@ -220,69 +343,14 @@ public class TryOnService {
         }
     }
 
-    private byte[] callAiService(ValidatedImage person, ValidatedImage cloth, String category) {
-        String url = backendAiBaseUrl + "/api/v1/tryon";
-
-        MultipartBodyBuilder builder = new MultipartBodyBuilder();
-        builder.part("person_image", new ByteArrayResource(person.sanitizedBytes()) {
-            @Override
-            public String getFilename() {
-                return "person" + person.canonicalExtension();
-            }
-        }).contentType(MediaType.parseMediaType(person.detectedMimeType()));
-
-        builder.part("cloth_image", new ByteArrayResource(cloth.sanitizedBytes()) {
-            @Override
-            public String getFilename() {
-                return "cloth" + cloth.canonicalExtension();
-            }
-        }).contentType(MediaType.parseMediaType(cloth.detectedMimeType()));
-
-        builder.part("category", category);
-
-        HttpHeaders headers = new HttpHeaders();
-        headers.setContentType(MediaType.MULTIPART_FORM_DATA);
-        HttpEntity<MultiValueMap<String, HttpEntity<?>>> request = new HttpEntity<>(builder.build(), headers);
-
-        try {
-            log.info("[TryOn] Gọi AI service tại {}", url);
-            ResponseEntity<byte[]> response = restTemplate.exchange(url, HttpMethod.POST, request, byte[].class);
-            if (!response.getStatusCode().is2xxSuccessful() || response.getBody() == null) {
-                throw new TryOnException("AI_SERVICE_ERROR",
-                        "AI service trả về lỗi: " + response.getStatusCode(), HttpStatus.BAD_GATEWAY);
-            }
-            return response.getBody();
-        } catch (ResourceAccessException e) {
-            log.error("[TryOn] Không kết nối được AI service: {}", e.getMessage());
-            throw new TryOnException("AI_SERVICE_UNAVAILABLE",
-                    "Không thể kết nối đến AI service. Kiểm tra backend-ai đang chạy không.", HttpStatus.SERVICE_UNAVAILABLE);
-        }
-    }
-
     private String uploadValidatedToMinio(ValidatedImage image, String prefix) {
         try {
             String objectName = prefix + UUID.randomUUID() + image.canonicalExtension();
             minIOService.uploadBytes(image.sanitizedBytes(), objectName, image.detectedMimeType());
             return objectName;
         } catch (Exception e) {
-            log.error("[TryOn] Không upload được lên MinIO: {}", e.getMessage());
+            log.error("[TryOn] Failed to upload image to MinIO: {}", e.getMessage());
             throw new TryOnException("MINIO_UPLOAD_ERROR", "Không thể upload ảnh lên MinIO", HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-    }
-
-    private String uploadResultToMinio(byte[] imageBytes) {
-        try {
-            String objectName = "tryon/result/" + UUID.randomUUID() + ".png";
-            minIOService.uploadFile(
-                    new ByteArrayInputStream(imageBytes),
-                    objectName,
-                    imageBytes.length,
-                    "image/png"
-            );
-            return objectName;
-        } catch (Exception e) {
-            log.error("[TryOn] Không upload kết quả lên MinIO: {}", e.getMessage());
-            throw new TryOnException("MINIO_UPLOAD_ERROR", "Không thể upload kết quả lên MinIO", HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
@@ -290,14 +358,18 @@ public class TryOnService {
         try {
             return minIOService.downloadFile(objectName).readAllBytes();
         } catch (Exception e) {
-            log.error("[TryOn] Không download được ảnh từ MinIO: {}", e.getMessage());
+            log.error("[TryOn] Failed to download image from MinIO: {}", e.getMessage());
             throw new TryOnException("MINIO_DOWNLOAD_ERROR", "Không thể đọc ảnh từ MinIO", HttpStatus.INTERNAL_SERVER_ERROR);
         }
     }
 
     private TryOnHistoryItem toHistoryItem(TryOnHistory h) {
+        String normalizedStatus = h.getStatus() != null ? h.getStatus() : TryOnHistory.STATUS_COMPLETED;
         return TryOnHistoryItem.builder()
                 .id(h.getId())
+                .jobId(h.getJobId())
+                .status(normalizedStatus)
+                .errorMessage(h.getErrorMessage())
                 .category(h.getCategory())
                 .personImageUrl(h.getPersonImagePath() != null ? minIOService.getFileUrl(h.getPersonImagePath()) : null)
                 .clothImageUrl(h.getClothImagePath() != null ? minIOService.getFileUrl(h.getClothImagePath()) : null)

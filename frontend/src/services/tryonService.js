@@ -1,12 +1,15 @@
 import apiClient from "./apiClient";
 
 const TRYON_HISTORY_STORAGE_KEY = 'latelier_tryon_history';
+const POLL_INTERVAL_MS = 2000;
+const DEFAULT_POLL_TIMEOUT_MS = 180000;
 
 const INITIAL_TRYON_HISTORY = [
   {
     id: 'tryon-hist-01',
     createdAt: '2026-09-27T10:15:00Z',
     category: 'upper',
+    status: 'COMPLETED',
     personImageUrl: '/samples/model-1.jpg',
     clothImageUrl: '/samples/cloth-1.jpg',
     resultImageUrl: '/samples/model-1.jpg',
@@ -42,6 +45,35 @@ const SECURITY_ERROR_CODES = new Set([
   'ACCESS_DENIED',
 ]);
 
+const isAbortError = (error, signal) =>
+  Boolean(signal?.aborted) || error?.name === 'AbortError' || error?.code === 'ERR_CANCELED';
+
+const extractBackendErrorMessage = (error, fallbackMessage) =>
+  error?.response?.data?.error?.message ||
+  error?.response?.data?.detail ||
+  error?.message ||
+  fallbackMessage;
+
+const sleepWithSignal = (ms, signal) =>
+  new Promise((resolve, reject) => {
+    if (signal?.aborted) {
+      reject(new DOMException('Đã hủy yêu cầu thử đồ', 'AbortError'));
+      return;
+    }
+
+    const onAbort = () => {
+      clearTimeout(timerId);
+      reject(new DOMException('Đã hủy yêu cầu thử đồ', 'AbortError'));
+    };
+
+    const timerId = setTimeout(() => {
+      signal?.removeEventListener('abort', onAbort);
+      resolve();
+    }, ms);
+
+    signal?.addEventListener('abort', onAbort, { once: true });
+  });
+
 /**
  * Kiểm tra sơ bộ tệp ảnh phía client trước khi tải lên.
  * Vẫn giữ nguyên kiểm tra đa tầng (Magic Bytes, Pixel Flood, EXIF) ở Backend.
@@ -75,52 +107,124 @@ export const validateTryOnUploadFile = (file) => {
 };
 
 /**
- * Gửi ảnh người + ảnh trang phục lên backend để thử đồ AI với cơ chế fallback thông minh.
- * Các lỗi bảo mật/dữ liệu đầu vào (400 security, 403, 413, 415) sẽ bị chặn thẳng thay vì chạy giả lập.
- * @param {File|string} personImage
- * @param {File|string} clothImage
- * @param {string} category - "upper" | "lower" | "overall"
- * @param {string} [presetResultUrl] - URL ảnh kết quả nếu chọn mẫu sẵn
- * @returns {Promise<{data: {historyId, resultImageUrl, category, processingTimeMs, createdAt}}>}
+ * Poll trạng thái job thử đồ bất đồng bộ từ GET /tryon/jobs/{jobId} mỗi 2000ms.
  */
-export const requestTryOn = async ({ personImage, clothImage, category = "upper", presetResultUrl = null }) => {
+export const pollTryOnJob = async (
+  jobId,
+  {
+    onStatusChange = null,
+    signal = null,
+    pollTimeoutMs = DEFAULT_POLL_TIMEOUT_MS,
+    pollIntervalMs = POLL_INTERVAL_MS,
+    initialData = null,
+  } = {}
+) => {
+  if (!jobId) {
+    throw new Error('Không tìm thấy mã công việc thử đồ (jobId).');
+  }
+
+  onStatusChange?.(initialData?.status || 'QUEUED', initialData);
+  const deadline = Date.now() + pollTimeoutMs;
+
+  while (Date.now() < deadline) {
+    await sleepWithSignal(pollIntervalMs, signal);
+
+    let pollResponse;
+    try {
+      pollResponse = await apiClient.get(`/tryon/jobs/${encodeURIComponent(jobId)}`, { signal });
+    } catch (error) {
+      if (isAbortError(error, signal)) {
+        throw error;
+      }
+      const msg = extractBackendErrorMessage(error, 'Không thể kiểm tra trạng thái phiên thử đồ.');
+      throw new Error(msg, { cause: error });
+    }
+
+    const jobData = pollResponse?.data?.data;
+    const status = jobData?.status || 'QUEUED';
+    onStatusChange?.(status, jobData);
+
+    if (status === 'COMPLETED' && jobData?.resultImageUrl) {
+      return pollResponse.data;
+    }
+
+    if (status === 'FAILED') {
+      throw new Error(jobData?.errorMessage || 'Quá trình thử đồ thất bại. Vui lòng thử lại.');
+    }
+  }
+
+  throw new Error('Phiên thử đồ vượt quá thời gian chờ phản hồi. Vui lòng kiểm tra lại trong nhật ký thử đồ.');
+};
+
+/**
+ * Gửi ảnh người + ảnh trang phục lên backend để thử đồ AI bất đồng bộ qua RabbitMQ.
+ * Hỗ trợ cả phản hồi có sẵn resultImageUrl hoặc HTTP 202 kèm jobId để polling.
+ */
+export const requestTryOn = async ({
+  personImage,
+  clothImage,
+  category = "upper",
+  presetResultUrl = null,
+  onStatusChange = null,
+  signal = null,
+  pollTimeoutMs = DEFAULT_POLL_TIMEOUT_MS,
+}) => {
   if (personImage instanceof File) validateTryOnUploadFile(personImage);
   if (clothImage instanceof File) validateTryOnUploadFile(clothImage);
 
-  // Chỉ gọi API thực khi cả 2 đầu vào là File upload thực tế
+  // Khi cả 2 đầu vào là File upload thực tế: gọi API backend thật và không fallback giả lập nếu lỗi
   if (personImage instanceof File && clothImage instanceof File) {
+    let response;
     try {
       const formData = new FormData();
       formData.append("person_image", personImage);
       formData.append("cloth_image", clothImage);
       formData.append("category", category);
 
-      const response = await apiClient.post("/tryon", formData, {
+      response = await apiClient.post("/tryon", formData, {
         headers: { "Content-Type": "multipart/form-data" },
-        timeout: 130000,
+        timeout: 30000,
+        signal,
       });
-
-      if (response?.data?.data?.resultImageUrl) {
-        return response.data;
-      }
     } catch (error) {
+      if (isAbortError(error, signal)) {
+        throw error;
+      }
       const status = error?.response?.status;
       const errCode = error?.response?.data?.error?.code;
-      const backendMsg = error?.response?.data?.error?.message || error?.response?.data?.detail;
+      const backendMsg = extractBackendErrorMessage(error, '');
 
       if (status === 413 || status === 415 || status === 403 || SECURITY_ERROR_CODES.has(errCode)) {
-        throw new Error(backendMsg || 'Tệp tải lên bị từ chối bởi bộ lọc an toàn bảo mật.');
+        throw new Error(backendMsg || 'Tệp tải lên bị từ chối bởi bộ lọc an toàn bảo mật.', { cause: error });
       }
-
-      console.warn("Backend try-on API unavailable or returned non-security error, using studio simulation mode:", error?.message);
+      if (status === 503 || errCode === 'AI_QUEUE_UNAVAILABLE') {
+        throw new Error(backendMsg || 'Hàng đợi xử lý AI hiện đang tạm gián đoạn. Vui lòng thử lại sau.', { cause: error });
+      }
+      throw new Error(backendMsg || 'Không thể gửi yêu cầu thử đồ tới máy chủ.', { cause: error });
     }
+
+    const payload = response?.data?.data;
+    if (payload?.resultImageUrl && (!payload?.status || payload.status === 'COMPLETED')) {
+      onStatusChange?.('COMPLETED', payload);
+      return response.data;
+    }
+
+    if (payload?.jobId) {
+      return pollTryOnJob(payload.jobId, {
+        onStatusChange,
+        signal,
+        pollTimeoutMs,
+        initialData: payload,
+      });
+    }
+
+    throw new Error('Máy chủ không trả về mã công việc hoặc ảnh kết quả thử đồ.');
   }
 
-  // Fallback / Studio Simulation mode:
-  // Simulates a realistic AI processing delay (2.5s)
-  await new Promise((resolve) => setTimeout(resolve, 2500));
+  // Chế độ mô phỏng cho ảnh mẫu có sẵn trên Studio (preset strings)
+  onStatusChange?.('PROCESSING', null);
+  await sleepWithSignal(2500, signal);
 
-  // Determine fallback image based on model & garment
   let simulatedResult = presetResultUrl;
   if (!simulatedResult) {
     if (category === 'overall') {
@@ -128,7 +232,6 @@ export const requestTryOn = async ({ personImage, clothImage, category = "upper"
     } else if (category === 'lower') {
       simulatedResult = 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80';
     } else {
-      // Upper
       simulatedResult = '/samples/model-1.jpg';
     }
   }
@@ -137,6 +240,7 @@ export const requestTryOn = async ({ personImage, clothImage, category = "upper"
     id: `tryon-${Date.now()}`,
     createdAt: new Date().toISOString(),
     category,
+    status: 'COMPLETED',
     personImageUrl: typeof personImage === 'string' ? personImage : '/samples/model-1.jpg',
     clothImageUrl: typeof clothImage === 'string' ? clothImage : '/samples/cloth-1.jpg',
     resultImageUrl: simulatedResult,
@@ -146,6 +250,7 @@ export const requestTryOn = async ({ personImage, clothImage, category = "upper"
   const history = getStoredTryOnHistory();
   history.unshift(historyItem);
   localStorage.setItem(TRYON_HISTORY_STORAGE_KEY, JSON.stringify(history));
+  onStatusChange?.('COMPLETED', historyItem);
 
   return {
     success: true,
@@ -160,8 +265,8 @@ export const getTryOnHistory = async ({ page = 0, size = 20 } = {}) => {
   try {
     const response = await apiClient.get("/tryon/history", { params: { page, size } });
     if (response?.data) return response.data;
-  } catch (err) {
-    // fallback
+  } catch {
+    // fallback localStorage chỉ khi offline/demo
   }
 
   const history = getStoredTryOnHistory();
@@ -188,8 +293,9 @@ export const deleteTryOnHistory = async (historyId) => {
     await apiClient.delete(`/tryon/history/${historyId}`);
   } catch (error) {
     if (error?.response?.status === 403) {
-      throw new Error(error?.response?.data?.error?.message || 'Bạn không có quyền xóa bản ghi lịch sử này.');
+      throw new Error(error?.response?.data?.error?.message || 'Bạn không có quyền xóa bản ghi lịch sử này.', { cause: error });
     }
+    throw new Error(extractBackendErrorMessage(error, 'Không thể xóa bản ghi lịch sử thử đồ.'), { cause: error });
   }
 
   const history = getStoredTryOnHistory().filter((h) => h.id !== historyId);

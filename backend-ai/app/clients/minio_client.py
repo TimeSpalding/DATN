@@ -1,3 +1,5 @@
+import io
+import io
 import os
 import logging
 from minio import Minio
@@ -52,6 +54,28 @@ class MinIOClientWrapper:
             return data
         except Exception as e:
             logger.error(f" Lỗi khi download {safe_path} từ MinIO: {e}")
+            raise
+
+    def upload_bytes(self, data: bytes, object_name: str, content_type: str = "image/png") -> str:
+        """
+        Uploads raw bytes to MinIO under a validated object path and returns the canonical path.
+        """
+        if isinstance(data, str) and isinstance(object_name, (bytes, bytearray)):
+            data, object_name = object_name, data
+        safe_path = validate_storage_path(object_name)
+        try:
+            stream = io.BytesIO(data)
+            self.client.put_object(
+                self.bucket,
+                safe_path,
+                stream,
+                length=len(data),
+                content_type=content_type,
+            )
+            logger.info(f"Uploaded {len(data)} bytes to MinIO: {safe_path}")
+            return safe_path
+        except Exception as e:
+            logger.error(f"Lỗi khi upload {safe_path} lên MinIO: {e}")
             raise
 
 minio_client_wrapper = MinIOClientWrapper()
