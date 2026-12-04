@@ -98,6 +98,7 @@ services:
     container_name: visualsearch-backend-ai
     environment:
       APP_ENV: ${APP_ENV:-docker}
+      APP_SECURITY_VALIDATE_SECRETS: ${APP_SECURITY_VALIDATE_SECRETS:-true}
       APP_HOST: 0.0.0.0
       APP_PORT: 8000
       POSTGRES_HOST: postgres
@@ -115,6 +116,10 @@ services:
       MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD must be set}
       MINIO_BUCKET: ${MINIO_BUCKET:-images}
       LORA_WEIGHTS_DIR: ${LORA_WEIGHTS_DIR:-/app/lora-weights}
+      BASE_MODEL_CACHE: ${BASE_MODEL_CACHE:-/app/base_model_cache}
+      OCR_MODEL_CACHE: ${OCR_MODEL_CACHE:-/app/ocr_model_cache}
+      HF_HOME: ${HF_HOME:-/app/base_model_cache/huggingface}
+      TORCH_HOME: ${TORCH_HOME:-/app/base_model_cache/torch}
       CATVTON_SERVICE_URL: ${CATVTON_SERVICE_URL:-}
       CATVTON_TIMEOUT_SECONDS: ${CATVTON_TIMEOUT_SECONDS:-180}
       TRYON_MAX_IMAGE_SIZE_BYTES: ${APP_TRYON_MAX_IMAGE_SIZE_BYTES:-10485760}
@@ -146,8 +151,8 @@ services:
       timeout: 5s
       retries: 10
     volumes:
-      - ../Lora_weights:/app/lora-weights:ro
       - base-model-cache:/app/base_model_cache
+      - ocr-model-cache:/app/ocr_model_cache
     restart: unless-stopped
 
   backend-java:
@@ -213,3 +218,4 @@ volumes:
   rabbitmq-data:
   redis-data:
   base-model-cache:
+  ocr-model-cache:

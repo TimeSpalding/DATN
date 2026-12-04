@@ -192,9 +192,8 @@ async def get_composed_embedding(request: ComposedEmbeddingRequest):
          - attributes : thuộc tính mục tiêu đầy đủ để Java re-rank mềm
          - textKeys   : các key do text điều chỉnh (Java cho trọng số cao hơn)
     """
-    import io, torch
+    import torch
     import torch.nn.functional as F
-    from PIL import Image
 
     logger.info(
         "[Composed] storagePath=%s, has_precomputed=%s, text='%s', weight=%s",

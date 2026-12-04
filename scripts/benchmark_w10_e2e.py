@@ -132,7 +132,7 @@ def main() -> None:
     parser.add_argument("--spike-concurrency", type=int, default=12)
     parser.add_argument("--catvton-stub-port", type=int, default=18900)
     parser.add_argument("--json-out", default="Evidence/W10/w10-e2e-benchmark.json")
-    parser.add_argument("--md-out", default="Evidence/W10/demo-rehearsal-summary.md")
+    parser.add_argument("--md-out", default="docs/demo-rehearsal-summary.md")
     args = parser.parse_args()
 
     if not args.admin_password:
@@ -234,14 +234,21 @@ def main() -> None:
                 time.sleep(1.0)
             indexing_total_ms = round((time.perf_counter() - t_idx0) * 1000.0, 2)
 
+            processed_images = idx_body.get("successCount")
+            if processed_images is None:
+                processed_images = idx_body.get("processedImages")
+            failed_images = idx_body.get("failedCount")
+            if failed_images is None:
+                failed_images = idx_body.get("failedImages")
+
             report["indexing"] = {
                 "uploaded_count": len(uploaded_image_ids),
                 "job_id": job_id,
                 "final_status": idx_status,
                 "upload_ms": upload_ms,
                 "async_indexing_wait_ms": indexing_total_ms,
-                "processed_images": idx_body.get("processedImages"),
-                "failed_images": idx_body.get("failedImages"),
+                "processed_images": processed_images,
+                "failed_images": failed_images,
             }
             if idx_status not in ("COMPLETED", "PARTIAL_SUCCESS"):
                 raise RuntimeError(f"Indexing job {job_id} did not complete: {idx_body}")
@@ -458,6 +465,8 @@ def main() -> None:
                 client.delete(f"{api_base}/tryon/history/{hid}", headers=admin_headers)
 
             report["tryon_async_e2e"] = {
+                "catvton_mode": "local_http_stub",
+                "catvton_stub_delay_ms": 150,
                 "single_submit_202_ms": tryon_sub_ms,
                 "single_roundtrip_ms": tryon_e2e_ms,
                 "single_worker_processing_ms": final_tryon.get("processingTimeMs"),
