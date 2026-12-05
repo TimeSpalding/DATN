@@ -9,8 +9,8 @@
     "total_elements": 1000,
     "payload_bytes": 32279,
     "peak_memory_bytes": 887910,
-    "mean_latency_ms": 18.4306,
-    "p95_latency_ms": 24.5388
+    "mean_latency_ms": 15.7419,
+    "p95_latency_ms": 18.8709
   },
   {
     "dataset_size": 1000,
@@ -22,8 +22,8 @@
     "total_elements": 1000,
     "payload_bytes": 666,
     "peak_memory_bytes": 12138,
-    "mean_latency_ms": 0.326,
-    "p95_latency_ms": 0.3972
+    "mean_latency_ms": 0.2836,
+    "p95_latency_ms": 0.3177
   },
   {
     "dataset_size": 1000,
@@ -35,8 +35,8 @@
     "total_elements": 1000,
     "payload_bytes": 32279,
     "peak_memory_bytes": 887910,
-    "mean_latency_ms": 15.2858,
-    "p95_latency_ms": 17.0051
+    "mean_latency_ms": 19.049,
+    "p95_latency_ms": 43.106
   },
   {
     "dataset_size": 1000,
@@ -48,8 +48,8 @@
     "total_elements": 1000,
     "payload_bytes": 693,
     "peak_memory_bytes": 12165,
-    "mean_latency_ms": 0.3684,
-    "p95_latency_ms": 0.456
+    "mean_latency_ms": 0.2851,
+    "p95_latency_ms": 0.3028
   },
   {
     "dataset_size": 1000,
@@ -60,9 +60,9 @@
     "items_returned": 20,
     "total_elements": 1000,
     "payload_bytes": 32279,
-    "peak_memory_bytes": 890966,
-    "mean_latency_ms": 18.7773,
-    "p95_latency_ms": 38.0609
+    "peak_memory_bytes": 888342,
+    "mean_latency_ms": 16.9977,
+    "p95_latency_ms": 20.5097
   },
   {
     "dataset_size": 1000,
@@ -74,8 +74,8 @@
     "total_elements": 1000,
     "payload_bytes": 695,
     "peak_memory_bytes": 13427,
-    "mean_latency_ms": 0.3729,
-    "p95_latency_ms": 0.577
+    "mean_latency_ms": 0.3189,
+    "p95_latency_ms": 0.3402
   },
   {
     "dataset_size": 10000,
@@ -87,8 +87,8 @@
     "total_elements": 10000,
     "payload_bytes": 335947,
     "peak_memory_bytes": 8951058,
-    "mean_latency_ms": 187.0414,
-    "p95_latency_ms": 224.8704
+    "mean_latency_ms": 157.2037,
+    "p95_latency_ms": 166.0979
   },
   {
     "dataset_size": 10000,
@@ -100,8 +100,8 @@
     "total_elements": 10000,
     "payload_bytes": 673,
     "peak_memory_bytes": 12177,
-    "mean_latency_ms": 0.3565,
-    "p95_latency_ms": 0.5656
+    "mean_latency_ms": 0.2828,
+    "p95_latency_ms": 0.3129
   },
   {
     "dataset_size": 10000,
@@ -113,8 +113,8 @@
     "total_elements": 10000,
     "payload_bytes": 335947,
     "peak_memory_bytes": 8953602,
-    "mean_latency_ms": 196.4068,
-    "p95_latency_ms": 233.8978
+    "mean_latency_ms": 157.4043,
+    "p95_latency_ms": 161.7892
   },
   {
     "dataset_size": 10000,
@@ -126,8 +126,8 @@
     "total_elements": 10000,
     "payload_bytes": 702,
     "peak_memory_bytes": 12206,
-    "mean_latency_ms": 0.3797,
-    "p95_latency_ms": 0.8417
+    "mean_latency_ms": 0.3257,
+    "p95_latency_ms": 0.3821
   },
   {
     "dataset_size": 10000,
@@ -139,8 +139,8 @@
     "total_elements": 10000,
     "payload_bytes": 335947,
     "peak_memory_bytes": 8953666,
-    "mean_latency_ms": 209.0274,
-    "p95_latency_ms": 271.1462
+    "mean_latency_ms": 154.6935,
+    "p95_latency_ms": 157.6164
   },
   {
     "dataset_size": 10000,
@@ -152,7 +152,7 @@
     "total_elements": 10000,
     "payload_bytes": 703,
     "peak_memory_bytes": 13467,
-    "mean_latency_ms": 0.3239,
-    "p95_latency_ms": 0.3495
+    "mean_latency_ms": 0.3356,
+    "p95_latency_ms": 0.4143
   }
 ]
