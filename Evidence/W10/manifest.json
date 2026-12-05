@@ -1,0 +1,28 @@
+{
+  "week": "W10",
+  "branch": "chore/w10-cicd-sweep-evidence",
+  "issues": [27, 28, 29],
+  "milestone": "w10",
+  "status": "completed_pending_pr_review",
+  "pull_requests": [
+    {"number": 30, "branch": "fix/w10-28-security-hardening", "issue": 28},
+    {"number": 31, "branch": "feat/w10-27-async-mq-architecture", "issue": 27},
+    {"number": 32, "branch": "perf/w10-29-vector-db-pagination", "issue": 29},
+    {"number": 33, "branch": "chore/w10-cicd-sweep-evidence", "issues": [27, 28, 29]}
+  ],
+  "artifacts": [
+    "Evidence/W10/Báo cáo tuần 10.docx",
+    "Evidence/W10/vector-pagination-benchmark.json",
+    "Evidence/W10/vector-pagination-benchmark.csv",
+    "Evidence/W10/w10-e2e-benchmark.json",
+    "Evidence/W10/kaggle-catvton-benchmark.json",
+    "Evidence/W10/kaggle-catvton-benchmark.csv",
+    "Evidence/W10/w10_catvton_kaggle_benchmark.ipynb"
+  ],
+  "aws_freeze": {
+    "ec2_instance_id": "i-0e32edd033a8e4f4c",
+    "region": "ap-southeast-1",
+    "state": "stopped",
+    "mutated": false
+  }
+}

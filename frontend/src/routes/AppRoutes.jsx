@@ -1,40 +1,73 @@
+import { Suspense, lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import MainLayout from '../layouts/MainLayout';
 import AuthLayout from '../layouts/AuthLayout';
 import AdminLayout from '../layouts/AdminLayout';
 
-// Public & Customer Store Pages
-import Home from '../pages/Home';
-import Catalog from '../pages/Catalog';
-import ProductDetail from '../pages/ProductDetail';
-import Cart from '../pages/Cart';
-import Checkout from '../pages/Checkout';
-import OrderSuccess from '../pages/OrderSuccess';
-import Orders from '../pages/Orders';
-import TryOn from '../pages/TryOn';
-import { SearchResult } from '../pages/SearchResult';
-import { BookMark } from '../pages/BookMark';
-import { BookmarkTrash } from '../pages/BookmarkTrash';
-import { SearchHistory } from '../pages/SearchHistory';
-import { Login } from '../pages/Login';
-import { Register } from '../pages/Register';
-import AboutStory from '../pages/AboutStory';
-
-// Admin Portal Pages
-import AdminDashboard from '../pages/admin/AdminDashboard';
-import AdminProducts from '../pages/admin/AdminProducts';
-import AdminOrders from '../pages/admin/AdminOrders';
-import { AdminIndexing } from '../pages/admin/AdminIndexing';
-import { AdminUser } from '../pages/admin/AdminUser';
-import { AdminJobDetail } from '../pages/admin/AdminJobDetail';
-import { AdminTrash } from '../pages/admin/AdminTrash';
-
 import AdminRoute from './AdminRoute';
 import ProtectedRoute from './ProtectedRoute';
 
+// Public & Customer Store Pages (route-level code splitting)
+const Home = lazy(() => import('../pages/Home'));
+const Catalog = lazy(() => import('../pages/Catalog'));
+const ProductDetail = lazy(() => import('../pages/ProductDetail'));
+const Cart = lazy(() => import('../pages/Cart'));
+const Checkout = lazy(() => import('../pages/Checkout'));
+const OrderSuccess = lazy(() => import('../pages/OrderSuccess'));
+const Orders = lazy(() => import('../pages/Orders'));
+const TryOn = lazy(() => import('../pages/TryOn'));
+const AboutStory = lazy(() => import('../pages/AboutStory'));
+const SearchResult = lazy(() =>
+  import('../pages/SearchResult').then((m) => ({ default: m.SearchResult }))
+);
+const BookMark = lazy(() =>
+  import('../pages/BookMark').then((m) => ({ default: m.BookMark }))
+);
+const BookmarkTrash = lazy(() =>
+  import('../pages/BookmarkTrash').then((m) => ({ default: m.BookmarkTrash }))
+);
+const SearchHistory = lazy(() =>
+  import('../pages/SearchHistory').then((m) => ({ default: m.SearchHistory }))
+);
+const Login = lazy(() =>
+  import('../pages/Login').then((m) => ({ default: m.Login }))
+);
+const Register = lazy(() =>
+  import('../pages/Register').then((m) => ({ default: m.Register }))
+);
+
+// Admin Portal Pages
+const AdminDashboard = lazy(() => import('../pages/admin/AdminDashboard'));
+const AdminProducts = lazy(() => import('../pages/admin/AdminProducts'));
+const AdminOrders = lazy(() => import('../pages/admin/AdminOrders'));
+const AdminIndexing = lazy(() =>
+  import('../pages/admin/AdminIndexing').then((m) => ({ default: m.AdminIndexing }))
+);
+const AdminUser = lazy(() =>
+  import('../pages/admin/AdminUser').then((m) => ({ default: m.AdminUser }))
+);
+const AdminJobDetail = lazy(() =>
+  import('../pages/admin/AdminJobDetail').then((m) => ({ default: m.AdminJobDetail }))
+);
+const AdminTrash = lazy(() =>
+  import('../pages/admin/AdminTrash').then((m) => ({ default: m.AdminTrash }))
+);
+
+const RouteLoadingFallback = () => (
+  <div className="min-h-[60vh] flex items-center justify-center bg-[#FAF8F5]">
+    <div className="flex flex-col items-center gap-3">
+      <div className="w-7 h-7 border border-[#161514] border-t-transparent animate-spin" />
+      <span className="text-[10px] uppercase tracking-[0.2em] text-[#8C8476]">
+        Đang tải trang...
+      </span>
+    </div>
+  </div>
+);
+
 export default function AppRoutes() {
   return (
-    <Routes>
+    <Suspense fallback={<RouteLoadingFallback />}>
+      <Routes>
       {/* Auth Pages */}
       <Route
         path="/login"
@@ -222,6 +255,7 @@ export default function AppRoutes() {
           }
         />
       </Route>
-    </Routes>
+      </Routes>
+    </Suspense>
   );
 }

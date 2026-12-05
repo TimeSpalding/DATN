@@ -12,6 +12,8 @@ import { useWishlist } from "../contexts/WishlistContext";
 import { CATALOG_PRODUCTS } from "../mocks/catalogData";
 
 const PAGE_SIZE = 20;
+let nextToastSeq = 0;
+const createToastId = () => `toast-${++nextToastSeq}`;
 
 const normalizeBookmarkResponse = (response) => {
   const data = response?.data || {};
@@ -177,7 +179,7 @@ export const BookMark = () => {
   const [toasts, setToasts] = useState([]);
 
   const addToast = (message, type = "success") => {
-    const id = Date.now();
+    const id = createToastId();
     setToasts((prev) => [...prev, { id, message, type }]);
 
     setTimeout(() => {

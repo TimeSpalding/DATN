@@ -307,21 +307,14 @@ export const AdminIndexing = () => {
   const selectedJob =
     jobs.find((job) => job.id === effectiveSelectedJobId) || null;
 
-  useEffect(() => {
-    if (
-      selectedJob &&
-      selectedJob.status === "COMPLETED" &&
-      selectedJob.progressPercentage === 100
-    ) {
-      setUploadMessage(
-        `Đồng bộ hoàn tất ${selectedJob.totalImages} hình ảnh!`
-      );
-    }
-  }, [
-    selectedJob?.status,
-    selectedJob?.progressPercentage,
-    selectedJob?.totalImages,
-  ]);
+  const displayedUploadMessage =
+    selectedJob &&
+    selectedJob.status === "COMPLETED" &&
+    selectedJob.progressPercentage === 100 &&
+    !uploadImagesMutation.isPending &&
+    !retryJobMutation.isPending
+      ? `Đồng bộ hoàn tất ${selectedJob.totalImages} hình ảnh!`
+      : uploadMessage;
 
   const handleUploadPreview = (event) => {
     const files = Array.from(event.target.files || []);
@@ -487,9 +480,9 @@ export const AdminIndexing = () => {
             />
           </label>
 
-          {uploadMessage && (
+          {displayedUploadMessage && (
             <div className="mt-4 border border-[#9E7A52]/40 bg-[#F3EFE6] px-4 py-3 text-xs text-[#161514]">
-              {uploadMessage}
+              {displayedUploadMessage}
             </div>
           )}
 

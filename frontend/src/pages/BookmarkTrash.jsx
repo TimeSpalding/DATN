@@ -9,6 +9,8 @@ import { getCleanGarmentTitle } from "../utils/garmentTitle";
 import { ImagePreviewModal } from "../components/common/ImagePreviewModal";
 
 const PAGE_SIZE = 20;
+let nextToastSeq = 0;
+const createToastId = () => `toast-${++nextToastSeq}`;
 
 const normalizeBookmarkResponse = (response) => {
     const data = response?.data || {};
@@ -108,7 +110,7 @@ export const BookmarkTrash = () => {
     const [toasts, setToasts] = useState([]);
 
     const addToast = (message, type = "success") => {
-        const id = Date.now();
+        const id = createToastId();
         setToasts((prev) => [...prev, { id, message, type }]);
         setTimeout(() => removeToast(id), 2500);
     };

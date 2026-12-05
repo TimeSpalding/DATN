@@ -14,16 +14,16 @@ import apiClient from "./apiClient";
 //     }
 // };
 
-export const searchSimilarImages = async (imageId, page = 1, size = 20) => {
+export const searchSimilarImages = async (imageId, page = 1, pageSize = 20, limit = 100) => {
   try {
     const response = await apiClient.post(
-      `/search/image/similar`, 
+      `/search/image/similar`,
       { imageId },
       {
-        params: { 
+        params: {
           page,
-          size,
-          limit: 100, 
+          pageSize,
+          limit,
         },
       }
     );

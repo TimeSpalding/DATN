@@ -8,7 +8,6 @@ import {
   ArrowRight,
   Truck,
   Tag,
-  CheckCircle2,
   ArrowLeft,
 } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';

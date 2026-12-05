@@ -7,9 +7,11 @@ from sqlalchemy import text
 
 from app.api.routes import search, indexing, tryon
 from app.api.routes.search import search_router
+from app.config.setting import get_settings
 from app.services.indexing_service import process_pending_images
 from app.clients.postgres_client import SessionLocal
 from app.embedding.clip_model import clip_model
+from app.mq.consumer import mq_consumer
 
 # Setup basic logging
 logging.basicConfig(level=logging.INFO, format="%(asctime)s [%(levelname)s] %(name)s: %(message)s")
@@ -18,17 +20,28 @@ logger = logging.getLogger(__name__)
 # Scheduler for background indexing
 scheduler = AsyncIOScheduler()
 
-def run_indexing_job():
-    """Background job that polls the DB for pending images."""
-    logger.debug("Running background indexing job...")
+def _run_indexing_sync():
     db = SessionLocal()
     try:
         process_pending_images(db)
     finally:
         db.close()
 
+
+async def run_indexing_job():
+    """Background reconciliation sweep that checks DB for pending images."""
+    logger.debug("Running background indexing reconciliation sweep...")
+    await asyncio.to_thread(_run_indexing_sync)
+
 @contextlib.asynccontextmanager
 async def lifespan(app: FastAPI):
+    runtime_settings = get_settings()
+    if runtime_settings.app_security_validate_secrets:
+        require_all = (runtime_settings.app_env or "").strip().lower() in {"docker", "prod", "production"}
+        runtime_settings.validate_runtime_secrets(require_all=require_all)
+    else:
+        logger.warning("Startup secret validation is disabled (APP_SECURITY_VALIDATE_SECRETS=false).")
+
     # Startup: start the background scheduler
     logger.info("Starting up FastAPI and background indexing scheduler...")
 
@@ -54,12 +67,14 @@ async def lifespan(app: FastAPI):
     except Exception as e:
         logger.warning(f"[Startup] Không thể nạp brand từ DB (sẽ tự recover khi indexing): {e}")
 
-    # Run the job every 2 seconds
-    scheduler.add_job(run_indexing_job, 'interval', seconds=2)
+    # Run reconciliation sweep every 60 seconds (primary dispatch is via RabbitMQ)
+    scheduler.add_job(run_indexing_job, 'interval', seconds=60)
     scheduler.start()
+    await mq_consumer.start()
     yield
-    # Shutdown: stop the scheduler
-    logger.info("Shutting down FastAPI and background scheduler...")
+    # Shutdown: stop MQ consumers and scheduler
+    logger.info("Shutting down FastAPI, MQ consumers, and background scheduler...")
+    await mq_consumer.stop()
     scheduler.shutdown()
 
 app = FastAPI(title="visual-search-backend-ai", version="0.1.0", lifespan=lifespan)

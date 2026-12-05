@@ -6,10 +6,13 @@ import com.imagesearch.backend_java.auth.entity.User;
 import com.imagesearch.backend_java.auth.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
+import org.springframework.core.env.Profiles;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 @Configuration
@@ -18,21 +21,34 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 public class AuthConfig {
     private final PasswordEncoder passwordEncoder;
 
-    @Value("${app.admin.username:admin}")
+    @Autowired(required = false)
+    private Environment environment;
+
+    @Value("${app.admin.username:}")
     private String adminUsername;
 
-    @Value("${app.admin.email:admin@example.com}")
+    @Value("${app.admin.email:}")
     private String adminEmail;
 
-    @Value("${app.admin.password:admin123}")
+    @Value("${app.admin.password:}")
     private String adminPassword;
 
     @Bean
-    ApplicationRunner adminAccountInitializer(UserRepository userRepository) {
-        return args -> createAdminAccountIfMissing(userRepository);
+    public ApplicationRunner adminAccountInitializer(UserRepository userRepository) {
+        return args -> createAdminAccountIfMissing(userRepository, environment);
     }
 
-    private void createAdminAccountIfMissing(UserRepository userRepository) {
+    public void createAdminAccountIfMissing(UserRepository userRepository, Environment env) {
+        if (isBlank(adminUsername) || isBlank(adminEmail) || isBlank(adminPassword)) {
+            if (env != null && env.acceptsProfiles(Profiles.of("docker", "prod"))) {
+                throw new IllegalStateException(
+                        "app.admin.username, app.admin.email, and app.admin.password must be configured in docker/prod profiles"
+                );
+            }
+            log.warn("Skipped admin account seeding because app.admin.username, app.admin.email, or app.admin.password is not configured.");
+            return;
+        }
+
         if (userRepository.existsByUsername(adminUsername)) {
             log.info("Admin account already exists, username={}", adminUsername);
             return;
@@ -52,6 +68,10 @@ public class AuthConfig {
                 .build();
 
         userRepository.save(admin);
-        log.warn("Default admin account has been created, username={}. Please change the default password.", adminUsername);
+        log.info("Initial admin account has been created, username={}", adminUsername);
+    }
+
+    private static boolean isBlank(String value) {
+        return value == null || value.isBlank();
     }
 }

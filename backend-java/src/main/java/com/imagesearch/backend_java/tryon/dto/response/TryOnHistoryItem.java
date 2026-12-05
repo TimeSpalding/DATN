@@ -11,6 +11,9 @@ import java.time.LocalDateTime;
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class TryOnHistoryItem {
     private Long id;
+    private String jobId;
+    private String status;
+    private String errorMessage;
     private String category;
     private String personImageUrl;
     private String clothImageUrl;

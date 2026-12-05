@@ -22,6 +22,8 @@ import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -140,7 +142,7 @@ public class QdrantVectorService {
      * Response chỉ cần point id và score, payload đang được tắt.
      */
     public JsonObject searchByEmbedding(List<Float> embedding, int limit) throws IOException {
-        return searchByEmbedding(embedding, limit, null);
+        return searchByEmbedding(embedding, limit, 0, null);
     }
 
     /**
@@ -148,11 +150,26 @@ public class QdrantVectorService {
      * các trường metadata_ai (vd. category, color) đã được bóc tách từ câu tìm kiếm.
      */
     public JsonObject searchByEmbedding(List<Float> embedding, int limit, Map<String, List<String>> filters) throws IOException {
-        validateEmbedding(embedding);
+        return searchByEmbedding(embedding, limit, 0, filters);
+    }
 
-        Map<String, Object> body = new java.util.HashMap<>();
+    /**
+     * Tìm kiếm ảnh tương đồng trong Qdrant có phân trang phía Vector DB (offset + limit)
+     * và tùy chọn bộ lọc cứng payload.
+     */
+    public JsonObject searchByEmbedding(
+            List<Float> embedding,
+            int limit,
+            int offset,
+            Map<String, List<String>> filters
+    ) throws IOException {
+        validateEmbedding(embedding);
+        validatePagination(limit, offset);
+
+        Map<String, Object> body = new LinkedHashMap<>();
         body.put("vector", embedding);
         body.put("limit", limit);
+        body.put("offset", offset);
 
         JsonObject filterJson = buildPayloadFilter(filters);
         if (filterJson != null) {
@@ -221,16 +238,24 @@ public class QdrantVectorService {
      * Uses an existing Qdrant point as the nearest-neighbour query, so no embedding service is needed.
      */
     public JsonObject searchByPointId(Long imageId, int limit) throws IOException {
+        return searchByPointId(imageId, limit, 0);
+    }
+
+    /**
+     * Uses an existing Qdrant point as the nearest-neighbour query with native Qdrant offset/limit pagination.
+     */
+    public JsonObject searchByPointId(Long imageId, int limit, int offset) throws IOException {
         if (imageId == null) {
             throw new IllegalArgumentException("Image id is required");
         }
+        validatePagination(limit, offset);
 
-        Map<String, Object> body = Map.of(
-                "query", imageId,
-                "limit", limit,
-                "with_payload", false,
-                "with_vector", false
-        );
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("query", imageId);
+        body.put("limit", limit);
+        body.put("offset", offset);
+        body.put("with_payload", false);
+        body.put("with_vector", false);
 
         Request request = new Request.Builder()
                 .url(collectionUrl() + "/points/query")
@@ -243,6 +268,91 @@ public class QdrantVectorService {
                 throw new IOException("Qdrant point search failed: HTTP " + response.code() + " " + raw);
             }
             return gson.fromJson(raw, JsonObject.class);
+        }
+    }
+
+    /**
+     * Đếm chính xác số lượng point trong Qdrant khớp với filter (nếu có).
+     */
+    public long countPoints(Map<String, List<String>> filters) throws IOException {
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("exact", true);
+
+        JsonObject filterJson = buildPayloadFilter(filters);
+        if (filterJson != null) {
+            body.put("filter", filterJson);
+        }
+
+        Request request = new Request.Builder()
+                .url(collectionUrl() + "/points/count")
+                .post(RequestBody.create(gson.toJson(body), searchConfig.getJsonMediaType()))
+                .build();
+
+        try (Response response = okHttpClient.newCall(request).execute()) {
+            String raw = response.body() == null ? "" : response.body().string();
+            if (!response.isSuccessful()) {
+                throw new IOException("Qdrant point count failed: HTTP " + response.code() + " " + raw);
+            }
+            JsonObject json = gson.fromJson(raw, JsonObject.class);
+            if (json == null || !json.has("result") || json.get("result").isJsonNull()) {
+                return 0L;
+            }
+            JsonObject result = json.getAsJsonObject("result");
+            return result.has("count") && !result.get("count").isJsonNull()
+                    ? result.get("count").getAsLong()
+                    : 0L;
+        }
+    }
+
+    /**
+     * Duyệt tuần tự collection Qdrant theo từng trang kích thước cố định (cursor-based scroll)
+     * mà không tải toàn bộ collection vào bộ nhớ.
+     */
+    public QdrantScrollResult scrollPoints(int limit, String nextPageOffset, boolean withPayload) throws IOException {
+        if (limit <= 0) {
+            throw new IllegalArgumentException("Limit must be greater than 0");
+        }
+
+        Map<String, Object> body = new LinkedHashMap<>();
+        body.put("limit", limit);
+        body.put("with_payload", withPayload);
+        body.put("with_vector", false);
+        if (nextPageOffset != null && !nextPageOffset.isBlank()) {
+            body.put("offset", parseScrollOffset(nextPageOffset));
+        }
+
+        Request request = new Request.Builder()
+                .url(collectionUrl() + "/points/scroll")
+                .post(RequestBody.create(gson.toJson(body), searchConfig.getJsonMediaType()))
+                .build();
+
+        try (Response response = okHttpClient.newCall(request).execute()) {
+            String raw = response.body() == null ? "" : response.body().string();
+            if (!response.isSuccessful()) {
+                throw new IOException("Qdrant point scroll failed: HTTP " + response.code() + " " + raw);
+            }
+            JsonObject json = gson.fromJson(raw, JsonObject.class);
+            if (json == null || !json.has("result") || json.get("result").isJsonNull()) {
+                return new QdrantScrollResult(List.of(), null);
+            }
+            JsonObject result = json.getAsJsonObject("result");
+            List<QdrantScrollPoint> points = new ArrayList<>();
+            if (result.has("points") && result.get("points").isJsonArray()) {
+                JsonArray array = result.getAsJsonArray("points");
+                for (int i = 0; i < array.size(); i++) {
+                    JsonObject item = array.get(i).getAsJsonObject();
+                    Long id = parsePointId(item);
+                    JsonObject payload = item.has("payload") && item.get("payload").isJsonObject()
+                            ? item.getAsJsonObject("payload")
+                            : null;
+                    points.add(new QdrantScrollPoint(id, payload));
+                }
+            }
+            String nextOffset = null;
+            if (result.has("next_page_offset") && !result.get("next_page_offset").isJsonNull()) {
+                nextOffset = result.get("next_page_offset").getAsString();
+            }
+            return new QdrantScrollResult(points, nextOffset);
         }
     }
 
@@ -321,11 +431,51 @@ public class QdrantVectorService {
         }
     }
 
+    private void validatePagination(int limit, int offset) {
+        if (limit <= 0) {
+            throw new IllegalArgumentException("Limit must be greater than 0");
+        }
+        if (offset < 0) {
+            throw new IllegalArgumentException("Offset must be greater than or equal to 0");
+        }
+    }
+
+    private Object parseScrollOffset(String nextPageOffset) {
+        if (nextPageOffset.matches("\\d+")) {
+            try {
+                return Long.parseLong(nextPageOffset);
+            } catch (NumberFormatException ignored) {
+                return nextPageOffset;
+            }
+        }
+        return nextPageOffset;
+    }
+
+    private Long parsePointId(JsonObject item) {
+        if (item == null || !item.has("id") || item.get("id").isJsonNull()) {
+            return null;
+        }
+        if (item.get("id").getAsJsonPrimitive().isNumber()) {
+            return item.get("id").getAsLong();
+        }
+        try {
+            return Long.parseLong(item.get("id").getAsString());
+        } catch (NumberFormatException ignored) {
+            return null;
+        }
+    }
+
     /**
      * Tạo URL gốc tới collection Qdrant đang được cấu hình.
      */
     private String collectionUrl() {
         return properties.getUrl() + "/collections/" + properties.getCollectionName();
+    }
+
+    public record QdrantScrollPoint(Long id, JsonObject payload) {
+    }
+
+    public record QdrantScrollResult(List<QdrantScrollPoint> points, String nextPageOffset) {
     }
 
     /**

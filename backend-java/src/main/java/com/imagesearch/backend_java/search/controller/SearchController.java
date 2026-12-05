@@ -40,11 +40,14 @@ public class SearchController {
             @RequestParam(value = "limit", required = false) Integer limit,
             @RequestParam(value = "page", required = false) Integer page,
             @RequestParam(value = "pageSize", required = false) Integer pageSize,
+            @RequestParam(value = "size", required = false) Integer size,
             Authentication authentication
     ) {
         String username = username(authentication);
         log.info("Entered searchByImage API");
-        ImageSearchResponse data = searchService.searchByImage(image, username, limit, page, pageSize);
+        ImageSearchResponse data = searchService.searchByImage(
+                image, username, limit, page, resolvePageSizeParam(pageSize, size)
+        );
         log.info("Completed searchByImage API");
         return BaseResponse.success(data);
     }
@@ -59,11 +62,12 @@ public class SearchController {
             @RequestParam(value = "limit", required = false) Integer limit,
             @RequestParam(value = "page", required = false) Integer page,
             @RequestParam(value = "pageSize", required = false) Integer pageSize,
+            @RequestParam(value = "size", required = false) Integer size,
             Authentication authentication
     ) {
         log.info("Entered searchSimilarImage API for image id {}", request.getImageId());
         ImageSearchResponse data = searchService.searchSimilarImage(
-                request.getImageId(), username(authentication), limit, page, pageSize
+                request.getImageId(), username(authentication), limit, page, resolvePageSizeParam(pageSize, size)
         );
         return BaseResponse.success(data);
     }
@@ -79,11 +83,14 @@ public class SearchController {
             @RequestParam(value = "limit", required = false) Integer limit,
             @RequestParam(value = "page", required = false) Integer page,
             @RequestParam(value = "pageSize", required = false) Integer pageSize,
+            @RequestParam(value = "size", required = false) Integer size,
             Authentication authentication
     ) {
         String username = username(authentication);
         log.info("Entered searchByText API");
-        TextSearchResponse data = searchService.searchByText(query, mode, username, limit, page, pageSize);
+        TextSearchResponse data = searchService.searchByText(
+                query, mode, username, limit, page, resolvePageSizeParam(pageSize, size)
+        );
         log.info("Completed searchByText API");
         return BaseResponse.success(data);
     }
@@ -101,15 +108,20 @@ public class SearchController {
             @RequestParam(value = "limit", required = false) Integer limit,
             @RequestParam(value = "page", required = false) Integer page,
             @RequestParam(value = "pageSize", required = false) Integer pageSize,
+            @RequestParam(value = "size", required = false) Integer size,
             Authentication authentication
     ) {
         String username = username(authentication);
         log.info("Entered searchByComposed API with text: '{}', imageId: {}", modificationText, imageId);
         ImageSearchResponse data = searchService.searchByComposed(
-                image, imageId, modificationText, imageWeight, username, limit, page, pageSize
+                image, imageId, modificationText, imageWeight, username, limit, page, resolvePageSizeParam(pageSize, size)
         );
         log.info("Completed searchByComposed API");
         return BaseResponse.success(data);
+    }
+
+    private Integer resolvePageSizeParam(Integer pageSize, Integer size) {
+        return pageSize != null ? pageSize : size;
     }
 
     private String username(Authentication authentication) {

@@ -20,7 +20,14 @@ variable "disk_size_gb" {
   description = "EBS root volume size in GB (gp3)"
 }
 
+variable "allowed_ssh_cidr" {
+  type        = string
+  default     = "0.0.0.0/0"
+  description = "CIDR block allowed for SSH (port 22). WARNING: Restrict to your trusted deployer IP (e.g. x.x.x.x/32) in production instead of 0.0.0.0/0."
+}
+
 # 1. SSH Key Pair Generation
+# Note: deployer_key.pem and terraform.tfstate are gitignored; never commit them to version control.
 resource "tls_private_key" "deployer" {
   algorithm = "RSA"
   rsa_bits  = 4096
@@ -53,7 +60,7 @@ resource "aws_security_group" "app_sg" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = [var.allowed_ssh_cidr]
   }
 
   # Web HTTP (port 80)

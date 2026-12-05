@@ -89,6 +89,7 @@ export const SearchResult = () => {
   const [selectedResult, setSelectedResult] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [selectedImageIds, setSelectedImageIds] = useState([]);
+  const [imageFilePreviewUrl, setImageFilePreviewUrl] = useState(null);
 
   const type = searchParams.get("type") || searchState.type || "text";
   const isImageSearch = type === "image";
@@ -336,31 +337,33 @@ export const SearchResult = () => {
     },
   });
 
-  useEffect(() => {
-    if (inView && searchQuery.hasNextPage && !searchQuery.isFetchingNextPage) {
-      searchQuery.fetchNextPage();
-    }
-  }, [inView, searchQuery.hasNextPage, searchQuery.isFetchingNextPage, searchQuery.fetchNextPage]);
+  const { hasNextPage, isFetchingNextPage, fetchNextPage } = searchQuery;
 
   useEffect(() => {
-    if (!canAdminBulkDelete) {
-      setSelectedImageIds([]);
-      return;
+    if (inView && hasNextPage && !isFetchingNextPage) {
+      fetchNextPage();
+    }
+  }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
+
+  useEffect(() => {
+    if (!((isImageSearch || isComposedSearch) && imageFile)) {
+      queueMicrotask(() => setImageFilePreviewUrl(null));
+      return undefined;
     }
 
-    const visibleImageIds = new Set(searchData.results.map((item) => item.imageId));
-    setSelectedImageIds((prev) => prev.filter((id) => visibleImageIds.has(id)));
-  }, [canAdminBulkDelete, searchData.results]);
+    const objectUrl = URL.createObjectURL(imageFile);
+    queueMicrotask(() => setImageFilePreviewUrl(objectUrl));
 
-  const previewImageUrl = useMemo(() => {
-    if ((isImageSearch || isComposedSearch) && imageFile) {
-      return URL.createObjectURL(imageFile);
-    }
-    if ((isSimilarSearch || isComposedSearch) && (searchData?.queryImageUrl || imageId)) {
-      return resolveImageUrl(searchData?.queryImageUrl, imageId);
-    }
-    return null;
-  }, [imageFile, isImageSearch, isSimilarSearch, isComposedSearch, imageId, searchData?.queryImageUrl]);
+    return () => {
+      URL.revokeObjectURL(objectUrl);
+    };
+  }, [imageFile, isImageSearch, isComposedSearch]);
+
+  const queryImageUrl = searchData?.queryImageUrl;
+  const previewImageUrl = imageFilePreviewUrl
+    || ((isSimilarSearch || isComposedSearch) && (queryImageUrl || imageId)
+      ? resolveImageUrl(queryImageUrl, imageId)
+      : null);
 
   useEffect(() => {
     setTimeout(() => {
@@ -419,9 +422,17 @@ export const SearchResult = () => {
     [searchData.results]
   );
 
-  const selectedCount = selectedImageIds.length;
+  const effectiveSelectedImageIds = useMemo(() => {
+    if (!canAdminBulkDelete) {
+      return [];
+    }
+    const visibleSet = new Set(visibleImageIds);
+    return selectedImageIds.filter((id) => visibleSet.has(id));
+  }, [canAdminBulkDelete, selectedImageIds, visibleImageIds]);
+
+  const selectedCount = effectiveSelectedImageIds.length;
   const allVisibleSelected = visibleImageIds.length > 0
-    && visibleImageIds.every((id) => selectedImageIds.includes(id));
+    && visibleImageIds.every((id) => effectiveSelectedImageIds.includes(id));
 
   const toggleSelectImage = (targetImageId) => {
     if (!canAdminBulkDelete || deleteSelectedMutation.isPending) {
@@ -467,7 +478,7 @@ export const SearchResult = () => {
     });
 
     if (confirmed.isConfirmed) {
-      deleteSelectedMutation.mutate(selectedImageIds);
+      deleteSelectedMutation.mutate(effectiveSelectedImageIds);
     }
   };
 
@@ -733,7 +744,7 @@ export const SearchResult = () => {
                     result={result}
                     onViewDetails={setSelectedResult}
                     isSelectable={canAdminBulkDelete}
-                    isSelected={selectedImageIds.includes(result.imageId)}
+                    isSelected={effectiveSelectedImageIds.includes(result.imageId)}
                     onToggleSelect={toggleSelectImage}
                     showDeleteAction={canAdminBulkDelete}
                     onDelete={handleDeleteSingle}

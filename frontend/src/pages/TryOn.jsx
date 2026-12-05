@@ -1,11 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Clock, Trash2, ArrowRight } from 'lucide-react';
+import { Clock, Trash2, AlertCircle, Loader2, RefreshCw, ImageOff } from 'lucide-react';
 import FittingStudio from '../components/common/FittingStudio';
 import GarmentCatalog from '../components/common/GarmentCatalog';
 import StudioBenefits from '../components/common/StudioBenefits';
 import { getTryOnHistory, deleteTryOnHistory } from '../services/tryonService';
 import { useCart } from '../contexts/CartContext';
+
+const HISTORY_STATUS_CONFIG = {
+  QUEUED: { label: 'Đang chờ', className: 'bg-[#F3EFE6] text-[#8C8476] border-[#D8D2C5]' },
+  PROCESSING: { label: 'Đang xử lý', className: 'bg-[#FAF8F5] text-[#C05A39] border-[#C05A39]/40' },
+  FAILED: { label: 'Thất bại', className: 'bg-[#FAF8F5] text-[#C05A39] border-[#C05A39]' },
+  COMPLETED: { label: 'Hoàn tất', className: 'bg-[#F7F5F0] text-[#161514] border-[#E5E0D8]' },
+};
 
 export default function TryOn() {
   const location = useLocation();
@@ -29,11 +36,13 @@ export default function TryOn() {
     }
   };
 
-  useEffect(() => {
-    if (showHistory) {
+  const handleToggleHistory = () => {
+    const nextOpen = !showHistory;
+    setShowHistory(nextOpen);
+    if (nextOpen) {
       fetchHistory();
     }
-  }, [showHistory]);
+  };
 
   const handleDeleteRecord = async (id) => {
     try {
@@ -61,13 +70,27 @@ export default function TryOn() {
             </span>
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowHistory(!showHistory)}
-            className="px-4 py-2 text-[10.5px] font-medium tracking-wider uppercase border border-[#161514] text-[#161514] hover:bg-[#161514] hover:text-[#FAF8F5] transition-all cursor-pointer"
-          >
-            {showHistory ? 'Thu gọn nhật ký' : 'Mở nhật ký thử đồ'}
-          </button>
+          <div className="flex items-center gap-2">
+            {showHistory && (
+              <button
+                type="button"
+                onClick={fetchHistory}
+                disabled={loadingHistory}
+                className="px-3 py-2 text-[10.5px] font-medium tracking-wider uppercase border border-[#E5E0D8] text-[#6B655D] hover:border-[#161514] hover:text-[#161514] transition-all cursor-pointer inline-flex items-center gap-1.5 disabled:opacity-50"
+                title="Làm mới nhật ký thử đồ"
+              >
+                <RefreshCw className={`w-3 h-3 ${loadingHistory ? 'animate-spin' : ''}`} />
+                <span>Làm mới</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={handleToggleHistory}
+              className="px-4 py-2 text-[10.5px] font-medium tracking-wider uppercase border border-[#161514] text-[#161514] hover:bg-[#161514] hover:text-[#FAF8F5] transition-all cursor-pointer"
+            >
+              {showHistory ? 'Thu gọn nhật ký' : 'Mở nhật ký thử đồ'}
+            </button>
+          </div>
         </div>
 
         {/* History Accordion Body */}
@@ -79,32 +102,77 @@ export default function TryOn() {
               <p className="text-xs text-[#8C8476] text-center py-6">Chưa có phiên ướm thử nào được lưu trong kho dữ liệu.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-                {historyItems.map((item) => (
-                  <div
-                    key={item.id}
-                    className="relative group bg-[#FAF8F5] border border-[#E5E0D8]"
-                  >
-                    <div className="aspect-[3/4] bg-[#F3EFE6] overflow-hidden">
-                      <img
-                        src={item.resultImageUrl}
-                        alt="Phiên thử đồ"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
+                {historyItems.map((item) => {
+                  const status = item.status || (item.resultImageUrl ? 'COMPLETED' : 'QUEUED');
+                  const statusMeta = HISTORY_STATUS_CONFIG[status] || HISTORY_STATUS_CONFIG.COMPLETED;
 
-                    <div className="p-3 flex items-center justify-between text-[10px] tracking-wider text-[#8C8476] uppercase">
-                      <span>{new Date(item.createdAt).toLocaleDateString('vi-VN')}</span>
-                      <button
-                        type="button"
-                        onClick={() => handleDeleteRecord(item.id)}
-                        className="p-1 text-[#8C8476] hover:text-[#C05A39] transition-colors"
-                        title="Xóa phiên thử đồ"
-                      >
-                        <Trash2 className="w-3.5 h-3.5" />
-                      </button>
+                  return (
+                    <div
+                      key={item.id}
+                      className="relative group bg-[#FAF8F5] border border-[#E5E0D8]"
+                    >
+                      <div className="aspect-[3/4] bg-[#F3EFE6] overflow-hidden flex items-center justify-center">
+                        {item.resultImageUrl ? (
+                          <img
+                            src={item.resultImageUrl}
+                            alt="Phiên thử đồ"
+                            className="w-full h-full object-cover"
+                          />
+                        ) : status === 'FAILED' ? (
+                          <div className="flex flex-col items-center justify-center text-center p-4 gap-2 text-[#C05A39]">
+                            <AlertCircle className="w-6 h-6" />
+                            <span className="text-[10.5px] font-semibold uppercase tracking-wider">
+                              Thử đồ thất bại
+                            </span>
+                            {item.errorMessage && (
+                              <span className="text-[10px] text-[#8C8476] line-clamp-3">
+                                {item.errorMessage}
+                              </span>
+                            )}
+                          </div>
+                        ) : status === 'PROCESSING' ? (
+                          <div className="flex flex-col items-center justify-center text-center p-4 gap-2 text-[#C05A39]">
+                            <Loader2 className="w-6 h-6 animate-spin" />
+                            <span className="text-[10.5px] font-medium uppercase tracking-wider">
+                              Đang xử lý...
+                            </span>
+                          </div>
+                        ) : status === 'COMPLETED' ? (
+                          <div className="flex flex-col items-center justify-center text-center p-4 gap-2 text-[#8C8476]">
+                            <ImageOff className="w-6 h-6" />
+                            <span className="text-[10.5px] font-medium uppercase tracking-wider">
+                              Ảnh kết quả không khả dụng
+                            </span>
+                          </div>
+                        ) : (
+                          <div className="flex flex-col items-center justify-center text-center p-4 gap-2 text-[#8C8476]">
+                            <Clock className="w-6 h-6" />
+                            <span className="text-[10.5px] font-medium uppercase tracking-wider">
+                              Đang chờ xử lý...
+                            </span>
+                          </div>
+                        )}
+                      </div>
+
+                      <div className="p-3 flex items-center justify-between gap-2 text-[10px] tracking-wider text-[#8C8476] uppercase">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="truncate">{new Date(item.createdAt).toLocaleDateString('vi-VN')}</span>
+                          <span className={`px-1.5 py-0.5 text-[9px] border ${statusMeta.className}`}>
+                            {statusMeta.label}
+                          </span>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteRecord(item.id)}
+                          className="p-1 text-[#8C8476] hover:text-[#C05A39] transition-colors shrink-0"
+                          title="Xóa phiên thử đồ"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>

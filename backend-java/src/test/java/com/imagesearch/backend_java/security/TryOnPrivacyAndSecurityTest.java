@@ -18,6 +18,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -25,7 +26,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
-import org.springframework.web.client.RestTemplate;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -57,7 +57,7 @@ class TryOnPrivacyAndSecurityTest {
     private MinIOService minIOService;
 
     @Mock
-    private RestTemplate restTemplate;
+    private RabbitTemplate rabbitTemplate;
 
     private TryOnService tryOnService;
     private MockMvc mockMvc;
@@ -72,12 +72,12 @@ class TryOnPrivacyAndSecurityTest {
                 tryOnHistoryRepository,
                 userRepository,
                 minIOService,
-                restTemplate,
+                rabbitTemplate,
                 validator
         );
-        ReflectionTestUtils.setField(tryOnService, "backendAiBaseUrl", "http://localhost:8000");
         ReflectionTestUtils.setField(tryOnService, "retentionDays", 7);
         ReflectionTestUtils.setField(tryOnService, "maxImageSizeBytes", 10L * 1024L * 1024L);
+        ReflectionTestUtils.setField(tryOnService, "jobTimeoutMinutes", 10L);
 
         mockMvc = MockMvcBuilders.standaloneSetup(new TryOnController(tryOnService))
                 .setControllerAdvice(new TryOnExceptionHandler())
@@ -108,7 +108,7 @@ class TryOnPrivacyAndSecurityTest {
                 .andExpect(jsonPath("$.success").value(false))
                 .andExpect(jsonPath("$.error.code").value("INVALID_IMAGE_SIGNATURE"));
 
-        verifyNoInteractions(minIOService, restTemplate, tryOnHistoryRepository);
+        verifyNoInteractions(minIOService, rabbitTemplate, tryOnHistoryRepository);
     }
 
     @Test
@@ -131,7 +131,7 @@ class TryOnPrivacyAndSecurityTest {
                 .andExpect(jsonPath("$.success").value(false))
                 .andExpect(jsonPath("$.error.code").value("FILE_TOO_LARGE"));
 
-        verifyNoInteractions(minIOService, restTemplate);
+        verifyNoInteractions(minIOService, rabbitTemplate);
     }
 
     @Test
@@ -230,6 +230,42 @@ class TryOnPrivacyAndSecurityTest {
         verify(minIOService).deleteFileSafely("tryon/cloth/old-cloth.jpg");
         verify(minIOService).deleteFileSafely("tryon/result/old-res.png");
         verify(tryOnHistoryRepository).deleteAll(List.of(expired));
+    }
+
+    @Test
+    @DisplayName("POST /tryon returns 202 Accepted with QUEUED status and enqueues job via RabbitMQ")
+    void tryOnEndpointReturns202AcceptedAndQueuedStatus() throws Exception {
+        MockMultipartFile validPerson = new MockMultipartFile(
+                "person_image", "person.jpg", "image/jpeg", createValidJpeg()
+        );
+        MockMultipartFile validCloth = new MockMultipartFile(
+                "cloth_image", "cloth.jpg", "image/jpeg", createValidJpeg()
+        );
+        when(userRepository.findByUsername("alice")).thenReturn(Optional.of(alice));
+        when(tryOnHistoryRepository.save(any(TryOnHistory.class))).thenAnswer(inv -> {
+            TryOnHistory h = inv.getArgument(0);
+            h.setId(42L);
+            h.setCreatedAt(LocalDateTime.now());
+            return h;
+        });
+
+        Authentication auth = new UsernamePasswordAuthenticationToken("alice", "N/A");
+        mockMvc.perform(multipart("/tryon")
+                        .file(validPerson)
+                        .file(validCloth)
+                        .param("category", "upper")
+                        .principal(auth))
+                .andExpect(status().isAccepted())
+                .andExpect(jsonPath("$.success").value(true))
+                .andExpect(jsonPath("$.data.status").value("QUEUED"))
+                .andExpect(jsonPath("$.data.jobId").isNotEmpty())
+                .andExpect(jsonPath("$.data.historyId").value(42));
+
+        verify(rabbitTemplate).convertAndSend(
+                eq(com.imagesearch.backend_java.config.RabbitMQConfig.AI_EXCHANGE),
+                eq(com.imagesearch.backend_java.config.RabbitMQConfig.TRYON_REQUEST_ROUTING_KEY),
+                any(Object.class)
+        );
     }
 
     @Test

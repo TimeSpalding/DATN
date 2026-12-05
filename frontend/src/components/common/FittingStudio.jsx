@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import { Plus, Equal, AlertCircle, Camera } from 'lucide-react';
 import ImageUploader from './ImageUploader';
 import ResultViewer from './ResultViewer';
@@ -7,18 +7,39 @@ import { PRESET_MODELS, CATALOG_PRODUCTS } from '../../mocks/catalogData';
 import { requestTryOn, validateTryOnUploadFile } from '../../services/tryonService';
 import { useCart } from '../../contexts/CartContext';
 
+const STATUS_BADGE_MAP = {
+  QUEUED: {
+    label: 'Đang chờ hàng đợi',
+    className: 'text-[#8C8476] border-[#D8D2C5] bg-[#F7F5F0]',
+  },
+  PROCESSING: {
+    label: 'Đang xử lý AI',
+    className: 'text-[#C05A39] border-[#C05A39]/40 bg-[#FAF8F5]',
+  },
+  FAILED: {
+    label: 'Thất bại',
+    className: 'text-[#C05A39] border-[#C05A39] bg-[#FAF8F5]',
+  },
+  COMPLETED: {
+    label: 'Hoàn tất',
+    className: 'text-[#C05A39] border-[#C05A39]/30',
+  },
+};
+
 export default function FittingStudio({ initialGarment = null }) {
   const { addToCart, showToast } = useCart();
 
-  const [personImg, setPersonImg] = useState(null);
-  const [clothImg, setClothImg] = useState(null);
-  const [personPreview, setPersonPreview] = useState(null);
-  const [clothPreview, setClothPreview] = useState(null);
+  const defaultGarment = initialGarment || CATALOG_PRODUCTS[0];
+  const [personImg, setPersonImg] = useState(PRESET_MODELS[0].image);
+  const [clothImg, setClothImg] = useState(defaultGarment.image);
+  const [personPreview, setPersonPreview] = useState(PRESET_MODELS[0].image);
+  const [clothPreview, setClothPreview] = useState(defaultGarment.image);
   const [selectedModelId, setSelectedModelId] = useState('studio-female');
   const [isCustomModel, setIsCustomModel] = useState(false);
-  const [selectedGarment, setSelectedGarment] = useState(initialGarment || CATALOG_PRODUCTS[0]);
-  const [category, setCategory] = useState(initialGarment?.category || 'upper');
+  const [selectedGarment, setSelectedGarment] = useState(defaultGarment);
+  const [category, setCategory] = useState(defaultGarment?.category || 'upper');
   const [loading, setLoading] = useState(false);
+  const [jobStatus, setJobStatus] = useState(null);
   const [resultImgUrl, setResultImgUrl] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [elapsedTime, setElapsedTime] = useState(0);
@@ -26,68 +47,69 @@ export default function FittingStudio({ initialGarment = null }) {
   const personObjectUrlRef = useRef(null);
   const clothObjectUrlRef = useRef(null);
   const resultObjectUrlRef = useRef(null);
+  const pollAbortControllerRef = useRef(null);
 
-  const revokeObjectUrl = (urlRef) => {
+  const revokeObjectUrl = useCallback((urlRef) => {
     if (urlRef.current) {
       URL.revokeObjectURL(urlRef.current);
       urlRef.current = null;
     }
-  };
+  }, []);
 
-  const setObjectPreview = (urlRef, file) => {
+  const setObjectPreview = useCallback((urlRef, file) => {
     revokeObjectUrl(urlRef);
     const url = URL.createObjectURL(file);
     urlRef.current = url;
     return url;
-  };
+  }, [revokeObjectUrl]);
+
+  const loadModelPreset = useCallback((model) => {
+    setSelectedModelId(model.id);
+    setIsCustomModel(false);
+    revokeObjectUrl(personObjectUrlRef);
+    setPersonPreview(model.image);
+    setPersonImg(model.image);
+  }, [revokeObjectUrl]);
+
+  const loadGarmentPreset = useCallback((garment) => {
+    setSelectedGarment(garment);
+    setCategory(garment.category || 'upper');
+    revokeObjectUrl(clothObjectUrlRef);
+    setClothPreview(garment.image);
+    setClothImg(garment.image);
+  }, [revokeObjectUrl]);
 
   useEffect(() => () => {
+    pollAbortControllerRef.current?.abort();
     revokeObjectUrl(personObjectUrlRef);
     revokeObjectUrl(clothObjectUrlRef);
     revokeObjectUrl(resultObjectUrlRef);
-  }, []);
+  }, [revokeObjectUrl]);
 
   // Loading timer
   useEffect(() => {
     let timer;
     if (loading) {
       timer = setInterval(() => setElapsedTime((p) => p + 1), 1000);
-    } else {
-      clearInterval(timer);
     }
-    return () => clearInterval(timer);
+    return () => {
+      if (timer) clearInterval(timer);
+    };
   }, [loading]);
 
-  // If initialGarment changes from outside
+  // If initialGarment changes from outside (e.g., user selects from GarmentCatalog)
   useEffect(() => {
-    if (initialGarment) {
-      loadGarmentPreset(initialGarment);
-    }
-  }, [initialGarment]);
-
-  // Initialize with preset on first load
-  useEffect(() => {
-    loadModelPreset(PRESET_MODELS[0]);
-    if (!initialGarment) {
-      loadGarmentPreset(CATALOG_PRODUCTS[0]);
-    }
-  }, []);
-
-  const loadModelPreset = async (model) => {
-    setSelectedModelId(model.id);
-    setIsCustomModel(false);
-    revokeObjectUrl(personObjectUrlRef);
-    setPersonPreview(model.image);
-    setPersonImg(model.image);
-  };
-
-  const loadGarmentPreset = async (garment) => {
-    setSelectedGarment(garment);
-    setCategory(garment.category || 'upper');
-    revokeObjectUrl(clothObjectUrlRef);
-    setClothPreview(garment.image);
-    setClothImg(garment.image);
-  };
+    if (!initialGarment) return undefined;
+    let cancelled = false;
+    queueMicrotask(() => {
+      if (!cancelled) {
+        loadGarmentPreset(initialGarment);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [initialGarment, loadGarmentPreset]);
 
   const handleCustomModelUpload = (file) => {
     if (!file) return;
@@ -114,15 +136,16 @@ export default function FittingStudio({ initialGarment = null }) {
       return;
     }
     setErrorMsg('');
+    const previewUrl = setObjectPreview(clothObjectUrlRef, file);
     setClothImg(file);
-    setClothPreview(setObjectPreview(clothObjectUrlRef, file));
+    setClothPreview(previewUrl);
     setSelectedGarment({
       id: `custom-${Date.now()}`,
       name: file.name.replace(/\.[^/.]+$/, ''),
       price: 'Thiết Kế Tùy Chọn',
       category: category,
       rawPrice: 450000,
-      image: clothPreview
+      image: previewUrl
     });
     showToast('Đã tải lên ảnh trang phục tùy chọn');
   };
@@ -134,7 +157,12 @@ export default function FittingStudio({ initialGarment = null }) {
       return;
     }
 
+    pollAbortControllerRef.current?.abort();
+    const controller = new AbortController();
+    pollAbortControllerRef.current = controller;
+
     setLoading(true);
+    setJobStatus('QUEUED');
     setErrorMsg('');
     setResultImgUrl(null);
     setElapsedTime(0);
@@ -146,20 +174,33 @@ export default function FittingStudio({ initialGarment = null }) {
         category: category,
         presetResultUrl: (selectedModelId === 'studio-female' && selectedGarment?.id === 'polo-retro-knit')
           ? '/samples/model-1.jpg'
-          : null
+          : null,
+        signal: controller.signal,
+        onStatusChange: (nextStatus) => {
+          if (!controller.signal.aborted && nextStatus) {
+            setJobStatus(nextStatus);
+          }
+        },
       });
 
       if (response?.data?.resultImageUrl) {
+        setJobStatus('COMPLETED');
         setResultImgUrl(response.data.resultImageUrl);
         showToast('Ướm thử hoàn tất. Kết quả hiển thị trên gương soi.');
       } else {
         throw new Error('Không nhận được dữ liệu kết quả từ phòng đo.');
       }
     } catch (err) {
+      if (controller.signal.aborted || err?.name === 'AbortError' || err?.code === 'ERR_CANCELED') {
+        return;
+      }
       console.error('TryOn execution error:', err);
+      setJobStatus('FAILED');
       setErrorMsg(err.message || 'Đã có sự cố khi kết nối phòng đo.');
     } finally {
-      setLoading(false);
+      if (pollAbortControllerRef.current === controller) {
+        setLoading(false);
+      }
     }
   };
 
@@ -168,6 +209,13 @@ export default function FittingStudio({ initialGarment = null }) {
       addToCart(selectedGarment, 'M', selectedGarment.colors?.[0]?.name, 1, true);
     }
   };
+
+  const activeBadge = jobStatus ? STATUS_BADGE_MAP[jobStatus] : null;
+  const resultHeaderRight = activeBadge ? (
+    <span className={`text-[9.5px] font-semibold tracking-wider border px-2.5 py-0.5 uppercase ${activeBadge.className}`}>
+      {activeBadge.label}
+    </span>
+  ) : null;
 
   return (
     <section id="studio" className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -191,9 +239,9 @@ export default function FittingStudio({ initialGarment = null }) {
         <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 mt-4 text-[10.5px] font-medium tracking-wider uppercase text-[#8C8476]">
           <span>Mô Phỏng Cấu Trúc Sợi Dệt</span>
           <span>&bull;</span>
-          <span>Kết Xuất Trong Giây Lát</span>
+          <span>Kết Xuất Bất Đồng Bộ</span>
           <span>&bull;</span>
-          <span>Bảo Mật Hình Ảnh Tuyệt Đối</span>
+          <span>Bảo Mật Hình Ảnh</span>
         </div>
       </div>
 
@@ -305,13 +353,25 @@ export default function FittingStudio({ initialGarment = null }) {
             {/* 3. Fitting Result Column */}
             <ResultViewer
               loading={loading}
+              jobStatus={jobStatus}
               resultImgUrl={resultImgUrl}
               originalModelUrl={personPreview}
               elapsedTime={elapsedTime}
               onAddToCart={handleAddToCartResult}
-              selectedGarment={selectedGarment}
+              headerRight={resultHeaderRight}
             />
           </div>
+
+          {/* Queue / Processing Progress Notice */}
+          {loading && (jobStatus === 'QUEUED' || jobStatus === 'PROCESSING') && (
+            <div className="mt-5 max-w-md mx-auto text-center">
+              <p className="text-[11px] uppercase tracking-wider text-[#8C8476]">
+                {jobStatus === 'QUEUED'
+                  ? `Phiên thử đồ đang ở trạng thái chờ xử lý (${elapsedTime}s)...`
+                  : `Đang thực hiện mô phỏng trang phục trên mô hình AI (${elapsedTime}s)...`}
+              </p>
+            </div>
+          )}
 
           {/* Error Notice */}
           {errorMsg && (

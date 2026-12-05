@@ -6,13 +6,16 @@ import { login } from "../services/authService";
 import { useAuth } from "../contexts/AuthContext";
 import { PasswordInput } from "../components/ui/PasswordInput";
 
+const isDemoLoginEnabled =
+  import.meta.env.DEV || import.meta.env.VITE_ENABLE_DEMO_LOGIN === "true";
+
 export const Login = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { loginSuccess } = useAuth();
   const [form, setForm] = useState({
-    usernameOrEmail: "admin@grandatelier.vn",
-    password: "Password123!",
+    usernameOrEmail: "",
+    password: "",
   });
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -23,6 +26,9 @@ export const Login = () => {
   };
 
   const handleDemoLogin = (roleType) => {
+    if (!isDemoLoginEnabled) {
+      return;
+    }
     const isAdm = roleType === "ADMIN";
     const demoUser = isAdm
       ? {
@@ -85,9 +91,12 @@ export const Login = () => {
       }
       throw new Error("Không nhận được mã xác thực đăng nhập");
     } catch (err) {
-      console.warn("Backend auth failed, granting demo user session:", err);
-      const isAdm = form.usernameOrEmail.toLowerCase().includes("admin");
-      handleDemoLogin(isAdm ? "ADMIN" : "USER");
+      const serverMessage =
+        err?.response?.data?.error?.message ||
+        err?.response?.data?.message ||
+        err?.message ||
+        "Đăng nhập thất bại. Vui lòng kiểm tra lại tài khoản hoặc mật khẩu.";
+      setError(serverMessage);
     } finally {
       setIsSubmitting(false);
     }
@@ -170,29 +179,31 @@ export const Login = () => {
           {isSubmitting ? "Đang xác thực..." : "Đăng Nhập"}
         </button>
 
-        <div className="pt-4 border-t border-[#E5E0D8] flex flex-col gap-2.5">
-          <span className="text-[10px] font-semibold uppercase tracking-widest text-[#8C8476] text-center">
-            Đăng nhập nhanh tài khoản mẫu:
-          </span>
-          <div className="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => handleDemoLogin("ADMIN")}
-              className="py-2.5 px-3 border border-[#E5E0D8] bg-[#FAF8F5] hover:border-[#161514] text-[#161514] text-[10.5px] font-medium tracking-wider uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <Shield className="w-3.5 h-3.5 text-[#C05A39] stroke-[1.5]" />
-              <span>Quản trị viên</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => handleDemoLogin("USER")}
-              className="py-2.5 px-3 border border-[#E5E0D8] bg-[#FAF8F5] hover:border-[#161514] text-[#161514] text-[10.5px] font-medium tracking-wider uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <User className="w-3.5 h-3.5 text-[#8C8476] stroke-[1.5]" />
-              <span>Khách hàng mẫu</span>
-            </button>
+        {isDemoLoginEnabled && (
+          <div className="pt-4 border-t border-[#E5E0D8] flex flex-col gap-2.5">
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-[#8C8476] text-center">
+              Đăng nhập nhanh tài khoản mẫu (Dev):
+            </span>
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => handleDemoLogin("ADMIN")}
+                className="py-2.5 px-3 border border-[#E5E0D8] bg-[#FAF8F5] hover:border-[#161514] text-[#161514] text-[10.5px] font-medium tracking-wider uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <Shield className="w-3.5 h-3.5 text-[#C05A39] stroke-[1.5]" />
+                <span>Quản trị viên</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDemoLogin("USER")}
+                className="py-2.5 px-3 border border-[#E5E0D8] bg-[#FAF8F5] hover:border-[#161514] text-[#161514] text-[10.5px] font-medium tracking-wider uppercase flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <User className="w-3.5 h-3.5 text-[#8C8476] stroke-[1.5]" />
+                <span>Khách hàng mẫu</span>
+              </button>
+            </div>
           </div>
-        </div>
+        )}
 
         <div className="text-center text-xs text-[#6B655D] pt-2">
           Chưa có tài khoản thành viên?{" "}
