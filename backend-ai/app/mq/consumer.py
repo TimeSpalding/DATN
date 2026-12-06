@@ -154,7 +154,7 @@ async def execute_search_rpc(payload: dict[str, Any]) -> dict[str, Any]:
         v_img, img_attrs, text_filters = await asyncio.to_thread(
             _composed_prepare_sync, storage_path, image_embedding, modification_text
         )
-        if not text_filters.get("category"):
+        if not text_filters.get("category") and not text_filters.get("_has_explicit_intent") and not text_filters:
             try:
                 from app.services.llm_intent_parser import parse_fashion_intent
                 llm_filters = await parse_fashion_intent(modification_text)
@@ -177,6 +177,9 @@ async def execute_search_rpc(payload: dict[str, Any]) -> dict[str, Any]:
             effective_limit,
             offset,
             page_size,
+            None,
+            None,
+            modification_text,
         )
 
     return {

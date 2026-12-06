@@ -350,23 +350,37 @@ class RankedItem(BaseModel):
     score: float
 
 
+class ComposedMatchIssue(BaseModel):
+    attribute: str
+    actual: str | None = None
+    reason: str
+
+
+class ComposedSearchDetails(BaseModel):
+    keep: dict[str, list[str]] = Field(default_factory=dict)
+    change: dict[str, list[str]] = Field(default_factory=dict)
+    exclude: dict[str, list[str]] = Field(default_factory=dict)
+    closestMatchIssues: list[ComposedMatchIssue] = Field(default_factory=list)
+
+
 class ComposedSearchResponse(BaseModel):
     results: list[RankedItem]
     totalElements: int = 0
     offset: int = 0
     targetAttributes: dict | None = None
     textKeys: list[str] | None = None
+    composition: ComposedSearchDetails | None = None
 
 
 @search_router.post("/composed", response_model=ComposedSearchResponse)
 async def composed_search(request: ComposedSearchRequest):
     """
     Composed Image+Text Search — pipeline hoàn chỉnh chạy trong Python:
-      1. Tính composed embedding (giống /embeddings/composed)
+      1. Phân tích ý định điều chỉnh (keep / change / exclude) và tính composed embedding
       2. Gọi Qdrant lấy top candidates (bounded by MAX_RERANK_WINDOW)
       3. Đọc metadata_ai từ PostgreSQL (is_deleted == False)
-      4. Re-rank với weighted overlap + penalty
-      5. Trả về trang [offset : offset + pageSize] và totalElements
+      4. Re-rank theo ràng buộc thuộc tính + cosine similarity
+      5. Trả về trang [offset : offset + pageSize], totalElements và chi tiết composition
     """
     logger.info(
         "[ComposedSearch] storagePath=%s, has_precomputed=%s, text='%s'",
@@ -375,6 +389,8 @@ async def composed_search(request: ComposedSearchRequest):
 
     if not request.storagePath and not request.imageEmbedding:
         raise HTTPException(status_code=400, detail="Either storagePath or imageEmbedding must be provided")
+    if not request.modificationText or not request.modificationText.strip():
+        raise HTTPException(status_code=400, detail="modificationText is required")
 
     effective_limit, offset, page_size = normalize_pagination(
         request.limit, request.offset, request.pageSize, default_limit=200
@@ -389,8 +405,8 @@ async def composed_search(request: ComposedSearchRequest):
             load_rgb_image_fn=_load_rgb_image_from_minio,
         )
 
-        # LLM Fallback (chỉ cho thuộc tính phụ, không đụng category)
-        if not text_filters.get("category"):
+        # LLM Fallback (chỉ khi không có ràng buộc tường minh hoặc thiếu category)
+        if not text_filters.get("category") and not text_filters.get("_has_explicit_intent") and not text_filters:
             try:
                 from app.services.llm_intent_parser import parse_fashion_intent
                 llm_filters = await parse_fashion_intent(request.modificationText)
@@ -413,6 +429,7 @@ async def composed_search(request: ComposedSearchRequest):
             offset=offset,
             page_size=page_size,
             clip_model_obj=clip_model,
+            modification_text=request.modificationText,
         )
         results = [RankedItem(**item) for item in payload["results"]]
         logger.info(
@@ -426,6 +443,7 @@ async def composed_search(request: ComposedSearchRequest):
             offset=payload["offset"],
             targetAttributes=payload["targetAttributes"],
             textKeys=payload["textKeys"],
+            composition=payload.get("composition"),
         )
 
     except HTTPException:

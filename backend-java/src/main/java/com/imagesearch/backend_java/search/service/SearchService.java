@@ -284,6 +284,7 @@ public class SearchService {
             response.setSearchId(history == null ? null : history.getId());
             response.setSearchType(SearchType.COMPOSED.name());
             response.setQueryImageUrl(queryImageUrl);
+            response.setComposition(searchResult.getComposition());
             response.setProcessingTimeMs(history == null
                     ? System.currentTimeMillis() - startTime
                     : history.getProcessingTimeMs());

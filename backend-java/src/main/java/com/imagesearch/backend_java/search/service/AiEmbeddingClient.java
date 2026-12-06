@@ -5,6 +5,7 @@ import com.imagesearch.backend_java.search.config.QdrantProperties;
 import com.imagesearch.backend_java.search.config.SearchConfig;
 import com.imagesearch.backend_java.search.dto.request.ComposedEmbeddingRequest;
 import com.imagesearch.backend_java.search.dto.request.EmbeddingRequest;
+import com.imagesearch.backend_java.search.dto.response.ComposedSearchDetails;
 import com.imagesearch.backend_java.search.dto.response.EmbeddingResponse;
 import com.imagesearch.backend_java.search.exception.SearchException;
 import com.imagesearch.backend_java.search.network.OkHttpHelper;
@@ -128,6 +129,7 @@ public class AiEmbeddingClient {
             result.setOffset(rpcResponse.getOffset());
             result.setTargetAttributes(rpcResponse.getTargetAttributes());
             result.setTextKeys(rpcResponse.getTextKeys());
+            result.setComposition(rpcResponse.getComposition());
             return result;
         }
 
@@ -355,11 +357,43 @@ public class AiEmbeddingClient {
                     .queryAttributes((Map<String, List<String>>) map.get("queryAttributes"))
                     .targetAttributes((Map<String, List<String>>) map.get("targetAttributes"))
                     .textKeys((List<String>) map.get("textKeys"))
+                    .composition(parseComposition(map.get("composition")))
                     .errorCode(map.get("errorCode") != null ? map.get("errorCode").toString() : null)
                     .errorMessage(map.get("errorMessage") != null ? map.get("errorMessage").toString() : null)
                     .build();
         }
         throw new IllegalStateException("Unexpected Search RPC reply type: " + raw.getClass().getName());
+    }
+
+    @SuppressWarnings("unchecked")
+    private ComposedSearchDetails parseComposition(Object rawComposition) {
+        if (rawComposition == null) {
+            return null;
+        }
+        if (rawComposition instanceof ComposedSearchDetails typed) {
+            return typed;
+        }
+        if (rawComposition instanceof Map<?, ?> compMap) {
+            Map<String, List<String>> keep = (Map<String, List<String>>) compMap.get("keep");
+            Map<String, List<String>> change = (Map<String, List<String>>) compMap.get("change");
+            Map<String, List<String>> exclude = (Map<String, List<String>>) compMap.get("exclude");
+            List<ComposedSearchDetails.MatchIssue> issues = new ArrayList<>();
+            Object rawIssues = compMap.get("closestMatchIssues");
+            if (rawIssues instanceof List<?> issueList) {
+                for (Object item : issueList) {
+                    if (item instanceof ComposedSearchDetails.MatchIssue mi) {
+                        issues.add(mi);
+                    } else if (item instanceof Map<?, ?> im) {
+                        String attr = im.get("attribute") != null ? im.get("attribute").toString() : null;
+                        String actual = im.get("actual") != null ? im.get("actual").toString() : null;
+                        String reason = im.get("reason") != null ? im.get("reason").toString() : null;
+                        issues.add(new ComposedSearchDetails.MatchIssue(attr, actual, reason));
+                    }
+                }
+            }
+            return new ComposedSearchDetails(keep, change, exclude, issues);
+        }
+        return null;
     }
 
     private SearchException mapRpcError(String errorCode, String errorMessage) {
@@ -403,6 +437,7 @@ public class AiEmbeddingClient {
         private Map<String, List<String>> queryAttributes;
         private Map<String, List<String>> targetAttributes;
         private List<String> textKeys;
+        private ComposedSearchDetails composition;
         private String errorCode;
         private String errorMessage;
     }
@@ -414,6 +449,7 @@ public class AiEmbeddingClient {
         private Integer offset;
         private Map<String, List<String>> targetAttributes;
         private List<String> textKeys;
+        private ComposedSearchDetails composition;
     }
 
     @lombok.Data

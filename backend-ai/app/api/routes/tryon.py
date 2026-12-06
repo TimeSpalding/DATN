@@ -149,6 +149,7 @@ async def try_on(
             "X-Seed",
             "X-Mask-Mode",
             "X-Guidance-Scale",
+            "X-V3-Status",
         ):
             if header_name in response.headers:
                 forwarded_headers[header_name] = response.headers[header_name]

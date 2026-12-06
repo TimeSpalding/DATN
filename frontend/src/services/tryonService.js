@@ -159,115 +159,118 @@ export const pollTryOnJob = async (
   throw new Error('Phiên thử đồ vượt quá thời gian chờ phản hồi. Vui lòng kiểm tra lại trong nhật ký thử đồ.');
 };
 
+const IMAGE_EXTENSION_BY_MIME = {
+  'image/jpeg': 'jpg',
+  'image/jpg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+};
+
+const prepareTryOnImage = async (image, label, filename, signal = null) => {
+  if (image instanceof File) {
+    validateTryOnUploadFile(image);
+    return image;
+  }
+  if (typeof image !== 'string' || !image.trim()) {
+    throw new Error(`Vui lòng chọn ${label}.`);
+  }
+
+  let blob;
+  try {
+    const fetchSignal = signal
+      ? AbortSignal.any([signal, AbortSignal.timeout(15000)])
+      : AbortSignal.timeout(15000);
+    const response = await fetch(image, {
+      headers: { Accept: 'image/jpeg, image/png, image/webp' },
+      signal: fetchSignal,
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    blob = await response.blob();
+  } catch (error) {
+    if (isAbortError(error, signal)) {
+      throw error;
+    }
+    throw new Error(`Không tải được ${label} đã chọn. Hãy thử lại hoặc tải ảnh từ máy.`, { cause: error });
+  }
+
+  const extension = IMAGE_EXTENSION_BY_MIME[blob.type];
+  if (!extension) throw new Error(`${label} phải có định dạng JPG, PNG hoặc WebP.`);
+  const file = new File([blob], `${filename}.${extension}`, { type: blob.type });
+  validateTryOnUploadFile(file);
+  return file;
+};
+
 /**
  * Gửi ảnh người + ảnh trang phục lên backend để thử đồ AI bất đồng bộ qua RabbitMQ.
- * Hỗ trợ cả phản hồi có sẵn resultImageUrl hoặc HTTP 202 kèm jobId để polling.
+ * Tự động chuyển cả ảnh mẫu URL lẫn tệp tải lên thành File hợp lệ và hỗ trợ polling HTTP 202.
  */
 export const requestTryOn = async ({
   personImage,
   clothImage,
-  category = "upper",
-  presetResultUrl = null,
+  category = 'upper',
   onStatusChange = null,
   signal = null,
   pollTimeoutMs = DEFAULT_POLL_TIMEOUT_MS,
 }) => {
-  if (personImage instanceof File) validateTryOnUploadFile(personImage);
-  if (clothImage instanceof File) validateTryOnUploadFile(clothImage);
+  const [person, cloth] = await Promise.all([
+    prepareTryOnImage(personImage, 'ảnh người mẫu', 'person', signal),
+    prepareTryOnImage(clothImage, 'ảnh trang phục', 'cloth', signal),
+  ]);
 
-  // Khi cả 2 đầu vào là File upload thực tế: gọi API backend thật và không fallback giả lập nếu lỗi
-  if (personImage instanceof File && clothImage instanceof File) {
-    let response;
-    try {
-      const formData = new FormData();
-      formData.append("person_image", personImage);
-      formData.append("cloth_image", clothImage);
-      formData.append("category", category);
+  let response;
+  try {
+    const formData = new FormData();
+    formData.append('person_image', person);
+    formData.append('cloth_image', cloth);
+    formData.append('category', category);
 
-      response = await apiClient.post("/tryon", formData, {
-        headers: { "Content-Type": "multipart/form-data" },
-        timeout: 30000,
-        signal,
-      });
-    } catch (error) {
-      if (isAbortError(error, signal)) {
-        throw error;
-      }
-      const status = error?.response?.status;
-      const errCode = error?.response?.data?.error?.code;
-      const backendMsg = extractBackendErrorMessage(error, '');
-
-      if (status === 401) {
-        throw new Error('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để sử dụng phòng thử đồ.', { cause: error });
-      }
-      if (status === 400) {
-        throw new Error(backendMsg || 'Ảnh đầu vào không hợp lệ. Vui lòng chọn ảnh chân dung và trang phục định dạng JPG, PNG hoặc WebP.', { cause: error });
-      }
-      if (status === 413 || status === 415 || status === 403 || SECURITY_ERROR_CODES.has(errCode)) {
-        throw new Error(backendMsg || 'Tệp tải lên bị từ chối bởi bộ lọc an toàn bảo mật.', { cause: error });
-      }
-      if (status === 503 || errCode === 'AI_QUEUE_UNAVAILABLE') {
-        throw new Error(backendMsg || 'Hàng đợi xử lý AI hiện đang tạm gián đoạn. Vui lòng thử lại sau.', { cause: error });
-      }
-      throw new Error(backendMsg || 'Không thể gửi yêu cầu thử đồ tới máy chủ.', { cause: error });
+    response = await apiClient.post('/tryon', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+      timeout: 130000,
+      signal,
+    });
+  } catch (error) {
+    if (isAbortError(error, signal)) {
+      throw error;
     }
+    const status = error?.response?.status;
+    const errCode = error?.response?.data?.error?.code;
+    const backendMsg = extractBackendErrorMessage(error, '');
 
-    const payload = response?.data?.data;
-    if (payload?.status === 'FAILED') {
-      throw new Error(payload?.errorMessage || 'Quá trình thử đồ thất bại. Vui lòng thử lại.');
+    if (status === 401) {
+      throw new Error('Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại để sử dụng phòng thử đồ.', { cause: error });
     }
-    if (payload?.resultImageUrl && (!payload?.status || payload.status === 'COMPLETED')) {
-      onStatusChange?.('COMPLETED', payload);
-      return response.data;
+    if (status === 400) {
+      throw new Error(backendMsg || 'Ảnh đầu vào không hợp lệ. Vui lòng chọn ảnh chân dung và trang phục định dạng JPG, PNG hoặc WebP.', { cause: error });
     }
-
-    if (payload?.jobId) {
-      return pollTryOnJob(payload.jobId, {
-        onStatusChange,
-        signal,
-        pollTimeoutMs,
-        initialData: payload,
-      });
+    if (status === 413 || status === 415 || status === 403 || SECURITY_ERROR_CODES.has(errCode)) {
+      throw new Error(backendMsg || 'Tệp tải lên bị từ chối bởi bộ lọc an toàn bảo mật.', { cause: error });
     }
-
-    throw new Error('Máy chủ không trả về mã công việc hoặc ảnh kết quả thử đồ.');
+    if (status === 503 || errCode === 'AI_QUEUE_UNAVAILABLE') {
+      throw new Error(backendMsg || 'Hàng đợi xử lý AI hiện đang tạm gián đoạn. Vui lòng thử lại sau.', { cause: error });
+    }
+    throw new Error(backendMsg || 'Thử đồ chưa hoàn tất. Vui lòng thử lại sau.', { cause: error });
   }
 
-  // Chế độ mô phỏng cho ảnh mẫu có sẵn trên Studio (preset strings)
-  onStatusChange?.('PROCESSING', null);
-  await sleepWithSignal(2500, signal);
-
-  let simulatedResult = presetResultUrl;
-  if (!simulatedResult) {
-    if (category === 'overall') {
-      simulatedResult = 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80';
-    } else if (category === 'lower') {
-      simulatedResult = 'https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=800&q=80';
-    } else {
-      simulatedResult = '/samples/model-1.jpg';
-    }
+  const payload = response?.data?.data;
+  if (payload?.status === 'FAILED') {
+    throw new Error(payload?.errorMessage || 'Quá trình thử đồ thất bại. Vui lòng thử lại.');
+  }
+  if (payload?.resultImageUrl && (!payload?.status || payload.status === 'COMPLETED')) {
+    onStatusChange?.('COMPLETED', payload);
+    return response.data;
   }
 
-  const historyItem = {
-    id: `tryon-${Date.now()}`,
-    createdAt: new Date().toISOString(),
-    category,
-    status: 'COMPLETED',
-    personImageUrl: typeof personImage === 'string' ? personImage : '/samples/model-1.jpg',
-    clothImageUrl: typeof clothImage === 'string' ? clothImage : '/samples/cloth-1.jpg',
-    resultImageUrl: simulatedResult,
-    processingTimeMs: 12500,
-  };
+  if (payload?.jobId) {
+    return pollTryOnJob(payload.jobId, {
+      onStatusChange,
+      signal,
+      pollTimeoutMs,
+      initialData: payload,
+    });
+  }
 
-  const history = getStoredTryOnHistory();
-  history.unshift(historyItem);
-  localStorage.setItem(TRYON_HISTORY_STORAGE_KEY, JSON.stringify(history));
-  onStatusChange?.('COMPLETED', historyItem);
-
-  return {
-    success: true,
-    data: historyItem,
-  };
+  throw new Error('Máy chủ chưa trả về mã công việc hoặc ảnh thử đồ. Vui lòng thử lại.');
 };
 
 /**

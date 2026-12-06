@@ -1,0 +1,41 @@
+case_id	group	reference_filename	query	known_target_filenames	judgment
+C01	color	011363_1.jpg	Đổi màu chính sang trắng	005691_1.jpg	Áo màu trắng với viền đen
+C02	color	002883_1.jpg	Đổi sang màu đỏ	003731_1.jpg	Áo đỏ có chi tiết ren
+C03	color	006470_1.jpg	Đổi áo len sang xanh dương	010910_1.jpg|010289_1.jpg	Áo len xanh dương
+C04	color	015654_1.jpg	Đổi áo thun sang đen	019119_1.jpg|005975_1.jpg	Áo thun đen có chữ
+C05	color	011708_1.jpg	Đổi hoodie sang màu trắng	014774_1.jpg	Hoodie trắng có viền đen
+C06	color	013391_1.jpg	Đổi polo sang đỏ	018626_1.jpg	Áo polo đỏ
+C07	color	009323_1.jpg	Đổi váy đầm sang đỏ	004285_1.jpg	Váy đầm đỏ
+C08	color	004061_1.jpg	Đổi polo sang vàng	007848_1.jpg	Áo polo vàng
+C09	color	006868_1.jpg	Đổi màu chính sang xanh lá	014149_1.jpg|003749_1.jpg	Áo hoa có màu xanh lá
+C10	color	000320_1.jpg	Đổi áo len sang hồng	005213_1.jpg	Áo len hồng
+K01	keep_edit	018532_1.jpg	Giữ áo thun tay ngắn, đổi sang đen	016230_1.jpg|001101_1.jpg	Áo thun đen tay ngắn
+K02	keep_edit	003422_1.jpg	Giữ tay ngắn, chuyển sang đen	016183_1.jpg|005006_1.jpg	Áo đen tay ngắn
+K03	keep_edit	009084_1.jpg	Giữ áo len tay dài, đổi sang trắng	016636_1.jpg	Áo len trắng tay dài
+K04	keep_edit	019552_1.jpg	Giữ áo len tay dài, đổi sang đỏ	000320_1.jpg|010575_1.jpg	Áo len đỏ tay dài
+K05	keep_edit	001017_1.jpg	Giữ tay dài, đổi sang xanh lá	005562_1.jpg|012081_1.jpg	Áo xanh lá tay dài
+K06	keep_edit	008110_1.jpg	Giữ tay dài, đổi sang trắng	012964_1.jpg|016086_1.jpg	Áo sơ mi trắng tay dài
+K07	keep_edit	016206_1.jpg	Giữ tay dài, đổi sang đen	009332_1.jpg|009141_1.jpg	Áo đen tay dài
+K08	keep_edit	016254_1.jpg	Giữ áo thun tay ngắn, đổi sang xám	000877_1.jpg	Áo thun xám tay ngắn
+K09	keep_edit	009860_1.jpg	Giữ tay dài, đổi sang đỏ	012545_1.jpg	Áo đỏ tay dài
+K10	keep_edit	001547_1.jpg	Giữ tay dài rồi đổi sang trắng	015352_1.jpg|010308_1.jpg	Áo trắng tay dài
+N01	exclude_replace	017639_1.jpg	Bỏ sọc, đổi sang họa tiết hoa	006478_1.jpg|001919_1.jpg	Áo có họa tiết hoa thay cho sọc
+N02	exclude_replace	001310_1.jpg	Không sọc, giữ xanh dương và đổi sang họa tiết hoa	018441_1.jpg	Áo hoa xanh dương và trắng
+N03	exclude_replace	004252_1.jpg	Bỏ sọc, giữ tay ngắn, đổi sang rằn ri	016238_1.jpg	Áo thun rằn ri tay ngắn
+N04	exclude_replace	000907_1.jpg	Bỏ sọc, giữ áo len và đổi sang rằn ri	013665_1.jpg	Áo len rằn ri
+N05	exclude_replace	000339_1.jpg	Giữ áo len, bỏ sọc và đổi sang họa tiết hoa	002248_1.jpg	Áo len hoa đen trắng
+N06	exclude_replace	001567_1.jpg	Không sọc, giữ áo len và đổi sang hoa	009074_1.jpg	Áo len có hoa đỏ trên vai
+N07	exclude_replace	000706_1.jpg	Bỏ sọc, đổi sang áo len đỏ họa tiết hoa	015141_1.jpg	Áo len đỏ có họa tiết hoa
+N08	exclude_replace	005388_1.jpg	Bỏ sọc, giữ áo thun và đổi sang hoa	019302_1.jpg|003032_1.jpg	Áo thun có họa tiết hoa
+N09	exclude_replace	000943_1.jpg	Giữ áo thun trắng, bỏ sọc và đổi sang hoa	018337_1.jpg|003270_1.jpg	Áo thun trắng có họa tiết hoa
+N10	exclude_replace	006321_1.jpg	Bỏ sọc, giữ áo thun xám và đổi sang in hình	008871_1.jpg	Áo thun xám in hình cây thông
+A01	alternatives	016687_1.jpg	Đổi áo thun sang đỏ hoặc xanh lá	015654_1.jpg|000192_1.jpg	Áo thun có một trong hai màu đỏ và xanh lá
+A02	alternatives	004867_1.jpg	Đổi áo thun sang xanh dương hoặc trắng	019573_1.jpg|015861_1.jpg	Áo thun xanh dương hoặc trắng
+A03	alternatives	006670_1.jpg	Đổi áo thun sang đỏ hay hồng	003935_1.jpg|014209_1.jpg	Áo thun đỏ hoặc hồng
+A04	alternatives	000750_1.jpg	Đổi áo thun sang đen hoặc cam	019119_1.jpg|016653_1.jpg	Áo thun đen hoặc cam
+A05	alternatives	014209_1.jpg	Cho mình áo thun xám hoặc xanh dương	014341_1.jpg|010699_1.jpg	Áo thun xám hoặc xanh dương
+A06	alternatives	010289_1.jpg	Đổi áo len sang xanh lá hoặc hồng	016562_1.jpg|005213_1.jpg	Áo len xanh lá hoặc hồng
+A07	alternatives	005213_1.jpg	Đổi áo len sang đen hoặc trắng	009084_1.jpg|019552_1.jpg	Áo len đen hoặc trắng
+A08	alternatives	009525_1.jpg	Đổi áo len sang xám hoặc xanh dương	006470_1.jpg|010910_1.jpg	Áo len xám hoặc xanh dương
+A09	alternatives	004061_1.jpg	Mình muốn polo vàng hoặc đỏ	007848_1.jpg|018626_1.jpg	Áo polo vàng hoặc đỏ
+A10	alternatives	009323_1.jpg	Đổi váy đầm sang đen hoặc đỏ	002226_1.jpg|004285_1.jpg	Váy đầm đen hoặc đỏ

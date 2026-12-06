@@ -1,5 +1,6 @@
 package com.imagesearch.backend_java.search.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.imagesearch.backend_java.search.dto.PageResponseAbstract;
 import lombok.AllArgsConstructor;
@@ -21,6 +22,7 @@ import java.util.List;
         "queryImageUrl",
         "processingTimeMs",
         "results",
+        "composition",
         "page",
         "size",
         "totalElements",
@@ -34,4 +36,6 @@ public class ImageSearchResponse extends PageResponseAbstract {
     private String queryImageUrl;
     private Long processingTimeMs;
     private List<SearchResultItem> results;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private ComposedSearchDetails composition;
 }

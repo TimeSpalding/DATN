@@ -171,10 +171,7 @@ export default function FittingStudio({ initialGarment = null }) {
       const response = await requestTryOn({
         personImage: personImg,
         clothImage: clothImg,
-        category: category,
-        presetResultUrl: (selectedModelId === 'studio-female' && selectedGarment?.id === 'polo-retro-knit')
-          ? '/samples/model-1.jpg'
-          : null,
+        category,
         signal: controller.signal,
         onStatusChange: (nextStatus) => {
           if (!controller.signal.aborted && nextStatus) {

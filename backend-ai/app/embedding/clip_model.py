@@ -9,6 +9,8 @@ import torch.nn.functional as F
 from PIL import Image
 from transformers import CLIPModel, CLIPProcessor, MarianMTModel, MarianTokenizer
 
+from app.services.composed_intent import ComposedIntentParser
+
 logger = logging.getLogger(__name__)
 
 # model FashionCLIP
@@ -293,6 +295,18 @@ _ATTRIBUTE_VI_LABELS: dict[str, dict[str, str]] = {
 # Trong trường hợp đó, gom TẤT CẢ nhãn category có chứa từ khóa này lại thành 1 danh
 # sách để khóa cứng Qdrant bằng MATCH_ANY, tránh bốc nhầm sang ngành hàng khác (áo).
 _BROAD_CATEGORY_KEYWORDS: list[str] = ["áo", "quần", "giày", "mũ", "váy", "túi", "đầm"]
+
+composed_intent_parser = ComposedIntentParser(_ATTRIBUTE_VI_LABELS, _ATTRIBUTE_ALIASES)
+
+
+def composed_target_prompt(attributes: dict[str, list[str]]) -> str:
+    parts = []
+    for key in ("gender", "style", "color", "pattern", "material", "category", "sleeve", "neckline"):
+        names = {label: english for english, label in _ATTRIBUTE_VI_LABELS[key].items()}
+        values = attributes.get(key, [])
+        if values:
+            parts.append(" or ".join(names.get(value, value) for value in values))
+    return "a photo of a garment" + (", " + ", ".join(parts) if parts else "")
 
 
 class CLIPModelWrapper:

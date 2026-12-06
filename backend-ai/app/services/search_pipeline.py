@@ -440,8 +440,12 @@ def composed_prepare_sync(
     clip_model_obj: Any = None,
     load_rgb_image_fn: Callable[[str], Any] | None = None,
 ):
+    import importlib
+
+    clip_mod = importlib.import_module("app.embedding.clip_model")
+
     if clip_model_obj is None:
-        from app.embedding.clip_model import clip_model as clip_model_obj
+        clip_model_obj = clip_mod.clip_model
     if load_rgb_image_fn is None:
         load_rgb_image_fn = load_rgb_image_sync
 
@@ -451,6 +455,20 @@ def composed_prepare_sync(
         pil_image = load_rgb_image_fn(storage_path)
         v_img = clip_model_obj.get_image_embedding(pil_image)
     img_attrs = clip_model_obj.predict_all_attributes(v_img)
+
+    parser = getattr(clip_mod, "composed_intent_parser", None)
+    if parser is not None:
+        reference = image_attribute_filters(img_attrs)
+        applicable_reference = {key: values[0] for key, values in reference.items()}
+        if img_attrs.get("material"):
+            applicable_reference["material"] = img_attrs["material"]
+        intent = parser.parse(modification_text, applicable_reference)
+        text_filters = dict(intent.change)
+        if intent.keep or intent.has_exclusion:
+            # Sentinel key so callers know explicit constraints were parsed and skip broad LLM fallback
+            text_filters["_has_explicit_intent"] = ["true"]
+        return v_img, img_attrs, text_filters
+
     text_filters = clip_model_obj.extract_tags_from_text(modification_text)
     return v_img, img_attrs, text_filters
 
@@ -466,22 +484,151 @@ def composed_rank_sync(
     page_size: int,
     clip_model_obj: Any = None,
     qdrant_wrapper: Any = None,
+    modification_text: str | None = None,
 ) -> dict[str, Any]:
+    import importlib
     import torch
     import torch.nn.functional as F
     from qdrant_client.http.models import FieldCondition, Filter, MatchAny
     from app.embedding.clip_model import NO_SLEEVE_NECK, expand_category_group
+    from app.services.composed_intent import rank_candidates
+
+    clip_mod = importlib.import_module("app.embedding.clip_model")
 
     if clip_model_obj is None:
-        from app.embedding.clip_model import clip_model as clip_model_obj
+        clip_model_obj = clip_mod.clip_model
     if qdrant_wrapper is None:
         from app.qdrant.client import qdrant_client_wrapper as qdrant_wrapper
 
+    clean_text_filters = {k: v for k, v in (text_filters or {}).items() if k != "_has_explicit_intent"}
     w = max(0.0, min(1.0, float(image_weight)))
+    rerank_window = min(effective_limit, MAX_RERANK_WINDOW)
+    search_limit = rerank_window + 1 if excluded_image_id is not None else rerank_window
+
+    def _dedup(hits):
+        seen: set[int] = set()
+        ids: list[int] = []
+        scores: dict[int, float] = {}
+        for h in hits:
+            hid = int(h.id)
+            if (excluded_image_id is None or hid != excluded_image_id) and hid not in seen:
+                seen.add(hid)
+                ids.append(hid)
+                scores[hid] = float(h.score)
+                if len(ids) >= rerank_window:
+                    break
+        return ids, scores
+
+    parser = getattr(clip_mod, "composed_intent_parser", None)
+    prompt_fn = getattr(clip_mod, "composed_target_prompt", None)
+
+    if parser is not None and prompt_fn is not None and modification_text is not None:
+        reference = image_attribute_filters(img_attrs)
+        applicable_reference = {key: values[0] for key, values in reference.items()}
+        if img_attrs.get("material"):
+            applicable_reference["material"] = img_attrs["material"]
+
+        intent = parser.parse(modification_text, applicable_reference)
+        target = intent.target_attributes(reference)
+        explicit = intent.keep | intent.change
+        categories = target.get("category", [])
+        if categories and all(cat in NO_SLEEVE_NECK for cat in categories):
+            for key in ("sleeve", "neckline"):
+                if key not in explicit:
+                    target.pop(key, None)
+
+        prompt = prompt_fn(target)
+        if not explicit and not intent.has_exclusion:
+            if clean_text_filters.get("style"):
+                target["style"] = clean_text_filters["style"]
+                prompt = prompt_fn(target)
+            if modification_text.strip():
+                prompt += ", " + modification_text.strip()
+
+        t_img = F.normalize(torch.tensor(v_img, dtype=torch.float32).unsqueeze(0), dim=-1)
+        t_text = F.normalize(torch.tensor(clip_model_obj.get_text_embedding(prompt), dtype=torch.float32).unsqueeze(0), dim=-1)
+        v_composed = F.normalize(w * t_img + (1.0 - w) * t_text, dim=-1).squeeze(0).tolist()
+
+        qdrant_filter = None
+        if categories:
+            qdrant_filter = Filter(must=[
+                FieldCondition(key="category", match=MatchAny(any=expand_category_group(categories)))
+            ])
+
+        qdrant_hits = qdrant_wrapper.client.search(
+            collection_name=qdrant_wrapper.collection_name,
+            query_vector=v_composed,
+            limit=search_limit,
+            query_filter=qdrant_filter,
+            with_payload=False,
+            with_vectors=False,
+        )
+        candidate_ids, cosine_scores = _dedup(qdrant_hits)
+        if not candidate_ids and qdrant_filter is not None:
+            qdrant_hits = qdrant_wrapper.client.search(
+                collection_name=qdrant_wrapper.collection_name,
+                query_vector=v_composed,
+                limit=search_limit,
+                with_payload=False,
+                with_vectors=False,
+            )
+            candidate_ids, cosine_scores = _dedup(qdrant_hits)
+
+        empty_composition = {
+            "keep": intent.keep,
+            "change": intent.change,
+            "exclude": intent.exclude,
+            "closestMatchIssues": [],
+        }
+        text_keys = list(intent.change)
+
+        if not candidate_ids:
+            return {
+                "results": [],
+                "totalElements": 0,
+                "offset": offset,
+                "targetAttributes": target,
+                "textKeys": text_keys,
+                "composition": empty_composition,
+            }
+
+        active_ids, metadata_by_id = fetch_active_metadata_by_id(candidate_ids)
+        active_candidates = [img_id for img_id in candidate_ids if img_id in active_ids]
+        if not active_candidates:
+            return {
+                "results": [],
+                "totalElements": 0,
+                "offset": offset,
+                "targetAttributes": target,
+                "textKeys": text_keys,
+                "composition": empty_composition,
+            }
+
+        active_scores = {img_id: cosine_scores[img_id] for img_id in active_candidates}
+        active_metadata = {img_id: metadata_by_id.get(img_id, {}) for img_id in active_candidates}
+        ranked_with_issues = rank_candidates(active_scores, active_metadata, target, intent)
+        ranked_pairs = [(img_id, score) for img_id, score, _ in ranked_with_issues]
+        results, total_elements = slice_ranked_results(ranked_pairs, offset, page_size)
+
+        composition = {
+            "keep": intent.keep,
+            "change": intent.change,
+            "exclude": intent.exclude,
+            "closestMatchIssues": ranked_with_issues[0][2] if ranked_with_issues else [],
+        }
+        return {
+            "results": results,
+            "totalElements": total_elements,
+            "offset": offset,
+            "targetAttributes": target,
+            "textKeys": text_keys,
+            "composition": composition,
+        }
+
     attributes = image_attribute_filters(img_attrs)
     text_keys: list[str] = []
 
-    for key, vals in text_filters.items():
+    for key, vals in clean_text_filters.items():
         if not vals:
             continue
         if key == "category":
@@ -512,8 +659,6 @@ def composed_rank_sync(
     if hard_category:
         qdrant_filter = Filter(must=[FieldCondition(key="category", match=MatchAny(any=hard_category))])
 
-    rerank_window = min(effective_limit, MAX_RERANK_WINDOW)
-    search_limit = rerank_window + 1 if excluded_image_id is not None else rerank_window
     qdrant_hits = qdrant_wrapper.client.search(
         collection_name=qdrant_wrapper.collection_name,
         query_vector=v_composed,
@@ -522,20 +667,6 @@ def composed_rank_sync(
         with_payload=False,
         with_vectors=False,
     )
-
-    def _dedup(hits):
-        seen: set[int] = set()
-        ids: list[int] = []
-        scores: dict[int, float] = {}
-        for h in hits:
-            hid = int(h.id)
-            if (excluded_image_id is None or hid != excluded_image_id) and hid not in seen:
-                seen.add(hid)
-                ids.append(hid)
-                scores[hid] = float(h.score)
-                if len(ids) >= rerank_window:
-                    break
-        return ids, scores
 
     candidate_ids, cosine_scores = _dedup(qdrant_hits)
     if not candidate_ids and hard_category:
@@ -548,6 +679,13 @@ def composed_rank_sync(
         )
         candidate_ids, cosine_scores = _dedup(qdrant_hits)
 
+    fallback_composition = {
+        "keep": {},
+        "change": {k: clean_text_filters[k] for k in text_keys if k in clean_text_filters},
+        "exclude": {},
+        "closestMatchIssues": [],
+    }
+
     if not candidate_ids:
         return {
             "results": [],
@@ -555,6 +693,7 @@ def composed_rank_sync(
             "offset": offset,
             "targetAttributes": attributes,
             "textKeys": text_keys,
+            "composition": fallback_composition,
         }
 
     active_ids, metadata_by_id = fetch_active_metadata_by_id(candidate_ids)
@@ -566,6 +705,7 @@ def composed_rank_sync(
             "offset": offset,
             "targetAttributes": attributes,
             "textKeys": text_keys,
+            "composition": fallback_composition,
         }
 
     text_key_set = set(text_keys)
@@ -616,4 +756,5 @@ def composed_rank_sync(
         "offset": offset,
         "targetAttributes": attributes,
         "textKeys": text_keys,
+        "composition": fallback_composition,
     }

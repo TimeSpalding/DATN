@@ -16,6 +16,7 @@ import AOS from 'aos';
 import { CardSkeleton } from "../components/ui/CardSkeleton";
 import { useInView } from "react-intersection-observer";
 import SearchModulesWorkspace from "../components/common/SearchModulesWorkspace";
+import ComposedSearchSummary from "../components/common/ComposedSearchSummary";
 import Masonry from 'react-masonry-css';
 import Swal from "sweetalert2";
 
@@ -66,6 +67,7 @@ const normalizeSearchResponse = (response) => {
     totalPages: data.totalPages || 0,
     processingTimeMs: data.processingTimeMs,
     queryImageUrl: data.queryImageUrl || null,
+    composition: data.composition,
   };
 };
 
@@ -231,6 +233,7 @@ export const SearchResult = () => {
       results: allResults,
       totalElements: firstPageInfo.totalElements,
       queryImageUrl: firstPageInfo.queryImageUrl,
+      composition: firstPageInfo.composition,
     };
   }, [searchQuery.data]);
 
@@ -644,6 +647,10 @@ export const SearchResult = () => {
             </div>
           )}
         </div>
+
+        {isComposedSearch && !searchQuery.isPlaceholderData && !searchQuery.isError && searchData.composition && (
+          <ComposedSearchSummary composition={searchData.composition} />
+        )}
 
         {canAdminBulkDelete && searchData.results.length > 0 && (
           <div className={`flex flex-col gap-3 border p-4 transition-all sm:flex-row sm:items-center sm:justify-between ${selectedCount > 0
