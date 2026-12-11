@@ -7,6 +7,7 @@ import {
   CheckCircle2,
   Hash,
   Layers,
+  Maximize2,
   Search,
   Shirt,
   SlidersHorizontal,
@@ -19,6 +20,7 @@ import { getCleanGarmentTitle } from "../../utils/garmentTitle";
 import { resolveImageUrl } from "../../utils/imageUrl";
 import { saveBookmark } from "../../services/bookmarkService";
 import { ImageWithFallback } from "./ImageWithFallback";
+import { ImagePreviewModal } from "./ImagePreviewModal";
 
 const CATEGORY_LABELS = {
   upper: "Áo & Tops",
@@ -47,6 +49,7 @@ const DetailRow = ({ icon: Icon, label, value, highlight = false }) => (
 function SearchDetailDialog({ result, onClose, onSearchSimilar }) {
   const [showComposedInput, setShowComposedInput] = useState(false);
   const [composedText, setComposedText] = useState("");
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const dialogRef = useRef(null);
   const titleId = useId();
@@ -81,10 +84,21 @@ function SearchDetailDialog({ result, onClose, onSearchSimilar }) {
       };
 
       let pressedOutside = false;
+      const isLightboxActive = () =>
+        Boolean(document.querySelector('[data-image-lightbox-open="true"]'));
+
       const handlePointerDown = (event) => {
+        if (isLightboxActive()) {
+          pressedOutside = false;
+          return;
+        }
         pressedOutside = isOutside(event);
       };
       const handlePointerUp = (event) => {
+        if (isLightboxActive()) {
+          pressedOutside = false;
+          return;
+        }
         if (pressedOutside && isOutside(event)) {
           dialog.close();
         }
@@ -165,13 +179,23 @@ function SearchDetailDialog({ result, onClose, onSearchSimilar }) {
   };
 
   return createPortal(
-    <dialog
-      ref={dialogRef}
-      {...({ closedby: "any" })}
-      aria-labelledby={titleId}
-      onClose={() => onClose?.()}
-      className="m-auto w-[calc(100%-1.5rem)] max-w-[1060px] border border-[#E5E0D8] bg-[#FAF8F5] p-0 text-[#161514] shadow-2xl"
-    >
+    <>
+      <dialog
+        ref={dialogRef}
+        {...({ closedby: "any" })}
+        aria-labelledby={titleId}
+        onClose={(e) => {
+          if (e.target === dialogRef.current) {
+            onClose?.();
+          }
+        }}
+        onCancel={(e) => {
+          if (lightboxOpen || document.querySelector('[data-image-lightbox-open="true"]')) {
+            e.preventDefault();
+          }
+        }}
+        className="m-auto w-[calc(100%-1.5rem)] max-w-[1060px] border border-[#E5E0D8] bg-[#FAF8F5] p-0 text-[#161514] shadow-2xl"
+      >
       <div className="relative flex max-h-[92vh] flex-col overflow-y-auto lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(360px,0.8fr)] lg:overflow-hidden">
         <button
           type="button"
@@ -185,13 +209,25 @@ function SearchDetailDialog({ result, onClose, onSearchSimilar }) {
         {/* Left Column: Clean Garment Showcase */}
         <div className="relative flex h-[40vh] items-center justify-center border-b border-[#E5E0D8] bg-[#F3EFE6] sm:h-[48vh] lg:h-auto lg:min-h-[580px] lg:border-r lg:border-b-0">
           {imageUrl ? (
-            <ImageWithFallback
-              src={imageUrl}
-              imageId={result.imageId}
-              alt={displayTitle}
-              loading="eager"
-              className="h-full w-full object-contain p-5 lg:max-h-[84vh]"
-            />
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              title="Nhấn để phóng to hình ảnh"
+              aria-label={`Phóng to ảnh ${displayTitle}`}
+              className="group relative flex h-full w-full cursor-zoom-in items-center justify-center"
+            >
+              <ImageWithFallback
+                src={imageUrl}
+                imageId={result.imageId}
+                alt={displayTitle}
+                loading="eager"
+                className="h-full w-full object-contain p-5 lg:max-h-[84vh]"
+              />
+              <span className="absolute right-3 bottom-3 flex items-center gap-1.5 border border-[#E5E0D8] bg-[#FAF8F5]/90 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#161514] uppercase opacity-0 transition-opacity group-hover:opacity-100">
+                <Maximize2 aria-hidden="true" className="h-3 w-3" />
+                <span>Phóng to</span>
+              </span>
+            </button>
           ) : (
             <div className="flex h-full w-full items-center justify-center text-xs text-[#8C8476]">
               Không có hình ảnh hiển thị
@@ -386,7 +422,19 @@ function SearchDetailDialog({ result, onClose, onSearchSimilar }) {
           </div>
         </aside>
       </div>
-    </dialog>,
+
+      </dialog>
+
+      {lightboxOpen && imageUrl && (
+        <ImagePreviewModal
+          imageUrl={imageUrl}
+          imageId={result.imageId}
+          alt={displayTitle}
+          title={displayTitle}
+          onClose={() => setLightboxOpen(false)}
+        />
+      )}
+    </>,
     document.body
   );
 }

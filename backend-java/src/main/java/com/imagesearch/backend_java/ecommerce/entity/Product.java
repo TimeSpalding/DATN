@@ -94,6 +94,11 @@ public class Product {
     @OrderBy("sortOrder ASC")
     private List<ProductImage> productImages = new ArrayList<>();
 
+    @Version
+    @Builder.Default
+    @Column(name = "version", nullable = false, columnDefinition = "bigint default 0")
+    private Long version = 0L;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -105,18 +110,26 @@ public class Product {
         LocalDateTime now = LocalDateTime.now();
         createdAt = now;
         updatedAt = now;
-        if (discountPercent == null && originalPrice != null && basePrice != null && originalPrice.compareTo(basePrice) > 0) {
+        if (originalPrice == null || basePrice == null || originalPrice.compareTo(basePrice) <= 0) {
+            discountPercent = 0;
+        } else if (discountPercent == null) {
             BigDecimal diff = originalPrice.subtract(basePrice);
-            discountPercent = diff.multiply(BigDecimal.valueOf(100)).divide(originalPrice, 0, java.math.RoundingMode.HALF_UP).intValue();
+            discountPercent = diff.multiply(BigDecimal.valueOf(100))
+                    .divide(originalPrice, 0, java.math.RoundingMode.HALF_UP)
+                    .intValue();
         }
     }
 
     @PreUpdate
     void onUpdate() {
         updatedAt = LocalDateTime.now();
-        if (originalPrice != null && basePrice != null && originalPrice.compareTo(basePrice) > 0) {
+        if (originalPrice == null || basePrice == null || originalPrice.compareTo(basePrice) <= 0) {
+            discountPercent = 0;
+        } else {
             BigDecimal diff = originalPrice.subtract(basePrice);
-            discountPercent = diff.multiply(BigDecimal.valueOf(100)).divide(originalPrice, 0, java.math.RoundingMode.HALF_UP).intValue();
+            discountPercent = diff.multiply(BigDecimal.valueOf(100))
+                    .divide(originalPrice, 0, java.math.RoundingMode.HALF_UP)
+                    .intValue();
         }
     }
 }

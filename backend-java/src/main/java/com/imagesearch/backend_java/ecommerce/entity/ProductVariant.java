@@ -53,6 +53,11 @@ public class ProductVariant {
     @Column(nullable = false)
     private Boolean active = true;
 
+    @Version
+    @Builder.Default
+    @Column(name = "version", nullable = false, columnDefinition = "bigint default 0")
+    private Long version = 0L;
+
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 

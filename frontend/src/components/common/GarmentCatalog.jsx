@@ -1,14 +1,16 @@
 import { useState, useEffect } from 'react';
-import { ArrowRight, Check } from 'lucide-react';
+import { ArrowRight, Check, Maximize2 } from 'lucide-react';
 import { CATALOG_PRODUCTS } from '../../mocks/catalogData';
 import { catalogService } from '../../services/catalogService';
 import { resolveImageUrl } from '../../utils/imageUrl';
 import { enrichProduct } from '../../utils/productEnricher';
+import { ImagePreviewModal } from './ImagePreviewModal';
 
 export default function GarmentCatalog({ selectedGarmentId, onSelectGarment }) {
   const [filter, setFilter] = useState('all');
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [previewItem, setPreviewItem] = useState(null);
 
   useEffect(() => {
     let isMounted = true;
@@ -125,13 +127,27 @@ export default function GarmentCatalog({ selectedGarmentId, onSelectGarment }) {
                   </span>
                 )}
 
-                {/* Selected Status Overlay */}
-                {isSelected && (
-                  <div className="absolute top-3 right-3 bg-[#C05A39] text-[#FAF8F5] text-[9.5px] font-medium tracking-widest uppercase px-2.5 py-1 flex items-center gap-1 shadow-sm">
-                    <Check className="w-3 h-3" />
-                    <span>ĐANG THỬ</span>
-                  </div>
-                )}
+                {/* Selected Status Overlay & Enlarge Action */}
+                <div className="absolute top-3 right-3 flex items-center gap-1.5 z-10">
+                  {isSelected && (
+                    <div className="bg-[#C05A39] text-[#FAF8F5] text-[9.5px] font-medium tracking-widest uppercase px-2.5 py-1 flex items-center gap-1 shadow-sm">
+                      <Check className="w-3 h-3" />
+                      <span>ĐANG THỬ</span>
+                    </div>
+                  )}
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setPreviewItem(item);
+                    }}
+                    title="Phóng to ảnh trang phục"
+                    aria-label={`Phóng to ${item.name}`}
+                    className="w-7 h-7 bg-[#FAF8F5]/85 backdrop-blur-xs text-[#161514] hover:bg-[#161514] hover:text-[#FAF8F5] border border-[#E5E0D8] flex items-center justify-center transition-all cursor-pointer"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5" />
+                  </button>
+                </div>
 
                 {/* Quick Action Button on Hover */}
                 <div className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -172,6 +188,15 @@ export default function GarmentCatalog({ selectedGarmentId, onSelectGarment }) {
           );
         })}
       </div>
+
+      {previewItem && (
+        <ImagePreviewModal
+          imageUrl={resolveImageUrl(previewItem.image)}
+          alt={previewItem.name}
+          title={previewItem.name}
+          onClose={() => setPreviewItem(null)}
+        />
+      )}
     </section>
   );
 }

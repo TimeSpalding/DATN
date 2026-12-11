@@ -9,6 +9,8 @@ import com.imagesearch.backend_java.index.dto.request.IndexingJobDeleteImagesReq
 import com.imagesearch.backend_java.index.dto.request.IndexingJobsDeleteRequest;
 import com.imagesearch.backend_java.index.dto.request.IndexingJobRequest;
 import com.imagesearch.backend_java.index.dto.request.IndexingJobRetryRequest;
+import com.imagesearch.backend_java.index.exception.IndexingJobNotFoundException;
+import com.imagesearch.backend_java.index.exception.InvalidIndexingJobStateException;
 import com.imagesearch.backend_java.index.service.IndexingJobService;
 import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import lombok.RequiredArgsConstructor;
@@ -118,6 +120,14 @@ public class IndexingJobController {
                     .success(true)
                     .timestamp(OffsetDateTime.now())
                     .build());
+        } catch (IndexingJobNotFoundException ex) {
+            log.warn("Indexing job not found when cancelling {}: {}", jobId, ex.getMessage());
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(BaseResponse.error("INDEXING_JOB_NOT_FOUND", ex.getMessage()));
+        } catch (InvalidIndexingJobStateException ex) {
+            log.warn("Invalid state when cancelling indexing job {}: {}", jobId, ex.getMessage());
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body(BaseResponse.error("INVALID_INDEXING_JOB_STATE", ex.getMessage()));
         } catch (Exception ex) {
             log.error("Error cancelling indexing job", ex);
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)

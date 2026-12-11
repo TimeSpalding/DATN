@@ -61,6 +61,20 @@ public class TryOnController {
         return BaseResponse.success(result);
     }
 
+    @PostMapping("/jobs/{jobId}/cancel")
+    @Operation(
+            summary = "Cancel try-on job",
+            description = "Cancels an in-flight QUEUED or PROCESSING try-on job owned by the authenticated user."
+    )
+    public BaseResponse<TryOnResponse> cancelJob(
+            @PathVariable String jobId,
+            Authentication authentication
+    ) {
+        log.info("POST /tryon/jobs/{}/cancel", sanitizeForLog(jobId));
+        TryOnResponse result = tryOnService.cancelTryOnJob(username(authentication), jobId);
+        return BaseResponse.success(result);
+    }
+
     @GetMapping("/history")
     @Operation(
             summary = "Get try-on history",

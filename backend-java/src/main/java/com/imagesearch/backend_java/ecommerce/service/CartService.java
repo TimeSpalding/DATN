@@ -11,6 +11,7 @@ import com.imagesearch.backend_java.ecommerce.entity.CartItem;
 import com.imagesearch.backend_java.ecommerce.entity.Product;
 import com.imagesearch.backend_java.ecommerce.entity.ProductImage;
 import com.imagesearch.backend_java.ecommerce.entity.ProductVariant;
+import com.imagesearch.backend_java.ecommerce.enums.ProductStatus;
 import com.imagesearch.backend_java.ecommerce.repository.CartItemRepository;
 import com.imagesearch.backend_java.ecommerce.repository.CartRepository;
 import com.imagesearch.backend_java.ecommerce.repository.ProductRepository;
@@ -40,48 +41,76 @@ public class CartService {
 
     @Transactional
     public Cart getOrCreateCart(User user) {
-        return cartRepository.findByUser(user).orElseGet(() -> {
+        User lockedUser = userRepository.findByIdWithLock(user.getId())
+                .orElseThrow(() -> new IllegalArgumentException("User not found: " + user.getUsername()));
+        return cartRepository.findByUser(lockedUser).orElseGet(() -> {
             Cart newCart = Cart.builder()
-                    .user(user)
+                    .user(lockedUser)
                     .items(new ArrayList<>())
                     .build();
-            return cartRepository.save(newCart);
+            return cartRepository.saveAndFlush(newCart);
         });
     }
 
     @Transactional(readOnly = true)
     public CartDTO getCart(String username) {
         User user = getUser(username);
-        Cart cart = getOrCreateCart(user);
-        return mapToCartDTO(cart);
+        return cartRepository.findByUser(user)
+                .map(this::mapToCartDTO)
+                .orElseGet(() -> CartDTO.builder()
+                        .id(null)
+                        .items(List.of())
+                        .subtotal(BigDecimal.ZERO)
+                        .totalQuantity(0)
+                        .build());
     }
 
     @Transactional
     public CartDTO addToCart(String username, AddToCartRequest request) {
-        User user = getUser(username);
+        User user = userRepository.findByUsernameWithLock(username)
+                .orElseThrow(() -> new IllegalArgumentException("User not found: " + username));
         Cart cart = getOrCreateCart(user);
 
         ProductVariant variant = resolveVariant(request);
+        Product product = variant.getProduct();
+
+        if (!Boolean.TRUE.equals(variant.getActive()) || product == null || product.getStatus() != ProductStatus.ACTIVE) {
+            throw new IllegalStateException("Sản phẩm này hiện không còn mở bán");
+        }
 
         if (variant.getStockQuantity() <= 0) {
             throw new IllegalStateException("Sản phẩm phiên bản " + variant.getSize() + " đã hết hàng");
         }
 
-        int requestedQty = request.getQuantity() != null && request.getQuantity() > 0 ? request.getQuantity() : 1;
+        int requestedQty = request.getQuantity() == null ? 1 : request.getQuantity();
+        if (requestedQty <= 0) {
+            throw new IllegalArgumentException("Số lượng sản phẩm phải lớn hơn 0");
+        }
 
         Optional<CartItem> existingItemOpt = cartItemRepository.findByCartAndVariant(cart, variant);
 
         if (existingItemOpt.isPresent()) {
             CartItem existing = existingItemOpt.get();
-            int newQty = existing.getQuantity() + requestedQty;
+            int newQty;
+            try {
+                newQty = Math.addExact(existing.getQuantity(), requestedQty);
+            } catch (ArithmeticException ex) {
+                throw new IllegalStateException("Số lượng yêu cầu vượt quá giới hạn cho phép");
+            }
             if (newQty > variant.getStockQuantity()) {
-                newQty = variant.getStockQuantity();
+                throw new IllegalStateException(String.format(
+                        "Số lượng yêu cầu (%d) vượt quá tồn kho hiện tại (%d) cho phiên bản %s",
+                        newQty, variant.getStockQuantity(), variant.getSize()
+                ));
             }
             existing.setQuantity(newQty);
-            cartItemRepository.save(existing);
+            cartItemRepository.saveAndFlush(existing);
         } else {
             if (requestedQty > variant.getStockQuantity()) {
-                requestedQty = variant.getStockQuantity();
+                throw new IllegalStateException(String.format(
+                        "Số lượng yêu cầu (%d) vượt quá tồn kho hiện tại (%d) cho phiên bản %s",
+                        requestedQty, variant.getStockQuantity(), variant.getSize()
+                ));
             }
             CartItem newItem = CartItem.builder()
                     .cart(cart)
@@ -90,7 +119,7 @@ public class CartService {
                     .addedAt(LocalDateTime.now())
                     .build();
             cart.getItems().add(newItem);
-            cartItemRepository.save(newItem);
+            cartItemRepository.saveAndFlush(newItem);
         }
 
         return mapToCartDTO(cart);
@@ -98,7 +127,8 @@ public class CartService {
 
     @Transactional
     public CartDTO updateCartItem(String username, Long cartItemId, UpdateCartItemRequest request) {
-        User user = getUser(username);
+        User user = userRepository.findByUsernameWithLock(username)
+                .orElseThrow(() -> new IllegalArgumentException("User not found: " + username));
         Cart cart = getOrCreateCart(user);
 
         CartItem item = cartItemRepository.findById(cartItemId)
@@ -110,14 +140,23 @@ public class CartService {
 
         if (request.getQuantity() == null || request.getQuantity() <= 0) {
             cart.getItems().remove(item);
-            cartItemRepository.delete(item);
+            cartRepository.saveAndFlush(cart);
         } else {
+            ProductVariant variant = item.getVariant();
+            if (!Boolean.TRUE.equals(variant.getActive())
+                    || variant.getProduct() == null
+                    || variant.getProduct().getStatus() != ProductStatus.ACTIVE) {
+                throw new IllegalStateException("Sản phẩm này hiện không còn mở bán");
+            }
             int newQty = request.getQuantity();
-            if (newQty > item.getVariant().getStockQuantity()) {
-                newQty = item.getVariant().getStockQuantity();
+            if (newQty > variant.getStockQuantity()) {
+                throw new IllegalStateException(String.format(
+                        "Số lượng yêu cầu (%d) vượt quá tồn kho hiện tại (%d) cho phiên bản %s",
+                        newQty, variant.getStockQuantity(), variant.getSize()
+                ));
             }
             item.setQuantity(newQty);
-            cartItemRepository.save(item);
+            cartItemRepository.saveAndFlush(item);
         }
 
         return mapToCartDTO(cart);
@@ -136,17 +175,19 @@ public class CartService {
         }
 
         cart.getItems().remove(item);
-        cartItemRepository.delete(item);
+        cartRepository.saveAndFlush(cart);
 
         return mapToCartDTO(cart);
     }
 
     @Transactional
     public void clearCart(String username) {
-        User user = getUser(username);
-        Cart cart = getOrCreateCart(user);
-        cart.getItems().clear();
-        cartItemRepository.deleteByCart(cart);
+        User user = userRepository.findByUsernameWithLock(username)
+                .orElseThrow(() -> new IllegalArgumentException("User not found: " + username));
+        cartRepository.findByUser(user).ifPresent(cart -> {
+            cart.getItems().clear();
+            cartRepository.saveAndFlush(cart);
+        });
     }
 
     private ProductVariant resolveVariant(AddToCartRequest request) {
@@ -159,14 +200,25 @@ public class CartService {
             Product product = productRepository.findById(request.getProductId())
                     .orElseThrow(() -> new IllegalArgumentException("Product not found: " + request.getProductId()));
 
-            String targetSize = request.getSize() != null ? request.getSize().toUpperCase() : "M";
-            String targetColor = request.getColor();
+            if (product.getStatus() != ProductStatus.ACTIVE) {
+                throw new IllegalStateException("Sản phẩm này hiện không còn mở bán");
+            }
+
+            String targetSize = request.getSize() != null && !request.getSize().isBlank()
+                    ? request.getSize().trim()
+                    : null;
+            String targetColor = request.getColor() != null && !request.getColor().isBlank()
+                    ? request.getColor().trim()
+                    : null;
 
             return product.getVariants().stream()
-                    .filter(v -> v.getSize().equalsIgnoreCase(targetSize) &&
-                            (targetColor == null || v.getColor().equalsIgnoreCase(targetColor)))
+                    .filter(v -> Boolean.TRUE.equals(v.getActive()))
+                    .filter(v -> targetSize == null || (v.getSize() != null && v.getSize().equalsIgnoreCase(targetSize)))
+                    .filter(v -> targetColor == null || (v.getColor() != null && v.getColor().equalsIgnoreCase(targetColor)))
                     .findFirst()
-                    .orElse(product.getVariants().get(0));
+                    .orElseThrow(() -> new IllegalArgumentException(
+                            "Không tìm thấy biến thể phù hợp với kích thước/màu sắc đã chọn"
+                    ));
         }
 
         throw new IllegalArgumentException("Variant ID or Product ID must be provided");
@@ -190,6 +242,10 @@ public class CartService {
                     .map(ProductImage::getImageUrl)
                     .orElse(!product.getProductImages().isEmpty() ? product.getProductImages().get(0).getImageUrl() : "/samples/cloth-1.jpg");
 
+            boolean available = Boolean.TRUE.equals(variant.getActive())
+                    && product.getStatus() == ProductStatus.ACTIVE
+                    && variant.getStockQuantity() >= item.getQuantity();
+
             return CartItemDTO.builder()
                     .id(item.getId())
                     .productId(product.getId())
@@ -203,7 +259,7 @@ public class CartService {
                     .image(image)
                     .quantity(item.getQuantity())
                     .subtotal(subtotal)
-                    .inStock(variant.getStockQuantity() >= item.getQuantity())
+                    .inStock(available)
                     .build();
         }).collect(Collectors.toList());
 

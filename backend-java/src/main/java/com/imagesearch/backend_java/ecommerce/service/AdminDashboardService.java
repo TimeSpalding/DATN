@@ -13,6 +13,10 @@ import com.imagesearch.backend_java.ecommerce.repository.ProductRepository;
 import com.imagesearch.backend_java.ecommerce.repository.ProductVariantRepository;
 import com.imagesearch.backend_java.image.enums.ImageIndexStatus;
 import com.imagesearch.backend_java.image.repository.ImageRepository;
+import com.imagesearch.backend_java.tryon.entity.TryOnHistory;
+import com.imagesearch.backend_java.tryon.repository.TryOnHistoryRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.PageRequest;
@@ -39,6 +43,10 @@ public class AdminDashboardService {
     private final CategoryRepository categoryRepository;
     private final UserRepository userRepository;
     private final ImageRepository imageRepository;
+    private final TryOnHistoryRepository tryOnHistoryRepository;
+
+    @PersistenceContext
+    private EntityManager entityManager;
 
     @Transactional(readOnly = true)
     public AdminDashboardDTO getOverview() {
@@ -67,8 +75,21 @@ public class AdminDashboardService {
         long newUsers = userRepository.countByCreatedAtAfter(LocalDateTime.now().minusDays(30));
 
         // 4. Visual Search & AI index metrics
+        Long totalImagesCount = imageRepository.countByDeletedFalse();
         Long indexedCount = imageRepository.countByIndexStatusAndDeletedFalse(ImageIndexStatus.INDEXED);
         Long pendingCount = imageRepository.countByIndexStatusAndDeletedFalse(ImageIndexStatus.PENDING);
+
+        long totalTryOnSessions = tryOnHistoryRepository.count();
+        long completedTryOnSessions = 0L;
+        if (entityManager != null) {
+            Long completed = entityManager.createQuery(
+                    "SELECT COUNT(t) FROM TryOnHistory t WHERE t.status = :status", Long.class)
+                    .setParameter("status", TryOnHistory.STATUS_COMPLETED)
+                    .getSingleResult();
+            if (completed != null) {
+                completedTryOnSessions = completed;
+            }
+        }
 
         // 5. Recent 5 orders
         List<OrderDTO> recentOrders = orderRepository.findAllByOrderByCreatedAtDesc(PageRequest.of(0, 5))
@@ -100,8 +121,11 @@ public class AdminDashboardService {
                 .totalUsers(totalUsers)
                 .activeUsers(activeUsers)
                 .newUsersThisMonth(newUsers)
+                .totalImages(totalImagesCount != null ? totalImagesCount : 0L)
                 .totalIndexedImages(indexedCount != null ? indexedCount : 0L)
                 .pendingImages(pendingCount != null ? pendingCount : 0L)
+                .totalTryOnSessions(totalTryOnSessions)
+                .completedTryOnSessions(completedTryOnSessions)
                 .recentOrders(recentOrders)
                 .categoryBreakdown(categoryStats)
                 .build();

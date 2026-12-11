@@ -5,5 +5,6 @@ public enum JobStatus {
     RUNNING,
     COMPLETED,
     FAILED,
-    PARTIALLY_FAILED
+    PARTIALLY_FAILED,
+    CANCELLED
 }

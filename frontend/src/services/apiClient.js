@@ -109,4 +109,11 @@ apiClient.interceptors.response.use(
   }
 );
 
+export const extractApiErrorMessage = (error, fallbackMessage = 'Đã có lỗi xảy ra. Vui lòng thử lại.') =>
+  error?.response?.data?.error?.message ||
+  error?.response?.data?.message ||
+  error?.response?.data?.detail ||
+  error?.message ||
+  fallbackMessage;
+
 export default apiClient;

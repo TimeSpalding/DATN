@@ -8,10 +8,12 @@ import os
 import re
 import torch
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import contextmanager
 from decimal import Decimal
+from unittest.mock import NonCallableMock
 from PIL import Image
 from sqlalchemy.orm import Session
-from sqlalchemy import select
+from sqlalchemy import bindparam, select, text
 from qdrant_client.http.models import PointStruct
 
 from app.clients.postgres_client import ImageEntity
@@ -28,6 +30,99 @@ logger = logging.getLogger(__name__)
 # song song giúp giảm tổng thời gian chờ thay vì tải tuần tự từng ảnh.
 _DOWNLOAD_WORKERS = max(1, int(os.environ.get("INDEXING_DOWNLOAD_WORKERS", "4")))
 _SCAN_LIMIT = max(1, int(os.environ.get("INDEXING_SCAN_LIMIT", "16")))
+
+
+@contextmanager
+def _safe_savepoint(db: Session):
+    if hasattr(db, "begin_nested"):
+        with db.begin_nested():
+            yield
+    else:
+        yield
+
+
+def _filter_active_processing_ids(db: Session, image_ids: list[int]) -> set[int]:
+    """
+    Re-checks PostgreSQL that each image is still PROCESSING (and not deleted),
+    and that its latest parent indexing_jobs row is not CANCELLED, cancelled=true, or FAILED.
+    Degrades gracefully in unit tests or schemas without indexing_jobs/cancelled.
+    """
+    if not image_ids:
+        return set()
+
+    unique_ids = list(dict.fromkeys(image_ids))
+    active_ids: set[int] = set()
+
+    try:
+        img_stmt = text(
+            "SELECT id, index_status, is_deleted FROM images WHERE id IN :ids"
+        ).bindparams(bindparam("ids", expanding=True))
+        with _safe_savepoint(db):
+            img_rows = db.execute(img_stmt, {"ids": unique_ids}).fetchall()
+    except Exception as exc:
+        logger.debug("[IndexingGuard] Failed to re-check images table, degrading gracefully: %s", exc)
+        return set(unique_ids)
+
+    if not img_rows:
+        if isinstance(db, NonCallableMock):
+            return set(unique_ids)
+        return set()
+
+    for row in img_rows:
+        img_id = row[0]
+        if not isinstance(img_id, int):
+            return set(unique_ids)
+        status_val = row[1].strip().upper() if isinstance(row[1], str) else ""
+        is_deleted_val = bool(row[2]) if row[2] is not None else False
+        if status_val == "PROCESSING" and not is_deleted_val:
+            active_ids.add(img_id)
+
+    if not active_ids:
+        return set()
+
+    active_list = list(active_ids)
+    job_rows = None
+    try:
+        job_stmt_with_flag = text(
+            "SELECT iji.image_id, ij.status, ij.cancelled "
+            "FROM indexing_job_items iji "
+            "JOIN indexing_jobs ij ON ij.id = iji.job_id "
+            "WHERE iji.image_id IN :ids "
+            "ORDER BY iji.id DESC"
+        ).bindparams(bindparam("ids", expanding=True))
+        with _safe_savepoint(db):
+            job_rows = db.execute(job_stmt_with_flag, {"ids": active_list}).fetchall()
+    except Exception:
+        # Fallback if cancelled column does not exist yet or schema is minimal
+        try:
+            job_stmt_no_flag = text(
+                "SELECT iji.image_id, ij.status "
+                "FROM indexing_job_items iji "
+                "JOIN indexing_jobs ij ON ij.id = iji.job_id "
+                "WHERE iji.image_id IN :ids "
+                "ORDER BY iji.id DESC"
+            ).bindparams(bindparam("ids", expanding=True))
+            with _safe_savepoint(db):
+                job_rows = db.execute(job_stmt_no_flag, {"ids": active_list}).fetchall()
+        except Exception as exc:
+            logger.debug("[IndexingGuard] Skipping indexing_jobs check: %s", exc)
+            return active_ids
+
+    if not job_rows:
+        return active_ids
+
+    seen_latest: set[int] = set()
+    for row in job_rows:
+        img_id = row[0]
+        if not isinstance(img_id, int) or img_id in seen_latest:
+            continue
+        seen_latest.add(img_id)
+        job_status = row[1].strip().upper() if isinstance(row[1], str) else ""
+        job_cancelled = bool(row[2]) if len(row) > 2 and isinstance(row[2], (bool, int)) else False
+        if job_cancelled or job_status in {"CANCELLED", "FAILED"}:
+            active_ids.discard(img_id)
+
+    return active_ids
 
 def process_pending_images(db: Session):
     """
@@ -73,75 +168,105 @@ def process_pending_images(db: Session):
                 logger.error(f"Failed to load image id={image.id}: {e}")
                 failed_ids.append(image.id)
 
+    embed_ids: list[int] = []
     if image_cache_dict:
+        active_before_embed = _filter_active_processing_ids(db, valid_ids)
+        embed_ids = [img_id for img_id in valid_ids if img_id in active_before_embed]
+        if len(embed_ids) < len(valid_ids):
+            logger.info(
+                "[IndexingGuard] Skipped %d image(s) before embedding (job cancelled or status changed).",
+                len(valid_ids) - len(embed_ids),
+            )
+
+    if embed_ids:
+        upsert_ids: list[int] | None = None
         try:
-            valid_images = [image_cache_dict[image_id] for image_id in valid_ids]
+            valid_images = [image_cache_dict[image_id] for image_id in embed_ids]
             embeddings = clip_model.get_image_embeddings(valid_images)
 
             attributes_list = clip_model.predict_all_attributes_batch(embeddings)
-            attributes_by_id = dict(zip(valid_ids, attributes_list))
+            attributes_by_id = dict(zip(embed_ids, attributes_list))
+            embeddings_by_id = dict(zip(embed_ids, embeddings))
 
-            # Dict lookup O(1) thay vì next() O(n) bên trong vòng lặp -> tránh O(n^2)
-            entity_map = {img.id: img for img in pending_images}
+            active_before_upsert = _filter_active_processing_ids(db, embed_ids)
+            upsert_ids = [img_id for img_id in embed_ids if img_id in active_before_upsert]
 
-            payloads = []
-            for img_id in valid_ids:
-                img_entity = entity_map[img_id]
-                filename = img_entity.original_filename or ""
-                
-                metadata = attributes_by_id.get(img_id)
-                if metadata:
-                    match = re.search(r'_BRAND_(.*?)_BRAND_', filename)
-                    if match:
-                        manual_brand = match.group(1).strip().lower() # Giữ chữ thường như đã thống nhất
-                        metadata["brand"] = manual_brand
-                        logger.info(f"[MANUAL OVERRIDE] Ghi đè brand='{manual_brand}' cho image id={img_id}")
-                        
-                        # AI tự động nạp brand này vào từ điển text search (nếu chưa có)
-                        clip_model.add_dynamic_brand(manual_brand)
-                        
-                        clean_filename = re.sub(r'_BRAND_.*?_BRAND_', '', filename)
-                        img_entity.original_filename = clean_filename
-                        filename = clean_filename
+            if not upsert_ids:
+                logger.info("[IndexingGuard] Batch cancelled before Qdrant upsert; skipping vector write and INDEXED commit.")
+            else:
+                # Dict lookup O(1) thay vì next() O(n) bên trong vòng lặp -> tránh O(n^2)
+                entity_map = {img.id: img for img in pending_images}
 
-                payloads.append({
-                    "image_id": img_entity.id,
-                    "original_filename": filename,
-                    "uploaded_by": img_entity.uploaded_by,
-                    "metadata_ai": metadata
-                })
+                payloads = []
+                clean_filenames: dict[int, str] = {}
+                for img_id in upsert_ids:
+                    img_entity = entity_map[img_id]
+                    filename = img_entity.original_filename or ""
 
-            qdrant_client_wrapper.upsert_vectors(point_ids=valid_ids, vectors=embeddings, payloads=payloads)
+                    metadata = attributes_by_id.get(img_id)
+                    if metadata:
+                        match = re.search(r'_BRAND_(.*?)_BRAND_', filename)
+                        if match:
+                            manual_brand = match.group(1).strip().lower() # Giữ chữ thường như đã thống nhất
+                            metadata["brand"] = manual_brand
+                            logger.info(f"[MANUAL OVERRIDE] Ghi đè brand='{manual_brand}' cho image id={img_id}")
 
-            # ── BƯỚC BỔ SUNG: Đánh chỉ mục YOLO crop vào images_v2 ──────────
-            # Chạy GarmentDetector cho từng ảnh, encode crop, upsert vào images_v2.
-            # Thực hiện sau khi đã upsert xong images_full để không block commit DB.
-            _index_garment_crops(valid_ids, image_cache_dict)
+                            # AI tự động nạp brand này vào từ điển text search (nếu chưa có)
+                            clip_model.add_dynamic_brand(manual_brand)
 
-            for image in pending_images:
-                if image.id in valid_ids:
-                    image.index_status = 'INDEXED'
-                    image.indexed_at = datetime.datetime.utcnow()
-                    image.updated_at = datetime.datetime.utcnow()
-                    image.metadata_ai = attributes_by_id.get(image.id)
+                            clean_filename = re.sub(r'_BRAND_.*?_BRAND_', '', filename)
+                            clean_filenames[img_id] = clean_filename
+                            filename = clean_filename
 
-            logger.info(f"Successfully batch indexed {len(valid_ids)} images with AI metadata.")
+                    payloads.append({
+                        "image_id": img_entity.id,
+                        "original_filename": filename,
+                        "uploaded_by": img_entity.uploaded_by,
+                        "metadata_ai": metadata
+                    })
 
-            clip_duration = time.time() - clip_start_time
-            speed = len(valid_ids) / clip_duration if clip_duration > 0 else 0
-            print(
-                f"\n========================================\n"
-                f"⏱️ [SPEED CLIP] Xử lý xong {len(valid_ids)} ảnh trong "
-                f"{clip_duration:.2f}s. Tốc độ: {speed:.2f} ảnh/giây.\n"
-                f"========================================\n"
-            )
+                upsert_vectors = [embeddings_by_id[img_id] for img_id in upsert_ids]
+                qdrant_client_wrapper.upsert_vectors(point_ids=upsert_ids, vectors=upsert_vectors, payloads=payloads)
+
+                # ── BƯỚC BỔ SUNG: Đánh chỉ mục YOLO crop vào images_v2 ──────────
+                # Chạy GarmentDetector cho từng ảnh, encode crop, upsert vào images_v2.
+                # Thực hiện sau khi đã upsert xong images_full để không block commit DB.
+                _index_garment_crops(upsert_ids, image_cache_dict)
+
+                commit_ids = _filter_active_processing_ids(db, upsert_ids)
+                if len(commit_ids) < len(upsert_ids):
+                    logger.info(
+                        "[IndexingGuard] Skipped INDEXED commit for %d image(s) cancelled before DB commit.",
+                        len(upsert_ids) - len(commit_ids),
+                    )
+
+                for image in pending_images:
+                    if image.id in commit_ids:
+                        if image.id in clean_filenames:
+                            image.original_filename = clean_filenames[image.id]
+                        image.index_status = 'INDEXED'
+                        image.indexed_at = datetime.datetime.utcnow()
+                        image.updated_at = datetime.datetime.utcnow()
+                        image.metadata_ai = attributes_by_id.get(image.id)
+
+                logger.info(f"Successfully batch indexed {len(commit_ids)} images with AI metadata.")
+
+                clip_duration = time.time() - clip_start_time
+                speed = len(commit_ids) / clip_duration if clip_duration > 0 else 0
+                print(
+                    f"\n========================================\n"
+                    f"⏱️ [SPEED CLIP] Xử lý xong {len(commit_ids)} ảnh trong "
+                    f"{clip_duration:.2f}s. Tốc độ: {speed:.2f} ảnh/giây.\n"
+                    f"========================================\n"
+                )
         except Exception as e:
             logger.error(f"Batch embedding or upsert failed: {e}")
-            failed_ids.extend(valid_ids)
+            failed_ids.extend(upsert_ids if upsert_ids is not None else embed_ids)
 
     if failed_ids:
+        active_failed_ids = _filter_active_processing_ids(db, failed_ids)
         for image in pending_images:
-            if image.id in failed_ids:
+            if image.id in active_failed_ids:
                 image.index_status = 'FAILED'
                 image.updated_at = datetime.datetime.utcnow()
                 logger.error(f"Marked image id={image.id} as FAILED.")

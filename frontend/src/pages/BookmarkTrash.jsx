@@ -334,6 +334,8 @@ export const BookmarkTrash = () => {
                 <ImagePreviewModal
                     imageId={previewImage.imageId}
                     imageUrl={previewImage.thumbnailUrl || previewImage.imageUrl}
+                    title={getCleanGarmentTitle(previewImage)}
+                    alt={getCleanGarmentTitle(previewImage)}
                     onClose={() => setPreviewImage(null)}
                 />
             )}

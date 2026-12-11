@@ -1,48 +1,59 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Package, Clock, Check, Truck, XCircle, ArrowRight, RefreshCw, X } from 'lucide-react';
+import { Package, Clock, Check, Truck, XCircle, ArrowRight, RefreshCw, X, AlertCircle } from 'lucide-react';
 import { orderService } from '../services/orderService';
+import { extractApiErrorMessage } from '../services/apiClient';
 import { useCart } from '../contexts/CartContext';
+import { ImagePreviewModal } from '../components/common/ImagePreviewModal';
 import { resolveImageUrl } from '../utils/imageUrl';
 
 export default function Orders() {
   const { showToast } = useCart();
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [errorMsg, setErrorMsg] = useState('');
+  const [cancellingOrderCode, setCancellingOrderCode] = useState(null);
   const [selectedOrder, setSelectedOrder] = useState(null);
+  const [previewItem, setPreviewItem] = useState(null);
   const dialogRef = useRef(null);
 
   const fetchOrders = async () => {
     setLoading(true);
+    setErrorMsg('');
     try {
       const res = await orderService.getOrders();
       setOrders(res?.data || []);
     } catch (e) {
       console.error('Failed to load orders', e);
+      setErrorMsg(extractApiErrorMessage(e, 'Không thể tải danh sách đơn hàng.'));
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
     orderService
-      .getOrders()
+      .getOrders({ signal: controller.signal })
       .then((res) => {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setOrders(res?.data || []);
         }
       })
       .catch((e) => {
+        if (controller.signal.aborted || e?.name === 'AbortError' || e?.code === 'ERR_CANCELED') {
+          return;
+        }
         console.error('Failed to load orders', e);
+        setErrorMsg(extractApiErrorMessage(e, 'Không thể tải danh sách đơn hàng.'));
       })
       .finally(() => {
-        if (!cancelled) {
+        if (!controller.signal.aborted) {
           setLoading(false);
         }
       });
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, []);
 
@@ -86,14 +97,17 @@ export default function Orders() {
     };
   }, [selectedOrder]);
 
-  const handleCancelOrder = async (orderId) => {
-    if (!window.confirm(`Xác nhận hủy đơn hàng ${orderId}?`)) return;
+  const handleCancelOrder = async (orderNumberOrId) => {
+    if (!window.confirm(`Xác nhận hủy đơn hàng ${orderNumberOrId}?`)) return;
+    setCancellingOrderCode(orderNumberOrId);
     try {
-      await orderService.cancelOrder(orderId);
+      await orderService.cancelOrder(orderNumberOrId);
       showToast('Đã hủy đơn hàng thành công', 'info');
       fetchOrders();
-    } catch {
-      showToast('Không thể hủy đơn hàng này', 'error');
+    } catch (err) {
+      showToast(extractApiErrorMessage(err, 'Không thể hủy đơn hàng này'), 'error');
+    } finally {
+      setCancellingOrderCode(null);
     }
   };
 
@@ -167,6 +181,13 @@ export default function Orders() {
         </Link>
       </div>
 
+      {errorMsg && (
+        <div className="mb-6 flex items-center gap-2 border border-[#C05A39]/40 bg-[#C05A39]/10 px-4 py-3 text-xs text-[#C05A39]">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{errorMsg}</span>
+        </div>
+      )}
+
       {loading ? (
         <div className="py-24 flex flex-col items-center justify-center gap-3">
           <div className="w-8 h-8 border border-[#161514] border-t-transparent animate-spin" />
@@ -227,15 +248,27 @@ export default function Orders() {
                 <div className="py-5 space-y-4">
                   {order.items?.map((item) => (
                     <div key={item.id} className="flex items-center gap-4">
-                      <img
-                        src={resolveImageUrl(item.image)}
-                        alt={item.name}
-                        className="w-14 h-18 object-cover bg-[#F3EFE6] border border-[#E5E0D8] shrink-0"
-                        onError={(e) => {
-                          e.currentTarget.onerror = null;
-                          e.currentTarget.src = '/samples/cloth-1.jpg';
-                        }}
-                      />
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setPreviewItem({
+                            imageUrl: resolveImageUrl(item.image),
+                            title: item.name,
+                          })
+                        }
+                        title="Nhấn để phóng to ảnh"
+                        className="w-14 h-18 bg-[#F3EFE6] border border-[#E5E0D8] shrink-0 overflow-hidden cursor-zoom-in block"
+                      >
+                        <img
+                          src={resolveImageUrl(item.image)}
+                          alt={item.name}
+                          className="w-full h-full object-cover"
+                          onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = '/samples/cloth-1.jpg';
+                          }}
+                        />
+                      </button>
                       <div className="flex-1 min-w-0">
                         <p className="font-serif-luxury text-base font-normal text-[#161514] truncate">
                           {item.name}
@@ -292,10 +325,11 @@ export default function Orders() {
                     {status === 'pending' && (
                       <button
                         type="button"
-                        onClick={() => handleCancelOrder(order.id)}
-                        className="text-xs text-[#C05A39] hover:underline cursor-pointer tracking-wider uppercase font-medium"
+                        disabled={cancellingOrderCode === orderCode}
+                        onClick={() => handleCancelOrder(orderCode)}
+                        className="text-xs text-[#C05A39] hover:underline cursor-pointer tracking-wider uppercase font-medium disabled:opacity-50"
                       >
-                        Hủy đơn hàng
+                        {cancellingOrderCode === orderCode ? 'Đang hủy...' : 'Hủy đơn hàng'}
                       </button>
                     )}
                     <button
@@ -318,6 +352,11 @@ export default function Orders() {
         ref={dialogRef}
         {...{ closedby: 'any' }}
         aria-label="Chi tiết đơn hàng"
+        onCancel={(e) => {
+          if (previewItem || document.querySelector('[data-image-lightbox-open="true"]')) {
+            e.preventDefault();
+          }
+        }}
         className="m-auto w-[min(92vw,34rem)] bg-[#FAF8F5] border border-[#E5E0D8] p-0 text-[#161514] shadow-2xl"
       >
         {selectedOrder && (
@@ -351,11 +390,34 @@ export default function Orders() {
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[#161514] mb-2">
                   Danh sách sản phẩm:
                 </p>
-                <div className="space-y-2 max-h-48 overflow-y-auto pr-1">
+                <div className="space-y-2.5 max-h-56 overflow-y-auto pr-1">
                   {selectedOrder.items?.map((item) => (
-                    <div key={item.id} className="flex justify-between py-1 text-xs border-b border-[#E5E0D8]/50">
-                      <span className="text-[#161514]">{item.name} ({item.size}) &times; {item.quantity}</span>
-                      <span className="font-medium text-[#161514]">
+                    <div key={item.id} className="flex items-center justify-between gap-3 py-1.5 text-xs border-b border-[#E5E0D8]/50">
+                      <div className="flex items-center gap-3 min-w-0">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setPreviewItem({
+                              imageUrl: resolveImageUrl(item.image),
+                              title: item.name,
+                            })
+                          }
+                          title="Nhấn để phóng to ảnh"
+                          className="w-12 h-14 bg-[#F3EFE6] border border-[#E5E0D8] shrink-0 overflow-hidden cursor-zoom-in block"
+                        >
+                          <img
+                            src={resolveImageUrl(item.image)}
+                            alt={item.name}
+                            className="w-full h-full object-cover"
+                            onError={(e) => {
+                              e.currentTarget.onerror = null;
+                              e.currentTarget.src = '/samples/cloth-1.jpg';
+                            }}
+                          />
+                        </button>
+                        <span className="text-[#161514] truncate">{item.name} ({item.size}) &times; {item.quantity}</span>
+                      </div>
+                      <span className="font-medium text-[#161514] shrink-0">
                         {((item.price || 0) * item.quantity).toLocaleString('vi-VN')}₫
                       </span>
                     </div>
@@ -385,6 +447,15 @@ export default function Orders() {
           </div>
         )}
       </dialog>
+
+      {previewItem && (
+        <ImagePreviewModal
+          imageUrl={previewItem.imageUrl}
+          alt={previewItem.title}
+          title={previewItem.title}
+          onClose={() => setPreviewItem(null)}
+        />
+      )}
     </div>
   );
 }

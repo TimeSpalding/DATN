@@ -1,6 +1,8 @@
 import apiClient from "./apiClient";
 
-export const searchByText = async ({ query, mode, page = 1, pageSize, size = 20, limit = 100 }) => {
+const SEARCH_TIMEOUT_MS = 30000;
+
+export const searchByText = async ({ query, mode, page = 1, pageSize, size = 20, limit = 100, signal }) => {
   const response = await apiClient.get("/search/text", {
     params: {
       q: query,
@@ -9,12 +11,14 @@ export const searchByText = async ({ query, mode, page = 1, pageSize, size = 20,
       pageSize: pageSize ?? size,
       limit,
     },
+    signal,
+    timeout: SEARCH_TIMEOUT_MS,
   });
 
   return response.data;
 };
 
-export const searchByImage = async ({ image, page = 1, pageSize, size = 20, limit = 100 }) => {
+export const searchByImage = async ({ image, page = 1, pageSize, size = 20, limit = 100, signal }) => {
   const formData = new FormData();
   formData.append("image", image);
 
@@ -27,6 +31,8 @@ export const searchByImage = async ({ image, page = 1, pageSize, size = 20, limi
     headers: {
       "Content-Type": "multipart/form-data",
     },
+    signal,
+    timeout: SEARCH_TIMEOUT_MS,
   });
 
   return response.data;
@@ -41,6 +47,7 @@ export const searchByComposed = async ({
   pageSize,
   size = 20,
   limit = 100,
+  signal,
 }) => {
   const formData = new FormData();
   if (image) {
@@ -63,8 +70,9 @@ export const searchByComposed = async ({
     headers: {
       "Content-Type": "multipart/form-data",
     },
+    signal,
+    timeout: SEARCH_TIMEOUT_MS,
   });
 
   return response.data;
 };
-

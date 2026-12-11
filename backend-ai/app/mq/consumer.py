@@ -1,4 +1,5 @@
 import asyncio
+from contextlib import contextmanager
 import io
 import json
 import logging
@@ -59,12 +60,111 @@ def _resolve_rabbitmq_url() -> str:
     return f"amqp://{user}:{password}@{host}:{port}/"
 
 
-def _run_indexing_sync() -> None:
+@contextmanager
+def _safe_savepoint(db: Any):
+    if hasattr(db, "begin_nested"):
+        with db.begin_nested():
+            yield
+    else:
+        yield
+
+
+def _is_indexing_job_cancelled(db: Any, job_id: Any) -> bool:
+    if job_id is None:
+        return False
+    try:
+        normalized_job_id = int(job_id)
+    except (TypeError, ValueError):
+        return False
+
+    try:
+        from sqlalchemy import text
+    except ImportError:
+        return False
+
+    row = None
+    try:
+        with _safe_savepoint(db):
+            row = db.execute(
+                text("SELECT status, cancelled FROM indexing_jobs WHERE id = :job_id"),
+                {"job_id": normalized_job_id},
+            ).fetchone()
+    except Exception:
+        # Fallback for schemas without the cancelled column or indexing_jobs table
+        try:
+            with _safe_savepoint(db):
+                row = db.execute(
+                    text("SELECT status FROM indexing_jobs WHERE id = :job_id"),
+                    {"job_id": normalized_job_id},
+                ).fetchone()
+        except Exception as exc:
+            logger.debug("[IndexingWorker] Skipping job cancellation check for jobId=%s: %s", job_id, exc)
+            return False
+
+    if row is None:
+        return False
+
+    status_val = row[0].strip().upper() if isinstance(row[0], str) else ""
+    cancelled_flag = bool(row[1]) if len(row) > 1 and isinstance(row[1], (bool, int)) else False
+    return cancelled_flag or status_val in {"CANCELLED", "FAILED"}
+
+
+def _is_tryon_job_cancelled(job_id: Any) -> bool:
+    if not job_id:
+        return False
+    try:
+        from sqlalchemy import text
+        from app.clients.postgres_client import SessionLocal
+    except ImportError:
+        return False
+
+    db = None
+    try:
+        db = SessionLocal()
+        row = db.execute(
+            text("SELECT status FROM tryon_history WHERE job_id = :job_id"),
+            {"job_id": str(job_id)},
+        ).fetchone()
+        if row is None:
+            return False
+        status_val = row[0]
+        return isinstance(status_val, str) and status_val.strip().upper() == "CANCELLED"
+    except Exception as exc:
+        logger.debug("[TryOnWorker] Could not check cancel status for jobId=%s: %s", job_id, exc)
+        return False
+    finally:
+        if db is not None:
+            try:
+                db.close()
+            except Exception:
+                pass
+
+
+def _is_missing_minio_object_error(exc: Exception) -> bool:
+    if isinstance(exc, FileNotFoundError):
+        return True
+    code = getattr(exc, "code", None)
+    if isinstance(code, str) and code in {"NoSuchKey", "NoSuchBucket", "ResourceNotFound", "404"}:
+        return True
+    status = getattr(exc, "status", None) or getattr(getattr(exc, "response", None), "status", None)
+    if status == 404:
+        return True
+    msg = str(exc).lower()
+    return any(
+        token in msg
+        for token in ("nosuchkey", "nosuchbucket", "object does not exist", "key does not exist", "not found")
+    )
+
+
+def _run_indexing_sync(job_id: Any = None) -> None:
     from app.clients.postgres_client import SessionLocal
     from app.services.indexing_service import process_pending_images
 
     db = SessionLocal()
     try:
+        if job_id is not None and _is_indexing_job_cancelled(db, job_id):
+            logger.info("[IndexingWorker] Skipping cancelled indexing jobId=%s", job_id)
+            return
         process_pending_images(db)
     finally:
         db.close()
@@ -227,8 +327,43 @@ async def process_tryon_job_payload(payload: dict[str, Any]) -> dict[str, Any]:
         )
 
     try:
-        person_bytes = await asyncio.to_thread(minio_client_wrapper.download_image, person_path)
-        cloth_bytes = await asyncio.to_thread(minio_client_wrapper.download_image, cloth_path)
+        if await asyncio.to_thread(_is_tryon_job_cancelled, job_id):
+            logger.info("[TryOnWorker] Job jobId=%s is already cancelled; skipping inference", job_id)
+            return {
+                "jobId": job_id,
+                "historyId": history_id,
+                "status": "CANCELLED",
+                "processingTimeMs": int((time.monotonic() - started) * 1000),
+                "errorCode": "TRYON_CANCELLED",
+                "errorMessage": "Try-on job was cancelled",
+            }
+
+        try:
+            person_bytes = await asyncio.to_thread(minio_client_wrapper.download_image, person_path)
+            cloth_bytes = await asyncio.to_thread(minio_client_wrapper.download_image, cloth_path)
+        except Exception as dl_exc:
+            if _is_missing_minio_object_error(dl_exc):
+                was_cancelled = await asyncio.to_thread(_is_tryon_job_cancelled, job_id)
+                if was_cancelled:
+                    logger.info("[TryOnWorker] Input objects purged for cancelled jobId=%s", job_id)
+                    return {
+                        "jobId": job_id,
+                        "historyId": history_id,
+                        "status": "CANCELLED",
+                        "processingTimeMs": int((time.monotonic() - started) * 1000),
+                        "errorCode": "TRYON_CANCELLED",
+                        "errorMessage": "Try-on job was cancelled and input images were purged",
+                    }
+                logger.warning("[TryOnWorker] Missing MinIO input for jobId=%s: %s", job_id, dl_exc)
+                return {
+                    "jobId": job_id,
+                    "historyId": history_id,
+                    "status": "FAILED",
+                    "processingTimeMs": int((time.monotonic() - started) * 1000),
+                    "errorCode": "TRYON_INPUT_MISSING",
+                    "errorMessage": f"Input image missing in storage: {dl_exc}"[:500],
+                }
+            raise
 
         person_ext = os.path.splitext(person_path)[1].lower() or ".jpg"
         cloth_ext = os.path.splitext(cloth_path)[1].lower() or ".jpg"
@@ -264,6 +399,17 @@ async def process_tryon_job_payload(payload: dict[str, Any]) -> dict[str, Any]:
                 "processingTimeMs": int((time.monotonic() - started) * 1000),
                 "errorCode": "CATVTON_HTTP_ERROR",
                 "errorMessage": f"CatVTON service returned HTTP {response.status_code}",
+            }
+
+        if await asyncio.to_thread(_is_tryon_job_cancelled, job_id):
+            logger.info("[TryOnWorker] Job jobId=%s was cancelled during inference; skipping result upload", job_id)
+            return {
+                "jobId": job_id,
+                "historyId": history_id,
+                "status": "CANCELLED",
+                "processingTimeMs": int((time.monotonic() - started) * 1000),
+                "errorCode": "TRYON_CANCELLED",
+                "errorMessage": "Try-on job was cancelled during inference",
             }
 
         result_path = f"tryon/result/{uuid.uuid4()}.png"
@@ -462,6 +608,10 @@ class RabbitMQConsumerManager:
             await self.publish_tryon_result(result)
             await message.ack()
         except Exception as exc:
+            if result.get("status") == "CANCELLED":
+                logger.warning("[TryOnWorker] Could not publish CANCELLED status for jobId=%s (%s); acking cleanly", payload.get("jobId"), exc)
+                await message.ack()
+                return
             logger.error("[TryOnWorker] Failed publishing result for jobId=%s: %s", payload.get("jobId"), exc)
             await message.nack(requeue=True)
 
@@ -522,8 +672,12 @@ class RabbitMQConsumerManager:
             await message.nack(requeue=False)
             return
 
+        job_id = payload.get("jobId")
         try:
-            await asyncio.to_thread(_run_indexing_sync)
+            if job_id is not None:
+                await asyncio.to_thread(_run_indexing_sync, job_id)
+            else:
+                await asyncio.to_thread(_run_indexing_sync)
             await message.ack()
         except Exception as exc:
             logger.error("[IndexingWorker] Indexing batch failed: %s", exc, exc_info=True)

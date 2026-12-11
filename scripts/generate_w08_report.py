@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import shutil
 import docx
 from docx.shared import Inches, Pt, RGBColor
@@ -401,11 +402,12 @@ def build_w08_docx(output_path):
     print(f"Báo cáo Tuần 8 (.docx) đã được tạo thành công tại: {output_path}")
 
 if __name__ == "__main__":
-    out_file = r"E:\DATN\Báo cáo tuần 8.docx"
+    repo_root = Path(__file__).resolve().parents[1]
+    out_file = str(repo_root / "Báo cáo tuần 8.docx")
     build_w08_docx(out_file)
 
     # Đồng thời lưu 1 bản vào Evidence/W08 nếu thư mục tồn tại
-    ev_dir = r"E:\DATN\Evidence\W08"
+    ev_dir = str(repo_root / "Evidence" / "W08")
     os.makedirs(ev_dir, exist_ok=True)
     ev_file = os.path.join(ev_dir, "Báo cáo tuần 8.docx")
     shutil.copy2(out_file, ev_file)

@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import { resolveImageUrl } from '../utils/imageUrl';
+import { ImagePreviewModal } from '../components/common/ImagePreviewModal';
 
 export default function Cart() {
   const navigate = useNavigate();
@@ -33,6 +34,7 @@ export default function Cart() {
 
   const [couponCode, setCouponCode] = useState('');
   const [couponError, setCouponError] = useState('');
+  const [previewItem, setPreviewItem] = useState(null);
 
   const diffForFreeShip = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
   const freeShipPercent = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
@@ -146,7 +148,17 @@ export default function Cart() {
               >
                 {/* Product Column */}
                 <div className="col-span-6 flex items-center gap-4 w-full">
-                  <div className="w-20 h-28 bg-[#F3EFE6] border border-[#E5E0D8] overflow-hidden shrink-0">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPreviewItem({
+                        imageUrl: resolveImageUrl(item.product?.image || item.image),
+                        title: item.product?.name || item.name,
+                      })
+                    }
+                    title="Nhấn để phóng to ảnh"
+                    className="w-20 h-28 bg-[#F3EFE6] border border-[#E5E0D8] overflow-hidden shrink-0 cursor-zoom-in block"
+                  >
                     <img
                       src={resolveImageUrl(item.product?.image || item.image)}
                       alt={item.product?.name || item.name}
@@ -156,7 +168,7 @@ export default function Cart() {
                         e.currentTarget.src = '/samples/cloth-1.jpg';
                       }}
                     />
-                  </div>
+                  </button>
                   <div className="min-w-0 flex-1">
                     <Link
                       to={`/products/${item.productId || item.id}`}
@@ -247,7 +259,11 @@ export default function Cart() {
               <div className="p-3 bg-[#F7F5F0] border border-[#E5E0D8] flex items-center justify-between text-xs">
                 <div>
                   <p className="font-semibold text-[#161514]">{appliedCoupon.code}</p>
-                  <p className="text-[11px] text-[#C05A39]">Đã áp dụng giảm {appliedCoupon.discountPercent}%</p>
+                  <p className="text-[11px] text-[#C05A39]">
+                    {appliedCoupon.discountPercent > 0
+                      ? `Đã áp dụng giảm ${appliedCoupon.discountPercent}%`
+                      : appliedCoupon.description || 'Đã áp dụng mã ưu đãi'}
+                  </p>
                 </div>
                 <button
                   type="button"
@@ -321,6 +337,15 @@ export default function Cart() {
           </div>
         </div>
       </div>
+
+      {previewItem && (
+        <ImagePreviewModal
+          imageUrl={previewItem.imageUrl}
+          alt={previewItem.title}
+          title={previewItem.title}
+          onClose={() => setPreviewItem(null)}
+        />
+      )}
     </div>
   );
 }

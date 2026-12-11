@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import docx
 from docx.shared import Pt, Inches, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -357,14 +358,15 @@ def create_report():
     add_p(" - Tổng hợp toàn bộ minh chứng từ W01 đến W08, hoàn thiện bản đồ án tốt nghiệp chính thức và chuẩn bị bài trình bày trước hội đồng chuyên môn.")
 
     # Save to locations
-    path_evidence = r"E:\DATN\Evidence\W08\Báo cáo tuần 8.docx"
+    repo_root = Path(__file__).resolve().parents[2]
+    path_evidence = str(repo_root / "Evidence" / "W08" / "Báo cáo tuần 8.docx")
     doc.save(path_evidence)
     print("Saved successfully to Evidence:", path_evidence)
 
     target_paths = [
-        r"E:\DATN\Báo cáo tuần 8.docx",
-        r"E:\DATN\Báo cáo tuần 8 (Bản cập nhật).docx",
-        r"E:\DATN\Báo cáo tuần 8 (Hoàn thiện).docx"
+        str(repo_root / "Báo cáo tuần 8.docx"),
+        str(repo_root / "Báo cáo tuần 8 (Bản cập nhật).docx"),
+        str(repo_root / "Báo cáo tuần 8 (Hoàn thiện).docx"),
     ]
 
     saved_any = False

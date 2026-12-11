@@ -2,7 +2,8 @@ import { useMemo, useState, useEffect, lazy, Suspense } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { keepPreviousData, useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { FaAlignLeft, FaFont, FaImage, FaArrowUp, FaCheckCircle, FaSlidersH } from "react-icons/fa";
-import { FiArrowDown, FiTrash2 } from "react-icons/fi";
+import { FiArrowDown, FiTrash2, FiMaximize2, FiX, FiRotateCcw } from "react-icons/fi";
+import { ImagePreviewModal } from "../components/common/ImagePreviewModal";
 import { SearchDetailModal } from "../components/common/SearchDetailModal";
 import { getMockSearchResponse } from "../mocks/searchResultsMock";
 import { searchByImage, searchByText, searchByComposed } from "../services/searchService";
@@ -89,6 +90,9 @@ export const SearchResult = () => {
   const { role } = useAuth();
   const searchState = location.state || {};
   const [selectedResult, setSelectedResult] = useState(null);
+  const [previewQueryImage, setPreviewQueryImage] = useState(null);
+  const [cancelledSearchKey, setCancelledSearchKey] = useState(null);
+  const [cancelledLoadMoreKey, setCancelledLoadMoreKey] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
   const [selectedImageIds, setSelectedImageIds] = useState([]);
   const [imageFilePreviewUrl, setImageFilePreviewUrl] = useState(null);
@@ -132,12 +136,14 @@ export const SearchResult = () => {
     imageId,
     modificationText,
   ];
+  const searchKeyString = JSON.stringify(searchQueryKey);
+  const isSearchCancelled = cancelledSearchKey === searchKeyString;
+  const isLoadMoreCancelled = cancelledLoadMoreKey === searchKeyString;
 
   const searchQuery = useInfiniteQuery({
     queryKey: searchQueryKey,
     initialPageParam: initialPage,
-    queryFn: async ({ pageParam = initialPage }) => {
-
+    queryFn: async ({ pageParam = initialPage, signal }) => {
       if (USE_MOCK_SEARCH_RESULTS) {
         return getMockSearchResponse({
           page: pageParam,
@@ -154,25 +160,29 @@ export const SearchResult = () => {
             modificationText: modificationText,
             page: pageParam,
             size,
+            signal,
           });
           if (res?.data) return res;
         }
 
         if (isSimilarSearch && imageId) {
-          const res = await searchSimilarImages(Number(imageId), pageParam, size);
+          const res = await searchSimilarImages(Number(imageId), pageParam, size, 100, signal);
           if (res?.data) return res;
         }
 
         if (isImageSearch) {
-          const res = await searchByImage({ image: imageFile, page: pageParam, size });
+          const res = await searchByImage({ image: imageFile, page: pageParam, size, signal });
           if (res?.data) return res;
         }
 
         if (isTextSearch) {
-          const res = await searchByText({ query, mode, page: pageParam, size });
+          const res = await searchByText({ query, mode, page: pageParam, size, signal });
           if (res?.data) return res;
         }
       } catch (err) {
+        if (signal?.aborted || err?.name === "AbortError" || err?.code === "ERR_CANCELED") {
+          throw err;
+        }
         console.warn("Backend search returned error:", err?.message);
         if (USE_MOCK_SEARCH_RESULTS) {
           return getMockSearchResponse({
@@ -343,10 +353,10 @@ export const SearchResult = () => {
   const { hasNextPage, isFetchingNextPage, fetchNextPage } = searchQuery;
 
   useEffect(() => {
-    if (inView && hasNextPage && !isFetchingNextPage) {
+    if (inView && hasNextPage && !isFetchingNextPage && !isLoadMoreCancelled) {
       fetchNextPage();
     }
-  }, [inView, hasNextPage, isFetchingNextPage, fetchNextPage]);
+  }, [inView, hasNextPage, isFetchingNextPage, isLoadMoreCancelled, fetchNextPage]);
 
   useEffect(() => {
     if (!((isImageSearch || isComposedSearch) && imageFile)) {
@@ -505,6 +515,28 @@ export const SearchResult = () => {
     }
   };
 
+  const handleCancelSearch = () => {
+    setCancelledSearchKey(searchKeyString);
+    setCancelledLoadMoreKey(null);
+    queryClient.cancelQueries({ queryKey: searchQueryKey });
+  };
+
+  const handleRetrySearch = () => {
+    setCancelledSearchKey(null);
+    setCancelledLoadMoreKey(null);
+    searchQuery.refetch();
+  };
+
+  const handleCancelLoadMore = () => {
+    setCancelledLoadMoreKey(searchKeyString);
+    queryClient.cancelQueries({ queryKey: searchQueryKey });
+  };
+
+  const handleRetryLoadMore = () => {
+    setCancelledLoadMoreKey(null);
+    searchQuery.fetchNextPage();
+  };
+
   const handleSearchSimilar = (result) => {
     if (!result?.imageId) return;
 
@@ -582,14 +614,28 @@ export const SearchResult = () => {
                     Ảnh mẫu:
                   </span>
                   {previewImageUrl && (
-                    <div className="h-16 w-16 overflow-hidden border border-[#E5E0D8] bg-[#F3EFE6] shadow-xs">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPreviewQueryImage({
+                          imageUrl: previewImageUrl,
+                          imageId: imageId || undefined,
+                          title: "Ảnh mẫu tìm kiếm kết hợp",
+                        })
+                      }
+                      title="Nhấn để phóng to ảnh mẫu"
+                      className="group/thumb relative h-16 w-16 overflow-hidden border border-[#E5E0D8] bg-[#F3EFE6] shadow-xs cursor-zoom-in"
+                    >
                       <ImageWithFallback
                         src={previewImageUrl}
                         imageId={imageId}
                         alt="Ảnh mẫu"
-                        className="h-full w-full object-cover p-0.5"
+                        className="h-full w-full object-cover p-0.5 transition-transform duration-300 group-hover/thumb:scale-105"
                       />
-                    </div>
+                      <span className="absolute bottom-0.5 right-0.5 flex h-5 w-5 items-center justify-center bg-[#161514]/80 text-[#FAF8F5] opacity-0 transition-opacity group-hover/thumb:opacity-100">
+                        <FiMaximize2 className="h-2.5 w-2.5" />
+                      </span>
+                    </button>
                   )}
                   <span className="text-[#8C8476] font-bold text-lg">+</span>
                   <span className="text-xs text-[#6B655D] uppercase tracking-wider">
@@ -605,14 +651,28 @@ export const SearchResult = () => {
                     {descriptionLabel}:
                   </span>
 
-                  <div className="h-16 w-16 overflow-hidden border border-[#E5E0D8] bg-[#F3EFE6]">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setPreviewQueryImage({
+                        imageUrl: previewImageUrl,
+                        imageId: imageId || undefined,
+                        title: "Ảnh tham chiếu tìm kiếm",
+                      })
+                    }
+                    title="Nhấn để phóng to ảnh tham chiếu"
+                    className="group/thumb relative h-16 w-16 overflow-hidden border border-[#E5E0D8] bg-[#F3EFE6] cursor-zoom-in"
+                  >
                     <ImageWithFallback
                       src={previewImageUrl}
                       imageId={imageId || imageFile?.name}
                       alt="Ảnh tham chiếu tìm kiếm"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover/thumb:scale-105"
                     />
-                  </div>
+                    <span className="absolute bottom-0.5 right-0.5 flex h-5 w-5 items-center justify-center bg-[#161514]/80 text-[#FAF8F5] opacity-0 transition-opacity group-hover/thumb:opacity-100">
+                      <FiMaximize2 className="h-2.5 w-2.5" />
+                    </span>
+                  </button>
                 </div>
               ) : (
                 <p className="text-xs text-[#6B655D] uppercase tracking-wider">
@@ -708,26 +768,64 @@ export const SearchResult = () => {
         )}
       </div>
 
-      {searchQuery.isLoading ? (
-        <Masonry
-          breakpointCols={breakpointColumnsObj}
-          className="my-masonry-grid"
-          columnClassName="my-masonry-grid_column"
-        >
-          {Array.from({ length: PAGE_SIZE }).map((_, index) => {
-            const heights = ['h-64', 'h-80', 'h-96', 'h-72'];
-            const randomHeight = heights[index % heights.length];
+      {searchQuery.isLoading || (searchQuery.isPlaceholderData && searchQuery.isFetching) ? (
+        <div className="space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 border border-[#E5E0D8] bg-[#FAF8F5] px-4 py-3">
+            <div className="flex items-center gap-2.5 text-xs text-[#6B655D]">
+              <div className="h-4 w-4 animate-spin border border-[#161514] border-t-transparent" />
+              <span>Đang phân tích và tìm kiếm thiết kế phù hợp...</span>
+            </div>
+            <button
+              type="button"
+              onClick={handleCancelSearch}
+              className="inline-flex cursor-pointer items-center gap-1.5 border border-[#161514] bg-white px-4 py-2 text-[11px] font-semibold uppercase tracking-wider text-[#161514] transition-colors hover:bg-[#161514] hover:text-[#FAF8F5]"
+            >
+              <FiX className="h-3.5 w-3.5" />
+              <span>Hủy tìm kiếm</span>
+            </button>
+          </div>
+          <Masonry
+            breakpointCols={breakpointColumnsObj}
+            className="my-masonry-grid"
+            columnClassName="my-masonry-grid_column"
+          >
+            {Array.from({ length: PAGE_SIZE }).map((_, index) => {
+              const heights = ['h-64', 'h-80', 'h-96', 'h-72'];
+              const randomHeight = heights[index % heights.length];
 
-            return (
-              <div key={index}>
-                <CardSkeleton heightClass={randomHeight} />
-              </div>
-            );
-          })}
-        </Masonry>
+              return (
+                <div key={index}>
+                  <CardSkeleton heightClass={randomHeight} />
+                </div>
+              );
+            })}
+          </Masonry>
+        </div>
+      ) : isSearchCancelled && !searchQuery.isFetching ? (
+        <div className="flex flex-col items-center justify-center gap-4 border border-[#E5E0D8] bg-[#FAF8F5] p-12 text-center">
+          <p className="text-xs sm:text-sm text-[#6B655D] max-w-md leading-relaxed">
+            Tìm kiếm đã được hủy. Quý khách có thể thử lại hoặc đổi điều kiện tìm kiếm.
+          </p>
+          <button
+            type="button"
+            onClick={handleRetrySearch}
+            className="inline-flex cursor-pointer items-center gap-2 bg-[#161514] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#FAF8F5] transition-colors hover:bg-[#C05A39]"
+          >
+            <FiRotateCcw className="h-3.5 w-3.5" />
+            <span>Tìm lại</span>
+          </button>
+        </div>
       ) : searchQuery.isError ? (
-        <div className="border border-[#C05A39]/30 bg-[#C05A39]/10 p-6 text-xs text-[#C05A39]">
-          Không thể tải kết quả tìm kiếm. Vui lòng thử lại sau.
+        <div className="border border-[#C05A39]/30 bg-[#C05A39]/10 p-6 text-xs text-[#C05A39] flex flex-wrap items-center justify-between gap-3">
+          <span>Không thể tải kết quả tìm kiếm. Vui lòng thử lại sau.</span>
+          <button
+            type="button"
+            onClick={handleRetrySearch}
+            className="inline-flex cursor-pointer items-center gap-1.5 border border-[#C05A39] bg-white px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#C05A39] hover:bg-[#C05A39] hover:text-[#FAF8F5]"
+          >
+            <FiRotateCcw className="h-3 w-3" />
+            <span>Thử lại</span>
+          </button>
         </div>
       ) : searchData.results.length === 0 ? (
         <div className="border border-[#E5E0D8] bg-[#FAF8F5] p-16 text-center text-xs text-[#6B655D]">
@@ -763,11 +861,31 @@ export const SearchResult = () => {
 
           <div ref={loadMoreRef} className="flex justify-center py-10">
             {searchQuery.isFetchingNextPage ? (
-              <div className="flex items-center gap-3 px-5 py-2.5 border border-[#161514] bg-[#FAF8F5]">
+              <div className="flex flex-wrap items-center justify-center gap-3 px-5 py-2.5 border border-[#161514] bg-[#FAF8F5]">
                 <div className="h-4 w-4 animate-spin border border-[#161514] border-t-transparent" />
                 <span className="text-xs uppercase tracking-widest text-[#161514]">
                   Đang tải thêm sản phẩm...
                 </span>
+                <button
+                  type="button"
+                  onClick={handleCancelLoadMore}
+                  className="ml-2 inline-flex cursor-pointer items-center gap-1 border border-[#161514] bg-white px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#161514] hover:bg-[#161514] hover:text-[#FAF8F5]"
+                >
+                  <FiX className="h-3 w-3" />
+                  <span>Hủy tìm kiếm</span>
+                </button>
+              </div>
+            ) : isLoadMoreCancelled ? (
+              <div className="flex flex-wrap items-center justify-center gap-3 px-5 py-2.5 border border-[#E5E0D8] bg-[#FAF8F5] text-xs text-[#6B655D]">
+                <span>Đã hủy tải thêm kết quả.</span>
+                <button
+                  type="button"
+                  onClick={handleRetryLoadMore}
+                  className="inline-flex cursor-pointer items-center gap-1.5 border border-[#161514] bg-white px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wider text-[#161514] hover:bg-[#161514] hover:text-[#FAF8F5]"
+                >
+                  <FiRotateCcw className="h-3 w-3" />
+                  <span>Tải thêm</span>
+                </button>
               </div>
             ) : searchQuery.hasNextPage ? (
               <div className="flex items-center gap-2 text-xs text-[#8C8476] uppercase tracking-wider">
@@ -803,6 +921,16 @@ export const SearchResult = () => {
         onClose={() => setSelectedResult(null)}
         onSearchSimilar={handleSearchSimilar}
       />
+
+      {previewQueryImage && (
+        <ImagePreviewModal
+          imageUrl={previewQueryImage.imageUrl}
+          imageId={previewQueryImage.imageId}
+          alt={previewQueryImage.title}
+          title={previewQueryImage.title}
+          onClose={() => setPreviewQueryImage(null)}
+        />
+      )}
     </section>
   );
 };

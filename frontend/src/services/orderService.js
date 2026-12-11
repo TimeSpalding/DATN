@@ -1,255 +1,244 @@
-import apiClient from './apiClient';
+import apiClient, { extractApiErrorMessage } from './apiClient';
 
-const ORDER_STORAGE_KEY = 'latelier_customer_orders';
+const ORDER_RECEIPT_STORAGE_PREFIX = 'latelier_order_receipt_';
+const USE_MOCK_ORDERS = import.meta.env.VITE_USE_MOCK_SEARCH_RESULTS === 'true';
 
-const INITIAL_MOCK_ORDERS = [
-  {
-    id: 'ORD-894210',
-    orderNumber: 'ORD-894210',
-    createdAt: '2026-09-25T14:32:00Z',
-    orderStatus: 'delivered',
-    paymentStatus: 'paid',
-    paymentMethod: 'COD',
-    customer: {
-      fullName: 'Nguyễn Văn An',
-      phone: '0912345678',
-      email: 'an.nguyen@example.com',
-      address: 'Số 18, Phố Nguyễn Du, Phường Hàng Bài, Quận Hoàn Kiếm, Hà Nội',
-    },
-    items: [
-      {
-        id: 'polo-retro-knit-L-Navy',
-        name: 'Áo Polo Dệt Kim Họa Tiết Retro Khóa Zip',
-        size: 'L',
-        color: 'Xanh Navy Họa Tiết',
-        price: 489000,
-        quantity: 1,
-        image: '/samples/cloth-1.jpg',
-      },
-      {
-        id: 'graphic-tee-owl-M-White',
-        name: 'Áo Thun Cổ Tròn Graphic Owl Heavyweight 280gsm',
-        size: 'M',
-        color: 'Trắng Ngà Off-White',
-        price: 350000,
-        quantity: 2,
-        image: '/samples/cloth-2.webp',
-      }
-    ],
-    shippingMethod: 'standard',
-    subtotal: 1189000,
-    shippingFee: 0,
-    discountAmount: 118900,
-    totalAmount: 1070100,
-    trackingNumber: 'VNPOST-8829410',
-    estimatedDelivery: '2026-09-28',
-    notes: 'Giao giờ hành chính, gọi trước khi đến',
-  },
-  {
-    id: 'ORD-752109',
-    orderNumber: 'ORD-752109',
-    createdAt: '2026-09-27T09:15:00Z',
-    orderStatus: 'shipping',
-    paymentStatus: 'paid',
-    paymentMethod: 'VNPAY',
-    customer: {
-      fullName: 'Trần Thị Mai',
-      phone: '0987654321',
-      email: 'mai.tran@example.com',
-      address: 'Tòa Landmark 81, 720A Điện Biên Phủ, Phường 22, Quận Bình Thạnh, TP. Hồ Chí Minh',
-    },
-    items: [
-      {
-        id: 'linen-maxi-dress-M-Beige',
-        name: 'Váy Đầm Dài Linen Thắt Eo Nữ Tính',
-        size: 'M',
-        color: 'Beige Mộc',
-        price: 890000,
-        quantity: 1,
-        image: 'https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=800&q=80',
-      }
-    ],
-    shippingMethod: 'express',
-    subtotal: 890000,
-    shippingFee: 0,
-    discountAmount: 0,
-    totalAmount: 890000,
-    trackingNumber: 'GHN-9941032',
-    estimatedDelivery: '2026-09-29',
-    notes: '',
-  }
-];
+const isAbortError = (error, signal) =>
+  Boolean(signal?.aborted) || error?.name === 'AbortError' || error?.code === 'ERR_CANCELED';
 
-const getStoredOrders = () => {
+export const saveOrderReceipt = (orderData) => {
+  if (!orderData?.orderNumber) return;
   try {
-    const raw = localStorage.getItem(ORDER_STORAGE_KEY);
-    if (!raw) {
-      localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(INITIAL_MOCK_ORDERS));
-      return INITIAL_MOCK_ORDERS;
-    }
-    return JSON.parse(raw);
-  } catch {
-    return INITIAL_MOCK_ORDERS;
+    sessionStorage.setItem(
+      `${ORDER_RECEIPT_STORAGE_PREFIX}${orderData.orderNumber}`,
+      JSON.stringify(orderData)
+    );
+  } catch (err) {
+    console.warn('Could not save order receipt to sessionStorage:', err?.message);
   }
 };
 
-export const orderService = {
-  createOrder: async ({ customer, items, shippingMethod, paymentMethod, subtotal, shippingFee, discountAmount, totalAmount, notes = '' }) => {
-    try {
-      const payload = {
-        recipientName: customer?.fullName || 'Khách hàng',
-        phoneNumber: customer?.phone || '0987654321',
-        shippingAddress: customer?.address || 'Hà Nội',
-        shippingMethod: shippingMethod || 'standard',
-        paymentMethod: paymentMethod || 'COD',
-        notes: notes || '',
-        items: items.map((i) => ({
-          variantId: i.variantId || (typeof i.id === 'number' ? i.id : 1),
-          quantity: i.quantity || 1,
-        })),
-      };
+export const getOrderReceipt = (orderNumber) => {
+  if (!orderNumber) return null;
+  try {
+    const raw = sessionStorage.getItem(`${ORDER_RECEIPT_STORAGE_PREFIX}${orderNumber}`);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+};
 
+const formatShippingAddress = (customer) => {
+  const parts = [customer?.address, customer?.district, customer?.city]
+    .map((part) => (typeof part === 'string' ? part.trim() : ''))
+    .filter(Boolean);
+  return parts.join(', ');
+};
+
+export const orderService = {
+  getOrderReceipt,
+
+  createOrder: async ({
+    customer,
+    items,
+    shippingMethod = 'standard',
+    paymentMethod = 'COD',
+    couponCode = null,
+    clearCart = true,
+    notes = '',
+  }) => {
+    const hasItems = Array.isArray(items) && items.length > 0;
+    const mappedItems = hasItems
+      ? items.map((item) => {
+          const parsedVariantId = Number(item.variantId);
+          if (!item.variantId || Number.isNaN(parsedVariantId) || parsedVariantId <= 0) {
+            throw new Error(
+              `Sản phẩm "${item.product?.name || item.name || ''}" chưa có mã biến thể hợp lệ.`
+            );
+          }
+          return {
+            variantId: parsedVariantId,
+            quantity: Math.max(1, Number(item.quantity) || 1),
+          };
+        })
+      : [];
+
+    const normalizedCoupon =
+      typeof couponCode === 'string' && couponCode.trim()
+        ? couponCode.trim().toUpperCase()
+        : null;
+
+    const payload = {
+      recipientName: customer?.fullName?.trim() || '',
+      phoneNumber: customer?.phone?.trim() || '',
+      shippingAddress: formatShippingAddress(customer),
+      shippingMethod: shippingMethod || 'standard',
+      paymentMethod: paymentMethod || 'COD',
+      couponCode: normalizedCoupon,
+      clearCart: Boolean(clearCart),
+      notes: notes || '',
+      items: mappedItems,
+    };
+
+    try {
       const res = await apiClient.post('/orders/checkout', payload);
       if (res.data && res.data.success && res.data.data) {
         const orderData = res.data.data;
-        const orders = getStoredOrders();
-        orders.unshift(orderData);
-        localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orders));
+        saveOrderReceipt(orderData);
         return { success: true, data: orderData };
       }
+      throw new Error(res.data?.error?.message || 'Không thể khởi tạo đơn hàng.');
     } catch (err) {
-      console.warn('Backend order checkout API error, falling back to local simulation:', err.message);
+      if (USE_MOCK_ORDERS) {
+        const orderNumber = `ORD-${Math.floor(100000 + Math.random() * 900000)}`;
+        const mockOrder = {
+          id: orderNumber,
+          orderNumber,
+          createdAt: new Date().toISOString(),
+          orderStatus: 'pending',
+          paymentStatus: 'pending',
+          paymentMethod,
+          customer,
+          items,
+          shippingMethod,
+          notes,
+        };
+        saveOrderReceipt(mockOrder);
+        return { success: true, data: mockOrder };
+      }
+      throw new Error(extractApiErrorMessage(err, 'Không thể tạo đơn hàng. Vui lòng thử lại.'), {
+        cause: err,
+      });
     }
-
-    // Fallback simulation
-    await new Promise((resolve) => setTimeout(resolve, 300));
-
-    const orders = getStoredOrders();
-    const orderId = `ORD-${Math.floor(100000 + Math.random() * 900000)}`;
-
-    const newOrder = {
-      id: orderId,
-      orderNumber: orderId,
-      createdAt: new Date().toISOString(),
-      orderStatus: 'pending',
-      paymentStatus: 'pending',
-      paymentMethod,
-      customer,
-      items: items.map((i) => ({
-        id: i.id,
-        productId: i.productId,
-        name: i.product?.name || i.name,
-        size: i.size,
-        color: i.color,
-        price: i.product?.rawPrice || i.price,
-        quantity: i.quantity,
-        image: i.product?.image || i.image,
-      })),
-      shippingMethod,
-      subtotal,
-      shippingFee,
-      discountAmount,
-      totalAmount,
-      trackingNumber: `VNPOST-${Math.floor(1000000 + Math.random() * 9000000)}`,
-      estimatedDelivery: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
-      notes,
-    };
-
-    orders.unshift(newOrder);
-    localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orders));
-
-    return {
-      success: true,
-      data: newOrder,
-    };
   },
 
-  getOrders: async () => {
+  getOrders: async ({ page = 0, size = 20, signal } = {}) => {
     try {
-      const res = await apiClient.get('/orders/my-orders');
+      const res = await apiClient.get('/orders/my-orders', {
+        params: { page, size },
+        signal,
+      });
       if (res.data && res.data.success && res.data.data) {
+        const pageData = res.data.data;
         return {
           success: true,
-          data: res.data.data.content || [],
+          data: pageData.content || [],
+          pagination: {
+            page: pageData.page ?? page,
+            size: pageData.size ?? size,
+            totalElements: pageData.totalElements ?? 0,
+            totalPages: pageData.totalPages ?? 1,
+          },
         };
       }
+      throw new Error(res.data?.error?.message || 'Không thể tải danh sách đơn hàng.');
     } catch (err) {
-      console.warn('Backend my-orders API error, falling back to local orders:', err.message);
+      if (isAbortError(err, signal)) {
+        throw err;
+      }
+      throw new Error(extractApiErrorMessage(err, 'Không thể tải danh sách đơn hàng.'), {
+        cause: err,
+      });
     }
-
-    return {
-      success: true,
-      data: getStoredOrders(),
-    };
   },
 
-  getAllOrdersAdmin: async () => {
+  getAllOrdersAdmin: async ({ page = 0, size = 20, status, signal } = {}) => {
     try {
-      const res = await apiClient.get('/admin/orders');
+      const res = await apiClient.get('/admin/orders', {
+        params: {
+          page,
+          size,
+          ...(status && status !== 'ALL' ? { status } : {}),
+        },
+        signal,
+      });
       if (res.data && res.data.success && res.data.data) {
+        const pageData = res.data.data;
         return {
           success: true,
-          data: res.data.data.content || [],
+          data: pageData.content || [],
+          pagination: {
+            page: pageData.page ?? page,
+            size: pageData.size ?? size,
+            totalElements: pageData.totalElements ?? 0,
+            totalPages: pageData.totalPages ?? 1,
+          },
         };
       }
+      throw new Error(res.data?.error?.message || 'Không thể tải danh sách đơn hàng quản trị.');
     } catch (err) {
-      console.warn('Backend admin orders API error, falling back to local orders:', err.message);
+      if (isAbortError(err, signal)) {
+        throw err;
+      }
+      throw new Error(extractApiErrorMessage(err, 'Không thể tải danh sách đơn hàng quản trị.'), {
+        cause: err,
+      });
     }
-
-    return {
-      success: true,
-      data: getStoredOrders(),
-    };
   },
 
-  getOrderById: async (orderId) => {
+  getOrderById: async (orderNumberOrId, { signal } = {}) => {
     try {
-      const res = await apiClient.get(`/orders/${orderId}`);
+      const res = await apiClient.get(`/orders/${encodeURIComponent(orderNumberOrId)}`, { signal });
       if (res.data && res.data.success && res.data.data) {
         return {
           success: true,
           data: res.data.data,
         };
       }
+      throw new Error(res.data?.error?.message || `Không tìm thấy đơn hàng ${orderNumberOrId}.`);
     } catch (err) {
-      console.warn(`Backend order ${orderId} API error, falling back to local:`, err.message);
-    }
-
-    const orders = getStoredOrders();
-    const order = orders.find((o) => o.id === orderId || o.orderNumber === orderId);
-    if (!order) {
-      throw new Error(`Không tìm thấy đơn hàng mã ${orderId}`);
-    }
-    return {
-      success: true,
-      data: order,
-    };
-  },
-
-  updateOrderStatus: async (orderId, newStatus) => {
-    try {
-      const numId = Number(orderId);
-      if (!isNaN(numId) && numId > 0) {
-        const res = await apiClient.put(`/admin/orders/${numId}/status`, { orderStatus: newStatus.toUpperCase() });
-        if (res.data && res.data.success && res.data.data) {
-          return { success: true, data: res.data.data };
-        }
+      if (isAbortError(err, signal)) {
+        throw err;
       }
-    } catch (err) {
-      console.warn('Backend updateOrderStatus API error:', err.message);
+      throw new Error(extractApiErrorMessage(err, `Không tìm thấy đơn hàng ${orderNumberOrId}.`), {
+        cause: err,
+      });
     }
-
-    const orders = getStoredOrders();
-    const index = orders.findIndex((o) => o.id === orderId || o.orderNumber === orderId);
-    if (index === -1) throw new Error('Order not found');
-
-    orders[index].orderStatus = newStatus;
-    orders[index].status = newStatus;
-    localStorage.setItem(ORDER_STORAGE_KEY, JSON.stringify(orders));
-    return { success: true, data: orders[index] };
   },
 
-  cancelOrder: async (orderId) => {
-    return orderService.updateOrderStatus(orderId, 'cancelled');
-  }
+  updateOrderStatus: async (orderId, statusOrPayload) => {
+    const payload =
+      typeof statusOrPayload === 'string'
+        ? { orderStatus: statusOrPayload.toUpperCase() }
+        : {
+            ...(statusOrPayload?.orderStatus
+              ? { orderStatus: String(statusOrPayload.orderStatus).toUpperCase() }
+              : {}),
+            ...(statusOrPayload?.paymentStatus
+              ? { paymentStatus: String(statusOrPayload.paymentStatus).toUpperCase() }
+              : {}),
+            ...(statusOrPayload?.trackingNumber !== undefined
+              ? { trackingNumber: statusOrPayload.trackingNumber }
+              : {}),
+          };
+
+    try {
+      const res = await apiClient.put(`/admin/orders/${encodeURIComponent(orderId)}/status`, payload);
+      if (res.data && res.data.success && res.data.data) {
+        return { success: true, data: res.data.data };
+      }
+      throw new Error(res.data?.error?.message || 'Không thể cập nhật trạng thái đơn hàng.');
+    } catch (err) {
+      throw new Error(extractApiErrorMessage(err, 'Không thể cập nhật trạng thái đơn hàng.'), {
+        cause: err,
+      });
+    }
+  },
+
+  cancelOrder: async (orderNumber) => {
+    if (!orderNumber) {
+      throw new Error('Không tìm thấy mã đơn hàng để hủy.');
+    }
+    try {
+      const res = await apiClient.post(`/orders/${encodeURIComponent(orderNumber)}/cancel`);
+      if (res.data && res.data.success && res.data.data) {
+        return { success: true, data: res.data.data };
+      }
+      throw new Error(res.data?.error?.message || 'Không thể hủy đơn hàng này.');
+    } catch (err) {
+      throw new Error(extractApiErrorMessage(err, 'Không thể hủy đơn hàng này.'), {
+        cause: err,
+      });
+    }
+  },
 };

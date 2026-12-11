@@ -4,7 +4,7 @@ import ImageUploader from './ImageUploader';
 import ResultViewer from './ResultViewer';
 import TryOnButton from './TryOnButton';
 import { PRESET_MODELS, CATALOG_PRODUCTS } from '../../mocks/catalogData';
-import { requestTryOn, validateTryOnUploadFile } from '../../services/tryonService';
+import { requestTryOn, cancelTryOnJob, validateTryOnUploadFile } from '../../services/tryonService';
 import { useCart } from '../../contexts/CartContext';
 
 const STATUS_BADGE_MAP = {
@@ -48,6 +48,8 @@ export default function FittingStudio({ initialGarment = null }) {
   const clothObjectUrlRef = useRef(null);
   const resultObjectUrlRef = useRef(null);
   const pollAbortControllerRef = useRef(null);
+  const activeJobIdRef = useRef(null);
+  const cancelledByUserRef = useRef(false);
 
   const revokeObjectUrl = useCallback((urlRef) => {
     if (urlRef.current) {
@@ -150,6 +152,22 @@ export default function FittingStudio({ initialGarment = null }) {
     showToast('Đã tải lên ảnh trang phục tùy chọn');
   };
 
+  const handleCancelTryOn = useCallback(() => {
+    cancelledByUserRef.current = true;
+    const jobIdToCancel = activeJobIdRef.current;
+    activeJobIdRef.current = null;
+    pollAbortControllerRef.current?.abort();
+    pollAbortControllerRef.current = null;
+    setLoading(false);
+    setJobStatus(null);
+    setElapsedTime(0);
+    setErrorMsg('');
+    if (jobIdToCancel) {
+      cancelTryOnJob(jobIdToCancel).catch(() => {});
+    }
+    showToast('Đã hủy phiên thử đồ', 'info');
+  }, [showToast]);
+
   const handleSubmitTryOn = async (e) => {
     e.preventDefault();
     if (!personImg || !clothImg) {
@@ -160,6 +178,8 @@ export default function FittingStudio({ initialGarment = null }) {
     pollAbortControllerRef.current?.abort();
     const controller = new AbortController();
     pollAbortControllerRef.current = controller;
+    activeJobIdRef.current = null;
+    cancelledByUserRef.current = false;
 
     setLoading(true);
     setJobStatus('QUEUED');
@@ -173,6 +193,9 @@ export default function FittingStudio({ initialGarment = null }) {
         clothImage: clothImg,
         category,
         signal: controller.signal,
+        onJobCreated: (jobId) => {
+          activeJobIdRef.current = jobId;
+        },
         onStatusChange: (nextStatus) => {
           if (!controller.signal.aborted && nextStatus) {
             setJobStatus(nextStatus);
@@ -188,7 +211,13 @@ export default function FittingStudio({ initialGarment = null }) {
         throw new Error('Không nhận được dữ liệu kết quả từ phòng đo.');
       }
     } catch (err) {
-      if (controller.signal.aborted || err?.name === 'AbortError' || err?.code === 'ERR_CANCELED') {
+      if (
+        cancelledByUserRef.current ||
+        controller.signal.aborted ||
+        err?.name === 'AbortError' ||
+        err?.code === 'ERR_CANCELED' ||
+        err?.isCancelled
+      ) {
         return;
       }
       console.error('TryOn execution error:', err);
@@ -196,15 +225,25 @@ export default function FittingStudio({ initialGarment = null }) {
       setErrorMsg(err.message || 'Đã có sự cố khi kết nối phòng đo.');
     } finally {
       if (pollAbortControllerRef.current === controller) {
+        activeJobIdRef.current = null;
         setLoading(false);
       }
     }
   };
 
   const handleAddToCartResult = () => {
-    if (selectedGarment) {
-      addToCart(selectedGarment, 'M', selectedGarment.colors?.[0]?.name, 1, true);
+    if (!selectedGarment) return;
+    const hasVariants =
+      (Array.isArray(selectedGarment.variants) && selectedGarment.variants.some((v) => v?.id || v?.variantId)) ||
+      (Array.isArray(selectedGarment.sizes) && selectedGarment.sizes.some((s) => s?.variantId || s?.id));
+    if (!hasVariants || String(selectedGarment.id || '').startsWith('custom-')) {
+      showToast(
+        'Đây là ảnh mẫu thử minh họa. Vui lòng chọn một sản phẩm trong bộ sưu tập bên dưới để thêm vào túi đồ.',
+        'info'
+      );
+      return;
     }
+    addToCart(selectedGarment, null, null, 1, true);
   };
 
   const activeBadge = jobStatus ? STATUS_BADGE_MAP[jobStatus] : null;
@@ -243,7 +282,7 @@ export default function FittingStudio({ initialGarment = null }) {
       </div>
 
       {/* Main Studio Stage Box */}
-      <div className="bg-[#FAF8F5] border border-[#E5E0D8] p-6 sm:p-8 lg:p-10 shadow-xs">
+      <div className="bg-[#FAF8F5]/95 border border-[#E5E0D8] p-6 sm:p-8 lg:p-10 shadow-xs">
         <form onSubmit={handleSubmitTryOn}>
           {/* 3-Column Fitting Stage */}
           <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_2.5rem_minmax(0,1fr)_2.5rem_minmax(0,1fr)] lg:items-center lg:gap-4 xl:gap-6">
@@ -355,6 +394,7 @@ export default function FittingStudio({ initialGarment = null }) {
               originalModelUrl={personPreview}
               elapsedTime={elapsedTime}
               onAddToCart={handleAddToCartResult}
+              onCancel={handleCancelTryOn}
               headerRight={resultHeaderRight}
             />
           </div>
@@ -386,6 +426,7 @@ export default function FittingStudio({ initialGarment = null }) {
               loading={loading}
               disabled={loading || !personImg || !clothImg}
               elapsedTime={elapsedTime}
+              onCancel={handleCancelTryOn}
             />
 
             <p className="text-[11px] text-[#8C8476] text-center mt-4 max-w-md leading-relaxed">

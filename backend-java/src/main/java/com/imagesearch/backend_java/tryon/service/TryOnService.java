@@ -155,6 +155,43 @@ public class TryOnService {
                     "You do not have permission to access this try-on job", HttpStatus.FORBIDDEN);
         }
 
+        return toTryOnResponse(history);
+    }
+
+    @Transactional
+    public TryOnResponse cancelTryOnJob(String username, String jobId) {
+        Long userId = resolveUserId(username);
+        TryOnHistory history = tryOnHistoryRepository.findByJobId(jobId)
+                .orElseThrow(() -> new TryOnException("NOT_FOUND",
+                        "Try-on job not found", HttpStatus.NOT_FOUND));
+
+        if (!history.getUserId().equals(userId)) {
+            log.warn("[Privacy] IDOR cancel attempt blocked: userId={} tried cancelling jobId={} owned by userId={}",
+                    userId, jobId, history.getUserId());
+            throw new TryOnException("ACCESS_DENIED",
+                    "You do not have permission to cancel this try-on job", HttpStatus.FORBIDDEN);
+        }
+
+        String currentStatus = history.getStatus();
+        if (TryOnHistory.STATUS_COMPLETED.equalsIgnoreCase(currentStatus)
+                || TryOnHistory.STATUS_FAILED.equalsIgnoreCase(currentStatus)
+                || TryOnHistory.STATUS_CANCELLED.equalsIgnoreCase(currentStatus)) {
+            return toTryOnResponse(history);
+        }
+
+        history.setStatus(TryOnHistory.STATUS_CANCELLED);
+        history.setErrorMessage("Đã hủy bởi người dùng");
+        TryOnHistory saved = tryOnHistoryRepository.save(history);
+        TryOnHistory effective = saved != null ? saved : history;
+
+        deleteIfPrivateTryOnPath(effective.getPersonImagePath());
+        deleteIfPrivateTryOnPath(effective.getClothImagePath());
+
+        log.info("[TryOn] Cancelled jobId={}, userId={}", jobId, userId);
+        return toTryOnResponse(effective);
+    }
+
+    private TryOnResponse toTryOnResponse(TryOnHistory history) {
         String normalizedStatus = history.getStatus() != null
                 ? history.getStatus()
                 : TryOnHistory.STATUS_COMPLETED;

@@ -33,15 +33,21 @@ export const restoreTrashImage = async (imageId) => {
   return unwrapResponse(response);
 };
 
-export const restoreSelectedTrashImages = async (imageIds) => {
-  const response = await apiClient.post("/admin/trash-images/restore-batch", {
-    imageIds,
-  });
+export const restoreSelectedTrashImages = async (imageIds, { signal } = {}) => {
+  const response = await apiClient.post(
+    "/admin/trash-images/restore-batch",
+    { imageIds },
+    { signal }
+  );
   return unwrapResponse(response);
 };
 
-export const restoreAllTrashImages = async () => {
-  const response = await apiClient.post("/admin/trash-images/restore-all");
+export const restoreAllTrashImages = async ({ signal } = {}) => {
+  const response = await apiClient.post(
+    "/admin/trash-images/restore-all",
+    undefined,
+    { signal }
+  );
   return unwrapResponse(response);
 };
 
@@ -50,15 +56,21 @@ export const permanentlyDeleteTrashImage = async (imageId) => {
   return { imageId: Number(imageId) };
 };
 
-export const permanentlyDeleteSelectedTrashImages = async (imageIds) => {
-  const response = await apiClient.post("/admin/trash-images/permanent-delete-batch", {
-    imageIds,
-  });
+export const permanentlyDeleteSelectedTrashImages = async (imageIds, { signal } = {}) => {
+  const response = await apiClient.post(
+    "/admin/trash-images/permanent-delete-batch",
+    { imageIds },
+    { signal }
+  );
   return unwrapResponse(response);
 };
 
-export const permanentlyDeleteAllTrashImages = async () => {
-  const response = await apiClient.post("/admin/trash-images/permanent-delete-all");
+export const permanentlyDeleteAllTrashImages = async ({ signal } = {}) => {
+  const response = await apiClient.post(
+    "/admin/trash-images/permanent-delete-all",
+    undefined,
+    { signal }
+  );
   return unwrapResponse(response);
 };
 

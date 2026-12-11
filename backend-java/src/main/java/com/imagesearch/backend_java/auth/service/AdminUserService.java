@@ -13,6 +13,8 @@ import com.imagesearch.backend_java.index.dto.PageResponse;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.data.domain.Pageable;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -88,6 +90,10 @@ public class AdminUserService {
     public UserDto updateUserStatus(Long userId, UserStatus status) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("User not found with id: " + userId));
+        String currentUsername = resolveCurrentUsername();
+        if (currentUsername != null && currentUsername.equals(user.getUsername()) && status != UserStatus.ACTIVE) {
+            throw new IllegalStateException("Không thể tự khóa hoặc vô hiệu hóa tài khoản đang đăng nhập");
+        }
         user.setStatus(status);
         User saved = userRepository.save(user);
         log.info("Updated user status for ID {} to {}", userId, status);
@@ -98,9 +104,18 @@ public class AdminUserService {
     public UserDto updateUserRole(Long userId, UserRole role) {
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new IllegalArgumentException("User not found with id: " + userId));
+        String currentUsername = resolveCurrentUsername();
+        if (currentUsername != null && currentUsername.equals(user.getUsername()) && role != UserRole.ADMIN) {
+            throw new IllegalStateException("Không thể tự hạ quyền quản trị của tài khoản đang đăng nhập");
+        }
         user.setRole(role);
         User saved = userRepository.save(user);
         log.info("Updated user role for ID {} to {}", userId, role);
         return userMapper.toDto(saved);
+    }
+
+    private String resolveCurrentUsername() {
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        return authentication != null ? authentication.getName() : null;
     }
 }

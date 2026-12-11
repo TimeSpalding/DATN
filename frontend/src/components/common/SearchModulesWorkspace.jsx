@@ -1,10 +1,11 @@
 import { useId, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Image as ImageIcon, Mic, Search, SlidersHorizontal, Upload, X } from 'lucide-react';
+import { Image as ImageIcon, Maximize2, Mic, Search, SlidersHorizontal, Upload, X } from 'lucide-react';
 import { MAX_FILE_SIZE } from '../../config/constants';
 import { searchStore } from '../../utils/searchStore';
 import CropModal from './CropModal';
 import { ImageWithFallback } from './ImageWithFallback';
+import { ImagePreviewModal } from './ImagePreviewModal';
 
 const VALID_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
@@ -53,6 +54,7 @@ export default function SearchModulesWorkspace({
 
   const [imageModuleError, setImageModuleError] = useState('');
   const [composedModuleError, setComposedModuleError] = useState('');
+  const [previewData, setPreviewData] = useState(null);
 
   const imageInputRef = useRef(null);
   const composedFileInputRef = useRef(null);
@@ -327,13 +329,29 @@ export default function SearchModulesWorkspace({
             >
               {isImageActive && activePreviewUrl ? (
                 <>
-                  <div className="h-14 w-12 shrink-0 overflow-hidden border border-[#E5E0D8] bg-[#FAF8F5]">
+                  <div className="relative h-14 w-12 shrink-0 overflow-hidden border border-[#E5E0D8] bg-[#FAF8F5]">
                     <ImageWithFallback
                       src={activePreviewUrl}
                       imageId={activeImageId}
                       alt="Ảnh đang tìm kiếm"
                       className="h-full w-full object-cover"
                     />
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setPreviewData({
+                          imageUrl: activePreviewUrl,
+                          imageId: activeImageId,
+                          title: 'Ảnh đang tìm kiếm',
+                        });
+                      }}
+                      aria-label="Phóng to ảnh đang tìm kiếm"
+                      title="Phóng to ảnh"
+                      className="absolute bottom-0.5 right-0.5 flex h-5 w-5 cursor-pointer items-center justify-center bg-[#161514]/80 text-[#FAF8F5] hover:bg-[#C05A39]"
+                    >
+                      <Maximize2 aria-hidden="true" className="h-2.5 w-2.5" />
+                    </button>
                   </div>
                   <div className="min-w-0 flex-1 text-left">
                     <p className="text-xs font-medium text-[#161514]">
@@ -437,6 +455,22 @@ export default function SearchModulesWorkspace({
                       alt="Ảnh mẫu kết hợp"
                       className="h-full w-full object-cover"
                     />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setPreviewData({
+                        imageUrl: effectiveComposedPreviewUrl,
+                        imageId: effectiveComposedImageId,
+                        title: 'Ảnh mẫu kết hợp',
+                      });
+                    }}
+                    aria-label="Phóng to ảnh mẫu kết hợp"
+                    title="Phóng to ảnh"
+                    className="absolute bottom-0.5 left-0.5 flex h-4.5 w-4.5 cursor-pointer items-center justify-center bg-[#161514]/80 text-[#FAF8F5] hover:bg-[#C05A39]"
+                  >
+                    <Maximize2 aria-hidden="true" className="h-2.5 w-2.5" />
                   </button>
                   <button
                     type="button"
@@ -582,6 +616,16 @@ export default function SearchModulesWorkspace({
           </button>
         </form>
       </div>
+
+      {previewData && (
+        <ImagePreviewModal
+          imageUrl={previewData.imageUrl}
+          imageId={previewData.imageId}
+          alt={previewData.title}
+          title={previewData.title}
+          onClose={() => setPreviewData(null)}
+        />
+      )}
     </div>
   );
 }

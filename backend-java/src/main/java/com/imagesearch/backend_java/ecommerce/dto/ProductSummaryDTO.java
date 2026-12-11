@@ -34,6 +34,7 @@ public class ProductSummaryDTO {
     private Integer reviewsCount;
     private Boolean featured;
     private Boolean inStock;
+    private String status;
 
     @Data
     @Builder
@@ -51,6 +52,8 @@ public class ProductSummaryDTO {
     public static class SizeOptionDTO {
         private Long variantId;
         private String size;
+        private String color;
         private Integer stock;
+        private BigDecimal priceOverride;
     }
 }

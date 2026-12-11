@@ -1,18 +1,22 @@
 import { useState } from 'react';
-import { Download, ShoppingBag, Eye, EyeOff } from 'lucide-react';
+import { Download, ShoppingBag, Eye, EyeOff, Maximize2, X } from 'lucide-react';
+import { ImagePreviewModal } from './ImagePreviewModal';
 
-export default function ResultViewer({ 
-  loading, 
+export default function ResultViewer({
+  loading,
   jobStatus = null,
-  resultImgUrl, 
-  originalModelUrl, 
+  resultImgUrl,
+  originalModelUrl,
   elapsedTime,
   onAddToCart,
-  headerRight = null
+  onCancel,
+  headerRight = null,
 }) {
   const [showOriginal, setShowOriginal] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(false);
 
-  const handleDownload = () => {
+  const handleDownload = (e) => {
+    e.stopPropagation();
     if (!resultImgUrl) return;
     const a = document.createElement('a');
     a.href = resultImgUrl;
@@ -20,7 +24,7 @@ export default function ResultViewer({
     a.click();
   };
 
-  const displayImg = (showOriginal && originalModelUrl) ? originalModelUrl : resultImgUrl;
+  const displayImg = showOriginal && originalModelUrl ? originalModelUrl : resultImgUrl;
 
   return (
     <div className="w-full max-w-[360px] lg:max-w-none lg:w-full flex flex-col justify-self-center">
@@ -30,8 +34,8 @@ export default function ResultViewer({
           <span>Gương Ướm Thử</span>
         </span>
         <div className="shrink-0 max-w-[68%]">
-          {headerRight || (
-            resultImgUrl ? (
+          {headerRight ||
+            (resultImgUrl ? (
               <span className="text-[9.5px] font-semibold tracking-wider text-[#C05A39] border border-[#C05A39]/30 px-2.5 py-0.5 uppercase">
                 Hoàn tất
               </span>
@@ -39,8 +43,7 @@ export default function ResultViewer({
               <span className="text-[9.5px] font-medium tracking-wider text-[#8C8476] border border-[#D8D2C5] px-2 py-0.5 uppercase">
                 Phòng Đo
               </span>
-            )
-          )}
+            ))}
         </div>
       </div>
 
@@ -51,16 +54,15 @@ export default function ResultViewer({
           w-full aspect-[3/4] max-h-[380px]
           flex flex-col items-center justify-center
           transition-all duration-500 ease-out bg-[#FAF8F5]
-          ${resultImgUrl
-            ? 'border-2 border-[#161514] shadow-sm'
-            : 'border border-dashed border-[#D8D2C5]'
+          ${
+            resultImgUrl
+              ? 'border-2 border-[#161514] shadow-sm'
+              : 'border border-dashed border-[#D8D2C5]'
           }
         `}
       >
         {loading ? (
-          /* High-end loading experience */
           <div className="flex flex-col items-center gap-4 p-6 text-center">
-            {/* Minimalist Line Spinner */}
             <div className="relative w-12 h-12 flex items-center justify-center">
               <div className="w-12 h-12 border border-[#E5E0D8] border-t-[#C05A39] animate-spin" />
             </div>
@@ -82,19 +84,37 @@ export default function ResultViewer({
                 {elapsedTime}s
               </p>
             </div>
+
+            {onCancel && (
+              <button
+                type="button"
+                onClick={onCancel}
+                className="inline-flex items-center gap-1.5 px-4 py-2 border border-[#161514] bg-white text-[#161514] hover:bg-[#161514] hover:text-[#FAF8F5] text-[10px] font-semibold tracking-[0.16em] uppercase transition-colors cursor-pointer"
+              >
+                <X className="w-3 h-3" />
+                <span>Hủy xử lý</span>
+              </button>
+            )}
           </div>
         ) : resultImgUrl ? (
-          /* Result Loaded */
           <>
-            <img
-              src={displayImg}
-              alt="Kết quả thử đồ"
-              className="w-full h-full object-contain bg-[#F3EFE6]"
-            />
+            <button
+              type="button"
+              onClick={() => setPreviewOpen(true)}
+              className="w-full h-full block cursor-zoom-in bg-[#F3EFE6]"
+              title="Nhấn để phóng to kết quả thử đồ"
+              aria-label="Phóng to ảnh kết quả thử đồ"
+            >
+              <img
+                src={displayImg}
+                alt="Kết quả thử đồ"
+                className="w-full h-full object-contain bg-[#F3EFE6]"
+              />
+            </button>
 
             {/* Before/After Indicator */}
             {showOriginal && (
-              <div className="absolute top-3 left-3 bg-[#161514]/90 text-[#FAF8F5] text-[9.5px] font-medium tracking-widest uppercase px-2.5 py-1 border border-white/10">
+              <div className="pointer-events-none absolute top-3 left-3 bg-[#161514]/90 text-[#FAF8F5] text-[9.5px] font-medium tracking-widest uppercase px-2.5 py-1 border border-white/10">
                 Chân Dung Gốc
               </div>
             )}
@@ -104,7 +124,10 @@ export default function ResultViewer({
               {originalModelUrl && (
                 <button
                   type="button"
-                  onClick={() => setShowOriginal(!showOriginal)}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setShowOriginal(!showOriginal);
+                  }}
                   className="px-2.5 py-1 bg-[#161514]/90 hover:bg-[#161514] text-[#FAF8F5] text-[9.5px] font-medium tracking-widest uppercase flex items-center gap-1 border border-white/15 transition-all cursor-pointer"
                   title="Chuyển đổi xem ảnh gốc / ảnh đã thử đồ"
                 >
@@ -112,10 +135,22 @@ export default function ResultViewer({
                   <span>{showOriginal ? 'Xem Thử Đồ' : 'Ảnh Gốc'}</span>
                 </button>
               )}
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setPreviewOpen(true);
+                }}
+                className="w-7 h-7 bg-[#161514]/90 hover:bg-[#C05A39] text-[#FAF8F5] flex items-center justify-center border border-white/15 transition-all cursor-pointer"
+                title="Phóng to ảnh"
+                aria-label="Phóng to ảnh kết quả"
+              >
+                <Maximize2 className="w-3 h-3" />
+              </button>
             </div>
 
             {/* Bottom Floating Bar */}
-            <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#161514]/85 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#161514]/85 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
             <div className="absolute bottom-3 inset-x-3 flex items-center justify-between gap-2 opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0">
               <span className="text-[#FAF8F5] text-[9.5px] font-medium tracking-wider uppercase px-2 py-1 bg-[#161514]/70 border border-white/15">
                 Bespoke Atelier &bull; {elapsedTime || 12}s
@@ -134,7 +169,10 @@ export default function ResultViewer({
                 {onAddToCart && (
                   <button
                     type="button"
-                    onClick={onAddToCart}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onAddToCart();
+                    }}
                     className="h-7 px-3 bg-[#C05A39] hover:bg-[#A64B2E] text-white text-[10px] font-medium tracking-wider uppercase flex items-center gap-1 shadow-sm transition-all cursor-pointer"
                     title="Thêm trang phục đang thử vào túi đồ"
                   >
@@ -146,7 +184,6 @@ export default function ResultViewer({
             </div>
           </>
         ) : (
-          /* Empty State */
           <div className="flex flex-col items-center gap-3 p-6 text-center">
             <div className="w-12 h-12 bg-[#EAE5D9] flex items-center justify-center border border-[#D8D2C5]">
               <span className="font-serif-luxury text-xl text-[#8C8476]">03</span>
@@ -156,12 +193,21 @@ export default function ResultViewer({
                 Gương Soi Hoàn Thiện
               </p>
               <p className="text-[11px] text-[#8C8476] mt-1 font-normal leading-normal max-w-[200px]">
-                Chọn Người Mặc &amp; Trang Phục rồi nhấn "Ướm Thử Trang Phục"
+                Chọn Người Mặc &amp; Trang Phục rồi nhấn &ldquo;Ướm Thử Trang Phục&rdquo;
               </p>
             </div>
           </div>
         )}
       </div>
+
+      {previewOpen && displayImg && (
+        <ImagePreviewModal
+          imageUrl={displayImg}
+          alt="Kết quả thử đồ"
+          title={showOriginal ? 'Chân Dung Gốc' : 'Kết Quả Gương Ướm Thử'}
+          onClose={() => setPreviewOpen(false)}
+        />
+      )}
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   FiChevronLeft,
@@ -6,6 +6,7 @@ import {
   FiRefreshCw,
   FiRotateCcw,
   FiTrash2,
+  FiXCircle,
 } from "react-icons/fi";
 import Swal from "sweetalert2";
 import { ImageWithFallback } from "../../components/common/ImageWithFallback";
@@ -43,6 +44,7 @@ export const AdminTrash = () => {
   const [feedback, setFeedback] = useState("");
   const [selectedImageIds, setSelectedImageIds] = useState([]);
   const [previewImageId, setPreviewImageId] = useState(null);
+  const bulkAbortRef = useRef(null);
 
   const trashQuery = useQuery({
     queryKey: ["admin-trash-images", page],
@@ -113,8 +115,9 @@ export const AdminTrash = () => {
   });
 
   const restoreAllMutation = useMutation({
-    mutationFn: restoreAllTrashImages,
+    mutationFn: ({ signal } = {}) => restoreAllTrashImages({ signal }),
     onSuccess: (result) => {
+      bulkAbortRef.current = null;
       const affectedCount = Number(result?.affectedCount ?? 0);
       setFeedback(`Đã khôi phục toàn bộ ${affectedCount} ảnh trong thùng rác.`);
       setSelectedImageIds([]);
@@ -123,13 +126,23 @@ export const AdminTrash = () => {
       queryClient.invalidateQueries({ queryKey: ["admin-dashboard-stats"] });
     },
     onError: (error) => {
+      const wasAborted =
+        bulkAbortRef.current?.signal?.aborted ||
+        error?.name === "AbortError" ||
+        error?.code === "ERR_CANCELED";
+      bulkAbortRef.current = null;
+      if (wasAborted) {
+        setFeedback("Đã hủy thao tác khôi phục toàn bộ thùng rác.");
+        return;
+      }
       setFeedback(getApiErrorMessage(error, "Không thể khôi phục toàn bộ ảnh."));
     },
   });
 
   const deleteAllMutation = useMutation({
-    mutationFn: permanentlyDeleteAllTrashImages,
+    mutationFn: ({ signal } = {}) => permanentlyDeleteAllTrashImages({ signal }),
     onSuccess: (result) => {
+      bulkAbortRef.current = null;
       const affectedCount = Number(result?.affectedCount ?? 0);
       setFeedback(`Đã xóa vĩnh viễn toàn bộ ${affectedCount} ảnh trong thùng rác.`);
       setSelectedImageIds([]);
@@ -137,6 +150,15 @@ export const AdminTrash = () => {
       queryClient.invalidateQueries({ queryKey: ["admin-dashboard-stats"] });
     },
     onError: (error) => {
+      const wasAborted =
+        bulkAbortRef.current?.signal?.aborted ||
+        error?.name === "AbortError" ||
+        error?.code === "ERR_CANCELED";
+      bulkAbortRef.current = null;
+      if (wasAborted) {
+        setFeedback("Đã hủy thao tác xóa toàn bộ thùng rác.");
+        return;
+      }
       setFeedback(
         getApiErrorMessage(error, "Không thể xóa toàn bộ ảnh trong thùng rác.")
       );
@@ -269,7 +291,10 @@ export const AdminTrash = () => {
     });
 
     if (result.isConfirmed) {
-      restoreAllMutation.mutate();
+      bulkAbortRef.current?.abort();
+      const controller = new AbortController();
+      bulkAbortRef.current = controller;
+      restoreAllMutation.mutate({ signal: controller.signal });
     }
   };
 
@@ -287,8 +312,15 @@ export const AdminTrash = () => {
     });
 
     if (result.isConfirmed) {
-      deleteAllMutation.mutate();
+      bulkAbortRef.current?.abort();
+      const controller = new AbortController();
+      bulkAbortRef.current = controller;
+      deleteAllMutation.mutate({ signal: controller.signal });
     }
+  };
+
+  const handleCancelBulkAction = () => {
+    bulkAbortRef.current?.abort();
   };
 
   return (
@@ -374,6 +406,17 @@ export const AdminTrash = () => {
             >
               Xóa tất cả
             </button>
+
+            {(restoreAllMutation.isPending || deleteAllMutation.isPending) && (
+              <button
+                type="button"
+                onClick={handleCancelBulkAction}
+                className="inline-flex cursor-pointer w-full sm:w-auto items-center justify-center gap-1.5 border border-[#161514] bg-white px-3.5 py-2 text-xs font-semibold uppercase tracking-wider text-[#161514] transition hover:bg-[#161514] hover:text-[#FAF8F5]"
+              >
+                <FiXCircle className="size-3.5" />
+                <span>Hủy thao tác</span>
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -507,6 +550,7 @@ export const AdminTrash = () => {
         <ImagePreviewModal
           imageId={previewImageId}
           imageUrl={getTrashImageApiUrl(previewImageId)}
+          title={`Ảnh thùng rác #${previewImageId}`}
           onClose={() => setPreviewImageId(null)}
         />
       )}

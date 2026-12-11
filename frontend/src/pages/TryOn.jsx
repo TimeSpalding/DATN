@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { Clock, Trash2, AlertCircle, Loader2, RefreshCw, ImageOff } from 'lucide-react';
+import { Clock, Trash2, AlertCircle, Loader2, RefreshCw, ImageOff, Maximize2 } from 'lucide-react';
 import FittingStudio from '../components/common/FittingStudio';
 import GarmentCatalog from '../components/common/GarmentCatalog';
 import StudioBenefits from '../components/common/StudioBenefits';
+import BlurredPageBackdrop from '../components/ui/BlurredPageBackdrop';
+import { ImagePreviewModal } from '../components/common/ImagePreviewModal';
 import { getTryOnHistory, deleteTryOnHistory } from '../services/tryonService';
 import { useCart } from '../contexts/CartContext';
 
@@ -11,6 +13,7 @@ const HISTORY_STATUS_CONFIG = {
   QUEUED: { label: 'Đang chờ', className: 'bg-[#F3EFE6] text-[#8C8476] border-[#D8D2C5]' },
   PROCESSING: { label: 'Đang xử lý', className: 'bg-[#FAF8F5] text-[#C05A39] border-[#C05A39]/40' },
   FAILED: { label: 'Thất bại', className: 'bg-[#FAF8F5] text-[#C05A39] border-[#C05A39]' },
+  CANCELLED: { label: 'Đã hủy', className: 'bg-[#F3EFE6] text-[#6B655D] border-[#D8D2C5]' },
   COMPLETED: { label: 'Hoàn tất', className: 'bg-[#F7F5F0] text-[#161514] border-[#E5E0D8]' },
 };
 
@@ -23,6 +26,7 @@ export default function TryOn() {
   const [historyItems, setHistoryItems] = useState([]);
   const [showHistory, setShowHistory] = useState(false);
   const [loadingHistory, setLoadingHistory] = useState(false);
+  const [previewHistoryItem, setPreviewHistoryItem] = useState(null);
 
   const fetchHistory = async () => {
     setLoadingHistory(true);
@@ -55,10 +59,11 @@ export default function TryOn() {
   };
 
   return (
-    <div className="w-full flex flex-col items-center pt-6 pb-20 bg-[#FAF8F5]">
-      
-      {/* 1. Fitting Studio Master Stage */}
-      <FittingStudio initialGarment={activeGarment} />
+    <div className="w-full flex flex-col items-center pb-20 bg-[#FAF8F5]">
+      {/* 1. Fitting Studio Master Stage over Soft Editorial Backdrop */}
+      <BlurredPageBackdrop variant="studio" className="w-full pt-6">
+        <FittingStudio initialGarment={activeGarment} />
+      </BlurredPageBackdrop>
 
       {/* 2. History Drawer Trigger */}
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
@@ -111,13 +116,23 @@ export default function TryOn() {
                       key={item.id}
                       className="relative group bg-[#FAF8F5] border border-[#E5E0D8]"
                     >
-                      <div className="aspect-[3/4] bg-[#F3EFE6] overflow-hidden flex items-center justify-center">
+                      <div className="relative aspect-[3/4] bg-[#F3EFE6] overflow-hidden flex items-center justify-center">
                         {item.resultImageUrl ? (
-                          <img
-                            src={item.resultImageUrl}
-                            alt="Phiên thử đồ"
-                            className="w-full h-full object-cover"
-                          />
+                          <button
+                            type="button"
+                            onClick={() => setPreviewHistoryItem(item)}
+                            className="relative w-full h-full block cursor-zoom-in group/img"
+                            title="Nhấn để phóng to kết quả thử đồ"
+                          >
+                            <img
+                              src={item.resultImageUrl}
+                              alt="Phiên thử đồ"
+                              className="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105"
+                            />
+                            <span className="absolute top-2.5 right-2.5 w-7 h-7 bg-[#FAF8F5]/90 border border-[#E5E0D8] text-[#161514] flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity">
+                              <Maximize2 className="w-3.5 h-3.5" />
+                            </span>
+                          </button>
                         ) : status === 'FAILED' ? (
                           <div className="flex flex-col items-center justify-center text-center p-4 gap-2 text-[#C05A39]">
                             <AlertCircle className="w-6 h-6" />
@@ -163,8 +178,11 @@ export default function TryOn() {
                         </div>
                         <button
                           type="button"
-                          onClick={() => handleDeleteRecord(item.id)}
-                          className="p-1 text-[#8C8476] hover:text-[#C05A39] transition-colors shrink-0"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleDeleteRecord(item.id);
+                          }}
+                          className="p-1 text-[#8C8476] hover:text-[#C05A39] transition-colors shrink-0 cursor-pointer"
                           title="Xóa phiên thử đồ"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -191,6 +209,15 @@ export default function TryOn() {
 
       {/* 4. Atelier Pillars */}
       <StudioBenefits />
+
+      {previewHistoryItem && (
+        <ImagePreviewModal
+          imageUrl={previewHistoryItem.resultImageUrl}
+          alt="Kết quả phiên thử đồ"
+          title={`Phiên thử đồ (${new Date(previewHistoryItem.createdAt).toLocaleDateString('vi-VN')})`}
+          onClose={() => setPreviewHistoryItem(null)}
+        />
+      )}
     </div>
   );
 }

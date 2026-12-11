@@ -3,34 +3,16 @@ import {
   updateAdminUserStatus,
   updateAdminUserRole,
 } from "../../services/adminUserService";
+import { extractApiErrorMessage } from "../../services/apiClient";
 import { keepPreviousData, useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { FiChevronLeft, FiChevronRight, FiAlertCircle, FiCheckCircle, FiX } from "react-icons/fi";
 
 const PAGE_SIZE = 20;
 
-const FALLBACK_DEMO_USERS = [
-  {
-    id: 101,
-    username: "admin_atelier",
-    email: "admin@grandatelier.vn",
-    role: "ADMIN",
-    status: "ACTIVE",
-    createdAt: "2026-09-12T08:30:00Z",
-  },
-  {
-    id: 102,
-    username: "nguyenvanan",
-    email: "an.nguyen@example.com",
-    role: "USER",
-    status: "ACTIVE",
-    createdAt: "2026-09-25T14:15:00Z",
-  },
-];
-
 export const AdminUser = () => {
   const [page, setPage] = useState(0);
-  const [localFallbackUsers, setLocalFallbackUsers] = useState(FALLBACK_DEMO_USERS);
+  const [feedback, setFeedback] = useState(null);
   const queryClient = useQueryClient();
 
   const dataUser = useQuery({
@@ -46,31 +28,41 @@ export const AdminUser = () => {
 
   const statusMutation = useMutation({
     mutationFn: ({ userId, status }) => updateAdminUserStatus(userId, status),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-user"] }),
-    onError: (_, { userId, status }) => {
-      setLocalFallbackUsers((prev) =>
-        prev.map((u) => (u.id === userId ? { ...u, status } : u))
-      );
+    onSuccess: (_data, { status }) => {
+      setFeedback({
+        type: "success",
+        text: `Đã cập nhật trạng thái tài khoản sang ${status === "ACTIVE" ? "Hoạt động" : "Tạm khóa"}.`,
+      });
+      queryClient.invalidateQueries({ queryKey: ["admin-user"] });
+    },
+    onError: (err) => {
+      setFeedback({
+        type: "error",
+        text: extractApiErrorMessage(err, "Không thể cập nhật trạng thái tài khoản."),
+      });
     },
   });
 
   const roleMutation = useMutation({
     mutationFn: ({ userId, role }) => updateAdminUserRole(userId, role),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["admin-user"] }),
-    onError: (_, { userId, role }) => {
-      setLocalFallbackUsers((prev) =>
-        prev.map((u) => (u.id === userId ? { ...u, role } : u))
-      );
+    onSuccess: (_data, { role }) => {
+      setFeedback({
+        type: "success",
+        text: `Đã chuyển phân quyền tài khoản sang ${role}.`,
+      });
+      queryClient.invalidateQueries({ queryKey: ["admin-user"] });
+    },
+    onError: (err) => {
+      setFeedback({
+        type: "error",
+        text: extractApiErrorMessage(err, "Không thể cập nhật phân quyền tài khoản."),
+      });
     },
   });
 
-  const apiUsers = dataUser.data?.content || [];
-  const usingFallback = dataUser.isError || (!dataUser.isLoading && apiUsers.length === 0);
-  const listUser = usingFallback ? localFallbackUsers : apiUsers;
-  const totalPages = usingFallback ? 1 : dataUser.data?.totalPages || 1;
-  const totalElements = usingFallback
-    ? localFallbackUsers.length
-    : dataUser.data?.totalElements ?? 0;
+  const listUser = dataUser.data?.content || [];
+  const totalPages = dataUser.data?.totalPages || 1;
+  const totalElements = dataUser.data?.totalElements ?? 0;
 
   const formatDate = (dateString) => {
     if (!dateString) return "--";
@@ -90,6 +82,7 @@ export const AdminUser = () => {
         `Xác nhận ${nextStatus === "BLOCKED" ? "khóa" : "kích hoạt lại"} tài khoản ${user.username}?`
       )
     ) {
+      setFeedback(null);
       statusMutation.mutate({ userId: user.id, status: nextStatus });
     }
   };
@@ -101,9 +94,12 @@ export const AdminUser = () => {
         `Xác nhận chuyển phân quyền của tài khoản ${user.username} sang ${nextRole}?`
       )
     ) {
+      setFeedback(null);
       roleMutation.mutate({ userId: user.id, role: nextRole });
     }
   };
+
+  const isMutating = statusMutation.isPending || roleMutation.isPending;
 
   return (
     <div className="max-w-7xl mx-auto w-full space-y-6">
@@ -123,6 +119,45 @@ export const AdminUser = () => {
           Tổng số: <strong className="text-[#161514]">{totalElements}</strong> tài khoản
         </span>
       </div>
+
+      {feedback && (
+        <div
+          className={`flex items-center justify-between gap-3 border px-4 py-3 text-xs ${
+            feedback.type === "error"
+              ? "border-[#C05A39]/40 bg-[#C05A39]/10 text-[#C05A39]"
+              : "border-emerald-300 bg-emerald-50 text-emerald-800"
+          }`}
+        >
+          <div className="flex items-center gap-2">
+            {feedback.type === "error" ? (
+              <FiAlertCircle className="size-4 shrink-0" />
+            ) : (
+              <FiCheckCircle className="size-4 shrink-0" />
+            )}
+            <span>{feedback.text}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setFeedback(null)}
+            className="p-0.5 opacity-70 hover:opacity-100 cursor-pointer"
+            aria-label="Đóng thông báo"
+          >
+            <FiX className="size-3.5" />
+          </button>
+        </div>
+      )}
+
+      {dataUser.isError && (
+        <div className="flex items-center gap-2 border border-[#C05A39]/40 bg-[#C05A39]/10 px-4 py-3 text-xs text-[#C05A39]">
+          <FiAlertCircle className="size-4 shrink-0" />
+          <span>
+            {extractApiErrorMessage(
+              dataUser.error,
+              "Không thể tải danh sách tài khoản thành viên từ máy chủ."
+            )}
+          </span>
+        </div>
+      )}
 
       <div className="overflow-x-auto bg-white border border-[#E5E0D8]">
         <table className="w-full text-xs text-left text-[#2A2724] whitespace-nowrap border-collapse">
@@ -144,6 +179,12 @@ export const AdminUser = () => {
                   Đang tải danh sách tài khoản...
                 </td>
               </tr>
+            ) : dataUser.isError ? (
+              <tr>
+                <td colSpan="7" className="px-6 py-10 text-center text-[#C05A39]">
+                  Lỗi tải dữ liệu tài khoản.
+                </td>
+              </tr>
             ) : listUser.length === 0 ? (
               <tr>
                 <td colSpan="7" className="px-6 py-10 text-center text-[#8C8476]">
@@ -163,9 +204,10 @@ export const AdminUser = () => {
                   <td className="px-4 py-3.5">
                     <button
                       type="button"
+                      disabled={isMutating}
                       onClick={() => handleToggleRole(user)}
                       title="Bấm để chuyển đổi phân quyền"
-                      className={`px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wider border cursor-pointer transition ${
+                      className={`px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-wider border cursor-pointer transition disabled:opacity-50 ${
                         user.role === "ADMIN"
                           ? "bg-[#161514] text-[#FAF8F5] border-[#161514] hover:bg-[#2A2725]"
                           : "bg-[#FAF8F5] text-[#6B655D] border-[#D8D2C5] hover:border-[#161514] hover:text-[#161514]"
@@ -196,8 +238,9 @@ export const AdminUser = () => {
                   <td className="px-4 py-3.5 text-right">
                     <button
                       type="button"
+                      disabled={isMutating}
                       onClick={() => handleToggleStatus(user)}
-                      className={`px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wider border cursor-pointer transition ${
+                      className={`px-3 py-1 text-[10.5px] font-semibold uppercase tracking-wider border cursor-pointer transition disabled:opacity-50 ${
                         user.status === "ACTIVE"
                           ? "border-[#C05A39] text-[#C05A39] hover:bg-[#C05A39] hover:text-[#FAF8F5]"
                           : "border-emerald-700 text-emerald-800 hover:bg-emerald-700 hover:text-white"

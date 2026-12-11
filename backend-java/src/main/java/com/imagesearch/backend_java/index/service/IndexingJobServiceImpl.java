@@ -22,26 +22,30 @@ import com.imagesearch.backend_java.index.repository.IndexingJobRepository;
 import com.imagesearch.backend_java.search.service.QdrantVectorService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.transaction.support.TransactionSynchronization;
 import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
-import org.springframework.data.domain.Pageable;
-import org.springframework.data.domain.PageRequest;
 
 @Service
 @RequiredArgsConstructor
@@ -64,6 +68,21 @@ public class IndexingJobServiceImpl implements IndexingJobService {
 
     @Value("${app.indexing.restore-batch-window-seconds:120}")
     private long restoreBatchWindowSeconds;
+
+    @Autowired(required = false)
+    private JdbcTemplate jdbcTemplate;
+
+    @EventListener(ApplicationReadyEvent.class)
+    public void ensureStatusConstraintAllowsCancelled() {
+        if (jdbcTemplate == null) {
+            return;
+        }
+        try {
+            jdbcTemplate.execute("ALTER TABLE IF EXISTS indexing_jobs DROP CONSTRAINT IF EXISTS indexing_jobs_status_check");
+        } catch (Exception ex) {
+            log.debug("Skipped dropping indexing_jobs_status_check constraint: {}", ex.getMessage());
+        }
+    }
 
     @Transactional
     @Override
@@ -185,6 +204,9 @@ public class IndexingJobServiceImpl implements IndexingJobService {
         if (job.getStatus() == JobStatus.RUNNING) {
             throw new InvalidIndexingJobStateException("Indexing job is already running");
         }
+        if (job.getStatus() == JobStatus.CANCELLED || Boolean.TRUE.equals(job.getCancelled())) {
+            throw new InvalidIndexingJobStateException("Cancelled indexing job cannot be started");
+        }
 
         List<ImageEntity> images = jobImages(job);
         if (images.isEmpty()) {
@@ -192,6 +214,7 @@ public class IndexingJobServiceImpl implements IndexingJobService {
         }
 
         job.setStatus(JobStatus.RUNNING);
+        job.setCancelled(false);
         if (job.getStartedAt() == null) {
             job.setStartedAt(LocalDateTime.now());
         }
@@ -208,16 +231,50 @@ public class IndexingJobServiceImpl implements IndexingJobService {
     @Override
     public void cancelIndexing(Long jobId) {
         IndexingJobEntity job = requireJob(jobId);
-        if (job.getStatus() == JobStatus.RUNNING) {
-            throw new InvalidIndexingJobStateException("Running indexing jobs cannot be cancelled because processing is already in flight");
-        }
-        if (isTerminal(job.getStatus())) {
+        if (Boolean.TRUE.equals(job.getCancelled()) || isTerminal(job.getStatus())) {
             throw new InvalidIndexingJobStateException("Indexing job is already finished");
         }
 
-        job.setStatus(JobStatus.FAILED);
-        job.setFinishedAt(LocalDateTime.now());
-        job.setErrorMessage("Indexing job cancelled by user");
+        LocalDateTime now = LocalDateTime.now();
+        List<IndexingJobItemEntity> items = indexingJobItemRepository.findByIndexingJobId(jobId);
+        syncJobItemStatuses(items);
+        List<IndexingJobItemEntity> updatedItems = new ArrayList<>();
+        List<ImageEntity> updatedImages = new ArrayList<>();
+
+        for (IndexingJobItemEntity item : items) {
+            ImageEntity image = item.getImage();
+            if (item.getStatus() == ImageIndexStatus.PENDING || item.getStatus() == ImageIndexStatus.PROCESSING) {
+                item.setStatus(ImageIndexStatus.FAILED);
+                item.setErrorMessage("Indexing job cancelled by admin");
+                item.setProcessedAt(now);
+                updatedItems.add(item);
+
+                if (image != null && (image.getIndexStatus() == ImageIndexStatus.PENDING
+                        || image.getIndexStatus() == ImageIndexStatus.PROCESSING)) {
+                    image.setIndexStatus(ImageIndexStatus.FAILED);
+                    image.setErrorMessage("Indexing job cancelled by admin");
+                    image.setIndexedAt(null);
+                    updatedImages.add(image);
+                }
+            }
+        }
+
+        if (!updatedImages.isEmpty()) {
+            imageRepository.saveAll(updatedImages);
+        }
+        if (!updatedItems.isEmpty()) {
+            indexingJobItemRepository.saveAll(updatedItems);
+        }
+
+        int successCount = countByStatus(items, ImageIndexStatus.INDEXED);
+        int failedCount = countByStatus(items, ImageIndexStatus.FAILED);
+        job.setTotalImages(items.size());
+        job.setSuccessCount(successCount);
+        job.setFailedCount(failedCount);
+        job.setStatus(JobStatus.CANCELLED);
+        job.setCancelled(true);
+        job.setFinishedAt(now);
+        job.setErrorMessage("Indexing job cancelled by admin");
         indexingJobRepository.save(job);
     }
 
@@ -278,6 +335,7 @@ public class IndexingJobServiceImpl implements IndexingJobService {
         indexingJobItemRepository.saveAll(failedItems);
 
         job.setStatus(JobStatus.RUNNING);
+        job.setCancelled(false);
         if (job.getStartedAt() == null) {
             job.setStartedAt(LocalDateTime.now());
         }
@@ -571,6 +629,13 @@ public class IndexingJobServiceImpl implements IndexingJobService {
         if (job == null || job.getId() == null) {
             return;
         }
+        if (job.getStatus() == JobStatus.CANCELLED || Boolean.TRUE.equals(job.getCancelled())) {
+            if (job.getStatus() != JobStatus.CANCELLED) {
+                job.setStatus(JobStatus.CANCELLED);
+                indexingJobRepository.save(job);
+            }
+            return;
+        }
 
         List<IndexingJobItemEntity> items = indexingJobItemRepository.findByIndexingJobId(job.getId());
         syncJobItemStatuses(items);
@@ -695,7 +760,10 @@ public class IndexingJobServiceImpl implements IndexingJobService {
     }
 
     private boolean isTerminal(JobStatus status) {
-        return status == JobStatus.COMPLETED || status == JobStatus.FAILED || status == JobStatus.PARTIALLY_FAILED;
+        return status == JobStatus.COMPLETED
+                || status == JobStatus.FAILED
+                || status == JobStatus.PARTIALLY_FAILED
+                || status == JobStatus.CANCELLED;
     }
 
     private void assertJobDeletable(IndexingJobEntity job) {
