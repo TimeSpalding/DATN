@@ -32,8 +32,11 @@ public class AdminDashboardDTO {
     private long newUsersThisMonth;
 
     // AI & Search stats
+    private long totalImages;
     private long totalIndexedImages;
     private long pendingImages;
+    private long totalTryOnSessions;
+    private long completedTryOnSessions;
 
     // Recent data
     private List<OrderDTO> recentOrders;

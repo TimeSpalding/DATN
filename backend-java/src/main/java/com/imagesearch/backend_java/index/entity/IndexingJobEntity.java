@@ -73,6 +73,10 @@ public class IndexingJobEntity {
     @Column(name = "error_message", length = 2000)
     private String errorMessage;
 
+    @Builder.Default
+    @Column(name = "cancelled", nullable = false, columnDefinition = "boolean default false")
+    private Boolean cancelled = false;
+
     @OneToMany(mappedBy = "indexingJob", fetch = FetchType.LAZY)
     private List<IndexingJobItemEntity> indexingJobItems;
 

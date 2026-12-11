@@ -28,9 +28,10 @@ public class AdminOrderController {
     @Operation(summary = "Get all customer orders", description = "Returns all store orders sorted by most recent")
     public BaseResponse<PageResponse<OrderDTO>> getAllOrders(
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "20") int size
+            @RequestParam(defaultValue = "20") int size,
+            @RequestParam(required = false) String status
     ) {
-        return BaseResponse.success(orderService.getAllOrders(page, size));
+        return BaseResponse.success(orderService.getAllOrders(page, size, status));
     }
 
     @PutMapping("/{orderId}/status")

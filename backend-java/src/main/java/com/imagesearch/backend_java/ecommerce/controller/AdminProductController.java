@@ -24,6 +24,31 @@ public class AdminProductController {
 
     private final ProductService productService;
 
+    @GetMapping("/products")
+    @Operation(summary = "List products for admin", description = "Returns paginated product catalog including inactive products by default")
+    public BaseResponse<PageResponse<ProductSummaryDTO>> getAdminProducts(
+            @RequestParam(defaultValue = "true") boolean includeInactive,
+            @RequestParam(required = false, defaultValue = "all") String category,
+            @RequestParam(required = false) String search,
+            @RequestParam(defaultValue = "1") int page,
+            @RequestParam(defaultValue = "20") int limit
+    ) {
+        ProductFilterRequest filter = ProductFilterRequest.builder()
+                .category(category)
+                .search(search)
+                .page(page)
+                .limit(limit)
+                .sort("newest")
+                .build();
+        return BaseResponse.success(productService.getAdminProducts(filter, includeInactive));
+    }
+
+    @GetMapping("/products/{id}")
+    @Operation(summary = "Get product detail for admin", description = "Returns product detail regardless of active/inactive status")
+    public BaseResponse<ProductDetailDTO> getAdminProductById(@PathVariable Long id) {
+        return BaseResponse.success(productService.getAdminProductById(id));
+    }
+
     @PostMapping("/products")
     @Operation(summary = "Create product", description = "Creates a new product with variants and images")
     public BaseResponse<ProductDetailDTO> createProduct(@Valid @RequestBody CreateProductRequest request) {
@@ -35,7 +60,7 @@ public class AdminProductController {
     @Operation(summary = "Update product", description = "Updates product fields, status, pricing, and category")
     public BaseResponse<ProductDetailDTO> updateProduct(
             @PathVariable Long id,
-            @RequestBody UpdateProductRequest request
+            @Valid @RequestBody UpdateProductRequest request
     ) {
         log.info("PUT /admin/products/{}: Update product fields", id);
         return BaseResponse.success(productService.updateProduct(id, request));

@@ -1,6 +1,9 @@
 package com.imagesearch.backend_java.ecommerce.dto;
 
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -33,7 +36,10 @@ public class CheckoutRequest {
 
     private String couponCode;
 
+    private Boolean clearCart;
+
     // Optional list of items if checking out without relying solely on saved server cart
+    @Valid
     private List<CheckoutItemRequest> items;
 
     @Data
@@ -41,7 +47,11 @@ public class CheckoutRequest {
     @NoArgsConstructor
     @AllArgsConstructor
     public static class CheckoutItemRequest {
+        @NotNull(message = "Variant ID is required")
         private Long variantId;
+
+        @NotNull(message = "Quantity is required")
+        @Min(value = 1, message = "Quantity must be at least 1")
         private Integer quantity;
     }
 }

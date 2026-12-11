@@ -1,16 +1,18 @@
 import sys
 import os
+from pathlib import Path
 import time
 import io
 import numpy as np
 from PIL import Image
 
-sys.path.insert(0, r"E:\DATN\backend-ai")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO_ROOT / "backend-ai"))
 from app.detector.garment_detector import garment_detector
 from app.embedding.clip_model import clip_model
 
 def run():
-    img_path = r"E:\DATN\frontend\public\samples\model-1.jpg"
+    img_path = str(REPO_ROOT / "frontend" / "public" / "samples" / "model-1.jpg")
     with open(img_path, "rb") as f:
         raw_bytes = f.read()
 

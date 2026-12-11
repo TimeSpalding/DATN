@@ -44,8 +44,13 @@ public class TryOnResultListener {
 
         TryOnHistory history = optionalHistory.get();
         String currentStatus = history.getStatus();
-        if (TryOnHistory.STATUS_COMPLETED.equals(currentStatus) || TryOnHistory.STATUS_FAILED.equals(currentStatus)) {
-            log.debug("[TryOnResult] Ignoring duplicate delivery for terminal jobId={} status={}", jobId, currentStatus);
+        if (TryOnHistory.STATUS_COMPLETED.equals(currentStatus)
+                || TryOnHistory.STATUS_FAILED.equals(currentStatus)
+                || TryOnHistory.STATUS_CANCELLED.equals(currentStatus)) {
+            log.debug("[TryOnResult] Ignoring late/duplicate delivery for terminal jobId={} status={}", jobId, currentStatus);
+            if (TryOnHistory.STATUS_CANCELLED.equals(currentStatus)) {
+                purgeOrphanedResult(message.getResultImagePath());
+            }
             return;
         }
 

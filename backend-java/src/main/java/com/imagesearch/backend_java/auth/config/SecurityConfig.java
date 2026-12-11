@@ -70,7 +70,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/products/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/orders/checkout").permitAll()
                         .requestMatchers(HttpMethod.GET, "/orders/my-orders").authenticated()
-                        .requestMatchers(HttpMethod.GET, "/orders/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/orders/**").authenticated()
+                        .requestMatchers(HttpMethod.POST, "/orders/*/cancel").authenticated()
                         .requestMatchers("/cart/**").authenticated()
                         .requestMatchers("/admin/orders/**").hasRole("ADMIN")
                         .requestMatchers(

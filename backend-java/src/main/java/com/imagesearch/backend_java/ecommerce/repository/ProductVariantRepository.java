@@ -22,15 +22,15 @@ public interface ProductVariantRepository extends JpaRepository<ProductVariant, 
     @Query("SELECT pv FROM ProductVariant pv WHERE pv.id = :id")
     Optional<ProductVariant> findByIdWithLock(@Param("id") Long id);
 
-    @Query("SELECT pv FROM ProductVariant pv JOIN FETCH pv.product p WHERE (:lowStockOnly = false OR pv.stockQuantity <= 10) ORDER BY pv.stockQuantity ASC")
+    @Query("SELECT pv FROM ProductVariant pv JOIN FETCH pv.product p WHERE p.status = com.imagesearch.backend_java.ecommerce.enums.ProductStatus.ACTIVE AND (:lowStockOnly = false OR pv.stockQuantity <= 10) ORDER BY pv.stockQuantity ASC")
     org.springframework.data.domain.Page<ProductVariant> findInventoryVariants(
             @Param("lowStockOnly") boolean lowStockOnly,
             org.springframework.data.domain.Pageable pageable
     );
 
-    @Query("SELECT COUNT(pv) FROM ProductVariant pv WHERE pv.stockQuantity <= :threshold AND pv.active = true")
+    @Query("SELECT COUNT(pv) FROM ProductVariant pv WHERE pv.product.status = com.imagesearch.backend_java.ecommerce.enums.ProductStatus.ACTIVE AND pv.stockQuantity <= :threshold AND pv.active = true")
     long countLowStock(@Param("threshold") int threshold);
 
-    @Query("SELECT COUNT(pv) FROM ProductVariant pv WHERE pv.stockQuantity = 0 AND pv.active = true")
+    @Query("SELECT COUNT(pv) FROM ProductVariant pv WHERE pv.product.status = com.imagesearch.backend_java.ecommerce.enums.ProductStatus.ACTIVE AND pv.stockQuantity = 0 AND pv.active = true")
     long countOutOfStock();
 }

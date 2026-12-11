@@ -50,12 +50,26 @@ public class OrderController {
     }
 
     @GetMapping("/{orderNumber}")
-    @Operation(summary = "Get order by order number", description = "Returns detailed order tracking information")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "Get order by order number", description = "Returns detailed order tracking information for owner or admin")
     public BaseResponse<OrderDTO> getOrderByNumber(
             Authentication authentication,
             @PathVariable String orderNumber
     ) {
         String username = authentication != null ? authentication.getName() : null;
         return BaseResponse.success(orderService.getOrderByNumber(username, orderNumber));
+    }
+
+    @PostMapping("/{orderNumber}/cancel")
+    @PreAuthorize("hasAnyRole('USER', 'ADMIN')")
+    @SecurityRequirement(name = "bearerAuth")
+    @Operation(summary = "Cancel pending order", description = "Allows owner or admin to cancel a PENDING order and restore stock")
+    public BaseResponse<OrderDTO> cancelOrder(
+            Authentication authentication,
+            @PathVariable String orderNumber
+    ) {
+        String username = authentication != null ? authentication.getName() : null;
+        return BaseResponse.success(orderService.cancelOrderByCustomer(username, orderNumber));
     }
 }

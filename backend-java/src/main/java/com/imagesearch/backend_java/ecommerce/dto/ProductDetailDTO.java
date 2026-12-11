@@ -36,5 +36,6 @@ public class ProductDetailDTO {
     private Integer reviewsCount;
     private Boolean featured;
     private Boolean inStock;
+    private String status;
     private List<ProductSummaryDTO> relatedProducts;
 }
