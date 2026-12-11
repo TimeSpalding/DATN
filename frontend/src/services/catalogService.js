@@ -1,9 +1,13 @@
-import apiClient from './apiClient';
+import apiClient, { extractApiErrorMessage } from './apiClient';
 import { CATALOG_PRODUCTS } from '../mocks/catalogData';
 
 const LOCAL_STORAGE_CUSTOM_PRODUCTS = 'latelier_custom_products';
+const USE_MOCK_CATALOG = import.meta.env.VITE_USE_MOCK_SEARCH_RESULTS === 'true';
 
-const getMergedProducts = () => {
+const isAbortError = (error, signal) =>
+  Boolean(signal?.aborted) || error?.name === 'AbortError' || error?.code === 'ERR_CANCELED';
+
+const getMergedMockProducts = () => {
   try {
     const custom = JSON.parse(localStorage.getItem(LOCAL_STORAGE_CUSTOM_PRODUCTS) || '[]');
     return [...custom, ...CATALOG_PRODUCTS];
@@ -11,6 +15,17 @@ const getMergedProducts = () => {
     return CATALOG_PRODUCTS;
   }
 };
+
+const normalizePageResult = (pageData, fallbackLimit) => ({
+  success: true,
+  data: pageData?.content || [],
+  pagination: {
+    page: (pageData?.page || 0) + 1,
+    limit: pageData?.size || fallbackLimit,
+    total: pageData?.totalElements || 0,
+    totalPages: pageData?.totalPages || 1,
+  },
+});
 
 export const catalogService = {
   getProducts: async ({
@@ -22,50 +37,45 @@ export const catalogService = {
     size = 'all',
     gender = 'all',
     page = 1,
-    limit = 12
+    limit = 12,
+    signal,
   } = {}) => {
-    try {
-      const response = await apiClient.get('/products', {
-        params: {
-          category,
-          search: search || undefined,
-          sort,
-          minPrice: minPrice > 0 ? minPrice : undefined,
-          maxPrice: maxPrice < 5000000 ? maxPrice : undefined,
-          size,
-          gender,
-          page,
-          limit
+    if (!USE_MOCK_CATALOG) {
+      try {
+        const response = await apiClient.get('/products', {
+          params: {
+            category,
+            search: search || undefined,
+            sort,
+            minPrice: minPrice > 0 ? minPrice : undefined,
+            maxPrice: maxPrice < 5000000 ? maxPrice : undefined,
+            size,
+            gender,
+            page,
+            limit,
+          },
+          signal,
+        });
+        if (response.data && response.data.success && response.data.data) {
+          return normalizePageResult(response.data.data, limit);
         }
-      });
-      if (response.data && response.data.success && response.data.data) {
-        const pageData = response.data.data;
-        return {
-          success: true,
-          data: pageData.content || [],
-          pagination: {
-            page: (pageData.page || 0) + 1,
-            limit: pageData.size || limit,
-            total: pageData.totalElements || 0,
-            totalPages: pageData.totalPages || 1
-          }
-        };
+        throw new Error(response.data?.error?.message || 'Không thể tải danh sách sản phẩm.');
+      } catch (err) {
+        if (isAbortError(err, signal)) {
+          throw err;
+        }
+        throw new Error(extractApiErrorMessage(err, 'Không thể tải danh sách sản phẩm.'), { cause: err });
       }
-    } catch (err) {
-      console.warn('Backend products API unavailable, falling back to local catalog data:', err.message);
     }
 
-    // Fallback to local mock data
-    let items = getMergedProducts();
-
+    // Chế độ mock offline khi bật VITE_USE_MOCK_SEARCH_RESULTS=true
+    let items = getMergedMockProducts();
     if (category && category !== 'all') {
       items = items.filter((p) => p.category === category || p.subCategory === category);
     }
-
     if (gender && gender !== 'all') {
       items = items.filter((p) => p.gender === gender || p.gender === 'unisex');
     }
-
     if (search && search.trim()) {
       const q = search.toLowerCase().trim();
       items = items.filter(
@@ -75,15 +85,12 @@ export const catalogService = {
           p.material?.toLowerCase().includes(q)
       );
     }
-
     if (minPrice > 0) {
       items = items.filter((p) => p.rawPrice >= minPrice);
     }
-
     if (maxPrice < 5000000) {
       items = items.filter((p) => p.rawPrice <= maxPrice);
     }
-
     if (size && size !== 'all') {
       items = items.filter((p) => p.sizes?.some((s) => s.size === size && s.stock > 0));
     }
@@ -109,31 +116,78 @@ export const catalogService = {
 
     const total = items.length;
     const startIndex = (page - 1) * limit;
-    const paginatedItems = items.slice(startIndex, startIndex + limit);
-
     return {
       success: true,
-      data: paginatedItems,
+      data: items.slice(startIndex, startIndex + limit),
       pagination: {
         page,
         limit,
         total,
-        totalPages: Math.ceil(total / limit)
-      }
+        totalPages: Math.max(1, Math.ceil(total / limit)),
+      },
     };
   },
 
-  getProductById: async (id) => {
+  getAdminProducts: async ({
+    category = 'all',
+    search = '',
+    sort = 'popular',
+    minPrice = 0,
+    maxPrice = 5000000,
+    size = 'all',
+    gender = 'all',
+    status,
+    includeInactive = true,
+    page = 1,
+    limit = 20,
+    signal,
+  } = {}) => {
     try {
-      const response = await apiClient.get(`/products/${id}`);
+      const response = await apiClient.get('/admin/products', {
+        params: {
+          category,
+          search: search || undefined,
+          sort,
+          minPrice: minPrice > 0 ? minPrice : undefined,
+          maxPrice: maxPrice < 5000000 ? maxPrice : undefined,
+          size,
+          gender,
+          status: status || undefined,
+          includeInactive,
+          page,
+          limit,
+        },
+        signal,
+      });
       if (response.data && response.data.success && response.data.data) {
-        return { success: true, data: response.data.data };
+        return normalizePageResult(response.data.data, limit);
       }
+      throw new Error(response.data?.error?.message || 'Không thể tải danh mục sản phẩm quản trị.');
     } catch (err) {
-      console.warn(`Backend product ${id} API error, falling back to mock:`, err.message);
+      if (isAbortError(err, signal)) {
+        throw err;
+      }
+      throw new Error(extractApiErrorMessage(err, 'Không thể tải danh mục sản phẩm quản trị.'), { cause: err });
+    }
+  },
+
+  getProductById: async (id, { signal } = {}) => {
+    if (!USE_MOCK_CATALOG) {
+      try {
+        const response = await apiClient.get(`/products/${encodeURIComponent(id)}`, { signal });
+        if (response.data && response.data.success && response.data.data) {
+          return { success: true, data: response.data.data };
+        }
+        throw new Error(response.data?.error?.message || `Không tìm thấy sản phẩm mã ${id}`);
+      } catch (err) {
+        if (isAbortError(err, signal)) {
+          throw err;
+        }
+        throw new Error(extractApiErrorMessage(err, `Không tìm thấy sản phẩm mã ${id}`), { cause: err });
+      }
     }
 
-    const all = getMergedProducts();
+    const all = getMergedMockProducts();
     const product = all.find((p) => String(p.id) === String(id) || p.sku === id);
     if (!product) {
       throw new Error(`Không tìm thấy sản phẩm mã ${id}`);
@@ -141,116 +195,148 @@ export const catalogService = {
     return { success: true, data: product };
   },
 
-  getFeaturedProducts: async (limit = 4) => {
-    try {
-      const response = await apiClient.get('/products', {
-        params: { sort: 'popular', limit }
-      });
-      if (response.data && response.data.success && response.data.data) {
-        return { success: true, data: response.data.data.content || [] };
+  getFeaturedProducts: async (limit = 4, { signal } = {}) => {
+    if (!USE_MOCK_CATALOG) {
+      try {
+        const response = await apiClient.get('/products', {
+          params: { sort: 'popular', limit },
+          signal,
+        });
+        if (response.data && response.data.success && response.data.data) {
+          return { success: true, data: response.data.data.content || [] };
+        }
+        throw new Error(response.data?.error?.message || 'Không thể tải sản phẩm nổi bật.');
+      } catch (err) {
+        if (isAbortError(err, signal)) {
+          throw err;
+        }
+        throw new Error(extractApiErrorMessage(err, 'Không thể tải sản phẩm nổi bật.'), { cause: err });
       }
-    } catch (err) {
-      console.warn('Backend featured products API error, falling back to mock:', err.message);
     }
 
-    const all = getMergedProducts();
-    const featured = all.filter((p) => p.featured).slice(0, limit);
-    return { success: true, data: featured };
+    const all = getMergedMockProducts();
+    return { success: true, data: all.filter((p) => p.featured).slice(0, limit) };
   },
 
-  getRelatedProducts: async (currentId, category, limit = 4) => {
-    try {
-      const response = await apiClient.get(`/products/${currentId}/related`);
-      if (response.data && response.data.success && response.data.data) {
-        return { success: true, data: response.data.data };
+  getRelatedProducts: async (currentId, category, limit = 4, { signal } = {}) => {
+    if (!USE_MOCK_CATALOG) {
+      try {
+        const response = await apiClient.get(`/products/${encodeURIComponent(currentId)}/related`, { signal });
+        if (response.data && response.data.success && response.data.data) {
+          return { success: true, data: response.data.data };
+        }
+        throw new Error(response.data?.error?.message || 'Không thể tải sản phẩm liên quan.');
+      } catch (err) {
+        if (isAbortError(err, signal)) {
+          throw err;
+        }
+        throw new Error(extractApiErrorMessage(err, 'Không thể tải sản phẩm liên quan.'), { cause: err });
       }
-    } catch (err) {
-      console.warn('Backend related products API error, falling back to mock:', err.message);
     }
 
-    const all = getMergedProducts();
+    const all = getMergedMockProducts();
     const related = all
       .filter((p) => String(p.id) !== String(currentId) && (p.category === category || p.featured))
       .slice(0, limit);
     return { success: true, data: related };
   },
 
-  // Admin capabilities for managing products
+  getCategories: async ({ signal } = {}) => {
+    try {
+      const response = await apiClient.get('/categories', { signal });
+      if (response.data && response.data.success) {
+        return { success: true, data: response.data.data || [] };
+      }
+      throw new Error(response.data?.error?.message || 'Không thể tải danh mục sản phẩm.');
+    } catch (err) {
+      if (isAbortError(err, signal)) {
+        throw err;
+      }
+      throw new Error(extractApiErrorMessage(err, 'Không thể tải danh mục sản phẩm.'), { cause: err });
+    }
+  },
+
   addProduct: async (newProduct) => {
     try {
       const payload = {
         name: newProduct.name,
-        categoryCode: newProduct.category || 'upper',
+        categoryCode: newProduct.category || newProduct.categoryCode || 'upper',
         subCategory: newProduct.subCategory || 'shirt',
-        basePrice: Number(newProduct.rawPrice) || 350000,
-        originalPrice: Number(newProduct.originalPrice) || Number(newProduct.rawPrice) || 350000,
+        gender: newProduct.gender || 'unisex',
+        basePrice: Number(newProduct.rawPrice ?? newProduct.basePrice) || 350000,
+        originalPrice:
+          Number(newProduct.originalPrice ?? newProduct.rawPrice ?? newProduct.basePrice) || 350000,
         material: newProduct.material || 'Cotton',
         origin: newProduct.origin || 'Việt Nam',
         badge: newProduct.badge || 'Mới về',
         image: newProduct.image || '/samples/cloth-1.jpg',
-        description: newProduct.description || ''
+        gallery: Array.isArray(newProduct.gallery) ? newProduct.gallery : undefined,
+        description: newProduct.description || '',
+        variants: Array.isArray(newProduct.variants) ? newProduct.variants : undefined,
       };
       const response = await apiClient.post('/admin/products', payload);
       if (response.data && response.data.success) {
         return { success: true, data: response.data.data };
       }
+      throw new Error(response.data?.error?.message || 'Không thể tạo sản phẩm mới.');
     } catch (err) {
-      console.warn('Backend addProduct API failed, falling back to local simulation:', err.message);
+      throw new Error(extractApiErrorMessage(err, 'Không thể tạo sản phẩm mới.'), { cause: err });
     }
+  },
 
-    const current = JSON.parse(localStorage.getItem(LOCAL_STORAGE_CUSTOM_PRODUCTS) || '[]');
-    const productWithId = {
-      ...newProduct,
-      id: `custom-prod-${Date.now()}`,
-      sku: newProduct.sku || `LAT-CUS-${Math.floor(100 + Math.random() * 900)}`,
-      rawPrice: Number(newProduct.rawPrice) || 350000,
-      price: `${(Number(newProduct.rawPrice) || 350000).toLocaleString('vi-VN')}₫`,
-      rating: 5.0,
-      reviewsCount: 1,
-      inStock: true
-    };
-    current.unshift(productWithId);
-    localStorage.setItem(LOCAL_STORAGE_CUSTOM_PRODUCTS, JSON.stringify(current));
-    return { success: true, data: productWithId };
+  updateProduct: async (id, payload) => {
+    try {
+      const response = await apiClient.put(`/admin/products/${encodeURIComponent(id)}`, payload);
+      if (response.data && response.data.success) {
+        return { success: true, data: response.data.data };
+      }
+      throw new Error(response.data?.error?.message || 'Không thể cập nhật sản phẩm.');
+    } catch (err) {
+      throw new Error(extractApiErrorMessage(err, 'Không thể cập nhật sản phẩm.'), { cause: err });
+    }
   },
 
   deleteProduct: async (id) => {
     try {
-      if (typeof id === 'number' || !isNaN(Number(id))) {
-        await apiClient.delete(`/admin/products/${id}`);
+      const response = await apiClient.delete(`/admin/products/${encodeURIComponent(id)}`);
+      if (response.data && response.data.success) {
         return { success: true };
       }
+      throw new Error(response.data?.error?.message || 'Không thể xóa sản phẩm.');
     } catch (err) {
-      console.warn('Backend deleteProduct API failed, falling back to local simulation:', err.message);
+      throw new Error(extractApiErrorMessage(err, 'Không thể xóa sản phẩm.'), { cause: err });
     }
-
-    const current = JSON.parse(localStorage.getItem(LOCAL_STORAGE_CUSTOM_PRODUCTS) || '[]');
-    const filtered = current.filter((p) => p.id !== id);
-    localStorage.setItem(LOCAL_STORAGE_CUSTOM_PRODUCTS, JSON.stringify(filtered));
-    return { success: true };
   },
 
-  getInventory: async ({ lowStockOnly = false, page = 0, size = 20 } = {}) => {
+  getInventory: async ({ lowStockOnly = false, page = 0, size = 20, signal } = {}) => {
     try {
       const response = await apiClient.get('/admin/inventory', {
-        params: { lowStockOnly, page, size }
+        params: { lowStockOnly, page, size },
+        signal,
       });
       if (response.data && response.data.success) {
         return response.data.data;
       }
+      throw new Error(response.data?.error?.message || 'Không thể tải dữ liệu tồn kho.');
     } catch (err) {
-      console.warn('Backend getInventory API failed:', err.message);
+      if (isAbortError(err, signal)) {
+        throw err;
+      }
+      throw new Error(extractApiErrorMessage(err, 'Không thể tải dữ liệu tồn kho.'), { cause: err });
     }
-    return { content: [], totalElements: 0 };
   },
 
   updateInventory: async (variantId, { stockQuantity, deltaQuantity, priceOverride, active }) => {
-    const response = await apiClient.put(`/admin/inventory/${variantId}`, {
-      stockQuantity,
-      deltaQuantity,
-      priceOverride,
-      active
-    });
-    return response.data?.data;
-  }
+    try {
+      const response = await apiClient.put(`/admin/inventory/${encodeURIComponent(variantId)}`, {
+        stockQuantity,
+        deltaQuantity,
+        priceOverride,
+        active,
+      });
+      return response.data?.data;
+    } catch (err) {
+      throw new Error(extractApiErrorMessage(err, 'Không thể cập nhật tồn kho.'), { cause: err });
+    }
+  },
 };

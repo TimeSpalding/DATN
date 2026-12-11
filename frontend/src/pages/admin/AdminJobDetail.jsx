@@ -353,6 +353,7 @@ export const AdminJobDetail = () => {
             {previewImageId && (
               <ImagePreviewModal
                 imageId={previewImageId}
+                title={`Ảnh #${previewImageId}`}
                 onClose={() => setPreviewImageId(null)}
               />
             )}

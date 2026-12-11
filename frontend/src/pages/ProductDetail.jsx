@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useMemo } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import {
   ShoppingBag,
@@ -12,13 +12,42 @@ import {
   ArrowRight,
   Ruler,
   X,
+  Maximize2,
 } from 'lucide-react';
 import { catalogService } from '../services/catalogService';
 import { useCart } from '../contexts/CartContext';
 import { useWishlist } from '../contexts/WishlistContext';
 import ProductCard from '../components/common/ProductCard';
+import { ImagePreviewModal } from '../components/common/ImagePreviewModal';
 import { resolveImageUrl } from '../utils/imageUrl';
 import { enrichProduct } from '../utils/productEnricher';
+
+const normalizeVariants = (prod) => {
+  if (!prod) return [];
+  if (Array.isArray(prod.variants) && prod.variants.length > 0) {
+    return prod.variants.map((v) => ({
+      id: v.id ?? v.variantId ?? null,
+      size: v.size ?? 'FREESIZE',
+      color: v.color ?? null,
+      colorHex: v.colorHex ?? null,
+      stockQuantity: Number(v.stockQuantity ?? v.stock ?? 0),
+      priceOverride: v.priceOverride != null ? Number(v.priceOverride) : null,
+      active: v.active !== false,
+    }));
+  }
+  if (Array.isArray(prod.sizes) && prod.sizes.length > 0) {
+    return prod.sizes.map((s) => ({
+      id: s.variantId ?? s.id ?? null,
+      size: s.size ?? 'FREESIZE',
+      color: s.color ?? null,
+      colorHex: s.colorHex ?? null,
+      stockQuantity: Number(s.stockQuantity ?? s.stock ?? 0),
+      priceOverride: s.priceOverride != null ? Number(s.priceOverride) : null,
+      active: s.active !== false,
+    }));
+  }
+  return [];
+};
 
 export default function ProductDetail() {
   const { id } = useParams();
@@ -35,6 +64,7 @@ export default function ProductDetail() {
   const [quantity, setQuantity] = useState(1);
   const [activeTab, setActiveTab] = useState('desc');
   const [showSizeModal, setShowSizeModal] = useState(false);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
   const [relatedProducts, setRelatedProducts] = useState([]);
   const sizeDialogRef = useRef(null);
 
@@ -75,8 +105,13 @@ export default function ProductDetail() {
         const enrichedProd = enrichProduct(prod);
         setEnriched(enrichedProd);
         setSelectedImage(prod.image);
-        setSelectedColor(prod.colors?.[0]?.name || 'Tiêu chuẩn');
-        setSelectedSize(prod.sizes?.[0]?.size || 'M');
+
+        const variants = normalizeVariants(prod);
+        const firstInStock = variants.find((v) => v.active && v.stockQuantity > 0);
+        const defaultVariant = firstInStock || variants[0] || null;
+        setSelectedColor(defaultVariant?.color || prod.colors?.[0]?.name || 'Tiêu chuẩn');
+        setSelectedSize(defaultVariant?.size || prod.sizes?.[0]?.size || 'M');
+        setQuantity(1);
 
         // Fetch related
         const relatedRes = await catalogService.getRelatedProducts(prod.id, prod.category, 4);
@@ -91,6 +126,70 @@ export default function ProductDetail() {
     fetchDetail();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [id]);
+
+  const variants = useMemo(() => normalizeVariants(product), [product]);
+  const hasVariantColor = useMemo(() => variants.some((v) => Boolean(v.color)), [variants]);
+
+  const matchedVariant = useMemo(() => {
+    if (!variants.length) return null;
+    const normSize = String(selectedSize || '').trim().toUpperCase();
+    const normColor = String(selectedColor || '').trim().toLowerCase();
+
+    if (hasVariantColor && normColor) {
+      return (
+        variants.find(
+          (v) =>
+            v.active &&
+            String(v.size || '').trim().toUpperCase() === normSize &&
+            String(v.color || '').trim().toLowerCase() === normColor
+        ) || null
+      );
+    }
+
+    return (
+      variants.find(
+        (v) => v.active && String(v.size || '').trim().toUpperCase() === normSize && v.stockQuantity > 0
+      ) ||
+      variants.find((v) => v.active && String(v.size || '').trim().toUpperCase() === normSize) ||
+      null
+    );
+  }, [variants, hasVariantColor, selectedSize, selectedColor]);
+
+  const availableStock = matchedVariant ? Math.max(0, matchedVariant.stockQuantity) : 0;
+  const totalProductStock = useMemo(
+    () => variants.filter((v) => v.active).reduce((sum, v) => sum + Math.max(0, v.stockQuantity), 0),
+    [variants]
+  );
+
+  const sizeOptions = useMemo(() => {
+    const sizeOrder = [];
+    const seen = new Set();
+    const sourceSizes = variants.length > 0 ? variants : product?.sizes || [];
+    sourceSizes.forEach((entry) => {
+      const sz = entry.size;
+      if (sz && !seen.has(sz)) {
+        seen.add(sz);
+        sizeOrder.push(sz);
+      }
+    });
+
+    const normColor = String(selectedColor || '').trim().toLowerCase();
+    return sizeOrder.map((sz) => {
+      const matchingBySize = variants.filter(
+        (v) => v.active && String(v.size || '').trim().toUpperCase() === String(sz).trim().toUpperCase()
+      );
+      let stock;
+      if (hasVariantColor && normColor) {
+        const colorVariant = matchingBySize.find(
+          (v) => String(v.color || '').trim().toLowerCase() === normColor
+        );
+        stock = colorVariant ? Math.max(0, colorVariant.stockQuantity) : 0;
+      } else {
+        stock = matchingBySize.reduce((sum, v) => sum + Math.max(0, v.stockQuantity), 0);
+      }
+      return { size: sz, stock };
+    });
+  }, [variants, product, hasVariantColor, selectedColor]);
 
   if (loading) {
     return (
@@ -117,14 +216,58 @@ export default function ProductDetail() {
   }
 
   const isFavorited = isInWishlist(product.id);
+  const isOutOfStock = availableStock <= 0;
+  const effectiveUnitPrice = matchedVariant?.priceOverride ?? product.rawPrice ?? 0;
+  const displayPrice =
+    matchedVariant?.priceOverride != null
+      ? `${Number(matchedVariant.priceOverride).toLocaleString('vi-VN')}₫`
+      : product.price;
+  const displayStageUrl = resolveImageUrl(selectedImage || product.image);
 
-  const handleAddToCart = () => {
-    addToCart(product, selectedSize, selectedColor, quantity, true);
+  const handleSelectColor = (colorName) => {
+    setSelectedColor(colorName);
+    if (hasVariantColor) {
+      const normColor = String(colorName || '').trim().toLowerCase();
+      const normCurrentSize = String(selectedSize || '').trim().toUpperCase();
+      const currentOk = variants.some(
+        (v) =>
+          v.active &&
+          v.stockQuantity > 0 &&
+          String(v.color || '').trim().toLowerCase() === normColor &&
+          String(v.size || '').trim().toUpperCase() === normCurrentSize
+      );
+      if (!currentOk) {
+        const nextVariant =
+          variants.find(
+            (v) => v.active && v.stockQuantity > 0 && String(v.color || '').trim().toLowerCase() === normColor
+          ) ||
+          variants.find(
+            (v) => v.active && String(v.color || '').trim().toLowerCase() === normColor
+          );
+        if (nextVariant) {
+          setSelectedSize(nextVariant.size);
+        }
+      }
+    }
+    setQuantity(1);
   };
 
-  const handleBuyNow = () => {
-    addToCart(product, selectedSize, selectedColor, quantity, false);
-    navigate('/checkout');
+  const handleSelectSize = (sz) => {
+    setSelectedSize(sz);
+    setQuantity(1);
+  };
+
+  const handleAddToCart = async () => {
+    if (isOutOfStock) return;
+    await addToCart(product, selectedSize, selectedColor, quantity, true);
+  };
+
+  const handleBuyNow = async () => {
+    if (isOutOfStock) return;
+    const ok = await addToCart(product, selectedSize, selectedColor, quantity, false);
+    if (ok) {
+      navigate('/checkout');
+    }
   };
 
   const handleLaunchTryOn = () => {
@@ -189,16 +332,28 @@ export default function ProductDetail() {
           )}
 
           {/* Main Stage Image (3:4 Editorial Portrait) */}
-          <div className="flex-1 relative aspect-[3/4] bg-[#F3EFE6] border border-[#E5E0D8] overflow-hidden">
-            <img
-              src={resolveImageUrl(selectedImage || product.image)}
-              alt={product.name}
-              className="w-full h-full object-cover"
-              onError={(e) => {
-                e.currentTarget.onerror = null;
-                e.currentTarget.src = '/samples/cloth-1.jpg';
-              }}
-            />
+          <div className="group flex-1 relative aspect-[3/4] bg-[#F3EFE6] border border-[#E5E0D8] overflow-hidden">
+            <button
+              type="button"
+              onClick={() => setLightboxOpen(true)}
+              title="Nhấn để phóng to hình ảnh sản phẩm"
+              aria-label={`Phóng to ảnh ${product.name}`}
+              className="w-full h-full block cursor-zoom-in"
+            >
+              <img
+                src={displayStageUrl}
+                alt={product.name}
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                onError={(e) => {
+                  e.currentTarget.onerror = null;
+                  e.currentTarget.src = '/samples/cloth-1.jpg';
+                }}
+              />
+              <span className="absolute bottom-4 right-4 inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FAF8F5]/90 border border-[#E5E0D8] text-[10px] font-semibold uppercase tracking-wider text-[#161514] opacity-0 group-hover:opacity-100 transition-opacity">
+                <Maximize2 className="w-3.5 h-3.5" />
+                <span>Phóng to</span>
+              </span>
+            </button>
 
             {/* Badges */}
             <div className="absolute top-4 left-4 flex flex-col gap-1.5 pointer-events-none">
@@ -217,8 +372,11 @@ export default function ProductDetail() {
             {/* Wishlist Button */}
             <button
               type="button"
-              onClick={() => toggleWishlist(product.id)}
-              className={`absolute top-4 right-4 w-9 h-9 flex items-center justify-center transition-all cursor-pointer ${
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleWishlist(product.id);
+              }}
+              className={`absolute top-4 right-4 z-10 w-9 h-9 flex items-center justify-center transition-all cursor-pointer ${
                 isFavorited
                   ? 'bg-[#FAF8F5] text-[#C05A39] border border-[#E5E0D8]'
                   : 'bg-[#FAF8F5]/80 backdrop-blur-xs text-[#6B655D] hover:bg-[#FAF8F5] hover:text-[#161514] border border-[#E5E0D8]'
@@ -236,8 +394,8 @@ export default function ProductDetail() {
             {/* Atelier Code & Stock Line */}
             <div className="flex items-center justify-between text-[10.5px] tracking-[0.2em] uppercase text-[#8C8476] font-medium mb-3">
               <span>MÃ THIẾT KẾ: {enriched.atelierCode}</span>
-              <span className="text-[#C05A39] font-semibold">
-                SẴN HÀNG TRONG KHO ({product.sizes?.reduce((a, b) => a + b.stock, 0) || 45} CHIẾC)
+              <span className={`font-semibold ${totalProductStock > 0 ? 'text-[#C05A39]' : 'text-[#8C8476]'}`}>
+                {totalProductStock > 0 ? `SẴN HÀNG TRONG KHO (${totalProductStock} CHIẾC)` : 'TẠM HẾT HÀNG'}
               </span>
             </div>
 
@@ -255,9 +413,9 @@ export default function ProductDetail() {
             <div className="mt-6 py-4 border-y border-[#E5E0D8] flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
               <div className="flex items-baseline gap-3">
                 <span className="font-serif-luxury text-3xl text-[#161514]">
-                  {product.price}
+                  {displayPrice}
                 </span>
-                {product.originalPrice && product.originalPrice > product.rawPrice && (
+                {product.originalPrice && product.originalPrice > effectiveUnitPrice && (
                   <span className="text-sm text-[#8C8476] line-through">
                     {product.originalPrice.toLocaleString('vi-VN')}₫
                   </span>
@@ -284,7 +442,7 @@ export default function ProductDetail() {
                     <button
                       key={c.name}
                       type="button"
-                      onClick={() => setSelectedColor(c.name)}
+                      onClick={() => handleSelectColor(c.name)}
                       className={`relative w-8 h-8 border transition-all flex items-center justify-center cursor-pointer ${
                         selectedColor === c.name ? 'ring-1 ring-[#161514] ring-offset-2 border-[#161514]' : 'border-[#D8D2C5]'
                       }`}
@@ -315,18 +473,18 @@ export default function ProductDetail() {
               </div>
 
               <div className="grid grid-cols-4 gap-2.5">
-                {product.sizes?.map((sz) => (
+                {sizeOptions.map((sz) => (
                   <button
                     key={sz.size}
                     type="button"
-                    onClick={() => setSelectedSize(sz.size)}
+                    onClick={() => handleSelectSize(sz.size)}
                     disabled={sz.stock <= 0}
-                    className={`py-3 border text-xs font-semibold tracking-wider uppercase transition-all flex flex-col items-center justify-center gap-0.5 cursor-pointer ${
+                    className={`py-3 border text-xs font-semibold tracking-wider uppercase transition-all flex flex-col items-center justify-center gap-0.5 ${
                       selectedSize === sz.size
-                        ? 'bg-[#161514] text-[#FAF8F5] border-[#161514]'
+                        ? 'bg-[#161514] text-[#FAF8F5] border-[#161514] cursor-pointer'
                         : sz.stock <= 0
                         ? 'bg-[#F3EFE6] text-[#A8A196] border-[#E5E0D8] cursor-not-allowed'
-                        : 'bg-[#FAF8F5] text-[#161514] border-[#E5E0D8] hover:border-[#161514]'
+                        : 'bg-[#FAF8F5] text-[#161514] border-[#E5E0D8] hover:border-[#161514] cursor-pointer'
                     }`}
                   >
                     <span>{sz.size}</span>
@@ -339,27 +497,34 @@ export default function ProductDetail() {
             </div>
 
             {/* Quantity Selector */}
-            <div className="mt-6 pt-5 border-t border-[#E5E0D8] flex items-center gap-4">
+            <div className="mt-6 pt-5 border-t border-[#E5E0D8] flex flex-wrap items-center gap-4">
               <span className="text-[11px] tracking-[0.16em] uppercase font-medium text-[#161514]">SỐ LƯỢNG:</span>
               <div className="inline-flex items-center border border-[#E5E0D8] bg-[#FAF8F5]">
                 <button
                   type="button"
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="w-8 h-8 flex items-center justify-center text-[#6B655D] hover:text-[#161514] cursor-pointer"
+                  disabled={quantity <= 1 || isOutOfStock}
+                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                  className="w-8 h-8 flex items-center justify-center text-[#6B655D] hover:text-[#161514] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <Minus className="w-3 h-3" />
                 </button>
                 <span className="w-10 text-center text-xs font-semibold text-[#161514]">
-                  {quantity}
+                  {isOutOfStock ? 0 : quantity}
                 </span>
                 <button
                   type="button"
-                  onClick={() => setQuantity(quantity + 1)}
-                  className="w-8 h-8 flex items-center justify-center text-[#6B655D] hover:text-[#161514] cursor-pointer"
+                  disabled={isOutOfStock || quantity >= availableStock}
+                  onClick={() => setQuantity((q) => Math.min(availableStock, q + 1))}
+                  className="w-8 h-8 flex items-center justify-center text-[#6B655D] hover:text-[#161514] cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <Plus className="w-3 h-3" />
                 </button>
               </div>
+              <span className="text-[11px] text-[#8C8476]">
+                {isOutOfStock
+                  ? 'Phiên bản hiện tạm hết hàng'
+                  : `Tối đa ${availableStock} sản phẩm`}
+              </span>
             </div>
 
             {/* Action Buttons: Terracotta Fitting Suite CTA */}
@@ -376,17 +541,19 @@ export default function ProductDetail() {
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
+                  disabled={isOutOfStock}
                   onClick={handleAddToCart}
-                  className="btn-outline-luxury w-full py-3.5 text-xs font-semibold tracking-[0.18em]"
+                  className="btn-outline-luxury w-full py-3.5 text-xs font-semibold tracking-[0.18em] disabled:opacity-45 disabled:cursor-not-allowed"
                 >
                   <ShoppingBag className="w-3.5 h-3.5 mr-1" />
-                  <span>Thêm Vào Túi</span>
+                  <span>{isOutOfStock ? 'Hết Hàng' : 'Thêm Vào Túi'}</span>
                 </button>
 
                 <button
                   type="button"
+                  disabled={isOutOfStock}
                   onClick={handleBuyNow}
-                  className="btn-noir w-full py-3.5 text-xs font-semibold tracking-[0.18em]"
+                  className="btn-noir w-full py-3.5 text-xs font-semibold tracking-[0.18em] disabled:opacity-45 disabled:cursor-not-allowed"
                 >
                   <span>Mua Ngay</span>
                 </button>
@@ -630,6 +797,14 @@ export default function ProductDetail() {
         </div>
       </dialog>
 
+      {lightboxOpen && (
+        <ImagePreviewModal
+          imageUrl={displayStageUrl}
+          alt={product.name}
+          title={product.name}
+          onClose={() => setLightboxOpen(false)}
+        />
+      )}
     </div>
   );
 }

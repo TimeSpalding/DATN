@@ -10,15 +10,18 @@ import {
   FiTrash2,
   FiUploadCloud,
   FiEye,
+  FiXCircle,
 } from "react-icons/fi";
 import {
   getIndexingJobItems,
   getIndexingJobs,
   retryIndexingJob,
+  cancelIndexingJob,
   deleteMultipleIndexingJobs,
   deleteIndexingJob,
 } from "../../services/adminIndexingService";
 import { ImageWithFallback } from "../../components/common/ImageWithFallback";
+import { ImagePreviewModal } from "../../components/common/ImagePreviewModal";
 import { uploadImages } from "../../services/imageService";
 import { validateFile } from "../../utils/fileValidation";
 import Swal from "sweetalert2";
@@ -33,6 +36,7 @@ const statusStyles = {
   COMPLETED: "border-emerald-200 bg-emerald-50 text-emerald-800",
   FAILED: "border-rose-200 bg-rose-50 text-rose-800",
   PARTIALLY_FAILED: "border-orange-200 bg-orange-50 text-orange-800",
+  CANCELLED: "border-[#D8D2C5] bg-[#F3EFE6] text-[#6B655D]",
   PROCESSING: "border-amber-200 bg-amber-50 text-amber-800",
   INDEXED: "border-emerald-200 bg-emerald-50 text-emerald-800",
   UPLOADING: "border-[#161514] bg-[#161514] text-[#FAF8F5]",
@@ -84,7 +88,11 @@ export const AdminIndexing = () => {
   const [localImages, setLocalImages] = useState([]);
   const [page, setPage] = useState(1);
   const previewUrlsRef = useRef([]);
+  const uploadAbortRef = useRef(null);
+  const [uploadProgress, setUploadProgress] = useState(null);
+  const [previewItem, setPreviewItem] = useState(null);
   const [retryingJobId, setRetryingJobId] = useState(null);
+  const [cancellingJobId, setCancellingJobId] = useState(null);
   const [selectedJobIds, setSelectedJobIds] = useState([]);
 
   const [brandEnabled, setBrandEnabled] = useState(false);
@@ -227,8 +235,14 @@ export const AdminIndexing = () => {
   });
 
   const uploadImagesMutation = useMutation({
-    mutationFn: uploadImages,
+    mutationFn: ({ files, signal }) =>
+      uploadImages(files, {
+        signal,
+        onProgress: (progress) => setUploadProgress(progress),
+      }),
     onSuccess: (uploadedImages) => {
+      uploadAbortRef.current = null;
+      setUploadProgress(null);
       const nextSelectedJobId = uploadedImages[0]?.indexJobId ?? null;
       const mappedImages = uploadedImages.map((image) => ({
         id: image.imageId,
@@ -259,6 +273,29 @@ export const AdminIndexing = () => {
       queryClient.invalidateQueries({ queryKey: ["admin-dashboard-stats"] });
     },
     onError: (error) => {
+      const wasAborted =
+        uploadAbortRef.current?.signal?.aborted ||
+        error?.name === "AbortError" ||
+        error?.code === "ERR_CANCELED";
+      uploadAbortRef.current = null;
+      setUploadProgress(null);
+
+      if (wasAborted) {
+        setLocalImages((current) => {
+          current.forEach((img) => {
+            if (img.status === "UPLOADING" && img.previewUrl?.startsWith("blob:")) {
+              URL.revokeObjectURL(img.previewUrl);
+              previewUrlsRef.current = previewUrlsRef.current.filter(
+                (url) => url !== img.previewUrl
+              );
+            }
+          });
+          return current.filter((image) => image.status !== "UPLOADING");
+        });
+        setUploadMessage("Đã hủy tải ảnh lên.");
+        return;
+      }
+
       setLocalImages((current) =>
         current.map((image) =>
           image.status === "UPLOADING"
@@ -288,10 +325,44 @@ export const AdminIndexing = () => {
     },
   });
 
+  const cancelJobMutation = useMutation({
+    mutationFn: cancelIndexingJob,
+    onSuccess: (_data, jobId) => {
+      setUploadMessage(`Đã hủy tiến trình đồng bộ #${jobId}.`);
+      queryClient.invalidateQueries({ queryKey: ["admin-indexing-jobs"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-indexing-job-items"] });
+    },
+    onError: (error) => {
+      setUploadMessage(
+        getApiErrorMessage(error, "Không thể hủy tiến trình đồng bộ")
+      );
+    },
+    onSettled: () => {
+      setCancellingJobId(null);
+    },
+  });
+
+  const handleCancelUpload = () => {
+    uploadAbortRef.current?.abort();
+    setLocalImages((current) => {
+      current.forEach((img) => {
+        if (img.status === "UPLOADING" && img.previewUrl?.startsWith("blob:")) {
+          URL.revokeObjectURL(img.previewUrl);
+          previewUrlsRef.current = previewUrlsRef.current.filter(
+            (url) => url !== img.previewUrl
+          );
+        }
+      });
+      return current.filter((image) => image.status !== "UPLOADING");
+    });
+    setUploadProgress(null);
+    setUploadMessage("Đã hủy tải ảnh lên.");
+  };
+
   useEffect(() => {
-    const previewUrls = previewUrlsRef.current;
     return () => {
-      previewUrls.forEach((previewUrl) => URL.revokeObjectURL(previewUrl));
+      uploadAbortRef.current?.abort();
+      previewUrlsRef.current.forEach((previewUrl) => URL.revokeObjectURL(previewUrl));
     };
   }, []);
 
@@ -356,7 +427,16 @@ export const AdminIndexing = () => {
     event.target.value = "";
 
     if (validImages.length > 0) {
-      uploadImagesMutation.mutate(validImages);
+      uploadAbortRef.current?.abort();
+      const controller = new AbortController();
+      uploadAbortRef.current = controller;
+      setUploadProgress({
+        uploadedChunks: 0,
+        totalChunks: Math.max(1, Math.ceil(validImages.length / 50)),
+        uploadedCount: 0,
+        totalCount: validImages.length,
+      });
+      uploadImagesMutation.mutate({ files: validImages, signal: controller.signal });
     }
   };
 
@@ -480,6 +560,27 @@ export const AdminIndexing = () => {
             />
           </label>
 
+          {uploadImagesMutation.isPending && (
+            <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-[#161514] bg-[#FAF8F5] px-4 py-3 text-xs">
+              <div className="flex items-center gap-2.5 text-[#161514]">
+                <div className="h-3.5 w-3.5 animate-spin border border-[#161514] border-t-transparent" />
+                <span>
+                  {uploadProgress
+                    ? `Đang tải lên lô ${uploadProgress.uploadedChunks}/${uploadProgress.totalChunks} (${uploadProgress.uploadedCount}/${uploadProgress.totalCount} ảnh)...`
+                    : "Đang tải ảnh lên máy chủ..."}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={handleCancelUpload}
+                className="inline-flex cursor-pointer items-center justify-center gap-1.5 border border-[#C05A39] bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#C05A39] hover:bg-[#C05A39] hover:text-[#FAF8F5] transition-colors self-start sm:self-auto"
+              >
+                <FiXCircle className="size-3.5" />
+                <span>Hủy tải lên</span>
+              </button>
+            </div>
+          )}
+
           {displayedUploadMessage && (
             <div className="mt-4 border border-[#9E7A52]/40 bg-[#F3EFE6] px-4 py-3 text-xs text-[#161514]">
               {displayedUploadMessage}
@@ -503,15 +604,36 @@ export const AdminIndexing = () => {
                     Trạng thái hiện tại: <strong className="text-[#161514]">{selectedJob.status}</strong>
                   </p>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => retryJobMutation.mutate(selectedJob.id)}
-                  disabled={retryJobMutation.isPending}
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[#D8D2C5] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#161514] transition hover:border-[#161514] disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  <FiRotateCcw className="size-3.5" />
-                  <span>{retryJobMutation.isPending ? "Đang gửi yêu cầu..." : "Chạy lại tiến trình"}</span>
-                </button>
+                <div className="flex flex-wrap items-center gap-2">
+                  {(selectedJob.status === "PENDING" || selectedJob.status === "RUNNING") && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setCancellingJobId(selectedJob.id);
+                        cancelJobMutation.mutate(selectedJob.id);
+                      }}
+                      disabled={cancelJobMutation.isPending && cancellingJobId === selectedJob.id}
+                      className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[#C05A39] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#C05A39] transition hover:bg-[#C05A39] hover:text-[#FAF8F5] disabled:cursor-not-allowed disabled:opacity-60"
+                    >
+                      <FiXCircle className="size-3.5" />
+                      <span>
+                        {cancelJobMutation.isPending && cancellingJobId === selectedJob.id
+                          ? "Đang hủy..."
+                          : "Hủy tiến trình"}
+                      </span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() => retryJobMutation.mutate(selectedJob.id)}
+                    disabled={retryJobMutation.isPending}
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 border border-[#D8D2C5] bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#161514] transition hover:border-[#161514] disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <FiRotateCcw className="size-3.5" />
+                    <span>{retryJobMutation.isPending ? "Đang gửi yêu cầu..." : "Chạy lại tiến trình"}</span>
+                  </button>
+                </div>
               </div>
             </div>
           )}
@@ -551,15 +673,31 @@ export const AdminIndexing = () => {
                     className="group overflow-hidden border border-[#E5E0D8] bg-white"
                   >
                     <div className="relative aspect-[3/4] bg-[#F3EFE6]">
-                      <ImageWithFallback
-                        src={image.previewUrl}
-                        imageId={typeof image.id === "number" ? image.id : undefined}
-                        alt={image.fileName}
-                        className="h-full w-full object-cover"
-                      />
                       <button
                         type="button"
-                        onClick={() => handleRemoveImage(image.id)}
+                        onClick={() =>
+                          setPreviewItem({
+                            imageUrl: image.previewUrl,
+                            imageId: typeof image.id === "number" ? image.id : undefined,
+                            title: image.fileName,
+                          })
+                        }
+                        title="Nhấn để phóng to ảnh"
+                        className="w-full h-full block cursor-zoom-in"
+                      >
+                        <ImageWithFallback
+                          src={image.previewUrl}
+                          imageId={typeof image.id === "number" ? image.id : undefined}
+                          alt={image.fileName}
+                          className="h-full w-full object-cover"
+                        />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          handleRemoveImage(image.id);
+                        }}
                         className="absolute right-2 top-2 inline-flex size-8 items-center justify-center bg-[#FAF8F5]/95 border border-[#E5E0D8] text-[#C05A39] opacity-0 transition hover:bg-[#C05A39] hover:text-[#FAF8F5] group-hover:opacity-100 focus:opacity-100 cursor-pointer"
                         aria-label={`Bỏ ảnh ${image.fileName}`}
                       >
@@ -646,6 +784,7 @@ export const AdminIndexing = () => {
                 <option value="COMPLETED">COMPLETED</option>
                 <option value="FAILED">FAILED</option>
                 <option value="PARTIALLY_FAILED">PARTIALLY_FAILED</option>
+                <option value="CANCELLED">CANCELLED</option>
               </select>
             </div>
 
@@ -820,6 +959,24 @@ export const AdminIndexing = () => {
                       </div>
 
                       <div className="mt-3 flex justify-end gap-2 pt-3 border-t border-[#E5E0D8]">
+                        {(job.status === "PENDING" || job.status === "RUNNING") && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setCancellingJobId(job.id);
+                              cancelJobMutation.mutate(job.id);
+                            }}
+                            disabled={
+                              cancelJobMutation.isPending && cancellingJobId === job.id
+                            }
+                            className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 bg-white p-2 text-[#C05A39] border border-[#C05A39]/40 text-xs font-semibold uppercase tracking-wider"
+                          >
+                            <FiXCircle className="size-3.5" />
+                            <span>Hủy tiến trình</span>
+                          </button>
+                        )}
+
                         {["FAILED", "PARTIALLY_FAILED", "UPLOAD_FAILED"].includes(
                           job.status
                         ) && (
@@ -932,6 +1089,24 @@ export const AdminIndexing = () => {
                     </td>
                     <td className="hidden lg:table-cell px-4 py-3.5 text-center">
                       <div className="flex items-center justify-center gap-2">
+                        {(job.status === "PENDING" || job.status === "RUNNING") && (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setCancellingJobId(job.id);
+                              cancelJobMutation.mutate(job.id);
+                            }}
+                            disabled={
+                              cancelJobMutation.isPending && cancellingJobId === job.id
+                            }
+                            className="inline-flex cursor-pointer items-center justify-center bg-white p-2 text-[#C05A39] border border-[#C05A39]/40 transition hover:bg-[#C05A39] hover:text-[#FAF8F5] disabled:cursor-not-allowed disabled:opacity-50"
+                            title="Hủy tiến trình"
+                          >
+                            <FiXCircle className="size-3.5" />
+                          </button>
+                        )}
+
                         {["FAILED", "PARTIALLY_FAILED", "UPLOAD_FAILED"].includes(
                           job.status
                         ) && (
@@ -1033,6 +1208,16 @@ export const AdminIndexing = () => {
           </div>
         </div>
       </div>
+
+      {previewItem && (
+        <ImagePreviewModal
+          imageUrl={previewItem.imageUrl}
+          imageId={previewItem.imageId}
+          alt={previewItem.title}
+          title={previewItem.title}
+          onClose={() => setPreviewItem(null)}
+        />
+      )}
     </section>
   );
 };

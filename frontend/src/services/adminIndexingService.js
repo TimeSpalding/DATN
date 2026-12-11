@@ -69,6 +69,12 @@ export const retryIndexingJob = async (jobId) => {
   return unwrapResponse(response);
 };
 
+// Hủy tiến trình đồng bộ đang chờ hoặc đang chạy
+export const cancelIndexingJob = async (jobId) => {
+  const response = await apiClient.post(`/admin/indexing-jobs/${encodeURIComponent(jobId)}/cancel`);
+  return unwrapResponse(response);
+};
+
 export const getIndexingJobStatus = async (jobId) => {
   const response = await apiClient.get(`/admin/indexing-jobs/status/${jobId}`);
   return unwrapResponse(response);

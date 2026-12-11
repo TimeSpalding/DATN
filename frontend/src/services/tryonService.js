@@ -1,6 +1,7 @@
-import apiClient from "./apiClient";
+import apiClient, { extractApiErrorMessage } from "./apiClient";
 
 const TRYON_HISTORY_STORAGE_KEY = 'latelier_tryon_history';
+const USE_MOCK_TRYON = import.meta.env.VITE_USE_MOCK_SEARCH_RESULTS === 'true';
 const POLL_INTERVAL_MS = 2000;
 const DEFAULT_POLL_TIMEOUT_MS = 180000;
 
@@ -154,6 +155,12 @@ export const pollTryOnJob = async (
     if (status === 'FAILED') {
       throw new Error(jobData?.errorMessage || 'Quá trình thử đồ thất bại. Vui lòng kiểm tra ảnh đầu vào và thử lại.');
     }
+
+    if (status === 'CANCELLED') {
+      const cancelError = new Error(jobData?.errorMessage || 'Phiên thử đồ đã được hủy.');
+      cancelError.isCancelled = true;
+      throw cancelError;
+    }
   }
 
   throw new Error('Phiên thử đồ vượt quá thời gian chờ phản hồi. Vui lòng kiểm tra lại trong nhật ký thử đồ.');
@@ -209,6 +216,7 @@ export const requestTryOn = async ({
   clothImage,
   category = 'upper',
   onStatusChange = null,
+  onJobCreated = null,
   signal = null,
   pollTimeoutMs = DEFAULT_POLL_TIMEOUT_MS,
 }) => {
@@ -262,6 +270,7 @@ export const requestTryOn = async ({
   }
 
   if (payload?.jobId) {
+    onJobCreated?.(payload.jobId, payload);
     return pollTryOnJob(payload.jobId, {
       onStatusChange,
       signal,
@@ -274,14 +283,32 @@ export const requestTryOn = async ({
 };
 
 /**
+ * Gửi yêu cầu hủy job thử đồ đang chờ hoặc đang xử lý.
+ */
+export const cancelTryOnJob = async (jobId) => {
+  if (!jobId) {
+    throw new Error('Không tìm thấy mã công việc thử đồ để hủy.');
+  }
+  try {
+    const response = await apiClient.post(`/tryon/jobs/${encodeURIComponent(jobId)}/cancel`);
+    return response.data;
+  } catch (error) {
+    throw new Error(extractBackendErrorMessage(error, 'Không thể hủy phiên thử đồ.'), { cause: error });
+  }
+};
+
+/**
  * Lấy lịch sử thử đồ của user hiện tại.
  */
 export const getTryOnHistory = async ({ page = 0, size = 20 } = {}) => {
-  try {
-    const response = await apiClient.get("/tryon/history", { params: { page, size } });
-    if (response?.data) return response.data;
-  } catch {
-    // fallback localStorage chỉ khi offline/demo
+  if (!USE_MOCK_TRYON) {
+    try {
+      const response = await apiClient.get("/tryon/history", { params: { page, size } });
+      if (response?.data) return response.data;
+      throw new Error('Không thể tải lịch sử thử đồ.');
+    } catch (err) {
+      throw new Error(extractApiErrorMessage(err, 'Không thể tải lịch sử thử đồ.'), { cause: err });
+    }
   }
 
   const history = getStoredTryOnHistory();
@@ -304,13 +331,16 @@ export const getTryOnHistory = async ({ page = 0, size = 20 } = {}) => {
  * Xóa một record lịch sử thử đồ.
  */
 export const deleteTryOnHistory = async (historyId) => {
-  try {
-    await apiClient.delete(`/tryon/history/${historyId}`);
-  } catch (error) {
-    if (error?.response?.status === 403) {
-      throw new Error(error?.response?.data?.error?.message || 'Bạn không có quyền xóa bản ghi lịch sử này.', { cause: error });
+  if (!USE_MOCK_TRYON) {
+    try {
+      await apiClient.delete(`/tryon/history/${historyId}`);
+      return { success: true };
+    } catch (error) {
+      if (error?.response?.status === 403) {
+        throw new Error(error?.response?.data?.error?.message || 'Bạn không có quyền xóa bản ghi lịch sử này.', { cause: error });
+      }
+      throw new Error(extractApiErrorMessage(error, 'Không thể xóa bản ghi lịch sử thử đồ.'), { cause: error });
     }
-    throw new Error(extractBackendErrorMessage(error, 'Không thể xóa bản ghi lịch sử thử đồ.'), { cause: error });
   }
 
   const history = getStoredTryOnHistory().filter((h) => h.id !== historyId);

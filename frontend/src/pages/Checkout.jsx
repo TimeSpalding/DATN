@@ -7,10 +7,13 @@ import {
   Lock,
   ArrowRight,
   QrCode,
+  AlertCircle,
 } from 'lucide-react';
 import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';
 import { orderService } from '../services/orderService';
+import { extractApiErrorMessage } from '../services/apiClient';
+import { ImagePreviewModal } from '../components/common/ImagePreviewModal';
 import { resolveImageUrl } from '../utils/imageUrl';
 
 export default function Checkout() {
@@ -19,9 +22,9 @@ export default function Checkout() {
   const {
     cartItems,
     subtotal,
-    shippingFee,
+    getShippingFee,
     discountAmount,
-    totalAmount,
+    appliedCoupon,
     clearCart,
     showToast,
   } = useCart();
@@ -40,6 +43,8 @@ export default function Checkout() {
   const [paymentMethod, setPaymentMethod] = useState('COD'); // COD | BANK_TRANSFER | VNPAY
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [formErrors, setFormErrors] = useState({});
+  const [submitError, setSubmitError] = useState('');
+  const [previewItem, setPreviewItem] = useState(null);
 
   if (cartItems.length === 0) {
     return (
@@ -81,10 +86,16 @@ export default function Checkout() {
     return Object.keys(errors).length === 0;
   };
 
+  const standardShippingFee = getShippingFee('standard');
+  const expressShippingFee = getShippingFee('express');
+  const activeShippingFee = getShippingFee(shippingMethod);
+  const finalTotal = Math.max(0, subtotal - discountAmount + activeShippingFee);
+
   const handlePlaceOrder = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
 
+    setSubmitError('');
     setIsSubmitting(true);
     try {
       const result = await orderService.createOrder({
@@ -92,27 +103,25 @@ export default function Checkout() {
         items: cartItems,
         shippingMethod,
         paymentMethod,
-        subtotal,
-        shippingFee: shippingMethod === 'express' ? shippingFee + 20000 : shippingFee,
-        discountAmount,
-        totalAmount: shippingMethod === 'express' ? totalAmount + 20000 : totalAmount,
+        couponCode: appliedCoupon?.code || null,
+        clearCart: true,
         notes: formData.notes,
       });
 
       if (result?.success && result?.data) {
-        clearCart();
+        await clearCart({ skipServerSync: true });
         showToast('Đặt hàng thành công. Cửa hàng sẽ sớm liên hệ xác nhận đơn.');
-        navigate(`/order-success/${result.data.id}`, { state: { order: result.data } });
+        navigate(`/order-success/${result.data.orderNumber}`, { state: { order: result.data } });
       }
     } catch (err) {
       console.error('Order error', err);
-      showToast('Có lỗi xảy ra khi tạo đơn hàng, vui lòng thử lại', 'error');
+      const errMessage = extractApiErrorMessage(err, 'Có lỗi xảy ra khi tạo đơn hàng, vui lòng thử lại');
+      setSubmitError(errMessage);
+      showToast(errMessage, 'error');
     } finally {
       setIsSubmitting(false);
     }
   };
-
-  const finalTotal = shippingMethod === 'express' ? totalAmount + 20000 : totalAmount;
 
   return (
     <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -280,7 +289,7 @@ export default function Checkout() {
                   </div>
                 </div>
                 <span className="text-xs font-semibold text-[#161514]">
-                  {shippingFee === 0 ? <span className="text-[#C05A39]">Miễn phí</span> : `${shippingFee.toLocaleString('vi-VN')}₫`}
+                  {standardShippingFee === 0 ? <span className="text-[#C05A39]">Miễn phí</span> : `${standardShippingFee.toLocaleString('vi-VN')}₫`}
                 </span>
               </label>
 
@@ -304,7 +313,7 @@ export default function Checkout() {
                   </div>
                 </div>
                 <span className="text-xs font-semibold text-[#161514]">
-                  {((shippingFee === 0 ? 0 : shippingFee) + 20000).toLocaleString('vi-VN')}₫
+                  {expressShippingFee.toLocaleString('vi-VN')}₫
                 </span>
               </label>
             </div>
@@ -425,15 +434,27 @@ export default function Checkout() {
 
                 return (
                   <div key={item.id || item.cartItemId} className="py-3 flex items-center gap-3">
-                    <img
-                      src={resolveImageUrl(prod.image || item.image)}
-                      alt={prod.name || item.name}
-                      className="w-12 h-16 object-cover bg-[#F3EFE6] border border-[#E5E0D8] shrink-0"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = '/samples/cloth-1.jpg';
-                      }}
-                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPreviewItem({
+                          imageUrl: resolveImageUrl(prod.image || item.image),
+                          title: prod.name || item.name,
+                        })
+                      }
+                      title="Nhấn để phóng to ảnh"
+                      className="w-12 h-16 bg-[#F3EFE6] border border-[#E5E0D8] shrink-0 overflow-hidden cursor-zoom-in block"
+                    >
+                      <img
+                        src={resolveImageUrl(prod.image || item.image)}
+                        alt={prod.name || item.name}
+                        className="w-full h-full object-cover"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = '/samples/cloth-1.jpg';
+                        }}
+                      />
+                    </button>
                     <div className="flex-1 min-w-0">
                       <p className="font-serif-luxury text-sm font-normal text-[#161514] truncate">
                         {prod.name || item.name}
@@ -459,7 +480,7 @@ export default function Checkout() {
 
               {discountAmount > 0 && (
                 <div className="flex justify-between text-[#C05A39]">
-                  <span>Giảm giá:</span>
+                  <span>Giảm giá{appliedCoupon?.code ? ` (${appliedCoupon.code})` : ''}:</span>
                   <span className="font-medium">-{discountAmount.toLocaleString('vi-VN')}₫</span>
                 </div>
               )}
@@ -468,10 +489,10 @@ export default function Checkout() {
                 <span>Phí vận chuyển:</span>
                 <span className="font-medium text-[#161514]">
                   {shippingMethod === 'express'
-                    ? `${(shippingFee + 20000).toLocaleString('vi-VN')}₫ (Giao nhanh 24h)`
-                    : shippingFee === 0
+                    ? `${activeShippingFee.toLocaleString('vi-VN')}₫ (Giao nhanh 24h)`
+                    : activeShippingFee === 0
                     ? <span className="text-[#C05A39] font-medium">Miễn phí</span>
-                    : `${shippingFee.toLocaleString('vi-VN')}₫`}
+                    : `${activeShippingFee.toLocaleString('vi-VN')}₫`}
                 </span>
               </div>
 
@@ -484,6 +505,13 @@ export default function Checkout() {
                 </span>
               </div>
             </div>
+
+            {submitError && (
+              <div className="flex items-start gap-2 border border-[#C05A39]/40 bg-[#C05A39]/10 px-3.5 py-2.5 text-xs text-[#C05A39]">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{submitError}</span>
+              </div>
+            )}
 
             {/* Submit Button */}
             <button
@@ -502,6 +530,15 @@ export default function Checkout() {
           </div>
         </div>
       </form>
+
+      {previewItem && (
+        <ImagePreviewModal
+          imageUrl={previewItem.imageUrl}
+          alt={previewItem.title}
+          title={previewItem.title}
+          onClose={() => setPreviewItem(null)}
+        />
+      )}
     </div>
   );
 }

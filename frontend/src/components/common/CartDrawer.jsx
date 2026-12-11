@@ -1,11 +1,13 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { X, ShoppingBag, Plus, Minus, Trash2, ArrowRight } from 'lucide-react';
 import { useCart } from '../../contexts/CartContext';
 import { resolveImageUrl } from '../../utils/imageUrl';
+import { ImagePreviewModal } from './ImagePreviewModal';
 
 export default function CartDrawer() {
   const navigate = useNavigate();
+  const [previewItem, setPreviewItem] = useState(null);
   const {
     cartItems,
     isCartOpen,
@@ -25,6 +27,9 @@ export default function CartDrawer() {
     if (!isCartOpen) return undefined;
     const handleKeyDown = (event) => {
       if (event.key === 'Escape') {
+        if (document.querySelector('dialog[open], [data-image-lightbox-open="true"]')) {
+          return;
+        }
         closeCart();
       }
     };
@@ -126,7 +131,17 @@ export default function CartDrawer() {
                 return (
                   <div key={itemKey} className="py-4 flex gap-4">
                     {/* Item Image */}
-                    <div className="w-18 h-24 bg-[#F3EFE6] border border-[#E5E0D8] shrink-0 overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setPreviewItem({
+                          imageUrl: resolveImageUrl(itemImage),
+                          title: itemName,
+                        })
+                      }
+                      title="Nhấn để phóng to ảnh"
+                      className="w-18 h-24 bg-[#F3EFE6] border border-[#E5E0D8] shrink-0 overflow-hidden cursor-zoom-in block"
+                    >
                       <img
                         src={resolveImageUrl(itemImage)}
                         alt={itemName}
@@ -136,7 +151,7 @@ export default function CartDrawer() {
                           e.currentTarget.src = '/samples/cloth-1.jpg';
                         }}
                       />
-                    </div>
+                    </button>
 
                     {/* Info */}
                     <div className="flex-1 min-w-0 flex flex-col justify-between">
@@ -252,6 +267,15 @@ export default function CartDrawer() {
           )}
         </div>
       </div>
+
+      {previewItem && (
+        <ImagePreviewModal
+          imageUrl={previewItem.imageUrl}
+          alt={previewItem.title}
+          title={previewItem.title}
+          onClose={() => setPreviewItem(null)}
+        />
+      )}
     </div>
   );
 }

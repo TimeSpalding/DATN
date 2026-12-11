@@ -1,12 +1,14 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { FaTimes, FaImage, FaAlignLeft, FaFont, FaClock } from "react-icons/fa";
+import { FaTimes, FaImage, FaAlignLeft, FaFont, FaClock, FaExpand } from "react-icons/fa";
 import { getSearchHistoryDetail } from "../../services/searchHistoryService";
 import { ImageWithFallback } from "../common/ImageWithFallback";
+import { ImagePreviewModal } from "../common/ImagePreviewModal";
 import { formatDateTime } from "../../utils/formatDateTime";
 
 export const SearchHistoryDetailModal = ({ isOpen, onClose, searchId }) => {
   const dialogRef = useRef(null);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ["search-history-detail", searchId],
@@ -27,6 +29,9 @@ export const SearchHistoryDetailModal = ({ isOpen, onClose, searchId }) => {
   }, [isOpen]);
 
   const handleBackdropClick = (event) => {
+    if (lightboxOpen || document.querySelector('[data-image-lightbox-open="true"]')) {
+      return;
+    }
     const dialog = dialogRef.current;
     if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
     if (event.target !== dialog) return;
@@ -51,14 +56,24 @@ export const SearchHistoryDetailModal = ({ isOpen, onClose, searchId }) => {
       : "Tìm kiếm theo mô tả";
 
   return (
-    <dialog
-      ref={dialogRef}
-      closedby="any"
-      aria-labelledby="search-history-detail-title"
-      onClose={onClose}
-      onClick={handleBackdropClick}
-      className="m-auto w-[min(92vw,640px)] bg-[#FAF8F5] p-0 text-[#161514] border border-[#E5E0D8] shadow-2xl backdrop:bg-[#161514]/70 backdrop:backdrop-blur-xs"
-    >
+    <>
+      <dialog
+        ref={dialogRef}
+        closedby="any"
+        aria-labelledby="search-history-detail-title"
+        onClose={(e) => {
+          if (e.target === dialogRef.current) {
+            onClose?.();
+          }
+        }}
+        onCancel={(e) => {
+          if (lightboxOpen || document.querySelector('[data-image-lightbox-open="true"]')) {
+            e.preventDefault();
+          }
+        }}
+        onClick={handleBackdropClick}
+        className="m-auto w-[min(92vw,640px)] bg-[#FAF8F5] p-0 text-[#161514] border border-[#E5E0D8] shadow-2xl backdrop:bg-[#161514]/70 backdrop:backdrop-blur-xs"
+      >
       <div>
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#E5E0D8] bg-[#F7F5F0]">
           <div>
@@ -110,14 +125,23 @@ export const SearchHistoryDetailModal = ({ isOpen, onClose, searchId }) => {
               </div>
 
               {isImageSearch ? (
-                <div className="w-full bg-[#F3EFE6] border border-[#E5E0D8] overflow-hidden flex justify-center p-4 min-h-[16rem]">
+                <button
+                  type="button"
+                  onClick={() => setLightboxOpen(true)}
+                  title="Nhấn để phóng to ảnh truy vấn"
+                  className="group relative w-full bg-[#F3EFE6] border border-[#E5E0D8] overflow-hidden flex justify-center p-4 min-h-[16rem] cursor-zoom-in"
+                >
                   <ImageWithFallback
                     src={data?.queryImageUrl || data?.storagePath}
                     imageId={data?.queryImageId}
                     alt="Ảnh truy vấn tìm kiếm"
                     className="max-h-80 object-contain"
                   />
-                </div>
+                  <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 border border-[#E5E0D8] bg-[#FAF8F5]/90 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#161514] opacity-0 transition-opacity group-hover:opacity-100">
+                    <FaExpand className="h-3 w-3" />
+                    <span>Phóng to</span>
+                  </span>
+                </button>
               ) : (
                 <div className="w-full bg-white border border-[#E5E0D8] p-5">
                   <p className="text-[10.5px] font-semibold uppercase tracking-wider text-[#8C8476] mb-2">
@@ -151,6 +175,18 @@ export const SearchHistoryDetailModal = ({ isOpen, onClose, searchId }) => {
           )}
         </div>
       </div>
-    </dialog>
+
+      </dialog>
+
+      {lightboxOpen && (
+        <ImagePreviewModal
+          imageUrl={data?.queryImageUrl || data?.storagePath}
+          imageId={data?.queryImageId}
+          alt="Ảnh truy vấn tìm kiếm"
+          title={`Ảnh truy vấn #${searchId}`}
+          onClose={() => setLightboxOpen(false)}
+        />
+      )}
+    </>
   );
 };

@@ -52,7 +52,7 @@ export default function Catalog() {
     fetchCats();
   }, []);
 
-  const loadProducts = useCallback(async (targetPage = page) => {
+  const loadProducts = useCallback(async (targetPage = page, signal) => {
     setLoading(true);
     let minPrice = 0;
     let maxPrice = 5000000;
@@ -76,7 +76,10 @@ export default function Catalog() {
         maxPrice,
         page: targetPage,
         limit: PAGE_SIZE,
+        signal,
       });
+
+      if (signal?.aborted) return;
 
       setProducts(res?.data || []);
       if (res?.pagination) {
@@ -84,22 +87,27 @@ export default function Catalog() {
         setTotalCount(res.pagination.total || 0);
       }
     } catch (e) {
+      if (signal?.aborted || e?.name === 'AbortError' || e?.code === 'ERR_CANCELED') {
+        return;
+      }
       console.error('Failed to load catalog products', e);
     } finally {
-      setLoading(false);
+      if (!signal?.aborted) {
+        setLoading(false);
+      }
     }
   }, [appliedSearch, category, page, priceRange, selectedSize, sort]);
 
   useEffect(() => {
-    let cancelled = false;
+    const controller = new AbortController();
     queueMicrotask(() => {
-      if (!cancelled) {
-        loadProducts(page);
+      if (!controller.signal.aborted) {
+        loadProducts(page, controller.signal);
       }
     });
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return () => {
-      cancelled = true;
+      controller.abort();
     };
   }, [loadProducts, page]);
 

@@ -1,21 +1,25 @@
-import { useRef } from 'react';
-import { Upload, User, Shirt, X, RefreshCw } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { Upload, User, Shirt, X, RefreshCw, Maximize2 } from 'lucide-react';
+import { ImagePreviewModal } from './ImagePreviewModal';
 
-export default function ImageUploader({ 
-  label, 
-  icon: iconType, 
-  preview, 
-  onFileChange, 
+export default function ImageUploader({
+  label,
+  icon: iconType,
+  preview,
+  onFileChange,
   onClear,
   headerRight = null,
-  helperText = ''
+  helperText = '',
 }) {
   const inputRef = useRef(null);
+  const [previewOpen, setPreviewOpen] = useState(false);
   const IconComponent = iconType === 'person' ? User : Shirt;
 
   const handleClick = () => {
     if (!preview) {
       inputRef.current?.click();
+    } else {
+      setPreviewOpen(true);
     }
   };
 
@@ -34,9 +38,7 @@ export default function ImageUploader({
           <IconComponent className="w-3.5 h-3.5 text-[#8C8476] stroke-[1.75] shrink-0" />
           <span>{label}</span>
         </span>
-        <div className="shrink-0">
-          {headerRight}
-        </div>
+        <div className="shrink-0">{headerRight}</div>
       </div>
 
       {/* Card Stage: Rectangular sharp framing */}
@@ -51,9 +53,10 @@ export default function ImageUploader({
           w-full aspect-[3/4] max-h-[380px]
           flex flex-col items-center justify-center
           transition-all duration-300 ease-out
-          ${preview
-            ? 'border border-[#E5E0D8] bg-[#FAF8F5]'
-            : 'border border-dashed border-[#D8D2C5] hover:border-[#161514] bg-[#F7F5F0] hover:bg-[#FAF8F5] cursor-pointer'
+          ${
+            preview
+              ? 'border border-[#E5E0D8] bg-[#FAF8F5] cursor-zoom-in'
+              : 'border border-dashed border-[#D8D2C5] hover:border-[#161514] bg-[#F7F5F0] hover:bg-[#FAF8F5] cursor-pointer'
           }
         `}
       >
@@ -76,34 +79,51 @@ export default function ImageUploader({
               alt={label}
               className="w-full h-full object-contain bg-[#F3EFE6] transition-transform duration-700 group-hover:scale-[1.02]"
             />
-            
+
             {/* Subtle dark bottom vignette */}
-            <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#161514]/80 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
-            
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#161514]/80 to-transparent opacity-0 transition-opacity duration-200 group-hover:opacity-100" />
+
             {/* Bottom Status Tag */}
             <div className="absolute bottom-3 inset-x-3 flex items-center justify-between opacity-0 translate-y-1 transition-all duration-200 group-hover:opacity-100 group-hover:translate-y-0">
               <span className="text-[#FAF8F5] text-[10px] font-medium tracking-[0.16em] uppercase px-2.5 py-1 bg-[#161514]/80 backdrop-blur-xs border border-white/10">
                 {label} Đã Sẵn Sàng
               </span>
 
-              {/* Replace trigger */}
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  inputRef.current?.click();
-                }}
-                className="w-7 h-7 bg-[#161514]/80 backdrop-blur-xs text-[#FAF8F5] flex items-center justify-center hover:bg-[#C05A39] transition-all cursor-pointer border border-white/10"
-                title="Thay ảnh khác"
-              >
-                <RefreshCw className="w-3 h-3" />
-              </button>
+              <div className="flex items-center gap-1.5">
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setPreviewOpen(true);
+                  }}
+                  className="w-7 h-7 bg-[#161514]/80 backdrop-blur-xs text-[#FAF8F5] flex items-center justify-center hover:bg-[#C05A39] transition-all cursor-pointer border border-white/10"
+                  title="Phóng to ảnh"
+                  aria-label={`Phóng to ${label}`}
+                >
+                  <Maximize2 className="w-3 h-3" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    inputRef.current?.click();
+                  }}
+                  className="w-7 h-7 bg-[#161514]/80 backdrop-blur-xs text-[#FAF8F5] flex items-center justify-center hover:bg-[#C05A39] transition-all cursor-pointer border border-white/10"
+                  title="Thay ảnh khác"
+                >
+                  <RefreshCw className="w-3 h-3" />
+                </button>
+              </div>
             </div>
 
             {/* Clear button */}
             <button
               type="button"
-              onClick={(e) => { e.stopPropagation(); onClear(); }}
+              onClick={(e) => {
+                e.stopPropagation();
+                onClear();
+              }}
               className="absolute top-2.5 right-2.5 w-7 h-7 bg-[#161514]/80 backdrop-blur-xs text-[#FAF8F5] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 hover:bg-[#C05A39] cursor-pointer"
               title="Xóa ảnh"
             >
@@ -131,6 +151,15 @@ export default function ImageUploader({
           </div>
         )}
       </div>
+
+      {previewOpen && preview && (
+        <ImagePreviewModal
+          imageUrl={preview}
+          alt={label}
+          title={label}
+          onClose={() => setPreviewOpen(false)}
+        />
+      )}
     </div>
   );
 }

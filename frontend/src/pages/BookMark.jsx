@@ -1,7 +1,7 @@
 import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useInView } from "react-intersection-observer";
 import { useEffect, useState } from "react";
-import { FaArrowUp, FaImage, FaTrash, FaTrashRestore, FaTimes } from "react-icons/fa";
+import { FaArrowUp, FaImage, FaTrash, FaTrashRestore, FaTimes, FaExpand } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import { deleteBookmark, getBookmarks } from "../services/bookmarkService";
 import { getImageBlob } from "../services/imageService";
@@ -162,6 +162,8 @@ const HighResPreviewModal = ({ bookmark, onClose }) => {
     <ImagePreviewModal
       imageId={bookmark.imageId}
       imageUrl={imageUrl}
+      title={getCleanGarmentTitle(bookmark)}
+      alt={getCleanGarmentTitle(bookmark)}
       onClose={onClose}
     />
   );
@@ -173,6 +175,7 @@ export const BookMark = () => {
   const { wishlistItems, toggleWishlist } = useWishlist();
 
   const [previewImage, setPreviewImage] = useState(null);
+  const [previewProduct, setPreviewProduct] = useState(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   const { ref, inView } = useInView();
@@ -369,6 +372,19 @@ export const BookMark = () => {
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
+                      setPreviewProduct(prod);
+                    }}
+                    aria-label="Phóng to ảnh sản phẩm"
+                    title="Phóng to ảnh"
+                    className="absolute left-2.5 top-2.5 cursor-pointer flex h-8 w-8 items-center justify-center bg-[#FAF8F5]/90 border border-[#E5E0D8] text-[#161514] hover:bg-[#161514] hover:text-[#FAF8F5] transition-all"
+                  >
+                    <FaExpand className="h-3 w-3" />
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
                       toggleWishlist(prod.id);
                       addToast("Đã xóa khỏi danh sách yêu thích", "info");
                     }}
@@ -449,6 +465,15 @@ export const BookMark = () => {
         <HighResPreviewModal
           bookmark={previewImage}
           onClose={() => setPreviewImage(null)}
+        />
+      )}
+
+      {previewProduct && (
+        <ImagePreviewModal
+          imageUrl={resolveImageUrl(previewProduct.image)}
+          alt={previewProduct.name}
+          title={previewProduct.name}
+          onClose={() => setPreviewProduct(null)}
         />
       )}
 
