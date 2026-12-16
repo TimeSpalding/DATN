@@ -34,6 +34,8 @@ public class ImageSearchResponse extends PageResponseAbstract {
     private Long searchId;
     private String searchType;
     private String queryImageUrl;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private Long queryImageId;
     private Long processingTimeMs;
     private List<SearchResultItem> results;
     @JsonInclude(JsonInclude.Include.NON_NULL)

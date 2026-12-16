@@ -16,11 +16,14 @@ _KEEP_FIELDS = {
 }
 _CLAUSE_BOUNDARY = re.compile(
     r"(?<!\w)(?:(?P<keep>giữ(?: nguyên)?|giu(?: nguyen)?|keep|retain)"
-    r"|(?P<change>đổi(?: sang| thành)?|doi(?: sang| thanh)?|chuyển sang|thay bằng|thay vào đó|nhưng|mà(?: là)?|change(?: to)?|switch to)"
+    r"|(?P<change>đổi(?: sang| thành)?|doi(?: sang| thanh)?|chuyển sang|thay bằng|thay vào đó|nhưng|mà(?: là)?"
+    r"|change(?: to)?|switch to|(?:rồi|roi|và|va) (?:thêm|them|bổ sung|bo sung)|(?:and|then) add)"
     r"|(?P<exclude>loại bỏ|bỏ|tránh|without|avoid|remove|"
     r"không(?: có)?(?! (?:có )?cổ\b)|khong(?: co)?(?! (?:co )?co\b)))(?!\w)"
-    r"|(?P<separator>[,;.!?])"
+    r"|(?P<separator>[;.!?]|,(?!\s*(?:hoặc|hoac|hay|or)\b))"
 )
+_ALTERNATIVE = re.compile(r"(?:,\s*)?\b(?:hoặc|hoac|hay|or)\b")
+_COLOR_REQUEST = re.compile(r"\b(?:màu|colou?r)\b|\bmau\s+(?=xanh\b|neon\b|pastel\b)")
 
 
 def _words(text: str) -> tuple[str, ...]:
@@ -39,9 +42,21 @@ class ComposedIntent:
     change: dict[str, list[str]] = field(default_factory=dict)
     exclude: dict[str, list[str]] = field(default_factory=dict)
     has_exclusion: bool = False
+    unverified_clauses: list[str] = field(default_factory=list)
+    alternatives: list[dict[str, list[str]]] = field(default_factory=list)
+    keep_shape: bool = False
+
+    def requested_attributes(self) -> dict[str, list[str]]:
+        """Combine values for the embedding prompt, keeping exact clauses separate."""
+        requested = self.keep | self.change
+        for option in self.alternatives:
+            for key, values in option.items():
+                if key not in self.keep and key not in self.change:
+                    requested[key] = list(dict.fromkeys([*requested.get(key, []), *values]))
+        return requested
 
     def target_attributes(self, reference: dict[str, list[str]]) -> dict[str, list[str]]:
-        target = reference | self.keep | self.change
+        target = reference | self.requested_attributes()
         for key, excluded in self.exclude.items():
             allowed = [value for value in target.get(key, []) if value not in excluded]
             if allowed:
@@ -51,15 +66,30 @@ class ComposedIntent:
         return target
 
     def issues(self, metadata: dict) -> list[dict]:
-        issues = []
         required = self.keep | self.change
-        for key in (required | self.exclude):
+        shared_issues = self._issues(metadata, required, self.exclude)
+        if not self.alternatives:
+            return shared_issues
+
+        closest = min(
+            (self._issues(metadata, option, {}) for option in self.alternatives),
+            key=lambda issues: (len(issues), sum(issue["reason"] == "mismatch" for issue in issues)),
+        )
+        for issue in closest:
+            if issue not in shared_issues:
+                shared_issues.append(issue)
+        return shared_issues
+
+    @staticmethod
+    def _issues(metadata: dict, required: dict, excluded: dict) -> list[dict]:
+        issues = []
+        for key in (required | excluded):
             raw = metadata.get(key)
             actual = raw.strip() if isinstance(raw, str) and raw.strip() else None
             normalized = unicodedata.normalize("NFC", actual).casefold() if actual else None
             if normalized is None:
                 reason = "unknown"
-            elif normalized in self.exclude.get(key, []) or (key in required and normalized not in required[key]):
+            elif normalized in excluded.get(key, []) or (key in required and normalized not in required[key]):
                 reason = "mismatch"
             else:
                 continue
@@ -108,21 +138,27 @@ class ComposedIntentParser:
         text = " ".join(unicodedata.normalize("NFC", text).casefold().split())
         intent = ComposedIntent()
         operation = "change"
+        explicit_operation = False
         start = 0
         for boundary in _CLAUSE_BOUNDARY.finditer(text):
-            self._add_clause(intent, operation, text[start:boundary.start()], reference)
+            self._add_clause(intent, operation, text[start:boundary.start()], reference, explicit_operation)
             operation = boundary.lastgroup or "change"
+            explicit_operation = operation != "separator"
             if operation == "separator":
                 operation = "change"
             intent.has_exclusion |= operation == "exclude"
             start = boundary.end()
-        self._add_clause(intent, operation, text[start:], reference)
+        self._add_clause(intent, operation, text[start:], reference, explicit_operation)
         return intent
 
-    def _add_clause(self, intent: ComposedIntent, operation: str, text: str, reference: dict[str, str]) -> None:
+    def _add_clause(
+        self, intent: ComposedIntent, operation: str, text: str, reference: dict[str, str], explicit: bool
+    ) -> None:
         attributes = self._extract(text)
         if operation == "keep":
-            phrase = f" {' '.join(_words(_unaccented(text)))} "
+            words = _words(_unaccented(text))
+            intent.keep_shape |= any(word in {"kieu", "phom", "form"} for word in words)
+            phrase = f" {' '.join(words)} "
             for key, aliases in _KEEP_FIELDS.items():
                 if key in reference and key not in attributes and any(
                     f" {_unaccented(alias)} " in phrase for alias in aliases
@@ -139,6 +175,43 @@ class ComposedIntentParser:
                 attributes["category"] = [
                     value for value in self.labels["category"].values() if value.startswith(broad)
                 ]
+
+        alternatives = _ALTERNATIVE.split(text)
+        unsupported_alternatives = False
+        grouped = False
+        if len(alternatives) > 1:
+            choices = [self._extract(choice) for choice in alternatives]
+            options = [
+                {key: values for key, values in choice.items() if key != "category"}
+                for choice in choices
+            ]
+            categories = [choice.get("category") for choice in choices]
+            shared_category = categories[0]
+            # A category mentioned before the first option applies to all options.
+            grouped = (
+                operation != "exclude" and not intent.alternatives
+                and all(category is None or category == shared_category for category in categories)
+                and len(options[0]) > 1
+                and all(option.keys() == options[0].keys() for option in options)
+                and all(len(values) == 1 for option in options for values in option.values())
+            )
+            if grouped:
+                intent.alternatives = options
+                attributes = {key: values for key, values in attributes.items() if key not in options[0]}
+            # Earlier attributes can be shared by all choices: "áo sơ mi đen hoặc trắng".
+            choice_field = next(reversed(choices[0]), None)
+            unsupported_alternatives = not grouped and (choice_field is None or any(
+                tuple(choice) != (choice_field,) for choice in choices[1:]
+            ))
+        unrecognized_color = (
+            "color" not in attributes
+            and not (grouped and "color" in options[0])
+            and _COLOR_REQUEST.search(text)
+        )
+        if unsupported_alternatives or unrecognized_color or (
+            explicit and not attributes and _words(text) and not grouped
+        ):
+            intent.unverified_clauses.append(text.strip())
 
         for key, values in attributes.items():
             if operation == "exclude":
@@ -169,7 +242,7 @@ def rank_candidates(
     min_score = min(scores[image_id] for image_id in metadata)
     max_score = max(scores[image_id] for image_id in metadata)
     score_range = max_score - min_score or 1e-6
-    required = intent.keep | intent.change
+    required = intent.requested_attributes()
     weights = {key: 3.0 if key in required else 2.0 if key == "category" else 1.0 for key in target}
     total_weight = sum(weights.values())
 

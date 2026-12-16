@@ -1,9 +1,12 @@
+# syntax=docker/dockerfile:1.7
 FROM python:3.11-slim AS builder
+
+ARG TORCH_INDEX_URL=https://download.pytorch.org/whl/cpu
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    UV_LINK_MODE=copy \
     VIRTUAL_ENV=/opt/venv
 
 WORKDIR /app
@@ -13,8 +16,11 @@ ENV PATH="${VIRTUAL_ENV}/bin:${PATH}"
 
 COPY requirements.txt ./
 
-RUN --mount=type=cache,target=/root/.cache/pip \
-    pip install uv && uv pip install -r requirements.txt
+RUN --mount=type=cache,target=/root/.cache/uv \
+    --mount=type=cache,target=/root/.cache/pip \
+    pip install uv \
+    && uv pip install --index-url ${TORCH_INDEX_URL} torch torchvision \
+    && uv pip install --extra-index-url ${TORCH_INDEX_URL} --index-strategy unsafe-best-match -r requirements.txt
 
 FROM python:3.11-slim AS runtime
 
@@ -36,7 +42,7 @@ RUN sed -i 's|http://deb.debian.org|https://deb.debian.org|g' /etc/apt/sources.l
 
 RUN groupadd --system app && useradd --system --gid app --create-home app
 
-COPY --from=builder --chown=app:app /opt/venv /opt/venv
+COPY --from=builder /opt/venv /opt/venv
 COPY --chown=app:app app ./app
 
 EXPOSE 8000

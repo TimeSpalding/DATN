@@ -188,6 +188,20 @@ public class SearchService {
             Integer page,
             Integer pageSize
     ) {
+        return searchByComposed(image, imageId, modificationText, imageWeight, username, limit, page, pageSize, false);
+    }
+
+    public ImageSearchResponse searchByComposed(
+            MultipartFile image,
+            Long imageId,
+            String modificationText,
+            Float imageWeight,
+            String username,
+            Integer limit,
+            Integer page,
+            Integer pageSize,
+            boolean includeClosest
+    ) {
         long startTime = System.currentTimeMillis();
         if ((image == null || image.isEmpty()) && imageId == null) {
             throw new SearchException("IMAGE_REQUIRED", "Either image file or imageId must be provided", HttpStatus.BAD_REQUEST);
@@ -201,6 +215,7 @@ public class SearchService {
             ComposedEmbeddingRequest composedReq;
             String queryImageUrl;
             String queryStoragePath;
+            Long queryImageId = imageId;
 
             if (imageId != null) {
                 ImageEntity indexedImage = imageRepository.findByIdAndDeletedFalse(imageId)
@@ -253,9 +268,10 @@ public class SearchService {
                         .height(thumbnail.height() != null ? thumbnail.height() : validated.height())
                         .indexStatus(null)
                         .build();
-                imageRepository.save(queryImage);
+                queryImageId = imageRepository.save(queryImage).getId();
             }
 
+            composedReq.setIncludeClosest(includeClosest);
             AiEmbeddingClient.ComposedSearchResult searchResult = aiEmbeddingClient.getComposedSearchResults(
                     composedReq,
                     pageCriteria.limit(),
@@ -275,7 +291,7 @@ public class SearchService {
             );
             long totalElements = resolveTotalElements(searchResult.getTotalElements(), pageCriteria.offset(), results.size());
 
-            SearchHistory history = pageCriteria.page() == 0 ? saveHistory(
+            SearchHistory history = pageCriteria.page() == 0 && !includeClosest ? saveHistory(
                     username, SearchType.COMPOSED,
                     modificationText.trim(), queryStoragePath, imageId, startTime
             ) : null;
@@ -284,6 +300,7 @@ public class SearchService {
             response.setSearchId(history == null ? null : history.getId());
             response.setSearchType(SearchType.COMPOSED.name());
             response.setQueryImageUrl(queryImageUrl);
+            response.setQueryImageId(queryImageId);
             response.setComposition(searchResult.getComposition());
             response.setProcessingTimeMs(history == null
                     ? System.currentTimeMillis() - startTime

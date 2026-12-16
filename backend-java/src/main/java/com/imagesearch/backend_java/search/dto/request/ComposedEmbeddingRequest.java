@@ -31,4 +31,6 @@ public class ComposedEmbeddingRequest {
      */
     @Builder.Default
     private Float imageWeight = 0.6f;
+
+    private boolean includeClosest;
 }

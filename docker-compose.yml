@@ -79,11 +79,18 @@ services:
     depends_on:
       minio:
         condition: service_started
-    entrypoint: >
-      /bin/sh -c " until mc alias set local ${MINIO_BOOTSTRAP_ENDPOINT:-http://minio:9000} ${MINIO_ROOT_USER} ${MINIO_ROOT_PASSWORD}; do
-        echo 'waiting for minio...';
-        sleep 2;
-      done; mc mb local/${MINIO_BUCKET} || true; mc anonymous set download local/${MINIO_BUCKET}; exit 0; "
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        until mc alias set local ${MINIO_BOOTSTRAP_ENDPOINT:-http://minio:9000} ${MINIO_ROOT_USER} ${MINIO_ROOT_PASSWORD}; do
+          echo 'waiting for minio...'
+          sleep 2
+        done
+        mc mb local/${MINIO_BUCKET} || true
+        printf '{"Version":"2012-10-17","Statement":[{"Effect":"Allow","Principal":{"AWS":["*"]},"Action":["s3:GetObject"],"Resource":["arn:aws:s3:::%s/*"]},{"Effect":"Deny","Principal":{"AWS":["*"]},"Action":["s3:GetObject"],"Resource":["arn:aws:s3:::%s/tryon/*"]}]}' "${MINIO_BUCKET}" "${MINIO_BUCKET}" > /tmp/minio-policy.json
+        mc anonymous set-json /tmp/minio-policy.json local/${MINIO_BUCKET}
+        exit 0
     restart: "no"
 
   backend-ai:
@@ -103,6 +110,7 @@ services:
       QDRANT_COLLECTION: ${QDRANT_COLLECTION}
       QDRANT_COLLECTION_V2: ${QDRANT_COLLECTION_V2:-images_v2}
       ENABLE_IMAGES_V2: ${ENABLE_IMAGES_V2:-true}
+      YOLO_ONNX_PATH: /models/yolov8n_garment.onnx
       BACKEND_JAVA_URL: http://backend-java:8080
       MINIO_ENDPOINT: ${MINIO_ENDPOINT:-http://minio:9000}
       MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
@@ -113,11 +121,11 @@ services:
       OCR_MODEL_CACHE: ${OCR_MODEL_CACHE}
       HF_HOME: ${HF_HOME}
       TORCH_HOME: ${TORCH_HOME}
-      INDEXING_DOWNLOAD_WORKERS: 64
-      INDEXING_SCAN_LIMIT: 250
+      INDEXING_DOWNLOAD_WORKERS: ${INDEXING_DOWNLOAD_WORKERS:-8}
+      INDEXING_SCAN_LIMIT: ${INDEXING_SCAN_LIMIT:-24}
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       CATVTON_SERVICE_URL: ${CATVTON_SERVICE_URL:-}
-      CATVTON_TIMEOUT_SECONDS: ${CATVTON_TIMEOUT_SECONDS:-120}
+      CATVTON_TIMEOUT_SECONDS: ${CATVTON_TIMEOUT_SECONDS:-240}
       TRYON_MAX_IMAGE_SIZE_BYTES: ${APP_TRYON_MAX_IMAGE_SIZE_BYTES:-10485760}
       RABBITMQ_ENABLED: ${RABBITMQ_ENABLED:-true}
       RABBITMQ_HOST: rabbitmq
@@ -149,6 +157,8 @@ services:
     volumes:
       - base-model-cache:/app/base_model_cache
       - ocr-model-cache:/app/ocr_model_cache
+      - ./backend-ai/models:/models:ro
+      - ./backend-ai/scripts/reindex_v2.py:/app/scripts/reindex_v2.py:ro
     restart: unless-stopped
 
   backend-java:

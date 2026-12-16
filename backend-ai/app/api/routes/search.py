@@ -343,6 +343,7 @@ class ComposedSearchRequest(BaseModel):
     offset: int = Field(default=0, ge=0)
     pageSize: int | None = None
     excludedImageId: int | None = None   # Loại trừ chính ảnh gốc khỏi kết quả
+    includeClosest: bool = False
 
 
 class RankedItem(BaseModel):
@@ -361,6 +362,10 @@ class ComposedSearchDetails(BaseModel):
     change: dict[str, list[str]] = Field(default_factory=dict)
     exclude: dict[str, list[str]] = Field(default_factory=dict)
     closestMatchIssues: list[ComposedMatchIssue] = Field(default_factory=list)
+    matchMode: str = "semantic"
+    closestAvailable: bool = False
+    unverifiedClauses: list[str] = Field(default_factory=list)
+    alternatives: list[dict[str, list[str]]] = Field(default_factory=list)
 
 
 class ComposedSearchResponse(BaseModel):
@@ -430,6 +435,7 @@ async def composed_search(request: ComposedSearchRequest):
             page_size=page_size,
             clip_model_obj=clip_model,
             modification_text=request.modificationText,
+            include_closest=request.includeClosest,
         )
         results = [RankedItem(**item) for item in payload["results"]]
         logger.info(

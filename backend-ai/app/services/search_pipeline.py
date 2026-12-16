@@ -10,6 +10,8 @@ MAX_PAGE_SIZE = 100
 MAX_RERANK_WINDOW = 200
 IMG_ATTR_KEYS = ["category", "color", "pattern", "style", "sleeve", "neckline", "gender"]
 RERANK_KEYS = ["category", "color", "pattern", "sleeve", "neckline", "style", "gender"]
+STRUCTURE_WEIGHTS = {"sleeve": 2, "neckline": 1, "pattern": 2}
+STRUCTURE_RERANK_WINDOW = 5
 
 
 def normalize_pagination(
@@ -87,11 +89,31 @@ def build_qdrant_filter(filters: dict):
     for key, vals in filters.items():
         if not vals:
             continue
-        if len(vals) == 1:
-            conditions.append(FieldCondition(key=key, match=MatchValue(value=vals[0])))
-        else:
-            conditions.append(FieldCondition(key=key, match=MatchAny(any=vals)))
+        matcher = MatchValue(value=vals[0]) if len(vals) == 1 else MatchAny(any=vals)
+        conditions.append(Filter(should=[
+            FieldCondition(key=f"metadata_ai.{key}", match=matcher),
+            FieldCondition(key=key, match=matcher),
+        ]))
     return Filter(must=conditions) if conditions else None
+
+
+def composed_qdrant_filter(required: dict, excluded: dict, alternatives: list[dict] | None = None):
+    from qdrant_client.http.models import FieldCondition, Filter, MatchAny
+
+    def matches(key, values):
+        return Filter(should=[
+            FieldCondition(key=f"metadata_ai.{key}", match=MatchAny(any=values)),
+            FieldCondition(key=key, match=MatchAny(any=values)),
+        ])
+
+    must = [matches(key, values) for key, values in required.items() if values]
+    must_not = [matches(key, values) for key, values in excluded.items() if values]
+    if alternatives:
+        must.append(Filter(should=[
+            Filter(must=[matches(key, values) for key, values in option.items()])
+            for option in alternatives
+        ]))
+    return Filter(must=must, must_not=must_not) if must or must_not else None
 
 
 def fetch_active_metadata_by_id(candidate_ids: list[int]) -> tuple[set[int], dict[int, dict]]:
@@ -221,6 +243,9 @@ def search_by_image_sync(
     enable_v2 = os.environ.get("ENABLE_IMAGES_V2", "true").lower() in ("true", "1", "yes")
     use_v2 = (pil_image is not None) and (not garment_detector_obj.is_stub) and enable_v2
     detected_label: str | None = None
+    rerank_window = min(effective_limit, MAX_RERANK_WINDOW)
+    best_per_image: dict[int, tuple[float, dict]] = {}
+    crop_vector: list[float] | None = None
 
     if use_v2:
         if target_category:
@@ -228,35 +253,23 @@ def search_by_image_sync(
         else:
             garment = garment_detector_obj.detect_best(pil_image)
         detected_label = garment.label.value
-        is_fallback_detect = detected_label == "full"
-        v_query = clip_model_obj.get_image_embedding(garment.crop)
-    else:
-        v_query = image_embedding if image_embedding else clip_model_obj.get_image_embedding(pil_image)
-        is_fallback_detect = True
+        if detected_label != "full":
+            crop_vector = clip_model_obj.get_image_embedding(garment.crop)
+            v2_hits = images_v2_client_obj.search(query_vector=crop_vector, limit=rerank_window, label_filter=None)
+            for orig_id, score, payload in v2_hits:
+                orig_key = int(orig_id)
+                previous = best_per_image.get(orig_key)
+                if previous is None or float(score) > previous[0]:
+                    best_per_image[orig_key] = (float(score), payload or {})
 
-    img_attrs = clip_model_obj.predict_all_attributes(v_query)
-    query_filters = image_attribute_filters(img_attrs)
-    rerank_window = min(effective_limit, MAX_RERANK_WINDOW)
-
-    v2_hits = None
-    if use_v2 and not is_fallback_detect:
-        v2_hits = images_v2_client_obj.search(query_vector=v_query, limit=rerank_window, label_filter=None)
-        min_expected = min(5, rerank_window)
-        if not v2_hits or len(v2_hits) < min_expected:
-            use_v2 = False
-
-    if use_v2 and not is_fallback_detect and v2_hits:
-        best_per_image: dict[int, tuple[float, dict]] = {}
-        for orig_id, score, payload in v2_hits:
-            orig_key = int(orig_id)
-            prev_score, _ = best_per_image.get(orig_key, (-1.0, {}))
-            if float(score) > prev_score:
-                best_per_image[orig_key] = (float(score), payload or {})
+    if crop_vector is not None and best_per_image and len(best_per_image) >= min(5, rerank_window):
+        v_query = crop_vector
         candidate_ids = list(best_per_image.keys())
         cosine_scores = {img_id: score for img_id, (score, _) in best_per_image.items()}
         payload_by_id = {img_id: pl for img_id, (_, pl) in best_per_image.items()}
         search_mode = "images_v2"
     else:
+        v_query = image_embedding if image_embedding else clip_model_obj.get_image_embedding(pil_image)
         full_hits = qdrant_wrapper.client.search(
             collection_name=qdrant_wrapper.collection_name,
             query_vector=v_query,
@@ -276,6 +289,8 @@ def search_by_image_sync(
         payload_by_id = {}
         search_mode = "images_full"
 
+    query_filters = image_attribute_filters(clip_model_obj.predict_all_attributes(v_query))
+    logger.info("[SearchByImage] mode=%s detected_label=%s candidates=%d", search_mode, detected_label, len(candidate_ids))
     if not candidate_ids:
         return {"results": [], "totalElements": 0, "offset": offset, "queryAttributes": query_filters}
 
@@ -464,13 +479,39 @@ def composed_prepare_sync(
             applicable_reference["material"] = img_attrs["material"]
         intent = parser.parse(modification_text, applicable_reference)
         text_filters = dict(intent.change)
-        if intent.keep or intent.has_exclusion:
-            # Sentinel key so callers know explicit constraints were parsed and skip broad LLM fallback
+        if intent.keep or intent.has_exclusion or intent.unverified_clauses or intent.alternatives:
+            # Keep explicit and unsupported edits on the structured path.
             text_filters["_has_explicit_intent"] = ["true"]
         return v_img, img_attrs, text_filters
 
     text_filters = clip_model_obj.extract_tags_from_text(modification_text)
     return v_img, img_attrs, text_filters
+
+
+def prefer_reference_structure(ranked, reference, metadata):
+    """Prefer matching garment details within the first five verified results."""
+    if len(ranked) < 2:
+        return ranked
+    known = {key: reference[key] for key in STRUCTURE_WEIGHTS if reference.get(key)}
+
+    def agreement(values):
+        return sum(STRUCTURE_WEIGHTS[key] for key, value in known.items() if values.get(key) == value)
+
+    head_agreement = agreement(metadata.get(ranked[0][0], {}))
+    if head_agreement == sum(STRUCTURE_WEIGHTS[key] for key in known):
+        return ranked
+
+    candidates = [
+        (position, metadata.get(image_id, {}))
+        for position, (image_id, _) in enumerate(ranked[:STRUCTURE_RERANK_WINDOW])
+        if position > 0
+    ]
+    for fields in (("sleeve", "neckline", "pattern"), ("sleeve", "neckline"), ("sleeve",)):
+        required = {key: known[key] for key in fields if key in known}
+        for position, attributes in candidates:
+            if required and all(attributes.get(key) == value for key, value in required.items()) and agreement(attributes) > head_agreement:
+                return [ranked[position], *ranked[:position], *ranked[position+1:]]
+    return ranked
 
 
 def composed_rank_sync(
@@ -485,6 +526,7 @@ def composed_rank_sync(
     clip_model_obj: Any = None,
     qdrant_wrapper: Any = None,
     modification_text: str | None = None,
+    include_closest: bool = False,
 ) -> dict[str, Any]:
     import importlib
     import torch
@@ -531,14 +573,18 @@ def composed_rank_sync(
         intent = parser.parse(modification_text, applicable_reference)
         target = intent.target_attributes(reference)
         explicit = intent.keep | intent.change
+        requested = intent.requested_attributes()
+        has_constraints = bool(requested or intent.exclude)
         categories = target.get("category", [])
         if categories and all(cat in NO_SLEEVE_NECK for cat in categories):
             for key in ("sleeve", "neckline"):
-                if key not in explicit:
+                if key not in requested:
                     target.pop(key, None)
 
         prompt = prompt_fn(target)
-        if not explicit and not intent.has_exclusion:
+        if intent.unverified_clauses:
+            prompt = prompt_fn(explicit) + ", " + modification_text.strip()
+        elif not requested and not intent.has_exclusion:
             if clean_text_filters.get("style"):
                 target["style"] = clean_text_filters["style"]
                 prompt = prompt_fn(target)
@@ -547,75 +593,108 @@ def composed_rank_sync(
 
         t_img = F.normalize(torch.tensor(v_img, dtype=torch.float32).unsqueeze(0), dim=-1)
         t_text = F.normalize(torch.tensor(clip_model_obj.get_text_embedding(prompt), dtype=torch.float32).unsqueeze(0), dim=-1)
-        v_composed = F.normalize(w * t_img + (1.0 - w) * t_text, dim=-1).squeeze(0).tolist()
-
-        qdrant_filter = None
-        if categories:
-            qdrant_filter = Filter(must=[
-                FieldCondition(key="category", match=MatchAny(any=expand_category_group(categories)))
-            ])
-
-        qdrant_hits = qdrant_wrapper.client.search(
+        composed_vector = F.normalize(w * t_img + (1.0 - w) * t_text, dim=-1).squeeze(0)
+        category_filter = {"category": expand_category_group(categories)} if categories else {}
+        visual_filter = None if has_constraints else composed_qdrant_filter(category_filter, {})
+        visual_hits = qdrant_wrapper.client.search(
             collection_name=qdrant_wrapper.collection_name,
-            query_vector=v_composed,
+            query_vector=composed_vector.tolist(),
             limit=search_limit,
-            query_filter=qdrant_filter,
+            query_filter=visual_filter,
             with_payload=False,
             with_vectors=False,
         )
-        candidate_ids, cosine_scores = _dedup(qdrant_hits)
-        if not candidate_ids and qdrant_filter is not None:
-            qdrant_hits = qdrant_wrapper.client.search(
+        if not visual_hits and visual_filter is not None:
+            visual_hits = qdrant_wrapper.client.search(
                 collection_name=qdrant_wrapper.collection_name,
-                query_vector=v_composed,
+                query_vector=composed_vector.tolist(),
                 limit=search_limit,
                 with_payload=False,
                 with_vectors=False,
             )
-            candidate_ids, cosine_scores = _dedup(qdrant_hits)
-
-        empty_composition = {
-            "keep": intent.keep,
-            "change": intent.change,
-            "exclude": intent.exclude,
-            "closestMatchIssues": [],
-        }
-        text_keys = list(intent.change)
-
-        if not candidate_ids:
-            return {
-                "results": [],
-                "totalElements": 0,
-                "offset": offset,
-                "targetAttributes": target,
-                "textKeys": text_keys,
-                "composition": empty_composition,
-            }
-
-        active_ids, metadata_by_id = fetch_active_metadata_by_id(candidate_ids)
-        active_candidates = [img_id for img_id in candidate_ids if img_id in active_ids]
-        if not active_candidates:
-            return {
-                "results": [],
-                "totalElements": 0,
-                "offset": offset,
-                "targetAttributes": target,
-                "textKeys": text_keys,
-                "composition": empty_composition,
-            }
-
-        active_scores = {img_id: cosine_scores[img_id] for img_id in active_candidates}
-        active_metadata = {img_id: metadata_by_id.get(img_id, {}) for img_id in active_candidates}
-        ranked_with_issues = rank_candidates(active_scores, active_metadata, target, intent)
-        ranked_pairs = [(img_id, score) for img_id, score, _ in ranked_with_issues]
-        results, total_elements = slice_ranked_results(ranked_pairs, offset, page_size)
+        candidate_ids, cosine_scores = _dedup(visual_hits)
+        targeted_count = 0
+        if has_constraints:
+            # Rank filtered candidates with the same composed cosine as the visual branch.
+            required_filter = composed_qdrant_filter(explicit, intent.exclude, intent.alternatives)
+            target_parts = requested.copy()
+            if categories:
+                target_parts.setdefault("category", categories)
+            semantic_vector = clip_model_obj.get_text_embedding(prompt_fn(target_parts))
+            targeted_hits = qdrant_wrapper.client.search(
+                collection_name=qdrant_wrapper.collection_name,
+                query_vector=semantic_vector,
+                limit=search_limit,
+                query_filter=required_filter,
+                with_payload=False,
+                with_vectors=True,
+            )
+            additional = [
+                hit for hit in targeted_hits
+                if hit.id != excluded_image_id and int(hit.id) not in cosine_scores
+                and isinstance(hit.vector, list) and len(hit.vector) == composed_vector.numel()
+            ][:rerank_window]
+            if additional:
+                vectors = F.normalize(torch.tensor([hit.vector for hit in additional], dtype=torch.float32), dim=-1)
+                additional_scores = (vectors @ composed_vector).tolist()
+                for hit, score in zip(additional, additional_scores, strict=True):
+                    image_id = int(hit.id)
+                    candidate_ids.append(image_id)
+                    cosine_scores[image_id] = score
+                targeted_count = len(additional)
 
         composition = {
             "keep": intent.keep,
             "change": intent.change,
             "exclude": intent.exclude,
-            "closestMatchIssues": ranked_with_issues[0][2] if ranked_with_issues else [],
+            "alternatives": intent.alternatives,
+            "closestMatchIssues": [],
+            "matchMode": "semantic",
+            "closestAvailable": False,
+            "unverifiedClauses": intent.unverified_clauses,
         }
+        text_keys = list(intent.change)
+
+        use_reference_shape = (
+            not include_closest
+            and excluded_image_id is not None
+            and intent.keep_shape
+            and not (intent.exclude or intent.alternatives or intent.unverified_clauses)
+            and intent.keep.keys() <= {"category"}
+            and intent.change.keys() == {"color"}
+            and len(intent.change["color"]) == 1
+        )
+        metadata_ids = [*candidate_ids, excluded_image_id] if use_reference_shape else candidate_ids
+        active_ids, metadata_by_id = fetch_active_metadata_by_id(metadata_ids)
+        active_candidates = [img_id for img_id in candidate_ids if img_id in active_ids]
+        active_scores = {img_id: cosine_scores[img_id] for img_id in active_candidates}
+        active_metadata = {img_id: metadata_by_id.get(img_id, {}) for img_id in active_candidates}
+        ranked_with_issues = rank_candidates(active_scores, active_metadata, target, intent)
+        if has_constraints or intent.unverified_clauses:
+            if intent.unverified_clauses:
+                exact, nearest = [], ranked_with_issues
+                composition["matchMode"] = "needsClarification"
+            else:
+                exact = [item for item in ranked_with_issues if not item[2]]
+                nearest = [item for item in ranked_with_issues if item[2]]
+                composition["matchMode"] = "verified"
+            composition["closestAvailable"] = bool(nearest)
+            ranked_with_issues = nearest if include_closest else exact
+            if include_closest:
+                composition["matchMode"] = "closest"
+                if offset < len(nearest):
+                    composition["closestMatchIssues"] = nearest[offset][2]
+            logger.info(
+                "[ComposedSearch] active=%d added_by_target=%d verified=%d closest=%d",
+                len(active_candidates), targeted_count, len(exact), len(nearest),
+            )
+        ranked_pairs = [(img_id, score) for img_id, score, _ in ranked_with_issues]
+        if use_reference_shape:
+            ranked_pairs = prefer_reference_structure(
+                ranked_pairs, metadata_by_id.get(excluded_image_id, {}), metadata_by_id,
+            )
+        ranked_pairs = ranked_pairs[:rerank_window]
+        results, total_elements = slice_ranked_results(ranked_pairs, offset, page_size)
         return {
             "results": results,
             "totalElements": total_elements,

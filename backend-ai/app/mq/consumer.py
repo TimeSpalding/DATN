@@ -280,6 +280,7 @@ async def execute_search_rpc(payload: dict[str, Any]) -> dict[str, Any]:
             None,
             None,
             modification_text,
+            include_closest=payload.get("includeClosest") is True,
         )
 
     return {

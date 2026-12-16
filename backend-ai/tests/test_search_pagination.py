@@ -188,21 +188,34 @@ class _FakeQdrantClient:
         self.retrieve_calls: list[dict] = []
         self.missing_ids: set[int] = set()
 
-    @staticmethod
-    def _matches_filter(payload: dict, qdrant_filter) -> bool:
+    @classmethod
+    def _lookup_key(cls, payload: dict, key: str):
+        cur = payload
+        for part in key.split("."):
+            if not isinstance(cur, dict) or part not in cur:
+                return None
+            cur = cur[part]
+        return cur
+
+    @classmethod
+    def _matches_filter(cls, payload: dict, qdrant_filter) -> bool:
         if qdrant_filter is None:
+            return True
+        if getattr(qdrant_filter, "key", None) is not None:
+            val = cls._lookup_key(payload, qdrant_filter.key)
+            match = getattr(qdrant_filter, "match", None)
+            if hasattr(match, "value") and match.value is not None:
+                return val == match.value
+            if hasattr(match, "any") and match.any is not None:
+                return val in match.any
             return True
         must = getattr(qdrant_filter, "must", None) or []
         for cond in must:
-            key = getattr(cond, "key", None)
-            match = getattr(cond, "match", None)
-            val = payload.get(key)
-            if hasattr(match, "value") and match.value is not None:
-                if val != match.value:
-                    return False
-            elif hasattr(match, "any") and match.any is not None:
-                if val not in match.any:
-                    return False
+            if not cls._matches_filter(payload, cond):
+                return False
+        should = getattr(qdrant_filter, "should", None) or []
+        if should and not any(cls._matches_filter(payload, cond) for cond in should):
+            return False
         return True
 
     def count(self, collection_name: str, count_filter=None, exact: bool = False):
@@ -505,6 +518,41 @@ def test_by_image_paginates_10k_dataset_with_bounded_rerank_and_payload(search_e
     # Rerank window and Postgres metadata hydration strictly bounded to <= 200 (never 10,000)
     assert all(call["limit"] <= 200 for call in search_env.qdrant.search_calls)
     assert all(len(batch) <= 200 for batch in search_env.db_queried_id_batches)
+
+
+@pytest.mark.parametrize("distinct_images", [0, 2, 5])
+def test_by_image_matches_embedding_to_selected_index(search_env, monkeypatch, distinct_images):
+    search = search_env.search_module
+    full_image = object()
+    crop = object()
+    full_vector = [0.3] * 8
+    crop_vector = [0.7] * 8
+    garment = SimpleNamespace(label=SimpleNamespace(value="upper_clothes"), crop=crop)
+    crop_hits = [(index % distinct_images + 1, 0.8, {}) for index in range(5)] if distinct_images else []
+    query_full = MagicMock(wraps=search_env.qdrant.search)
+    query_crops = MagicMock(return_value=crop_hits)
+    predict_attributes = MagicMock(return_value={})
+
+    monkeypatch.setenv("ENABLE_IMAGES_V2", "true")
+    monkeypatch.setattr(search, "_load_rgb_image_from_minio", lambda path: full_image)
+    monkeypatch.setattr(search, "garment_detector", SimpleNamespace(is_stub=False, detect_best=lambda image: garment))
+    monkeypatch.setattr(search, "images_v2_client", SimpleNamespace(search=query_crops))
+    monkeypatch.setattr(search_env.qdrant, "search", query_full)
+    monkeypatch.setattr(search.clip_model, "get_image_embedding", lambda image: crop_vector if image is crop else full_vector)
+    monkeypatch.setattr(search.clip_model, "predict_all_attributes", predict_attributes)
+
+    result = search_env.client.post(
+        "/api/v1/search/by-image", json={"storagePath": "query.jpeg", "limit": 10, "pageSize": 5},
+    )
+
+    assert result.status_code == 200
+    query_crops.assert_called_once_with(query_vector=crop_vector, limit=10, label_filter=None)
+    if distinct_images == 5:
+        query_full.assert_not_called()
+        predict_attributes.assert_called_once_with(crop_vector)
+    else:
+        assert query_full.call_args.kwargs["query_vector"] == full_vector
+        predict_attributes.assert_called_once_with(full_vector)
 
 
 def test_by_image_id_paginates_10k_dataset_and_excludes_self(search_env):
