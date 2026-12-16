@@ -1,0 +1,87 @@
+{
+  "delta_deltae00_by_case_versus_unedited_diffusion": {
+    "guidance_1": {
+      "B-0001": 2.2859,
+      "B-0019": 2.55,
+      "B-0029": -3.9976,
+      "B-0042": 2.8398,
+      "B-0060": 1.9794,
+      "B-0068": 4.7529,
+      "B-0081": 10.0862,
+      "B-0096": -2.4258
+    },
+    "cfg_zero_garment": {
+      "B-0001": 1.4214,
+      "B-0019": -12.1246,
+      "B-0029": 0.4912,
+      "B-0042": 0.4539,
+      "B-0060": -0.9011,
+      "B-0068": -7.4498,
+      "B-0081": 11.3079,
+      "B-0096": 2.1717
+    },
+    "mask_expand_8px": {
+      "B-0001": -0.3541,
+      "B-0019": 0.561,
+      "B-0029": -0.1574,
+      "B-0042": -0.045,
+      "B-0060": 3.135,
+      "B-0068": -0.7788,
+      "B-0081": 0.8461,
+      "B-0096": -0.3244
+    }
+  },
+  "stripe_light_minus_dark_Lstar": {
+    "B-0019": {
+      "vae_condition_actual": 52.0848,
+      "baseline": 21.5084,
+      "cfg_zero_garment": 37.245,
+      "guidance_1": 1.601
+    },
+    "B-0029": {
+      "vae_condition_actual": 58.0533,
+      "baseline": 39.6624,
+      "cfg_zero_garment": 41.9848,
+      "guidance_1": 23.3705
+    }
+  },
+  "guidance_controls": {
+    "C1": {
+      "rescued": 5,
+      "same_fail_status": 43,
+      "worsened": 8
+    },
+    "C3": {
+      "same_fail_status": 45,
+      "rescued": 4,
+      "worsened": 6
+    },
+    "C2": {
+      "rescued": 8,
+      "same_fail_status": 81,
+      "worsened": 11
+    }
+  },
+  "W09_cloth_vae_roundtrip_deltae00": {
+    "n": 63,
+    "median": 0.3115,
+    "maximum": 1.3346
+  },
+  "person_condition_before_vae": {
+    "mask_threshold_u8": 128,
+    "T-074_seed_42": {
+      "added_pixels": 2851,
+      "added_latent_cells_nearest": 41,
+      "removed_pixels": 0,
+      "annotated_old_lace_pixels": 4157,
+      "old_lace_pixels_visible_before": 2851,
+      "old_lace_pixels_visible_after": 0
+    },
+    "H-P02": {
+      "added_pixels": 20331,
+      "added_latent_cells_nearest": 317,
+      "removed_pixels": 0,
+      "newly_masked_pixels_in_archived_source_lower": 19901
+    }
+  }
+}

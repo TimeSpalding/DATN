@@ -1,0 +1,121 @@
+{
+  "scope": "CPU replay of saved development results. D-0069 set the worn-mask gate threshold.",
+  "minimum_worn_intersection_over_inpaint": 0.05,
+  "stress_source_sha256": "4f8dc6c8110ae740f4d9355abe55279fd4f9f821321f14856d3e219218340bdd",
+  "paired_development": {
+    "total_pairs": 96,
+    "v3_applied": 6,
+    "rule_flags": 1,
+    "blocked_edits": [
+      "D-0069"
+    ],
+    "kept_edits": 5,
+    "intersection": {
+      "harmful_edits_blocked": 1,
+      "beneficial_edits_blocked": 0,
+      "median_raw": 23.93601417541504,
+      "median_v3": 2.617165684700012,
+      "median_guard": 2.257905066013336
+    },
+    "whole_worn_truth": {
+      "harmful_edits_blocked": 0,
+      "beneficial_edits_blocked": 0,
+      "median_raw": 23.436336517333984,
+      "median_v3": 2.60358726978302,
+      "median_guard": 2.60358726978302
+    }
+  },
+  "unpaired_archived_v3": {
+    "total_pairs": 100,
+    "v3_applied": 11,
+    "rule_flags": 0,
+    "blocked_edits": [],
+    "kept_edits": 11
+  },
+  "sensitivity": {
+    "0.025": {
+      "paired": [],
+      "unpaired": []
+    },
+    "0.05": {
+      "paired": [
+        "D-0069"
+      ],
+      "unpaired": []
+    },
+    "0.075": {
+      "paired": [
+        "D-0069"
+      ],
+      "unpaired": []
+    },
+    "0.1": {
+      "paired": [
+        "D-0069"
+      ],
+      "unpaired": []
+    },
+    "0.15": {
+      "paired": [
+        "D-0069"
+      ],
+      "unpaired": []
+    }
+  },
+  "synthetic_backgrounds_combined": {
+    "rows": 72,
+    "unique_pairs": 36,
+    "median_deltae": {
+      "raw": 4.096522331237793,
+      "v3": 5.097898483276367,
+      "isnet": 4.392263889312744,
+      "reference_hole_guard": 4.281261682510376,
+      "combined_guard": 4.096522331237793
+    },
+    "worse_than_raw_by_more_than_two": {
+      "raw": 0,
+      "v3": 19,
+      "isnet": 3,
+      "reference_hole_guard": 2,
+      "combined_guard": 0
+    },
+    "better_than_raw_by_more_than_two": {
+      "raw": 0,
+      "v3": 1,
+      "isnet": 0,
+      "reference_hole_guard": 0,
+      "combined_guard": 0
+    },
+    "pairs_changed_by_worn_guard": [
+      "D-0069"
+    ]
+  },
+  "clean_controls_combined": {
+    "rows": 36,
+    "unique_pairs": 36,
+    "median_deltae": {
+      "raw": 4.096522331237793,
+      "v3": 4.281261682510376,
+      "isnet": 4.281261682510376,
+      "reference_hole_guard": 4.281261682510376,
+      "combined_guard": 4.096522331237793
+    },
+    "worse_than_raw_by_more_than_two": {
+      "raw": 0,
+      "v3": 1,
+      "isnet": 1,
+      "reference_hole_guard": 1,
+      "combined_guard": 0
+    },
+    "better_than_raw_by_more_than_two": {
+      "raw": 0,
+      "v3": 0,
+      "isnet": 0,
+      "reference_hole_guard": 0,
+      "combined_guard": 0
+    },
+    "pairs_changed_by_worn_guard": [
+      "D-0069"
+    ]
+  }
+}

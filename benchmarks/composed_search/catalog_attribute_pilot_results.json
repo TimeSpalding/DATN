@@ -1,0 +1,2155 @@
+{
+  "metrics": {
+    "labels_sha256": "fc738db118f0dd6a7117e91819fa7ae7502abd6571aa66be29170b186ff249ff",
+    "detector_sha256": "6b581af3abe2b4ae97a84cbe9aef5ae37207a68ee966d22b0b8d7969d79e6920",
+    "color_margin": 0.0,
+    "met_calibration_goal": true,
+    "calibration_scores": [
+      [
+        0.0,
+        {
+          "correct": 13,
+          "wrong": 0,
+          "withheld": 1,
+          "withheld_multicolor_or_ambiguous": 0,
+          "accuracy_when_returned": 1.0,
+          "coverage": 0.9285714285714286
+        }
+      ],
+      [
+        0.01,
+        {
+          "correct": 13,
+          "wrong": 0,
+          "withheld": 1,
+          "withheld_multicolor_or_ambiguous": 0,
+          "accuracy_when_returned": 1.0,
+          "coverage": 0.9285714285714286
+        }
+      ],
+      [
+        0.02,
+        {
+          "correct": 10,
+          "wrong": 0,
+          "withheld": 4,
+          "withheld_multicolor_or_ambiguous": 0,
+          "accuracy_when_returned": 1.0,
+          "coverage": 0.7142857142857143
+        }
+      ],
+      [
+        0.03,
+        {
+          "correct": 9,
+          "wrong": 0,
+          "withheld": 5,
+          "withheld_multicolor_or_ambiguous": 0,
+          "accuracy_when_returned": 1.0,
+          "coverage": 0.6428571428571429
+        }
+      ],
+      [
+        0.04,
+        {
+          "correct": 8,
+          "wrong": 0,
+          "withheld": 6,
+          "withheld_multicolor_or_ambiguous": 0,
+          "accuracy_when_returned": 1.0,
+          "coverage": 0.5714285714285714
+        }
+      ],
+      [
+        0.05,
+        {
+          "correct": 8,
+          "wrong": 0,
+          "withheld": 6,
+          "withheld_multicolor_or_ambiguous": 0,
+          "accuracy_when_returned": 1.0,
+          "coverage": 0.5714285714285714
+        }
+      ],
+      [
+        0.06,
+        {
+          "correct": 4,
+          "wrong": 0,
+          "withheld": 10,
+          "withheld_multicolor_or_ambiguous": 0,
+          "accuracy_when_returned": 1.0,
+          "coverage": 0.2857142857142857
+        }
+      ]
+    ],
+    "splits": {
+      "calibration": {
+        "whole": {
+          "color": {
+            "correct": 14,
+            "wrong": 0,
+            "withheld": 0,
+            "withheld_multicolor_or_ambiguous": 0,
+            "accuracy_when_returned": 1.0,
+            "coverage": 1.0
+          },
+          "pattern_correct": 14,
+          "pattern_total": 14
+        },
+        "manual": {
+          "color": {
+            "correct": 13,
+            "wrong": 1,
+            "withheld": 0,
+            "withheld_multicolor_or_ambiguous": 0,
+            "accuracy_when_returned": 0.9285714285714286,
+            "coverage": 1.0
+          },
+          "pattern_correct": 14,
+          "pattern_total": 14
+        },
+        "automatic": {
+          "color": {
+            "correct": 13,
+            "wrong": 1,
+            "withheld": 0,
+            "withheld_multicolor_or_ambiguous": 0,
+            "accuracy_when_returned": 0.9285714285714286,
+            "coverage": 1.0
+          },
+          "pattern_correct": 13,
+          "pattern_total": 14
+        },
+        "automatic_with_abstention": {
+          "correct": 13,
+          "wrong": 0,
+          "withheld": 1,
+          "withheld_multicolor_or_ambiguous": 0,
+          "accuracy_when_returned": 1.0,
+          "coverage": 0.9285714285714286
+        },
+        "automatic_crop_count": 14,
+        "automatic_box_iou_at_least_0_5": 14
+      },
+      "test": {
+        "whole": {
+          "color": {
+            "correct": 18,
+            "wrong": 3,
+            "withheld": 0,
+            "withheld_multicolor_or_ambiguous": 0,
+            "accuracy_when_returned": 0.8571428571428571,
+            "coverage": 1.0
+          },
+          "pattern_correct": 21,
+          "pattern_total": 21
+        },
+        "manual": {
+          "color": {
+            "correct": 18,
+            "wrong": 3,
+            "withheld": 0,
+            "withheld_multicolor_or_ambiguous": 0,
+            "accuracy_when_returned": 0.8571428571428571,
+            "coverage": 1.0
+          },
+          "pattern_correct": 19,
+          "pattern_total": 21
+        },
+        "automatic": {
+          "color": {
+            "correct": 18,
+            "wrong": 3,
+            "withheld": 0,
+            "withheld_multicolor_or_ambiguous": 0,
+            "accuracy_when_returned": 0.8571428571428571,
+            "coverage": 1.0
+          },
+          "pattern_correct": 19,
+          "pattern_total": 21
+        },
+        "automatic_with_abstention": {
+          "correct": 17,
+          "wrong": 2,
+          "withheld": 2,
+          "withheld_multicolor_or_ambiguous": 1,
+          "accuracy_when_returned": 0.8947368421052632,
+          "coverage": 0.9047619047619048
+        },
+        "automatic_crop_count": 21,
+        "automatic_box_iou_at_least_0_5": 21
+      },
+      "diagnostic": {
+        "whole": {
+          "color": {
+            "correct": 4,
+            "wrong": 1,
+            "withheld": 0,
+            "withheld_multicolor_or_ambiguous": 0,
+            "accuracy_when_returned": 0.8,
+            "coverage": 1.0
+          },
+          "pattern_correct": 3,
+          "pattern_total": 5
+        },
+        "manual": {
+          "color": {
+            "correct": 4,
+            "wrong": 1,
+            "withheld": 0,
+            "withheld_multicolor_or_ambiguous": 0,
+            "accuracy_when_returned": 0.8,
+            "coverage": 1.0
+          },
+          "pattern_correct": 3,
+          "pattern_total": 5
+        },
+        "automatic": {
+          "color": {
+            "correct": 4,
+            "wrong": 1,
+            "withheld": 0,
+            "withheld_multicolor_or_ambiguous": 0,
+            "accuracy_when_returned": 0.8,
+            "coverage": 1.0
+          },
+          "pattern_correct": 3,
+          "pattern_total": 5
+        },
+        "automatic_with_abstention": {
+          "correct": 4,
+          "wrong": 1,
+          "withheld": 0,
+          "withheld_multicolor_or_ambiguous": 0,
+          "accuracy_when_returned": 0.8,
+          "coverage": 1.0
+        },
+        "automatic_crop_count": 5,
+        "automatic_box_iou_at_least_0_5": 5
+      },
+      "challenge": {
+        "whole": {
+          "color": {
+            "correct": 6,
+            "wrong": 6,
+            "withheld": 0,
+            "withheld_multicolor_or_ambiguous": 0,
+            "accuracy_when_returned": 0.5,
+            "coverage": 1.0
+          },
+          "pattern_correct": 8,
+          "pattern_total": 12
+        },
+        "manual": {
+          "color": {
+            "correct": 6,
+            "wrong": 6,
+            "withheld": 0,
+            "withheld_multicolor_or_ambiguous": 0,
+            "accuracy_when_returned": 0.5,
+            "coverage": 1.0
+          },
+          "pattern_correct": 8,
+          "pattern_total": 12
+        },
+        "automatic": {
+          "color": {
+            "correct": 6,
+            "wrong": 6,
+            "withheld": 0,
+            "withheld_multicolor_or_ambiguous": 0,
+            "accuracy_when_returned": 0.5,
+            "coverage": 1.0
+          },
+          "pattern_correct": 8,
+          "pattern_total": 12
+        },
+        "automatic_with_abstention": {
+          "correct": 6,
+          "wrong": 5,
+          "withheld": 1,
+          "withheld_multicolor_or_ambiguous": 1,
+          "accuracy_when_returned": 0.5454545454545454,
+          "coverage": 0.9166666666666666
+        },
+        "automatic_crop_count": 12,
+        "automatic_box_iou_at_least_0_5": 12
+      }
+    }
+  },
+  "rows": [
+    {
+      "image_id": 2911,
+      "split": "calibration",
+      "color": "White",
+      "pattern": "Solid",
+      "image_sha256": "704aa6fea9d4420c8da3dd073571cda6403839cb13f9150119258194c43d15c7",
+      "detected": true,
+      "detected_box_iou": 0.887341528030126,
+      "predictions": {
+        "whole": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.07529610395431519,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.07668191194534302,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.07434211671352386,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.07806307077407837,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "White"
+    },
+    {
+      "image_id": 2914,
+      "split": "calibration",
+      "color": "Black",
+      "pattern": "Solid|Striped",
+      "image_sha256": "960e19124e41879700d66e05e5aa043869b84650874ec35ef1788d4a77c4e15a",
+      "detected": true,
+      "detected_box_iou": 0.8791819251657421,
+      "predictions": {
+        "whole": {
+          "color": "Black",
+          "color_runner_up": "Grey",
+          "color_margin": 0.06485453248023987,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Black",
+          "color_runner_up": "Grey",
+          "color_margin": 0.061119258403778076,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Black",
+          "color_runner_up": "Grey",
+          "color_margin": 0.05267973244190216,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Black",
+          "color_runner_up": "Grey",
+          "color_margin": 0.07324767112731934,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "Black"
+    },
+    {
+      "image_id": 1545,
+      "split": "test",
+      "color": "Blue",
+      "pattern": "Plaid",
+      "image_sha256": "70cc1671e9bf1272afa9da9815d95a233386d0100b5704b12d11b48e5eb1ec8d",
+      "detected": true,
+      "detected_box_iou": 0.9270888591890315,
+      "predictions": {
+        "whole": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.04517936706542969,
+          "pattern": "Plaid"
+        },
+        "manual": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.06229837238788605,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.051159247756004333,
+          "pattern": "Plaid"
+        },
+        "automatic_center": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.04905623197555542,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "Blue"
+    },
+    {
+      "image_id": 1652,
+      "split": "test",
+      "color": "AMBIGUOUS",
+      "pattern": "Solid",
+      "image_sha256": "5de3b4d39ea059414d4c7fca547407f38dad96e6287932b332bcd733ca92858f",
+      "detected": true,
+      "detected_box_iou": 0.7902070711558038,
+      "predictions": {
+        "whole": {
+          "color": "Black",
+          "color_runner_up": "Blue",
+          "color_margin": 0.011183381080627441,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Black",
+          "color_runner_up": "Blue",
+          "color_margin": 0.008425146341323853,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Black",
+          "color_runner_up": "Blue",
+          "color_margin": 0.019307509064674377,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Blue",
+          "color_runner_up": "Black",
+          "color_margin": 0.0010823458433151245,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": null
+    },
+    {
+      "image_id": 964,
+      "split": "test",
+      "color": "Red",
+      "pattern": "Solid",
+      "image_sha256": "70de005e783973dcab001d2f07a2362da8539df19027c6684c34b26e23443197",
+      "detected": true,
+      "detected_box_iou": 0.9571254952212757,
+      "predictions": {
+        "whole": {
+          "color": "Red",
+          "color_runner_up": "Pink",
+          "color_margin": 0.05879265069961548,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Red",
+          "color_runner_up": "Pink",
+          "color_margin": 0.06163233518600464,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Red",
+          "color_runner_up": "Pink",
+          "color_margin": 0.0630655288696289,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Red",
+          "color_runner_up": "Pink",
+          "color_margin": 0.06399758160114288,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "Red"
+    },
+    {
+      "image_id": 1176,
+      "split": "calibration",
+      "color": "Blue",
+      "pattern": "Plaid",
+      "image_sha256": "60ecb16414031a9bb542d1c4d6cc222676385d350340c4cac17dafac9a865edf",
+      "detected": true,
+      "detected_box_iou": 0.8829902491874325,
+      "predictions": {
+        "whole": {
+          "color": "Blue",
+          "color_runner_up": "Grey",
+          "color_margin": 0.048911988735198975,
+          "pattern": "Plaid"
+        },
+        "manual": {
+          "color": "Blue",
+          "color_runner_up": "Grey",
+          "color_margin": 0.0629262775182724,
+          "pattern": "Plaid"
+        },
+        "automatic": {
+          "color": "Blue",
+          "color_runner_up": "Grey",
+          "color_margin": 0.06394785642623901,
+          "pattern": "Plaid"
+        },
+        "automatic_center": {
+          "color": "Blue",
+          "color_runner_up": "Grey",
+          "color_margin": 0.0628608763217926,
+          "pattern": "Plaid"
+        }
+      },
+      "automatic_color_with_abstention": "Blue"
+    },
+    {
+      "image_id": 1149,
+      "split": "calibration",
+      "color": "Blue",
+      "pattern": "Striped",
+      "image_sha256": "9b89a61abe1aa9cce796db9f26fd50924ce5b5584b10396a0cfd3d4a5aaeb05d",
+      "detected": true,
+      "detected_box_iou": 0.843418639878817,
+      "predictions": {
+        "whole": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.011936932802200317,
+          "pattern": "Striped"
+        },
+        "manual": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.02425694465637207,
+          "pattern": "Striped"
+        },
+        "automatic": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.02273467183113098,
+          "pattern": "Striped"
+        },
+        "automatic_center": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.01561690866947174,
+          "pattern": "Striped"
+        }
+      },
+      "automatic_color_with_abstention": "Blue"
+    },
+    {
+      "image_id": 900,
+      "split": "test",
+      "color": "Blue",
+      "pattern": "Graphic print|Polka dot",
+      "image_sha256": "d446c8aeb6fc6d0e13ab92075db69f039cf93605f8449c51a36cbd41e587f57b",
+      "detected": true,
+      "detected_box_iou": 0.9299288924381317,
+      "predictions": {
+        "whole": {
+          "color": "White",
+          "color_runner_up": "Blue",
+          "color_margin": 0.0011347085237503052,
+          "pattern": "Polka dot"
+        },
+        "manual": {
+          "color": "White",
+          "color_runner_up": "Blue",
+          "color_margin": 0.0003629028797149658,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "White",
+          "color_runner_up": "Blue",
+          "color_margin": 0.015841856598854065,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "White",
+          "color_runner_up": "Blue",
+          "color_margin": 0.01569138467311859,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "White"
+    },
+    {
+      "image_id": 455,
+      "split": "test",
+      "color": "MULTI",
+      "pattern": "Plaid",
+      "image_sha256": "d64193c5cc863da0036c5c1d1b791776f4bbd8f50cddc637dc0dd40b2c2957e4",
+      "detected": true,
+      "detected_box_iou": 0.9225265781064729,
+      "predictions": {
+        "whole": {
+          "color": "Brown",
+          "color_runner_up": "Beige",
+          "color_margin": 0.028962716460227966,
+          "pattern": "Plaid"
+        },
+        "manual": {
+          "color": "Brown",
+          "color_runner_up": "Beige",
+          "color_margin": 0.048788368701934814,
+          "pattern": "Plaid"
+        },
+        "automatic": {
+          "color": "Brown",
+          "color_runner_up": "Beige",
+          "color_margin": 0.04372076690196991,
+          "pattern": "Plaid"
+        },
+        "automatic_center": {
+          "color": "Brown",
+          "color_runner_up": "Beige",
+          "color_margin": 0.05469536781311035,
+          "pattern": "Plaid"
+        }
+      },
+      "automatic_color_with_abstention": "Brown"
+    },
+    {
+      "image_id": 95,
+      "split": "test",
+      "color": "Blue",
+      "pattern": "Plaid",
+      "image_sha256": "f3808aeb0f75cdf8c2c67cadbaac6e55f2274454ec4826d1022013193874187d",
+      "detected": true,
+      "detected_box_iou": 0.9175962576466353,
+      "predictions": {
+        "whole": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.011840298771858215,
+          "pattern": "Plaid"
+        },
+        "manual": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.015236124396324158,
+          "pattern": "Plaid"
+        },
+        "automatic": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.016595914959907532,
+          "pattern": "Plaid"
+        },
+        "automatic_center": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.025192320346832275,
+          "pattern": "Plaid"
+        }
+      },
+      "automatic_color_with_abstention": "Blue"
+    },
+    {
+      "image_id": 2291,
+      "split": "calibration",
+      "color": "Grey",
+      "pattern": "Solid",
+      "image_sha256": "a9a054bdc1d7f4d1931f6d5c4e1f5b6ec2605298511c6d0d8be9fad8bb254ff2",
+      "detected": true,
+      "detected_box_iou": 0.9396135293755543,
+      "predictions": {
+        "whole": {
+          "color": "Grey",
+          "color_runner_up": "Black",
+          "color_margin": 0.07146702706813812,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Grey",
+          "color_runner_up": "Black",
+          "color_margin": 0.07884684205055237,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Grey",
+          "color_runner_up": "Black",
+          "color_margin": 0.08506403863430023,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Grey",
+          "color_runner_up": "Black",
+          "color_margin": 0.08364731073379517,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "Grey"
+    },
+    {
+      "image_id": 2229,
+      "split": "calibration",
+      "color": "Blue",
+      "pattern": "Solid",
+      "image_sha256": "531330a59ba0cc6e73e9bddcbf287c00d30f5065da3fc65f18704ba870684731",
+      "detected": true,
+      "detected_box_iou": 0.9015188884778229,
+      "predictions": {
+        "whole": {
+          "color": "Blue",
+          "color_runner_up": "Purple",
+          "color_margin": 0.01188233494758606,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Purple",
+          "color_runner_up": "Blue",
+          "color_margin": 0.019615069031715393,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Purple",
+          "color_runner_up": "Blue",
+          "color_margin": 0.011652395129203796,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Blue",
+          "color_runner_up": "Purple",
+          "color_margin": 0.0075362324714660645,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": null
+    },
+    {
+      "image_id": 2471,
+      "split": "test",
+      "color": "White|Grey",
+      "pattern": "Solid",
+      "image_sha256": "7109022e6670441b2690d27dfa826b6a2120007cd52378fcc78a01b30d0b8a32",
+      "detected": true,
+      "detected_box_iou": 0.9305956306104303,
+      "predictions": {
+        "whole": {
+          "color": "Grey",
+          "color_runner_up": "White",
+          "color_margin": 0.004293382167816162,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "White",
+          "color_runner_up": "Grey",
+          "color_margin": 0.010176658630371094,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "White",
+          "color_runner_up": "Grey",
+          "color_margin": 0.04584653675556183,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "White",
+          "color_runner_up": "Grey",
+          "color_margin": 0.009960860013961792,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "White"
+    },
+    {
+      "image_id": 2524,
+      "split": "test",
+      "color": "Red",
+      "pattern": "Solid",
+      "image_sha256": "eeb7e60a17db4e281e887f5898fc5a0b6d878baaed877c23cf9ef82fcce06801",
+      "detected": true,
+      "detected_box_iou": 0.7913602941176469,
+      "predictions": {
+        "whole": {
+          "color": "Red",
+          "color_runner_up": "Purple",
+          "color_margin": 0.048353537917137146,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Red",
+          "color_runner_up": "Purple",
+          "color_margin": 0.045437008142471313,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Red",
+          "color_runner_up": "Purple",
+          "color_margin": 0.04690676927566528,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Red",
+          "color_runner_up": "Purple",
+          "color_margin": 0.057651370763778687,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "Red"
+    },
+    {
+      "image_id": 2032,
+      "split": "test",
+      "color": "Blue",
+      "pattern": "Solid",
+      "image_sha256": "1ed61f9efdcf2a2ed42a691701576ed5ede468b19e2c7b8ad3f504a762fed180",
+      "detected": true,
+      "detected_box_iou": 0.802517626293484,
+      "predictions": {
+        "whole": {
+          "color": "Blue",
+          "color_runner_up": "Purple",
+          "color_margin": 0.009316623210906982,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Blue",
+          "color_runner_up": "Purple",
+          "color_margin": 0.0062585920095443726,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Blue",
+          "color_runner_up": "Purple",
+          "color_margin": 0.01840655505657196,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Blue",
+          "color_runner_up": "Purple",
+          "color_margin": 0.0031389594078063965,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "Blue"
+    },
+    {
+      "image_id": 104,
+      "split": "calibration",
+      "color": "Red",
+      "pattern": "Graphic print",
+      "image_sha256": "a6a244d680e84356fdf5d5337f12657f6d03b9463c7a781428f0e9b414f48903",
+      "detected": true,
+      "detected_box_iou": 0.8739497320005795,
+      "predictions": {
+        "whole": {
+          "color": "Red",
+          "color_runner_up": "Orange",
+          "color_margin": 0.03484787046909332,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "Red",
+          "color_runner_up": "Orange",
+          "color_margin": 0.0319465696811676,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "Red",
+          "color_runner_up": "Orange",
+          "color_margin": 0.03339126706123352,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Red",
+          "color_runner_up": "Orange",
+          "color_margin": 0.0212479829788208,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "Red"
+    },
+    {
+      "image_id": 2658,
+      "split": "calibration",
+      "color": "Blue",
+      "pattern": "Striped",
+      "image_sha256": "cc28949d86ea713f3d4c77765f6b3158b5c427d689f945d2a0b1be163ecc3da4",
+      "detected": true,
+      "detected_box_iou": 0.9076655689081364,
+      "predictions": {
+        "whole": {
+          "color": "Blue",
+          "color_runner_up": "Green",
+          "color_margin": 0.05742202699184418,
+          "pattern": "Striped"
+        },
+        "manual": {
+          "color": "Blue",
+          "color_runner_up": "Green",
+          "color_margin": 0.03297059237957001,
+          "pattern": "Striped"
+        },
+        "automatic": {
+          "color": "Blue",
+          "color_runner_up": "Green",
+          "color_margin": 0.05455528199672699,
+          "pattern": "Striped"
+        },
+        "automatic_center": {
+          "color": "Blue",
+          "color_runner_up": "Green",
+          "color_margin": 0.033023133873939514,
+          "pattern": "Striped"
+        }
+      },
+      "automatic_color_with_abstention": "Blue"
+    },
+    {
+      "image_id": 2652,
+      "split": "test",
+      "color": "White",
+      "pattern": "Graphic print",
+      "image_sha256": "00003b45f033909ce10c3176a81f0024dacbad54c7382ce67b08f962bf4af7bf",
+      "detected": true,
+      "detected_box_iou": 0.9448521975081382,
+      "predictions": {
+        "whole": {
+          "color": "White",
+          "color_runner_up": "Green",
+          "color_margin": 0.039305657148361206,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "White",
+          "color_runner_up": "Green",
+          "color_margin": 0.033212482929229736,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "White",
+          "color_runner_up": "Green",
+          "color_margin": 0.04000253975391388,
+          "pattern": "Graphic print"
+        },
+        "automatic_center": {
+          "color": "White",
+          "color_runner_up": "Green",
+          "color_margin": 0.025104954838752747,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "White"
+    },
+    {
+      "image_id": 93,
+      "split": "test",
+      "color": "White|Beige",
+      "pattern": "Graphic print",
+      "image_sha256": "ea713b94493cbefbd0f9f332e26d4dbaca26e67a3ecf0d5c526e762b96127d24",
+      "detected": true,
+      "detected_box_iou": 0.7151373377603378,
+      "predictions": {
+        "whole": {
+          "color": "Beige",
+          "color_runner_up": "White",
+          "color_margin": 0.012653037905693054,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "Beige",
+          "color_runner_up": "White",
+          "color_margin": 0.0026173442602157593,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.00145798921585083,
+          "pattern": "Graphic print"
+        },
+        "automatic_center": {
+          "color": "Beige",
+          "color_runner_up": "White",
+          "color_margin": 0.0008859485387802124,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": null
+    },
+    {
+      "image_id": 2732,
+      "split": "test",
+      "color": "Black",
+      "pattern": "Graphic print",
+      "image_sha256": "3fe7f0efa3a04fd161dad9718934cd6c90dd7ae5e57e4169403ac6739d86c7b2",
+      "detected": true,
+      "detected_box_iou": 0.8482730335339337,
+      "predictions": {
+        "whole": {
+          "color": "Black",
+          "color_runner_up": "Grey",
+          "color_margin": 0.06449855864048004,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "Black",
+          "color_runner_up": "Grey",
+          "color_margin": 0.05232010781764984,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "Black",
+          "color_runner_up": "Grey",
+          "color_margin": 0.06381557881832123,
+          "pattern": "Graphic print"
+        },
+        "automatic_center": {
+          "color": "Black",
+          "color_runner_up": "Grey",
+          "color_margin": 0.0595615953207016,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "Black"
+    },
+    {
+      "image_id": 1783,
+      "split": "calibration",
+      "color": "Red|Orange",
+      "pattern": "Striped",
+      "image_sha256": "d4e425f13e751a3a5b24ed9915400ba7b9dbda05f0740d373e961f520459b5cf",
+      "detected": true,
+      "detected_box_iou": 0.9577050386171385,
+      "predictions": {
+        "whole": {
+          "color": "Red",
+          "color_runner_up": "Orange",
+          "color_margin": 0.010471194982528687,
+          "pattern": "Striped"
+        },
+        "manual": {
+          "color": "Red",
+          "color_runner_up": "Orange",
+          "color_margin": 0.023122578859329224,
+          "pattern": "Striped"
+        },
+        "automatic": {
+          "color": "Red",
+          "color_runner_up": "Orange",
+          "color_margin": 0.015514269471168518,
+          "pattern": "Striped"
+        },
+        "automatic_center": {
+          "color": "Red",
+          "color_runner_up": "Orange",
+          "color_margin": 0.0018099546432495117,
+          "pattern": "Striped"
+        }
+      },
+      "automatic_color_with_abstention": "Red"
+    },
+    {
+      "image_id": 404,
+      "split": "calibration",
+      "color": "White",
+      "pattern": "Solid|Graphic print",
+      "image_sha256": "f2b232e5efc209ace5f25d107a17571459a96c7d98a3271325292efadf04d96a",
+      "detected": true,
+      "detected_box_iou": 0.8104761904761907,
+      "predictions": {
+        "whole": {
+          "color": "White",
+          "color_runner_up": "Blue",
+          "color_margin": 0.012552589178085327,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "White",
+          "color_runner_up": "Blue",
+          "color_margin": 0.0036689937114715576,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "White",
+          "color_runner_up": "Blue",
+          "color_margin": 0.01089218258857727,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "White",
+          "color_runner_up": "Blue",
+          "color_margin": 0.015496969223022461,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "White"
+    },
+    {
+      "image_id": 1844,
+      "split": "test",
+      "color": "White",
+      "pattern": "Graphic print",
+      "image_sha256": "086bae4d38d7e923e63f4375670a02747d1fb293b10a49342e2bc40f44560566",
+      "detected": true,
+      "detected_box_iou": 0.9262082047022251,
+      "predictions": {
+        "whole": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.08160267770290375,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "White",
+          "color_runner_up": "Brown",
+          "color_margin": 0.07482367753982544,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "White",
+          "color_runner_up": "Brown",
+          "color_margin": 0.0677630603313446,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "White",
+          "color_runner_up": "Brown",
+          "color_margin": 0.06069038808345795,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "White"
+    },
+    {
+      "image_id": 1447,
+      "split": "test",
+      "color": "Blue",
+      "pattern": "Graphic print",
+      "image_sha256": "8c75aef4bca40f7b0461809539e81e814872e299672248f664b692af0550e39d",
+      "detected": true,
+      "detected_box_iou": 0.780514768218658,
+      "predictions": {
+        "whole": {
+          "color": "Blue",
+          "color_runner_up": "Purple",
+          "color_margin": 0.08968183398246765,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "Blue",
+          "color_runner_up": "Purple",
+          "color_margin": 0.07464124262332916,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "Blue",
+          "color_runner_up": "Purple",
+          "color_margin": 0.06880813837051392,
+          "pattern": "Graphic print"
+        },
+        "automatic_center": {
+          "color": "Blue",
+          "color_runner_up": "Purple",
+          "color_margin": 0.07523436844348907,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "Blue"
+    },
+    {
+      "image_id": 380,
+      "split": "test",
+      "color": "Green",
+      "pattern": "Graphic print",
+      "image_sha256": "2610f1d4d684c35b9e5084f8fd5b375070ae93024906d64db95d2944090892ed",
+      "detected": true,
+      "detected_box_iou": 0.9341873390267043,
+      "predictions": {
+        "whole": {
+          "color": "Green",
+          "color_runner_up": "Black",
+          "color_margin": 0.041094958782196045,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "Green",
+          "color_runner_up": "Purple",
+          "color_margin": 0.03662887215614319,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "Green",
+          "color_runner_up": "Purple",
+          "color_margin": 0.046284064650535583,
+          "pattern": "Graphic print"
+        },
+        "automatic_center": {
+          "color": "Green",
+          "color_runner_up": "Purple",
+          "color_margin": 0.026932626962661743,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "Green"
+    },
+    {
+      "image_id": 1558,
+      "split": "calibration",
+      "color": "Red|Pink",
+      "pattern": "Striped",
+      "image_sha256": "3380064bd4f68f1e5fa870f87600beabfab4731f1b9ed86872644cadb508b1e0",
+      "detected": true,
+      "detected_box_iou": 0.91913932763436,
+      "predictions": {
+        "whole": {
+          "color": "Red",
+          "color_runner_up": "Pink",
+          "color_margin": 0.006236821413040161,
+          "pattern": "Striped"
+        },
+        "manual": {
+          "color": "Red",
+          "color_runner_up": "Pink",
+          "color_margin": 0.006124585866928101,
+          "pattern": "Striped"
+        },
+        "automatic": {
+          "color": "Red",
+          "color_runner_up": "Pink",
+          "color_margin": 0.01811566948890686,
+          "pattern": "Striped"
+        },
+        "automatic_center": {
+          "color": "Red",
+          "color_runner_up": "Pink",
+          "color_margin": 0.009296149015426636,
+          "pattern": "Striped"
+        }
+      },
+      "automatic_color_with_abstention": "Red"
+    },
+    {
+      "image_id": 1822,
+      "split": "calibration",
+      "color": "Blue",
+      "pattern": "Striped",
+      "image_sha256": "77b640dd154f478e15ecc2d94b22d5a33d5396cee231422d25a842c622790b3c",
+      "detected": true,
+      "detected_box_iou": 0.9542462112813841,
+      "predictions": {
+        "whole": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.07094918191432953,
+          "pattern": "Striped"
+        },
+        "manual": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.06917090713977814,
+          "pattern": "Striped"
+        },
+        "automatic": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.06005533039569855,
+          "pattern": "Striped"
+        },
+        "automatic_center": {
+          "color": "Blue",
+          "color_runner_up": "White",
+          "color_margin": 0.07538750767707825,
+          "pattern": "Striped"
+        }
+      },
+      "automatic_color_with_abstention": "Blue"
+    },
+    {
+      "image_id": 564,
+      "split": "test",
+      "color": "Blue",
+      "pattern": "Plaid",
+      "image_sha256": "330539218c6c1ad8d88e25159afddd62978b33471918bd43401f7de2614f1729",
+      "detected": true,
+      "detected_box_iou": 0.8487897846388409,
+      "predictions": {
+        "whole": {
+          "color": "Blue",
+          "color_runner_up": "Black",
+          "color_margin": 0.02919846773147583,
+          "pattern": "Plaid"
+        },
+        "manual": {
+          "color": "Blue",
+          "color_runner_up": "Black",
+          "color_margin": 0.01546970009803772,
+          "pattern": "Plaid"
+        },
+        "automatic": {
+          "color": "Blue",
+          "color_runner_up": "Black",
+          "color_margin": 0.007163062691688538,
+          "pattern": "Plaid"
+        },
+        "automatic_center": {
+          "color": "Blue",
+          "color_runner_up": "Black",
+          "color_margin": 0.02556954324245453,
+          "pattern": "Plaid"
+        }
+      },
+      "automatic_color_with_abstention": "Blue"
+    },
+    {
+      "image_id": 923,
+      "split": "test",
+      "color": "Pink",
+      "pattern": "Floral|Graphic print",
+      "image_sha256": "44cf0840541def7c6eb215bc5f6b8b8f46e8dbb8886773f22f2fe296904b389d",
+      "detected": true,
+      "detected_box_iou": 0.8067850889927062,
+      "predictions": {
+        "whole": {
+          "color": "Pink",
+          "color_runner_up": "Red",
+          "color_margin": 0.043802231550216675,
+          "pattern": "Floral"
+        },
+        "manual": {
+          "color": "Pink",
+          "color_runner_up": "Red",
+          "color_margin": 0.06258462369441986,
+          "pattern": "Floral"
+        },
+        "automatic": {
+          "color": "Pink",
+          "color_runner_up": "Red",
+          "color_margin": 0.050104498863220215,
+          "pattern": "Graphic print"
+        },
+        "automatic_center": {
+          "color": "Pink",
+          "color_runner_up": "Red",
+          "color_margin": 0.0854882150888443,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "Pink"
+    },
+    {
+      "image_id": 2469,
+      "split": "test",
+      "color": "Brown|Green",
+      "pattern": "Striped",
+      "image_sha256": "b353a84699fc6cf86769f16eb3ed21d376c539b781efe1eef0514ae6a2a9fdf5",
+      "detected": true,
+      "detected_box_iou": 0.7934823143331281,
+      "predictions": {
+        "whole": {
+          "color": "Green",
+          "color_runner_up": "Brown",
+          "color_margin": 0.028008252382278442,
+          "pattern": "Striped"
+        },
+        "manual": {
+          "color": "Green",
+          "color_runner_up": "Brown",
+          "color_margin": 0.019672125577926636,
+          "pattern": "Striped"
+        },
+        "automatic": {
+          "color": "Green",
+          "color_runner_up": "Brown",
+          "color_margin": 0.00026473402976989746,
+          "pattern": "Striped"
+        },
+        "automatic_center": {
+          "color": "Green",
+          "color_runner_up": "Brown",
+          "color_margin": 0.00871327519416809,
+          "pattern": "Striped"
+        }
+      },
+      "automatic_color_with_abstention": "Green"
+    },
+    {
+      "image_id": 172,
+      "split": "calibration",
+      "color": "Blue|Green",
+      "pattern": "Solid",
+      "image_sha256": "eb9920cff4623f20eae39724625e86b8d76efe70f94208253374e76f38897a98",
+      "detected": true,
+      "detected_box_iou": 0.8734491124623792,
+      "predictions": {
+        "whole": {
+          "color": "Green",
+          "color_runner_up": "Blue",
+          "color_margin": 0.054202839732170105,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Green",
+          "color_runner_up": "Blue",
+          "color_margin": 0.048157379031181335,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Green",
+          "color_runner_up": "Blue",
+          "color_margin": 0.05361276865005493,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Green",
+          "color_runner_up": "Grey",
+          "color_margin": 0.0700300931930542,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "Green"
+    },
+    {
+      "image_id": 1472,
+      "split": "calibration",
+      "color": "Beige",
+      "pattern": "Solid",
+      "image_sha256": "e33db5cbab3bd561b9deca82ad684cd405cd9e646b7e1b838f26a0f3d6a75937",
+      "detected": true,
+      "detected_box_iou": 0.8964742165651706,
+      "predictions": {
+        "whole": {
+          "color": "Beige",
+          "color_runner_up": "Green",
+          "color_margin": 0.0477011501789093,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Beige",
+          "color_runner_up": "White",
+          "color_margin": 0.048536479473114014,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Beige",
+          "color_runner_up": "Green",
+          "color_margin": 0.050549328327178955,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Beige",
+          "color_runner_up": "White",
+          "color_margin": 0.04359793663024902,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "Beige"
+    },
+    {
+      "image_id": 1621,
+      "split": "test",
+      "color": "Brown",
+      "pattern": "Solid",
+      "image_sha256": "538ab9e2238bc36413af0dfd4c745ed0648d48d8fdc9a8d8568e149ad902afff",
+      "detected": true,
+      "detected_box_iou": 0.8323399365685695,
+      "predictions": {
+        "whole": {
+          "color": "Brown",
+          "color_runner_up": "Beige",
+          "color_margin": 0.024733364582061768,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Brown",
+          "color_runner_up": "Beige",
+          "color_margin": 0.02138468623161316,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Brown",
+          "color_runner_up": "Beige",
+          "color_margin": 0.040523260831832886,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Brown",
+          "color_runner_up": "Beige",
+          "color_margin": 0.01606994867324829,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "Brown"
+    },
+    {
+      "image_id": 1451,
+      "split": "test",
+      "color": "White",
+      "pattern": "Solid",
+      "image_sha256": "2293da147f3c83117c0bc4b920d1aecac8194b3175e3578c96287bf21086d86d",
+      "detected": true,
+      "detected_box_iou": 0.8791173902690689,
+      "predictions": {
+        "whole": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.02695143222808838,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.03845462203025818,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.04105600714683533,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.016434699296951294,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "White"
+    },
+    {
+      "image_id": 2198,
+      "split": "test",
+      "color": "Brown|Beige",
+      "pattern": "Solid",
+      "image_sha256": "bbbc8b7e0e90c7c333e6b4ec271b0099e90cf4a0e5263bc3f8c3adc36e3d1a42",
+      "detected": true,
+      "detected_box_iou": 0.8599867507159549,
+      "predictions": {
+        "whole": {
+          "color": "Beige",
+          "color_runner_up": "Brown",
+          "color_margin": 0.011035114526748657,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Brown",
+          "color_runner_up": "Beige",
+          "color_margin": 0.005630135536193848,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Brown",
+          "color_runner_up": "Beige",
+          "color_margin": 0.0010389387607574463,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Brown",
+          "color_runner_up": "Beige",
+          "color_margin": 0.010151267051696777,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "Brown"
+    },
+    {
+      "image_id": 1084,
+      "split": "diagnostic",
+      "color": "Red",
+      "pattern": "Striped",
+      "image_sha256": "7c6dffb09c4e2d22a648dd7097ffb1bbf6fbde701e22491a28c5cbe2805bd121",
+      "detected": true,
+      "detected_box_iou": 0.8880588125180809,
+      "predictions": {
+        "whole": {
+          "color": "Red",
+          "color_runner_up": "Brown",
+          "color_margin": 0.06529006361961365,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Red",
+          "color_runner_up": "Brown",
+          "color_margin": 0.04967281222343445,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Red",
+          "color_runner_up": "Brown",
+          "color_margin": 0.051445722579956055,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Red",
+          "color_runner_up": "Brown",
+          "color_margin": 0.061087846755981445,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "Red"
+    },
+    {
+      "image_id": 1085,
+      "split": "diagnostic",
+      "color": "White",
+      "pattern": "Solid",
+      "image_sha256": "5ee29401ae872747bddcb244708c15fcd276aefaf86a9e0bfc72bbaf336f0a1d",
+      "detected": true,
+      "detected_box_iou": 0.9308700260140668,
+      "predictions": {
+        "whole": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.041425809264183044,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.03104904294013977,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.040669143199920654,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.039210766553878784,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "White"
+    },
+    {
+      "image_id": 1550,
+      "split": "diagnostic",
+      "color": "MULTI",
+      "pattern": "Plaid",
+      "image_sha256": "5365959a5173ef78ac3e219c3c313ac818bab4c05e4ea6d7528583158d3560fd",
+      "detected": true,
+      "detected_box_iou": 0.989158743497677,
+      "predictions": {
+        "whole": {
+          "color": "Red",
+          "color_runner_up": "Pink",
+          "color_margin": 0.02403128147125244,
+          "pattern": "Plaid"
+        },
+        "manual": {
+          "color": "Red",
+          "color_runner_up": "Blue",
+          "color_margin": 0.006403341889381409,
+          "pattern": "Plaid"
+        },
+        "automatic": {
+          "color": "Red",
+          "color_runner_up": "Blue",
+          "color_margin": 0.018243074417114258,
+          "pattern": "Plaid"
+        },
+        "automatic_center": {
+          "color": "Red",
+          "color_runner_up": "Blue",
+          "color_margin": 0.021267756819725037,
+          "pattern": "Plaid"
+        }
+      },
+      "automatic_color_with_abstention": "Red"
+    },
+    {
+      "image_id": 1285,
+      "split": "diagnostic",
+      "color": "White",
+      "pattern": "Plaid",
+      "image_sha256": "0cafff7fe0039240ade4985fdb53ec39ab64a60806e0bcb1c930a67616126e7e",
+      "detected": true,
+      "detected_box_iou": 0.8792049409035332,
+      "predictions": {
+        "whole": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.03184802830219269,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "White",
+          "color_runner_up": "Grey",
+          "color_margin": 0.02640482783317566,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "White",
+          "color_runner_up": "Grey",
+          "color_margin": 0.04071851074695587,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.018195420503616333,
+          "pattern": "Plaid"
+        }
+      },
+      "automatic_color_with_abstention": "White"
+    },
+    {
+      "image_id": 931,
+      "split": "diagnostic",
+      "color": "White|Blue",
+      "pattern": "Solid",
+      "image_sha256": "1f531837fb088cc64e353c0888aacf7e2505c979bc971a21afb44c732701dfcb",
+      "detected": true,
+      "detected_box_iou": 0.937921348314607,
+      "predictions": {
+        "whole": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.06833258271217346,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.08177322149276733,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.06858085095882416,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "White",
+          "color_runner_up": "Beige",
+          "color_margin": 0.0812450498342514,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "White"
+    },
+    {
+      "image_id": 202,
+      "split": "challenge",
+      "color": "MULTI",
+      "pattern": "Striped",
+      "image_sha256": "3c8ae05c91110d757ade4f9b0beb041712bbed38b5ba6f89fd7e681c13e5a691",
+      "detected": true,
+      "detected_box_iou": 0.8576388888888888,
+      "predictions": {
+        "whole": {
+          "color": "Black",
+          "color_runner_up": "Red",
+          "color_margin": 0.007428079843521118,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Black",
+          "color_runner_up": "Red",
+          "color_margin": 0.026196837425231934,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "Black",
+          "color_runner_up": "Red",
+          "color_margin": 0.013154789805412292,
+          "pattern": "Graphic print"
+        },
+        "automatic_center": {
+          "color": "Black",
+          "color_runner_up": "Red",
+          "color_margin": 0.006606236100196838,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "Black"
+    },
+    {
+      "image_id": 206,
+      "split": "challenge",
+      "color": "MULTI",
+      "pattern": "Graphic print|Camouflage",
+      "image_sha256": "b260d5e6f8cc4716bd7399288429bfbb4090c2408ca268627fbe6361183c4f68",
+      "detected": true,
+      "detected_box_iou": 0.8289617172702753,
+      "predictions": {
+        "whole": {
+          "color": "Red",
+          "color_runner_up": "Black",
+          "color_margin": 0.048752859234809875,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "Red",
+          "color_runner_up": "Black",
+          "color_margin": 0.03702154755592346,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "Red",
+          "color_runner_up": "Black",
+          "color_margin": 0.055747658014297485,
+          "pattern": "Graphic print"
+        },
+        "automatic_center": {
+          "color": "Red",
+          "color_runner_up": "Pink",
+          "color_margin": 0.04486435651779175,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "Red"
+    },
+    {
+      "image_id": 212,
+      "split": "challenge",
+      "color": "MULTI",
+      "pattern": "Solid|Striped",
+      "image_sha256": "0e6c7e0696c579f679b8a42caae16a2877f8c831e1d857c7a1c60450eefd438f",
+      "detected": true,
+      "detected_box_iou": 0.685541506322155,
+      "predictions": {
+        "whole": {
+          "color": "Red",
+          "color_runner_up": "Blue",
+          "color_margin": 0.020777985453605652,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "Red",
+          "color_runner_up": "Blue",
+          "color_margin": 0.018660277128219604,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "Red",
+          "color_runner_up": "Blue",
+          "color_margin": 0.018611162900924683,
+          "pattern": "Graphic print"
+        },
+        "automatic_center": {
+          "color": "Red",
+          "color_runner_up": "Purple",
+          "color_margin": 0.010954082012176514,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "Red"
+    },
+    {
+      "image_id": 215,
+      "split": "challenge",
+      "color": "MULTI",
+      "pattern": "Graphic print",
+      "image_sha256": "530a722d0d0f754c1ef2daf70602b63eae3f208f6fabd5db2246de89e3a6c6ea",
+      "detected": true,
+      "detected_box_iou": 0.8512979398010744,
+      "predictions": {
+        "whole": {
+          "color": "Red",
+          "color_runner_up": "White",
+          "color_margin": 0.0530855655670166,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "Red",
+          "color_runner_up": "White",
+          "color_margin": 0.04633238911628723,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "Red",
+          "color_runner_up": "White",
+          "color_margin": 0.05053940415382385,
+          "pattern": "Graphic print"
+        },
+        "automatic_center": {
+          "color": "Red",
+          "color_runner_up": "White",
+          "color_margin": 0.06036502122879028,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "Red"
+    },
+    {
+      "image_id": 226,
+      "split": "challenge",
+      "color": "MULTI",
+      "pattern": "Graphic print",
+      "image_sha256": "63ebdd27419bd407673e73c34c3075571d0c9414cd7295ce0b06e7eae4895ce0",
+      "detected": true,
+      "detected_box_iou": 0.6900827953459532,
+      "predictions": {
+        "whole": {
+          "color": "Red",
+          "color_runner_up": "Black",
+          "color_margin": 0.04082472622394562,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "Red",
+          "color_runner_up": "Black",
+          "color_margin": 0.03427821397781372,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "Red",
+          "color_runner_up": "Black",
+          "color_margin": 0.04077264666557312,
+          "pattern": "Graphic print"
+        },
+        "automatic_center": {
+          "color": "Red",
+          "color_runner_up": "Black",
+          "color_margin": 0.026438921689987183,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "Red"
+    },
+    {
+      "image_id": 250,
+      "split": "challenge",
+      "color": "Red",
+      "pattern": "Solid|Graphic print",
+      "image_sha256": "1c4918652d93f77c4652f9cd6c1022122e7c9c4c73a69d9947ef647925880765",
+      "detected": true,
+      "detected_box_iou": 0.923246971438677,
+      "predictions": {
+        "whole": {
+          "color": "Red",
+          "color_runner_up": "Green",
+          "color_margin": 0.027012526988983154,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Red",
+          "color_runner_up": "Green",
+          "color_margin": 0.05745701491832733,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Red",
+          "color_runner_up": "Green",
+          "color_margin": 0.05219760537147522,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Red",
+          "color_runner_up": "Pink",
+          "color_margin": 0.0675392597913742,
+          "pattern": "Striped"
+        }
+      },
+      "automatic_color_with_abstention": "Red"
+    },
+    {
+      "image_id": 256,
+      "split": "challenge",
+      "color": "Blue",
+      "pattern": "Solid|Graphic print",
+      "image_sha256": "6343d368ab32c3113d7466e52dcb65f5031572947f6e9f24a3500229b1cf9f35",
+      "detected": true,
+      "detected_box_iou": 0.9550353229527108,
+      "predictions": {
+        "whole": {
+          "color": "Blue",
+          "color_runner_up": "Black",
+          "color_margin": 0.045345112681388855,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "Blue",
+          "color_runner_up": "Black",
+          "color_margin": 0.04369249939918518,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "Blue",
+          "color_runner_up": "Black",
+          "color_margin": 0.04650874435901642,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Blue",
+          "color_runner_up": "Black",
+          "color_margin": 0.03810848295688629,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "Blue"
+    },
+    {
+      "image_id": 258,
+      "split": "challenge",
+      "color": "Blue",
+      "pattern": "Graphic print",
+      "image_sha256": "cc80194d25b39f1337241d8ea0f9bd10f1003b349b934dbe19a465bf4b4a9f76",
+      "detected": true,
+      "detected_box_iou": 0.7251575375666504,
+      "predictions": {
+        "whole": {
+          "color": "Blue",
+          "color_runner_up": "Orange",
+          "color_margin": 0.014924690127372742,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "Blue",
+          "color_runner_up": "Orange",
+          "color_margin": 0.003612712025642395,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "Blue",
+          "color_runner_up": "Orange",
+          "color_margin": 0.007081806659698486,
+          "pattern": "Graphic print"
+        },
+        "automatic_center": {
+          "color": "Blue",
+          "color_runner_up": "Orange",
+          "color_margin": 0.004242390394210815,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "Blue"
+    },
+    {
+      "image_id": 264,
+      "split": "challenge",
+      "color": "MULTI",
+      "pattern": "Striped",
+      "image_sha256": "6eb8286a8ee563b067567125047eb33de58ceb284b6c6480af277a0ce49f2612",
+      "detected": true,
+      "detected_box_iou": 0.8265406468531467,
+      "predictions": {
+        "whole": {
+          "color": "Red",
+          "color_runner_up": "Orange",
+          "color_margin": 0.0017845630645751953,
+          "pattern": "Striped"
+        },
+        "manual": {
+          "color": "Red",
+          "color_runner_up": "Orange",
+          "color_margin": 0.003743767738342285,
+          "pattern": "Striped"
+        },
+        "automatic": {
+          "color": "Red",
+          "color_runner_up": "Orange",
+          "color_margin": 0.009526386857032776,
+          "pattern": "Striped"
+        },
+        "automatic_center": {
+          "color": "Orange",
+          "color_runner_up": "Red",
+          "color_margin": 0.0017182081937789917,
+          "pattern": "Striped"
+        }
+      },
+      "automatic_color_with_abstention": null
+    },
+    {
+      "image_id": 265,
+      "split": "challenge",
+      "color": "Blue",
+      "pattern": "Solid",
+      "image_sha256": "6bff59116515bf31fee93492c5a476059f56c4950b70a3e6b1fd9ec0473dd5fd",
+      "detected": true,
+      "detected_box_iou": 0.8671332269850254,
+      "predictions": {
+        "whole": {
+          "color": "Blue",
+          "color_runner_up": "Red",
+          "color_margin": 0.05186763405799866,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "Blue",
+          "color_runner_up": "Red",
+          "color_margin": 0.05486074090003967,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Blue",
+          "color_runner_up": "Red",
+          "color_margin": 0.045834437012672424,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Blue",
+          "color_runner_up": "Red",
+          "color_margin": 0.0551665723323822,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "Blue"
+    },
+    {
+      "image_id": 213,
+      "split": "challenge",
+      "color": "White",
+      "pattern": "Striped",
+      "image_sha256": "855ac7901b82e61c3bfc9d767d188b28bb5006476a2b539acbd678c84fde3d41",
+      "detected": true,
+      "detected_box_iou": 0.858402079330998,
+      "predictions": {
+        "whole": {
+          "color": "White",
+          "color_runner_up": "Blue",
+          "color_margin": 0.04616791009902954,
+          "pattern": "Solid"
+        },
+        "manual": {
+          "color": "White",
+          "color_runner_up": "Blue",
+          "color_margin": 0.05023336410522461,
+          "pattern": "Graphic print"
+        },
+        "automatic": {
+          "color": "White",
+          "color_runner_up": "Black",
+          "color_margin": 0.049423620104789734,
+          "pattern": "Graphic print"
+        },
+        "automatic_center": {
+          "color": "White",
+          "color_runner_up": "Red",
+          "color_margin": 0.03678157925605774,
+          "pattern": "Graphic print"
+        }
+      },
+      "automatic_color_with_abstention": "White"
+    },
+    {
+      "image_id": 224,
+      "split": "challenge",
+      "color": "Black",
+      "pattern": "Plaid",
+      "image_sha256": "f7f53f5f9a8bdbc8b120072507f68811496a8c01d66de196f7145da1c53caafe",
+      "detected": true,
+      "detected_box_iou": 0.6707538445730724,
+      "predictions": {
+        "whole": {
+          "color": "Black",
+          "color_runner_up": "Grey",
+          "color_margin": 0.08503465354442596,
+          "pattern": "Graphic print"
+        },
+        "manual": {
+          "color": "Black",
+          "color_runner_up": "Grey",
+          "color_margin": 0.0802478939294815,
+          "pattern": "Solid"
+        },
+        "automatic": {
+          "color": "Black",
+          "color_runner_up": "Grey",
+          "color_margin": 0.08884051442146301,
+          "pattern": "Solid"
+        },
+        "automatic_center": {
+          "color": "Black",
+          "color_runner_up": "Grey",
+          "color_margin": 0.07978594303131104,
+          "pattern": "Solid"
+        }
+      },
+      "automatic_color_with_abstention": "Black"
+    }
+  ]
+}

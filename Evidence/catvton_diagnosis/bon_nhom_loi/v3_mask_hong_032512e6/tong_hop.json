@@ -1,0 +1,227 @@
+{
+  "review": "One AI rater scored both images before accessing the key. Archived development pairs reused.",
+  "source_verified": {
+    "mask_pairs": 16,
+    "blind_images": 32,
+    "v3_images": 32
+  },
+  "runtime": {
+    "gpu": "Tesla T4",
+    "cuda": "13.0",
+    "cudnn": 92700,
+    "packages": {
+      "torch": "2.11.0+cu130",
+      "torchvision": "0.26.0+cu130",
+      "huggingface-hub": "1.33.0",
+      "numpy": "2.1.3",
+      "Pillow": "13.0.0",
+      "scikit-image": "0.25.2",
+      "scipy": "1.16.3"
+    },
+    "input_manifest_sha256": "8348778bd75ced3f3df3c0a2abcaed452d7d0bd92e963c90df066b6752a09dfb",
+    "v3_sha256": "6f32c66d300336269f0217d05fc66eccecf69a1d26ac95fe8dff42f310b645fd",
+    "archived_provenance": {
+      "manifest_sha256": "149e8ce7613765348e8c3bef4354c03710e38210ed77620ae6a868919f9895af",
+      "config": {
+        "profile": "CatVTON original, research baseline, upper-body, no V3 or LoRA",
+        "width": 768,
+        "height": 1024,
+        "seed": 42,
+        "steps": 50,
+        "guidance": 2.5,
+        "blur": 9,
+        "scheduler": "DDIMScheduler",
+        "precision": "float16",
+        "attention_variant": "mix",
+        "skip_safety_check": true,
+        "revisions": {
+          "catvton_space": "24a6952918a8c6168b89ae32ad61e7e447e3987b",
+          "catvton_weights": "2969fcf85fe62f2036605716f0b56f0b81d01d79",
+          "sd_inpainting": "d260cf3646fe94c6d5d70820b77512f836d7cce2",
+          "vae": "31f26fdeee1355a5c34592e401dd41e45d25a493"
+        }
+      },
+      "seeds": [
+        42,
+        137
+      ],
+      "gpus": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "worker_sha256": "57cc3ceb6f455574bb21f9b13d36442335a564cebea9556f2a427c286a509307",
+      "torch_cuda": "13.0",
+      "cudnn": 92700,
+      "detectron2_source_commit": "a2f4a8771ab77e8411c26b27f24f9489a28a2453",
+      "detectron2_binary": {
+        "extension_sha256": "e18540651f5ceb47f1cba4a9f6cd3eb3e485fdff3ffd645297ce4e24cb2edb12",
+        "cuda_compiler": "CUDA 13.0"
+      },
+      "packages": {
+        "torch": "2.11.0+cu130",
+        "diffusers": "0.32.2",
+        "transformers": "4.49.0",
+        "accelerate": "1.1.1",
+        "huggingface-hub": "0.36.2",
+        "safetensors": "0.8.0",
+        "numpy": "2.1.3",
+        "Pillow": "13.0.0"
+      },
+      "detectron2_installation": {
+        "source": "source_build",
+        "build_mode": "auto",
+        "wheel": "detectron2-0.6-cp313-cp313-linux_x86_64.whl"
+      }
+    }
+  },
+  "v3_status": {
+    "unchanged": 27,
+    "applied": 5
+  },
+  "worn_mask_source": {
+    "schp": 32
+  },
+  "post_seconds_median": 1.104,
+  "all": {
+    "pair_seed_count": 16,
+    "unique_pairs": 8,
+    "TB_Y": {
+      "baseline": {
+        "fail": 11,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "extended": {
+        "fail": 7,
+        "rescued": 7,
+        "regressed": 3
+      },
+      "policy": {
+        "fail": 4,
+        "rescued": 7,
+        "regressed": 0
+      }
+    },
+    "hem_preference": {
+      "extended": 8,
+      "không rõ": 2,
+      "baseline": 5,
+      "ngang nhau": 1
+    },
+    "overall_preference": {
+      "extended": 9,
+      "ngang nhau": 1,
+      "baseline": 6
+    },
+    "hem_fit": {
+      "baseline": {
+        "cụt": 8,
+        "không rõ": 2,
+        "hợp phom": 6
+      },
+      "extended": {
+        "hợp phom": 9,
+        "không rõ": 2,
+        "quá dài": 5
+      }
+    },
+    "new_visible_defects_forced_extension": {
+      "hand_defect": 0,
+      "waist_or_pants_defect": 1,
+      "hem_cut_horizontal": 1
+    }
+  },
+  "blazer_long": {
+    "pair_seed_count": 8,
+    "unique_pairs": 4,
+    "TB_Y": {
+      "baseline": {
+        "fail": 8,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "extended": {
+        "fail": 1,
+        "rescued": 7,
+        "regressed": 0
+      },
+      "policy": {
+        "fail": 1,
+        "rescued": 7,
+        "regressed": 0
+      }
+    },
+    "hem_preference": {
+      "extended": 8
+    },
+    "overall_preference": {
+      "extended": 8
+    },
+    "hem_fit": {
+      "baseline": {
+        "cụt": 8
+      },
+      "extended": {
+        "hợp phom": 8
+      }
+    },
+    "new_visible_defects_forced_extension": {
+      "hand_defect": 0,
+      "waist_or_pants_defect": 0,
+      "hem_cut_horizontal": 0
+    }
+  },
+  "waist_control": {
+    "pair_seed_count": 8,
+    "unique_pairs": 4,
+    "TB_Y": {
+      "baseline": {
+        "fail": 3,
+        "rescued": 0,
+        "regressed": 0
+      },
+      "extended": {
+        "fail": 6,
+        "rescued": 0,
+        "regressed": 3
+      },
+      "policy": {
+        "fail": 3,
+        "rescued": 0,
+        "regressed": 0
+      }
+    },
+    "hem_preference": {
+      "không rõ": 2,
+      "baseline": 5,
+      "ngang nhau": 1
+    },
+    "overall_preference": {
+      "extended": 1,
+      "ngang nhau": 1,
+      "baseline": 6
+    },
+    "hem_fit": {
+      "baseline": {
+        "không rõ": 2,
+        "hợp phom": 6
+      },
+      "extended": {
+        "không rõ": 2,
+        "quá dài": 5,
+        "hợp phom": 1
+      }
+    },
+    "new_visible_defects_forced_extension": {
+      "hand_defect": 0,
+      "waist_or_pants_defect": 1,
+      "hem_cut_horizontal": 1
+    }
+  },
+  "long_pairs_hem_wins_both_seeds": [
+    "H-L01",
+    "H-L02",
+    "H-L03",
+    "H-L04"
+  ]
+}

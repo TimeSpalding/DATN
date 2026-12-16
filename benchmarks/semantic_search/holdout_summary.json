@@ -1,0 +1,158 @@
+{
+    "query_sha256":  "889c50ee9d8eead8d4bca50ab197600fc1518fc047ac66c806ae49f9ee95538f",
+    "scorer":  "Một lượt chấm bằng AI trên ảnh sản phẩm thật, theo tiêu chí viết trước khi gọi API. Người chấm thấy thứ hạng.",
+    "rubric":  {
+                   "2":  "Khớp đầy đủ và đúng món đồ cần tìm",
+                   "1":  "Khớp một phần hoặc khó xác định thuộc tính từ ảnh",
+                   "0":  "Sai món đồ mục tiêu hoặc sai ngữ cảnh chính"
+               },
+    "measurement":  "Một lượt gọi API cục bộ cho mỗi truy vấn sau hai lượt làm nóng. P95 dùng phương pháp làm tròn lên thứ hạng phần trăm. Tổng kết quả API bị giới hạn ở 100.",
+    "all":  {
+                "queries":  15,
+                "full_top1":  9,
+                "queries_with_full_top5":  11,
+                "full_matches_at_5":  44,
+                "partial_matches_at_5":  15,
+                "irrelevant_at_5":  16,
+                "slots":  75,
+                "precision_at_5_full_only":  0.5867,
+                "latency_p50_ms":  285.83,
+                "latency_p95_ms":  483.06
+            },
+    "in_scope":  {
+                     "queries":  14,
+                     "full_top1":  9,
+                     "queries_with_full_top5":  11,
+                     "full_matches_at_5":  44,
+                     "partial_matches_at_5":  15,
+                     "irrelevant_at_5":  11,
+                     "slots":  70,
+                     "precision_at_5_full_only":  0.6286,
+                     "latency_p50_ms":  254.83,
+                     "latency_p95_ms":  483.06
+                 },
+    "groups":  {
+                   "ngữ cảnh":  {
+                                    "queries":  4,
+                                    "full_top1":  2,
+                                    "queries_with_full_top5":  2,
+                                    "full_matches_at_5":  7,
+                                    "partial_matches_at_5":  2,
+                                    "irrelevant_at_5":  11,
+                                    "slots":  20,
+                                    "precision_at_5_full_only":  0.35,
+                                    "latency_p50_ms":  431.25,
+                                    "latency_p95_ms":  483.06
+                                },
+                   "ràng buộc":  {
+                                     "queries":  4,
+                                     "full_top1":  3,
+                                     "queries_with_full_top5":  4,
+                                     "full_matches_at_5":  19,
+                                     "partial_matches_at_5":  1,
+                                     "irrelevant_at_5":  0,
+                                     "slots":  20,
+                                     "precision_at_5_full_only":  0.95,
+                                     "latency_p50_ms":  254.83,
+                                     "latency_p95_ms":  329.62
+                                 },
+                   "có dấu / không dấu":  {
+                                              "queries":  6,
+                                              "full_top1":  4,
+                                              "queries_with_full_top5":  5,
+                                              "full_matches_at_5":  18,
+                                              "partial_matches_at_5":  12,
+                                              "irrelevant_at_5":  0,
+                                              "slots":  30,
+                                              "precision_at_5_full_only":  0.6,
+                                              "latency_p50_ms":  85.81,
+                                              "latency_p95_ms":  316.71
+                                          },
+                   "ngoài danh mục":  {
+                                          "queries":  1,
+                                          "full_top1":  0,
+                                          "queries_with_full_top5":  0,
+                                          "full_matches_at_5":  0,
+                                          "partial_matches_at_5":  0,
+                                          "irrelevant_at_5":  5,
+                                          "slots":  5,
+                                          "precision_at_5_full_only":  0,
+                                          "latency_p50_ms":  373.45,
+                                          "latency_p95_ms":  373.45
+                                      }
+               },
+    "out_of_catalog":  {
+                           "case_id":  "X01",
+                           "near_match_indicator":  false,
+                           "api_total_reported":  100,
+                           "full_matches_at_5":  0
+                       },
+    "controls_not_in_holdout_scores":  [
+                                           {
+                                               "query":  "áo polo trắng",
+                                               "total_reported":  88,
+                                               "top5":  [
+                                                            1322,
+                                                            1169,
+                                                            139,
+                                                            2638,
+                                                            625
+                                                        ]
+                                           },
+                                           {
+                                               "query":  "áo polo đen",
+                                               "total_reported":  37,
+                                               "top5":  [
+                                                            2326,
+                                                            2562,
+                                                            360,
+                                                            612,
+                                                            2757
+                                                        ]
+                                           },
+                                           {
+                                               "query":  "ao polo xanh duong tay ngan",
+                                               "total_reported":  100,
+                                               "top5":  [
+                                                            888,
+                                                            325,
+                                                            873,
+                                                            330,
+                                                            1133
+                                                        ]
+                                           },
+                                           {
+                                               "query":  "quan tay xam",
+                                               "total_reported":  39,
+                                               "top5":  [
+                                                            345,
+                                                            50,
+                                                            1739,
+                                                            190,
+                                                            71
+                                                        ]
+                                           },
+                                           {
+                                               "query":  "quần tây",
+                                               "total_reported":  100,
+                                               "top5":  [
+                                                            1739,
+                                                            725,
+                                                            124,
+                                                            1064,
+                                                            71
+                                                        ]
+                                           },
+                                           {
+                                               "query":  "áo thun đi biển ngày nóng",
+                                               "total_reported":  100,
+                                               "top5":  [
+                                                            2354,
+                                                            2086,
+                                                            2888,
+                                                            2600,
+                                                            2180
+                                                        ]
+                                           }
+                                       ]
+}

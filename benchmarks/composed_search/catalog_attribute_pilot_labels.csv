@@ -1,0 +1,53 @@
+image_id,split,color,pattern,x1,y1,x2,y2
+2911,calibration,White,Solid,0.10,0.23,0.89,0.78
+2914,calibration,Black,Solid|Striped,0.10,0.23,0.91,0.77
+1545,test,Blue,Plaid,0.15,0.04,0.88,0.97
+1652,test,AMBIGUOUS,Solid,0.23,0.22,0.81,0.69
+964,test,Red,Solid,0.11,0.02,0.89,0.98
+1176,calibration,Blue,Plaid,0.21,0.28,0.78,0.85
+1149,calibration,Blue,Striped,0.20,0.29,0.76,0.77
+900,test,Blue,Graphic print|Polka dot,0.19,0.28,0.74,0.85
+455,test,MULTI,Plaid,0.25,0.26,0.78,0.78
+95,test,Blue,Plaid,0.22,0.28,0.76,0.79
+2291,calibration,Grey,Solid,0.25,0.27,0.77,0.93
+2229,calibration,Blue,Solid,0.25,0.26,0.78,0.94
+2471,test,White|Grey,Solid,0.23,0.26,0.76,0.95
+2524,test,Red,Solid,0.11,0.10,0.81,0.89
+2032,test,Blue,Solid,0.25,0.27,0.82,0.94
+104,calibration,Red,Graphic print,0.22,0.27,0.74,0.86
+2658,calibration,Blue,Striped,0.23,0.26,0.71,0.89
+2652,test,White,Graphic print,0.12,0.14,0.90,0.87
+93,test,White|Beige,Graphic print,0.22,0.29,0.68,0.90
+2732,test,Black,Graphic print,0.14,0.25,0.84,0.78
+1783,calibration,Red|Orange,Striped,0.01,0.10,0.99,0.90
+404,calibration,White,Solid|Graphic print,0.07,0.16,0.72,0.67
+1844,test,White,Graphic print,0.03,0.14,0.98,0.87
+1447,test,Blue,Graphic print,0.25,0.05,0.94,0.91
+380,test,Green,Graphic print,0.20,0.07,0.81,0.66
+1558,calibration,Red|Pink,Striped,0.16,0.04,0.84,0.96
+1822,calibration,Blue,Striped,0.15,0.03,0.86,0.97
+564,test,Blue,Plaid,0.23,0.26,0.78,0.79
+923,test,Pink,Floral|Graphic print,0.23,0.26,0.74,0.87
+2469,test,Brown|Green,Striped,0.22,0.26,0.78,0.76
+172,calibration,Blue|Green,Solid,0.22,0.23,0.76,0.90
+1472,calibration,Beige,Solid,0.09,0.22,0.93,0.92
+1621,test,Brown,Solid,0.14,0.24,0.85,0.76
+1451,test,White,Solid,0.08,0.05,0.99,0.76
+2198,test,Brown|Beige,Solid,0.25,0.23,0.77,0.84
+1084,diagnostic,Red,Striped,0.31,0.24,0.80,0.84
+1085,diagnostic,White,Solid,0.21,0.28,0.80,0.86
+1550,diagnostic,MULTI,Plaid,0.15,0.05,0.86,0.96
+1285,diagnostic,White,Plaid,0.23,0.29,0.79,0.86
+931,diagnostic,White|Blue,Solid,0.22,0.30,0.75,0.86
+202,challenge,MULTI,Striped,0.17,0.15,0.68,0.71
+206,challenge,MULTI,Graphic print|Camouflage,0.15,0.14,0.68,0.66
+212,challenge,MULTI,Solid|Striped,0.08,0.18,0.37,0.58
+215,challenge,MULTI,Graphic print,0.03,0.17,0.73,0.87
+226,challenge,MULTI,Graphic print,0.02,0.17,0.76,0.84
+250,challenge,Red,Solid|Graphic print,0.05,0.15,0.72,0.85
+256,challenge,Blue,Solid|Graphic print,0.04,0.16,0.72,0.84
+258,challenge,Blue,Graphic print,0.06,0.17,0.74,0.86
+264,challenge,MULTI,Striped,0.01,0.14,0.83,0.82
+265,challenge,Blue,Solid,0.03,0.14,0.95,0.81
+213,challenge,White,Striped,0.19,0.13,0.67,0.68
+224,challenge,Black,Plaid,0.05,0.15,0.77,0.83

@@ -1,0 +1,194 @@
+{
+  "isnet_checkpoint_md5": "fc16ebd8b0c10d971d3513d564d01e29",
+  "onnxruntime_version": "1.23.2",
+  "reference_benchmark_sha256": "23bf6d7239c21fdb04ba784e7cceec00199ae096f6b14c7f61a5c156c90363c5",
+  "clean_controls": {
+    "rows": 36,
+    "distinct_pairs": 36,
+    "isnet_applied": 1,
+    "isnet_invalid_mask_keep_raw": 0,
+    "median_isnet_seconds": 1.936439100001735,
+    "median_overlap_with_archived_cloth_mask": 0.9874598603705126,
+    "median_background_share_in_isnet_mask": 0.012213768730361623,
+    "median_deltae_against_paired_photo": {
+      "raw": 4.096522331237793,
+      "v3": 4.281261682510376,
+      "guard": 4.281261682510376,
+      "isnet": 4.281261682510376,
+      "hole_fill": 4.281261682510376,
+      "hole_guard": 4.281261682510376
+    },
+    "worse_than_raw_by_more_than_two": {
+      "v3": 1,
+      "guard": 1,
+      "isnet": 1,
+      "hole_fill": 1,
+      "hole_guard": 1
+    },
+    "better_than_raw_by_more_than_two": {
+      "v3": 0,
+      "guard": 0,
+      "isnet": 0,
+      "hole_fill": 0,
+      "hole_guard": 0
+    }
+  },
+  "changed_backgrounds": {
+    "rows": 72,
+    "distinct_pairs": 36,
+    "isnet_applied": 4,
+    "isnet_invalid_mask_keep_raw": 0,
+    "median_isnet_seconds": 2.0247416000020166,
+    "median_overlap_with_archived_cloth_mask": 0.9988926051564491,
+    "median_background_share_in_isnet_mask": 0.0006914890112301574,
+    "median_deltae_against_paired_photo": {
+      "raw": 4.096522331237793,
+      "v3": 5.097898483276367,
+      "guard": 5.008334636688232,
+      "isnet": 4.392263889312744,
+      "hole_fill": 4.392263889312744,
+      "hole_guard": 4.281261682510376
+    },
+    "worse_than_raw_by_more_than_two": {
+      "v3": 19,
+      "guard": 13,
+      "isnet": 3,
+      "hole_fill": 3,
+      "hole_guard": 2
+    },
+    "better_than_raw_by_more_than_two": {
+      "v3": 1,
+      "guard": 0,
+      "isnet": 0,
+      "hole_fill": 0,
+      "hole_guard": 0
+    }
+  },
+  "by_cohort_changed_backgrounds": {
+    "validation": {
+      "rows": 48,
+      "distinct_pairs": 24,
+      "isnet_applied": 4,
+      "isnet_invalid_mask_keep_raw": 0,
+      "median_isnet_seconds": 1.8275952000039979,
+      "median_overlap_with_archived_cloth_mask": 0.9987830745955733,
+      "median_background_share_in_isnet_mask": 0.0007515146622134599,
+      "median_deltae_against_paired_photo": {
+        "raw": 3.618267297744751,
+        "v3": 5.008334636688232,
+        "guard": 4.338517904281616,
+        "isnet": 5.008334636688232,
+        "hole_fill": 5.008334636688232,
+        "hole_guard": 4.338517904281616
+      },
+      "worse_than_raw_by_more_than_two": {
+        "v3": 7,
+        "guard": 6,
+        "isnet": 3,
+        "hole_fill": 3,
+        "hole_guard": 2
+      },
+      "better_than_raw_by_more_than_two": {
+        "v3": 0,
+        "guard": 0,
+        "isnet": 0,
+        "hole_fill": 0,
+        "hole_guard": 0
+      }
+    },
+    "vivid_train": {
+      "rows": 24,
+      "distinct_pairs": 12,
+      "isnet_applied": 0,
+      "isnet_invalid_mask_keep_raw": 0,
+      "median_isnet_seconds": 2.2838506999978563,
+      "median_overlap_with_archived_cloth_mask": 0.9989491977961409,
+      "median_background_share_in_isnet_mask": 0.0005648784445269502,
+      "median_deltae_against_paired_photo": {
+        "raw": 4.281261682510376,
+        "v3": 12.231853485107422,
+        "guard": 5.097898483276367,
+        "isnet": 4.281261682510376,
+        "hole_fill": 4.281261682510376,
+        "hole_guard": 4.281261682510376
+      },
+      "worse_than_raw_by_more_than_two": {
+        "v3": 12,
+        "guard": 7,
+        "isnet": 0,
+        "hole_fill": 0,
+        "hole_guard": 0
+      },
+      "better_than_raw_by_more_than_two": {
+        "v3": 1,
+        "guard": 0,
+        "isnet": 0,
+        "hole_fill": 0,
+        "hole_guard": 0
+      }
+    }
+  },
+  "hole_test": {
+    "fraction_threshold": 0.03,
+    "threshold_development_pair": "D-0070",
+    "definition": "Pixels added by filling closed holes divided by area of filled mask.",
+    "flagged": [
+      {
+        "pair_id": "D-0070",
+        "cohort": "validation",
+        "background": "gray_gradient",
+        "isnet_v3_status": "applied",
+        "hole_fill_status": "applied"
+      },
+      {
+        "pair_id": "D-0070",
+        "cohort": "validation",
+        "background": "gray_uneven",
+        "isnet_v3_status": "applied",
+        "hole_fill_status": "unchanged"
+      },
+      {
+        "pair_id": "D-0117",
+        "cohort": "validation",
+        "background": "clean",
+        "isnet_v3_status": "unchanged",
+        "hole_fill_status": "unchanged"
+      },
+      {
+        "pair_id": "D-0117",
+        "cohort": "validation",
+        "background": "gray_gradient",
+        "isnet_v3_status": "unchanged",
+        "hole_fill_status": "unchanged"
+      },
+      {
+        "pair_id": "D-0117",
+        "cohort": "validation",
+        "background": "gray_uneven",
+        "isnet_v3_status": "unchanged",
+        "hole_fill_status": "unchanged"
+      },
+      {
+        "pair_id": "D-0065",
+        "cohort": "vivid_train",
+        "background": "clean",
+        "isnet_v3_status": "unchanged",
+        "hole_fill_status": "unchanged"
+      },
+      {
+        "pair_id": "D-0065",
+        "cohort": "vivid_train",
+        "background": "gray_gradient",
+        "isnet_v3_status": "unchanged",
+        "hole_fill_status": "unchanged"
+      },
+      {
+        "pair_id": "D-0065",
+        "cohort": "vivid_train",
+        "background": "gray_uneven",
+        "isnet_v3_status": "unchanged",
+        "hole_fill_status": "unchanged"
+      }
+    ]
+  }
+}

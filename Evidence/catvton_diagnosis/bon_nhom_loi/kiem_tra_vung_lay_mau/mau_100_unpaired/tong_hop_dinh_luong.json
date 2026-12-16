@@ -1,0 +1,17 @@
+{
+  "pairs": 100,
+  "blind_panels": 10,
+  "v3_changes_vs_raw": 9,
+  "candidate_changes_vs_raw": 9,
+  "candidate_changes_vs_v3": 10,
+  "catalog_deltae_median_all": {
+    "raw": 3.791574001312256,
+    "v3": 3.4748330116271973,
+    "candidate": 3.5478713512420654
+  },
+  "catalog_deltae_median_changed_pairs": {
+    "raw": 34.89603233337402,
+    "v3": 3.2706353664398193,
+    "candidate": 4.049615263938904
+  }
+}

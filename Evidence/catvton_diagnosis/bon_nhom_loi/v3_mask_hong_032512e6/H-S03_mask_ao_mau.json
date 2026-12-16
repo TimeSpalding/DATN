@@ -1,0 +1,32 @@
+{
+  "inner_box": [
+    1,
+    0,
+    766,
+    1024
+  ],
+  "v3_mask_pixels": 647663,
+  "v3_recovery_added": 0,
+  "orange_reference_pixels": 261458,
+  "orange_share_inside_v3_mask": 0.40240371921817364,
+  "v3_mask_median_rgb": [
+    206.0,
+    148.0,
+    140.0
+  ],
+  "orange_pixels_median_rgb": [
+    222.0,
+    85.0,
+    54.0
+  ],
+  "v3_mask_median_lab": [
+    62.965980529785156,
+    0.0,
+    5.131685733795166
+  ],
+  "orange_pixels_median_lab": [
+    54.563568115234375,
+    51.53599548339844,
+    45.46868133544922
+  ]
+}

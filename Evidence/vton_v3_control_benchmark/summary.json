@@ -1,0 +1,140 @@
+{
+  "archive_sha256": "6956d03b22f6f545f798618c5e5c87a200b75631b3757bf10fee319d3dff28b0",
+  "v3_source_sha256": "6f32c66d300336269f0217d05fc66eccecf69a1d26ac95fe8dff42f310b645fd",
+  "manifest_sha256": "ff62b41df2158a7be897100b47e8df860d270782f8efc0224ebdc084f8841ed2",
+  "sample_count": 100,
+  "activated_count": 11,
+  "threshold": 20.0,
+  "all_pairs": {
+    "raw": {
+      "medians": {
+        "catalog_deltae00": 3.791574001312256,
+        "high_frequency_l_ratio": 1.0,
+        "high_frequency_l_correlation": 1.0,
+        "highlight_fraction": 0.0,
+        "outside_mask_changed_pixels": 0.0
+      },
+      "paired_catalog_deltae00_change_vs_lab_median": 0.0,
+      "bootstrap_95_interval": [
+        0.0,
+        0.0
+      ],
+      "total_outside_mask_changed_pixels": 0
+    },
+    "lab_median": {
+      "medians": {
+        "catalog_deltae00": 3.3988674879074097,
+        "high_frequency_l_ratio": 1.0,
+        "high_frequency_l_correlation": 1.0,
+        "highlight_fraction": 0.0,
+        "outside_mask_changed_pixels": 0.0
+      },
+      "paired_catalog_deltae00_change_vs_lab_median": 0.0,
+      "bootstrap_95_interval": [
+        0.0,
+        0.0
+      ],
+      "total_outside_mask_changed_pixels": 0
+    },
+    "lab_moments": {
+      "medians": {
+        "catalog_deltae00": 3.6660581827163696,
+        "high_frequency_l_ratio": 1.0,
+        "high_frequency_l_correlation": 1.0,
+        "highlight_fraction": 0.0,
+        "outside_mask_changed_pixels": 0.0
+      },
+      "paired_catalog_deltae00_change_vs_lab_median": 0.0,
+      "bootstrap_95_interval": [
+        0.0,
+        0.0
+      ],
+      "total_outside_mask_changed_pixels": 0
+    },
+    "v3": {
+      "medians": {
+        "catalog_deltae00": 3.3988674879074097,
+        "high_frequency_l_ratio": 1.0,
+        "high_frequency_l_correlation": 1.0,
+        "highlight_fraction": 0.0,
+        "outside_mask_changed_pixels": 0.0
+      },
+      "paired_catalog_deltae00_change_vs_lab_median": 0.0,
+      "bootstrap_95_interval": [
+        0.0,
+        0.0
+      ],
+      "total_outside_mask_changed_pixels": 0
+    }
+  },
+  "activated_pairs": {
+    "raw": {
+      "medians": {
+        "catalog_deltae00": 34.68476867675781,
+        "high_frequency_l_ratio": 1.0,
+        "high_frequency_l_correlation": 1.0,
+        "highlight_fraction": 0.0,
+        "outside_mask_changed_pixels": 0
+      },
+      "paired_catalog_deltae00_change_vs_lab_median": 31.341368436813354,
+      "bootstrap_95_interval": [
+        21.748568534851074,
+        34.494446754455566
+      ],
+      "total_outside_mask_changed_pixels": 0
+    },
+    "lab_median": {
+      "medians": {
+        "catalog_deltae00": 3.343400239944458,
+        "high_frequency_l_ratio": 0.8799926795681134,
+        "high_frequency_l_correlation": 0.9206876754760742,
+        "highlight_fraction": 0.061538521425012455,
+        "outside_mask_changed_pixels": 0
+      },
+      "paired_catalog_deltae00_change_vs_lab_median": 0.0,
+      "bootstrap_95_interval": [
+        0.0,
+        0.0
+      ],
+      "total_outside_mask_changed_pixels": 0
+    },
+    "lab_moments": {
+      "medians": {
+        "catalog_deltae00": 9.129989624023438,
+        "high_frequency_l_ratio": 0.6843183834505914,
+        "high_frequency_l_correlation": 0.9275792241096497,
+        "highlight_fraction": 0.06187328724464375,
+        "outside_mask_changed_pixels": 0
+      },
+      "paired_catalog_deltae00_change_vs_lab_median": 5.7865893840789795,
+      "bootstrap_95_interval": [
+        1.8911771774291992,
+        9.450778722763062
+      ],
+      "total_outside_mask_changed_pixels": 0
+    },
+    "v3": {
+      "medians": {
+        "catalog_deltae00": 3.2505264282226562,
+        "high_frequency_l_ratio": 0.7174901598582858,
+        "high_frequency_l_correlation": 0.8445499539375305,
+        "highlight_fraction": 0.0,
+        "outside_mask_changed_pixels": 0
+      },
+      "paired_catalog_deltae00_change_vs_lab_median": 0.0007498264312744141,
+      "bootstrap_95_interval": [
+        -0.09287381172180176,
+        0.63150954246521
+      ],
+      "total_outside_mask_changed_pixels": 0
+    }
+  },
+  "protocol": {
+    "shared": "Saved CatVTON render, fixed garment masks, median catalog ΔE00 gate and gamut conversion.",
+    "lab_median": "Shift all Lab channels by the difference between garment medians.",
+    "lab_moments": "Match per-channel mean and standard deviation, with scale clipped to 0.6–1.6.",
+    "catalog_deltae00": "Proxy to isolated catalog garment. No ground truth worn image on these unpaired examples.",
+    "high_frequency_l": "Local lightness residual inside the shared garment core, relative to raw CatVTON.",
+    "blind": "V3 versus Lab median on every pair passing the shared gate."
+  }
+}

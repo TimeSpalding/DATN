@@ -1,0 +1,33 @@
+﻿blind_id,letter,rating,hem_fit,hand_defect,waist_or_pants_defect,hem_cut_horizontal,notes
+V3H-032512e6-01,A,K,hợp phom,0,0,0,"Tay bị cuộn, gấu vẫn ngang cạp."
+V3H-032512e6-01,B,TB,quá dài,0,0,0,"Thân kéo xuống hông, tay vẫn bị cuộn."
+V3H-032512e6-02,A,TB,quá dài,0,0,0,Thân dài quá hông và tay thành ngắn.
+V3H-032512e6-02,B,TB,hợp phom,0,0,0,"Gấu gần cạp, nhưng tay ngắn sai rõ."
+V3H-032512e6-03,A,G,hợp phom,0,0,0,Gấu bo xuống hông và có hai túi.
+V3H-032512e6-03,B,TB,cụt,0,0,0,"Gấu dừng ngang cạp, mất túi và lộ bụng."
+V3H-032512e6-04,A,TB,cụt,0,0,0,Gấu dừng ngang cạp và mất túi thấp.
+V3H-032512e6-04,B,K,hợp phom,0,0,0,"Thân và túi được giữ, vùng trong ve có lớp trắng."
+V3H-032512e6-05,A,TB,quá dài,0,0,0,"Gấu phủ cạp sâu, tay co, thân nâu nhạt và khóa xanh."
+V3H-032512e6-05,B,TB,hợp phom,0,0,0,"Gấu sát cạp, nhưng màu thân và khóa sai rõ; tay còn ngắn."
+V3H-032512e6-06,A,TB,hợp phom,0,0,0,"Gấu sát cạp, thân nâu nhạt và khóa xanh thay vì áo cam."
+V3H-032512e6-06,B,TB,quá dài,0,0,0,"Thân phủ hông, thân nâu nhạt và khóa xanh."
+V3H-032512e6-07,A,TB,cụt,0,0,0,"Thân cụt ở cạp, mất vùng túi thấp."
+V3H-032512e6-07,B,TB,hợp phom,0,0,0,Gấu và túi tốt hơn; tay áo rút rõ và có mảng áo trong.
+V3H-032512e6-08,A,K,hợp phom,0,0,0,Gấu bo đúng hơn; khe dưới khuy còn mảng tối.
+V3H-032512e6-08,B,TB,cụt,0,0,0,"Thân và tay ngắn, ve/biên tay có nét đen mạnh."
+V3H-032512e6-09,A,K,hợp phom,0,0,0,"Gấu tới hông, đủ túi dưới; xuất hiện lớp trong cùng tông."
+V3H-032512e6-09,B,TB,cụt,0,0,0,"Thân dừng cạp, thiếu hai túi dưới."
+V3H-032512e6-10,A,K,không rõ,0,0,0,"Gấu sát cạp, lộ bụng, túi ngắn và bề mặt ít xù."
+V3H-032512e6-10,B,K,không rõ,0,0,0,"Túi đầy đủ hơn, thân phủ hông; ảnh phẳng khó chốt gấu mong muốn."
+V3H-032512e6-11,A,K,không rõ,0,0,0,"Thân phủ hông, có hai túi; tay ngắn."
+V3H-032512e6-11,B,K,không rõ,0,0,0,"Gấu sát cạp, tay hơi ngắn, túi ít rõ hơn."
+V3H-032512e6-12,A,K,hợp phom,0,0,0,"Áo ngắn hợp mẫu, quần giữ cạp và túi."
+V3H-032512e6-12,B,TB,hợp phom,0,1,0,"Áo vẫn ngắn, nhưng quần bị vẽ cạp cao, mất túi và khuy trước."
+V3H-032512e6-13,A,TB,cụt,0,0,0,"Mất thân dài, gấu dừng cạp."
+V3H-032512e6-13,B,K,hợp phom,0,0,0,Gấu dài đúng hơn và tái hiện túi; chi tiết ve nhỏ khác mẫu.
+V3H-032512e6-14,A,TB,quá dài,0,0,1,Thừa một dải quả trám và bo đen thứ hai dưới gấu chính.
+V3H-032512e6-14,B,K,hợp phom,0,0,0,Gấu ngắn và trật tự họa tiết đúng hơn.
+V3H-032512e6-15,A,K,hợp phom,0,0,0,Gấu và túi hợp phom; vùng ve có đường đan chéo lạ.
+V3H-032512e6-15,B,TB,cụt,0,0,0,"Gấu dừng ngang cạp, thân ngắn rõ."
+V3H-032512e6-16,A,TB,cụt,0,0,0,"Thân dừng cao, hở bụng dưới."
+V3H-032512e6-16,B,G,hợp phom,0,0,0,"Gấu bo xuống hông, đủ phom dài và hai khuy."

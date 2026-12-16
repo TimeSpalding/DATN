@@ -1,0 +1,21 @@
+﻿case_id	group	query	reference_id	result_id	verdict	note
+C300-119	change_color	Đổi sang áo sơ mi màu be.	1488	8211	2	Sơ mi be nhạt.
+C300-104	change_color	Đổi sang áo hoodie màu vàng.	6190	10897	2	Hoodie vàng, in chữ được phép.
+C300-128	change_color	Đổi sang áo thun màu vàng.	4024	6152	2	Áo thun vàng.
+C300-114	change_color	Đổi sang áo polo màu đỏ.	2233	2017	1	Áo đỏ có cổ, góc lưng che hàng nút nên khó xác nhận polo.
+C300-129	change_color	Đổi sang áo polo màu trắng.	622	452	2	Polo trắng, giữ màu chủ đạo.
+C300-181	keep_style	Giữ áo hoodie sát nách in hình, đổi sang màu be.	7700	7421	0	Hoodie có tay dài, yêu cầu sát nách.
+C300-188	keep_style	Giữ áo len dài tay in hình, đổi sang màu nâu.	8888	3153	1	Áo dài tay in hình, tông olive nâu và chất áo len chưa rõ.
+C300-169	keep_style	Giữ áo sơ mi dài tay trơn, đổi sang màu xám.	8735	9968	1	Áo xám trơn, chiều dài tay và kiểu cổ khác ảnh nguồn.
+C300-182	keep_style	Giữ áo polo ngắn tay trơn, đổi sang màu xanh dương.	3409	9786	2	Polo xanh navy, ngắn tay, thân trơn.
+C300-156	keep_style	Giữ áo thun ngắn tay in hình, đổi sang màu tím.	5224	2734	2	Áo thun tím ngắn tay, có hình in nhỏ ở ngực.
+C300-247	remove_pattern	Bỏ họa tiết in hình, đổi sang áo khoác vàng trơn.	4144	11466	0	Áo khoác chia mảng vàng chanh, trắng và xanh, không phải áo khoác vàng trơn.
+C300-213	remove_pattern	Bỏ họa tiết in hình, đổi sang áo len tím trơn.	10799	9014	1	Thân áo trơn, màu rất tối giữa tím than và xanh đen; chất len chưa rõ.
+C300-203	remove_pattern	Bỏ họa tiết sọc, đổi sang áo polo be trơn.	1823	1831	2	Polo be, thân trơn; sọc nhỏ nằm ở bo.
+C300-234	remove_pattern	Bỏ họa tiết caro, đổi sang áo sơ mi hồng trơn.	2947	7620	2	Sơ mi hồng, trơn.
+C300-215	remove_pattern	Bỏ họa tiết caro, đổi sang áo sơ mi đỏ trơn.	1639	1084	0	Sơ mi đỏ có sọc dọc mảnh trên thân, yêu cầu trơn.
+C300-255	attribute_pairs	Giữ áo hoodie, đổi sang vàng dài tay hoặc be sát nách.	11334	8920	0	Hoodie màu be dài tay, không khớp be sát nách hoặc vàng dài tay.
+C300-284	attribute_pairs	Giữ áo len, đổi sang đen chấm bi hoặc xanh lá in hình.	11158	3290	2	Áo len đen chấm nhỏ, khớp một vế.
+C300-268	attribute_pairs	Giữ áo sơ mi, đổi sang xanh lá dài tay hoặc hồng ngắn tay.	559	967	2	Sơ mi hồng ngắn tay, khớp một vế.
+C300-252	attribute_pairs	Giữ áo thun, đổi sang xanh lá in hình hoặc nâu sọc.	7318	6264	1	Áo nâu sọc, kiểu áo dệt kim ngắn tay chưa rõ có thuộc áo thun.
+C300-265	attribute_pairs	Giữ áo thun, đổi sang vàng hoa hoặc trắng chấm bi.	2132	5689	1	Trắng chấm bi đúng, phom thân dài có thể là đầm thun nên khó xác nhận loại áo.

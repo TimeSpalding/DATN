@@ -1,0 +1,1656 @@
+{
+  "selected_method": "structure",
+  "selection_split": "development",
+  "reason": "Higher joint success at unchanged color/category correctness; the combined method tied and needs a crop detector.",
+  "diagnosis": {
+    "baseline_heads_missing_inferred_structure": 5,
+    "better_structure_in_existing_pool_by_metadata": 4,
+    "visual_color_conflicts_flagged": 1
+  },
+  "development": {
+    "query_sha256": "05e4968270b04a3ddc81cd5d4be86d8ee85e63eb6088af7b6f8a30b44d585e9b",
+    "metrics": {
+      "baseline": {
+        "queries": 12,
+        "color_category": 11,
+        "joint": 7
+      },
+      "structure": {
+        "queries": 12,
+        "color_category": 11,
+        "joint": 8
+      },
+      "color": {
+        "queries": 12,
+        "color_category": 11,
+        "joint": 7
+      },
+      "combined": {
+        "queries": 12,
+        "color_category": 11,
+        "joint": 8
+      }
+    },
+    "rows": [
+      {
+        "case_id": "S01",
+        "reference_id": 349,
+        "target_category": "áo sơ mi",
+        "target_color": "đen",
+        "text": "Giữ kiểu áo sơ mi, đổi sang màu đen.",
+        "split": "development",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "pattern": "trơn"
+        },
+        "head": {
+          "baseline": 161,
+          "structure": 161,
+          "color": 161,
+          "combined": 161
+        },
+        "baseline_pool": [
+          161,
+          544,
+          321,
+          1311,
+          1412,
+          1268,
+          362,
+          1643
+        ],
+        "baseline_structure_agreement": {
+          "161": 5,
+          "544": 3,
+          "321": 3,
+          "1311": 3,
+          "1412": 3,
+          "1268": 3,
+          "362": 3,
+          "1643": 3
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 161
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            1
+          ]
+        }
+      },
+      {
+        "case_id": "S02",
+        "reference_id": 448,
+        "target_category": "áo sơ mi",
+        "target_color": "trắng",
+        "text": "Giữ kiểu áo sơ mi, đổi sang màu trắng.",
+        "split": "development",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "pattern": "caro"
+        },
+        "head": {
+          "baseline": 97,
+          "structure": 97,
+          "color": 97,
+          "combined": 97
+        },
+        "baseline_pool": [
+          97,
+          102,
+          148,
+          578,
+          100,
+          354,
+          682,
+          581
+        ],
+        "baseline_structure_agreement": {
+          "97": 5,
+          "102": 5,
+          "148": 5,
+          "578": 5,
+          "100": 5,
+          "354": 5,
+          "682": 3,
+          "581": 5
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 97
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "S03",
+        "reference_id": 2956,
+        "target_category": "áo sơ mi",
+        "target_color": "đỏ",
+        "text": "Giữ kiểu áo sơ mi, đổi sang màu đỏ.",
+        "split": "development",
+        "reference_structure": {
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "pattern": "trơn"
+        },
+        "head": {
+          "baseline": 964,
+          "structure": 964,
+          "color": 964,
+          "combined": 964
+        },
+        "baseline_pool": [
+          964,
+          1084,
+          902,
+          615,
+          587,
+          827,
+          1550,
+          1401
+        ],
+        "baseline_structure_agreement": {
+          "964": 5,
+          "1084": 5,
+          "902": 3,
+          "615": 3,
+          "587": 3,
+          "827": 1,
+          "1550": 3,
+          "1401": 1
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 964
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "J01",
+        "reference_id": 1810,
+        "target_category": "áo đá bóng",
+        "target_color": "đỏ",
+        "text": "Giữ kiểu áo đá bóng, đổi sang màu đỏ.",
+        "split": "development",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "pattern": "trơn"
+        },
+        "head": {
+          "baseline": 1855,
+          "structure": 1855,
+          "color": 1855,
+          "combined": 1855
+        },
+        "baseline_pool": [
+          1855,
+          1802,
+          1811,
+          1673,
+          1763,
+          1795,
+          1783,
+          1851
+        ],
+        "baseline_structure_agreement": {
+          "1855": 5,
+          "1802": 5,
+          "1811": 3,
+          "1673": 3,
+          "1763": 3,
+          "1795": 3,
+          "1783": 3,
+          "1851": 3
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 1855
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            1
+          ]
+        }
+      },
+      {
+        "case_id": "J02",
+        "reference_id": 278,
+        "target_category": "áo đá bóng",
+        "target_color": "trắng",
+        "text": "Giữ kiểu áo đá bóng, đổi sang màu trắng.",
+        "split": "development",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "pattern": "sọc"
+        },
+        "head": {
+          "baseline": 1448,
+          "structure": 1448,
+          "color": 1448,
+          "combined": 1448
+        },
+        "baseline_pool": [
+          1448,
+          954,
+          284,
+          285,
+          956,
+          2434,
+          381,
+          136
+        ],
+        "baseline_structure_agreement": {
+          "1448": 5,
+          "954": 5,
+          "284": 2,
+          "285": 4,
+          "956": 3,
+          "2434": 3,
+          "381": 3,
+          "136": 2
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 1448
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "J03",
+        "reference_id": 2692,
+        "target_category": "áo đá bóng",
+        "target_color": "đen",
+        "text": "Giữ kiểu áo đá bóng, đổi sang màu đen.",
+        "split": "development",
+        "reference_structure": {
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "pattern": "caro"
+        },
+        "head": {
+          "baseline": 2659,
+          "structure": 2256,
+          "color": 2659,
+          "combined": 2256
+        },
+        "baseline_pool": [
+          2659,
+          2673,
+          2693,
+          202,
+          222,
+          224,
+          269,
+          2256
+        ],
+        "baseline_structure_agreement": {
+          "2659": 1,
+          "2673": 1,
+          "2693": 0,
+          "202": 0,
+          "222": 0,
+          "224": 1,
+          "269": 0,
+          "2256": 3
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 2659,
+          "B": 2256
+        },
+        "judgment": {
+          "A": [
+            "U",
+            1
+          ],
+          "B": [
+            "N",
+            0
+          ]
+        }
+      },
+      {
+        "case_id": "T01",
+        "reference_id": 2320,
+        "target_category": "áo thun",
+        "target_color": "đỏ",
+        "text": "Giữ kiểu áo thun, đổi sang màu đỏ.",
+        "split": "development",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "pattern": "in hình"
+        },
+        "head": {
+          "baseline": 1955,
+          "structure": 104,
+          "color": 1955,
+          "combined": 104
+        },
+        "baseline_pool": [
+          1955,
+          104,
+          1954,
+          2455,
+          806,
+          2617,
+          103,
+          2524
+        ],
+        "baseline_structure_agreement": {
+          "1955": 3,
+          "104": 5,
+          "1954": 3,
+          "2455": 3,
+          "806": 3,
+          "2617": 3,
+          "103": 3,
+          "2524": 3
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 1955,
+          "B": 104
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            1
+          ],
+          "B": [
+            "Y",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "T02",
+        "reference_id": 2651,
+        "target_category": "áo thun",
+        "target_color": "trắng",
+        "text": "Giữ kiểu áo thun, đổi sang màu trắng.",
+        "split": "development",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "pattern": "in hình"
+        },
+        "head": {
+          "baseline": 2652,
+          "structure": 2652,
+          "color": 2652,
+          "combined": 2652
+        },
+        "baseline_pool": [
+          2652,
+          2134,
+          2523,
+          2310,
+          1939,
+          786,
+          741,
+          92
+        ],
+        "baseline_structure_agreement": {
+          "2652": 5,
+          "2134": 3,
+          "2523": 3,
+          "2310": 5,
+          "1939": 3,
+          "786": 3,
+          "741": 3,
+          "92": 5
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 2652
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "T03",
+        "reference_id": 2390,
+        "target_category": "áo thun",
+        "target_color": "xanh dương",
+        "text": "Giữ kiểu áo thun, đổi sang màu xanh dương.",
+        "split": "development",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "pattern": "trơn"
+        },
+        "head": {
+          "baseline": 1952,
+          "structure": 1952,
+          "color": 1952,
+          "combined": 1952
+        },
+        "baseline_pool": [
+          1952,
+          2293,
+          2028,
+          2186,
+          2188,
+          2451,
+          2080,
+          1948
+        ],
+        "baseline_structure_agreement": {
+          "1952": 5,
+          "2293": 5,
+          "2028": 5,
+          "2186": 5,
+          "2188": 5,
+          "2451": 5,
+          "2080": 5,
+          "1948": 5
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 1952
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "P01",
+        "reference_id": 332,
+        "target_category": "áo polo",
+        "target_color": "đỏ",
+        "text": "Giữ kiểu áo polo, đổi sang màu đỏ.",
+        "split": "development",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "pattern": "caro"
+        },
+        "head": {
+          "baseline": 1040,
+          "structure": 1040,
+          "color": 1040,
+          "combined": 1040
+        },
+        "baseline_pool": [
+          1040,
+          1160,
+          1295,
+          1332,
+          1258,
+          28,
+          1376,
+          727
+        ],
+        "baseline_structure_agreement": {
+          "1040": 3,
+          "1160": 3,
+          "1295": 3,
+          "1332": 3,
+          "1258": 3,
+          "28": 3,
+          "1376": 3,
+          "727": 3
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 1040
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            1
+          ]
+        }
+      },
+      {
+        "case_id": "P02",
+        "reference_id": 130,
+        "target_category": "áo polo",
+        "target_color": "đen",
+        "text": "Giữ kiểu áo polo, đổi sang màu đen.",
+        "split": "development",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "pattern": "trơn"
+        },
+        "head": {
+          "baseline": 524,
+          "structure": 524,
+          "color": 524,
+          "combined": 524
+        },
+        "baseline_pool": [
+          524,
+          1302,
+          972,
+          476,
+          1362,
+          557,
+          70,
+          612
+        ],
+        "baseline_structure_agreement": {
+          "524": 5,
+          "1302": 5,
+          "972": 5,
+          "476": 5,
+          "1362": 5,
+          "557": 5,
+          "70": 5,
+          "612": 5
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 524
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "P03",
+        "reference_id": 1402,
+        "target_category": "áo polo",
+        "target_color": "trắng",
+        "text": "Giữ kiểu áo polo, đổi sang màu trắng.",
+        "split": "development",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "pattern": "trơn"
+        },
+        "head": {
+          "baseline": 704,
+          "structure": 704,
+          "color": 704,
+          "combined": 704
+        },
+        "baseline_pool": [
+          704,
+          1080,
+          625,
+          864,
+          1395,
+          1169,
+          1038,
+          195
+        ],
+        "baseline_structure_agreement": {
+          "704": 5,
+          "1080": 5,
+          "625": 5,
+          "864": 5,
+          "1395": 5,
+          "1169": 5,
+          "1038": 5,
+          "195": 5
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 704
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            2
+          ]
+        }
+      }
+    ]
+  },
+  "holdout": {
+    "query_sha256": "05e4968270b04a3ddc81cd5d4be86d8ee85e63eb6088af7b6f8a30b44d585e9b",
+    "metrics": {
+      "baseline": {
+        "queries": 12,
+        "color_category": 8,
+        "joint": 6
+      },
+      "structure": {
+        "queries": 12,
+        "color_category": 9,
+        "joint": 7
+      },
+      "color": {
+        "queries": 12,
+        "color_category": 9,
+        "joint": 7
+      },
+      "combined": {
+        "queries": 12,
+        "color_category": 10,
+        "joint": 8
+      }
+    },
+    "rows": [
+      {
+        "case_id": "S04",
+        "reference_id": 1147,
+        "target_category": "áo sơ mi",
+        "target_color": "đen",
+        "text": "Giữ kiểu áo sơ mi, đổi sang màu đen.",
+        "split": "holdout",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "pattern": "caro"
+        },
+        "head": {
+          "baseline": 1413,
+          "structure": 1647,
+          "color": 1413,
+          "combined": 1647
+        },
+        "baseline_pool": [
+          1413,
+          1647,
+          523,
+          544,
+          161,
+          1280,
+          1643,
+          542
+        ],
+        "baseline_structure_agreement": {
+          "1413": 3,
+          "1647": 5,
+          "523": 3,
+          "544": 3,
+          "161": 3,
+          "1280": 1,
+          "1643": 3,
+          "542": 1
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 1647,
+          "B": 1413
+        },
+        "judgment": {
+          "A": [
+            "U",
+            1
+          ],
+          "B": [
+            "U",
+            1
+          ]
+        }
+      },
+      {
+        "case_id": "S05",
+        "reference_id": 1749,
+        "target_category": "áo sơ mi",
+        "target_color": "xanh dương",
+        "text": "Giữ kiểu áo sơ mi, đổi sang màu xanh dương.",
+        "split": "holdout",
+        "reference_structure": {
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "pattern": "caro"
+        },
+        "head": {
+          "baseline": 1637,
+          "structure": 1082,
+          "color": 1637,
+          "combined": 1082
+        },
+        "baseline_pool": [
+          1637,
+          1082,
+          1354,
+          895,
+          1130,
+          1176,
+          1339,
+          1360
+        ],
+        "baseline_structure_agreement": {
+          "1637": 3,
+          "1082": 5,
+          "1354": 5,
+          "895": 5,
+          "1130": 5,
+          "1176": 5,
+          "1339": 5,
+          "1360": 5
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 1637,
+          "B": 1082
+        },
+        "judgment": {
+          "A": [
+            "U",
+            1
+          ],
+          "B": [
+            "Y",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "S06",
+        "reference_id": 1742,
+        "target_category": "áo sơ mi",
+        "target_color": "trắng",
+        "text": "Giữ kiểu áo sơ mi, đổi sang màu trắng.",
+        "split": "holdout",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "pattern": "trơn"
+        },
+        "head": {
+          "baseline": 1584,
+          "structure": 1584,
+          "color": 1584,
+          "combined": 1584
+        },
+        "baseline_pool": [
+          1584,
+          1539,
+          534,
+          678,
+          1543,
+          1815,
+          679,
+          1576
+        ],
+        "baseline_structure_agreement": {
+          "1584": 5,
+          "1539": 3,
+          "534": 5,
+          "678": 5,
+          "1543": 3,
+          "1815": 3,
+          "679": 5,
+          "1576": 3
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 1584
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "J04",
+        "reference_id": 299,
+        "target_category": "áo đá bóng",
+        "target_color": "đỏ",
+        "text": "Giữ kiểu áo đá bóng, đổi sang màu đỏ.",
+        "split": "holdout",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "pattern": "in hình"
+        },
+        "head": {
+          "baseline": 280,
+          "structure": 280,
+          "color": 280,
+          "combined": 280
+        },
+        "baseline_pool": [
+          280,
+          281,
+          303,
+          302,
+          241,
+          2688,
+          226,
+          394
+        ],
+        "baseline_structure_agreement": {
+          "280": 5,
+          "281": 5,
+          "303": 3,
+          "302": 5,
+          "241": 5,
+          "2688": 5,
+          "226": 5,
+          "394": 5
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 280
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "J05",
+        "reference_id": 396,
+        "target_category": "áo đá bóng",
+        "target_color": "đen",
+        "text": "Giữ kiểu áo đá bóng, đổi sang màu đen.",
+        "split": "holdout",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "pattern": "in hình"
+        },
+        "head": {
+          "baseline": 222,
+          "structure": 222,
+          "color": 222,
+          "combined": 222
+        },
+        "baseline_pool": [
+          222,
+          953,
+          391,
+          269,
+          952,
+          224,
+          2693,
+          235
+        ],
+        "baseline_structure_agreement": {
+          "222": 5,
+          "953": 5,
+          "391": 5,
+          "269": 5,
+          "952": 3,
+          "224": 4,
+          "2693": 5,
+          "235": 4
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 222
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            1
+          ]
+        }
+      },
+      {
+        "case_id": "J06",
+        "reference_id": 272,
+        "target_category": "áo đá bóng",
+        "target_color": "trắng",
+        "text": "Giữ kiểu áo đá bóng, đổi sang màu trắng.",
+        "split": "holdout",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "pattern": "in hình"
+        },
+        "head": {
+          "baseline": 247,
+          "structure": 247,
+          "color": 247,
+          "combined": 247
+        },
+        "baseline_pool": [
+          247,
+          950,
+          954,
+          216,
+          273,
+          238,
+          253,
+          956
+        ],
+        "baseline_structure_agreement": {
+          "247": 5,
+          "950": 4,
+          "954": 2,
+          "216": 2,
+          "273": 2,
+          "238": 5,
+          "253": 2,
+          "956": 2
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 247
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            1
+          ]
+        }
+      },
+      {
+        "case_id": "T04",
+        "reference_id": 2748,
+        "target_category": "áo thun",
+        "target_color": "đen",
+        "text": "Giữ kiểu áo thun, đổi sang màu đen.",
+        "split": "holdout",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "pattern": "trơn"
+        },
+        "head": {
+          "baseline": 2747,
+          "structure": 2747,
+          "color": 2747,
+          "combined": 2747
+        },
+        "baseline_pool": [
+          2747,
+          2828,
+          2796,
+          2718,
+          2816,
+          2732,
+          2530,
+          2160
+        ],
+        "baseline_structure_agreement": {
+          "2747": 5,
+          "2828": 5,
+          "2796": 3,
+          "2718": 5,
+          "2816": 5,
+          "2732": 3,
+          "2530": 5,
+          "2160": 5
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 2747
+        },
+        "judgment": {
+          "A": [
+            "U",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "T05",
+        "reference_id": 2174,
+        "target_category": "áo thun",
+        "target_color": "xanh dương",
+        "text": "Giữ kiểu áo thun, đổi sang màu xanh dương.",
+        "split": "holdout",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "pattern": "trơn"
+        },
+        "head": {
+          "baseline": 2378,
+          "structure": 2378,
+          "color": 2032,
+          "combined": 2032
+        },
+        "baseline_pool": [
+          2378,
+          2186,
+          2028,
+          2335,
+          2032,
+          2110,
+          2507,
+          2029
+        ],
+        "baseline_structure_agreement": {
+          "2378": 5,
+          "2186": 5,
+          "2028": 5,
+          "2335": 5,
+          "2032": 5,
+          "2110": 5,
+          "2507": 5,
+          "2029": 5
+        },
+        "head_conflicts_with_color": true,
+        "blind": {
+          "A": 2032,
+          "B": 2378
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            2
+          ],
+          "B": [
+            "U",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "T06",
+        "reference_id": 2717,
+        "target_category": "áo thun",
+        "target_color": "đỏ",
+        "text": "Giữ kiểu áo thun, đổi sang màu đỏ.",
+        "split": "holdout",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "pattern": "trơn"
+        },
+        "head": {
+          "baseline": 2827,
+          "structure": 2827,
+          "color": 2827,
+          "combined": 2827
+        },
+        "baseline_pool": [
+          2827,
+          501,
+          103,
+          2524,
+          806,
+          2529,
+          2887,
+          2455
+        ],
+        "baseline_structure_agreement": {
+          "2827": 5,
+          "501": 5,
+          "103": 5,
+          "2524": 5,
+          "806": 5,
+          "2529": 5,
+          "2887": 3,
+          "2455": 5
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 2827
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "P04",
+        "reference_id": 1718,
+        "target_category": "áo polo",
+        "target_color": "xanh dương",
+        "text": "Giữ kiểu áo polo, đổi sang màu xanh dương.",
+        "split": "holdout",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "pattern": "chấm bi"
+        },
+        "head": {
+          "baseline": 1561,
+          "structure": 1561,
+          "color": 1561,
+          "combined": 1561
+        },
+        "baseline_pool": [
+          1561,
+          1715,
+          1821,
+          1560,
+          1556,
+          1562,
+          1736,
+          1721
+        ],
+        "baseline_structure_agreement": {
+          "1561": 5,
+          "1715": 3,
+          "1821": 3,
+          "1560": 3,
+          "1556": 3,
+          "1562": 3,
+          "1736": 3,
+          "1721": 3
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 1561
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "P05",
+        "reference_id": 1421,
+        "target_category": "áo polo",
+        "target_color": "đen",
+        "text": "Giữ kiểu áo polo, đổi sang màu đen.",
+        "split": "holdout",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "pattern": "trơn"
+        },
+        "head": {
+          "baseline": 972,
+          "structure": 972,
+          "color": 972,
+          "combined": 972
+        },
+        "baseline_pool": [
+          972,
+          557,
+          676,
+          476,
+          524,
+          1102,
+          612,
+          1293
+        ],
+        "baseline_structure_agreement": {
+          "972": 5,
+          "557": 5,
+          "676": 5,
+          "476": 5,
+          "524": 5,
+          "1102": 5,
+          "612": 5,
+          "1293": 5
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 972
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            2
+          ]
+        }
+      },
+      {
+        "case_id": "P06",
+        "reference_id": 1797,
+        "target_category": "áo polo",
+        "target_color": "trắng",
+        "text": "Giữ kiểu áo polo, đổi sang màu trắng.",
+        "split": "holdout",
+        "reference_structure": {
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "pattern": "trơn"
+        },
+        "head": {
+          "baseline": 1755,
+          "structure": 1755,
+          "color": 1755,
+          "combined": 1755
+        },
+        "baseline_pool": [
+          1755,
+          1714,
+          1819,
+          1734,
+          1829,
+          1718,
+          2433,
+          2012
+        ],
+        "baseline_structure_agreement": {
+          "1755": 5,
+          "1714": 5,
+          "1819": 5,
+          "1734": 5,
+          "1829": 3,
+          "1718": 3,
+          "2433": 5,
+          "2012": 5
+        },
+        "head_conflicts_with_color": false,
+        "blind": {
+          "A": 1755
+        },
+        "judgment": {
+          "A": [
+            "Y",
+            2
+          ]
+        }
+      }
+    ]
+  },
+  "integrated": {
+    "method": "structure_rerank_top_five",
+    "query_scope": "indexed reference, keep shape, one color edit",
+    "selection_note": "Top-five cap chosen after comparing ranking probes, to preserve membership and avoid distant promotions.",
+    "rubric": "Y means correct color and category; 2 means comparable visible sleeve, neckline and pattern.",
+    "metrics": {
+      "development": {
+        "queries": 12,
+        "baseline_joint": 7,
+        "integrated_joint": 8,
+        "baseline_color_category": 11,
+        "integrated_color_category": 11
+      },
+      "holdout": {
+        "queries": 12,
+        "baseline_joint": 6,
+        "integrated_joint": 7,
+        "baseline_color_category": 8,
+        "integrated_color_category": 9
+      }
+    },
+    "live": {
+      "cases": [
+        {
+          "case_id": "S01",
+          "ids": [
+            161,
+            544,
+            321,
+            1311,
+            1412,
+            1268,
+            362,
+            1643
+          ],
+          "elapsed_ms": 220,
+          "before_ms": 201
+        },
+        {
+          "case_id": "S02",
+          "ids": [
+            97,
+            102,
+            148,
+            578,
+            100,
+            354,
+            682,
+            581
+          ],
+          "elapsed_ms": 151,
+          "before_ms": 125
+        },
+        {
+          "case_id": "S03",
+          "ids": [
+            964,
+            1084,
+            902,
+            615,
+            587,
+            827,
+            1550,
+            1401
+          ],
+          "elapsed_ms": 154,
+          "before_ms": 127
+        },
+        {
+          "case_id": "S04",
+          "ids": [
+            1647,
+            1413,
+            523,
+            544,
+            161,
+            1280,
+            1643,
+            542
+          ],
+          "elapsed_ms": 171,
+          "before_ms": 173
+        },
+        {
+          "case_id": "S05",
+          "ids": [
+            1082,
+            1637,
+            1354,
+            895,
+            1130,
+            1176,
+            1339,
+            1360
+          ],
+          "elapsed_ms": 211,
+          "before_ms": 184
+        },
+        {
+          "case_id": "S06",
+          "ids": [
+            1584,
+            1539,
+            534,
+            678,
+            1543,
+            1815,
+            679,
+            1576
+          ],
+          "elapsed_ms": 201,
+          "before_ms": 186
+        },
+        {
+          "case_id": "J01",
+          "ids": [
+            1855,
+            1802,
+            1811,
+            1673,
+            1763,
+            1795,
+            1783,
+            1851
+          ],
+          "elapsed_ms": 151,
+          "before_ms": 177
+        },
+        {
+          "case_id": "J02",
+          "ids": [
+            1448,
+            954,
+            284,
+            285,
+            956,
+            2434,
+            381,
+            136
+          ],
+          "elapsed_ms": 215,
+          "before_ms": 164
+        },
+        {
+          "case_id": "J03",
+          "ids": [
+            2659,
+            2673,
+            2693,
+            202,
+            222,
+            224,
+            269,
+            2256
+          ],
+          "elapsed_ms": 157,
+          "before_ms": 157
+        },
+        {
+          "case_id": "J04",
+          "ids": [
+            280,
+            281,
+            303,
+            302,
+            241,
+            2688,
+            226,
+            394
+          ],
+          "elapsed_ms": 146,
+          "before_ms": 145
+        },
+        {
+          "case_id": "J05",
+          "ids": [
+            222,
+            953,
+            391,
+            269,
+            952,
+            224,
+            2693,
+            235
+          ],
+          "elapsed_ms": 125,
+          "before_ms": 145
+        },
+        {
+          "case_id": "J06",
+          "ids": [
+            247,
+            950,
+            954,
+            216,
+            273,
+            238,
+            253,
+            956
+          ],
+          "elapsed_ms": 163,
+          "before_ms": 155
+        },
+        {
+          "case_id": "T01",
+          "ids": [
+            104,
+            1955,
+            1954,
+            2455,
+            806,
+            2617,
+            103,
+            2524
+          ],
+          "elapsed_ms": 145,
+          "before_ms": 130
+        },
+        {
+          "case_id": "T02",
+          "ids": [
+            2652,
+            2134,
+            2523,
+            2310,
+            1939,
+            786,
+            741,
+            92
+          ],
+          "elapsed_ms": 131,
+          "before_ms": 166
+        },
+        {
+          "case_id": "T03",
+          "ids": [
+            1952,
+            2293,
+            2028,
+            2186,
+            2188,
+            2451,
+            2080,
+            1948
+          ],
+          "elapsed_ms": 124,
+          "before_ms": 165
+        },
+        {
+          "case_id": "T04",
+          "ids": [
+            2747,
+            2828,
+            2796,
+            2718,
+            2816,
+            2732,
+            2530,
+            2160
+          ],
+          "elapsed_ms": 199,
+          "before_ms": 157
+        },
+        {
+          "case_id": "T05",
+          "ids": [
+            2378,
+            2186,
+            2028,
+            2335,
+            2032,
+            2110,
+            2507,
+            2029
+          ],
+          "elapsed_ms": 161,
+          "before_ms": 149
+        },
+        {
+          "case_id": "T06",
+          "ids": [
+            2827,
+            501,
+            103,
+            2524,
+            806,
+            2529,
+            2887,
+            2455
+          ],
+          "elapsed_ms": 126,
+          "before_ms": 131
+        },
+        {
+          "case_id": "P01",
+          "ids": [
+            1040,
+            1160,
+            1295,
+            1332,
+            1258,
+            28,
+            1376,
+            727
+          ],
+          "elapsed_ms": 128,
+          "before_ms": 149
+        },
+        {
+          "case_id": "P02",
+          "ids": [
+            524,
+            1302,
+            972,
+            476,
+            1362,
+            557,
+            70,
+            612
+          ],
+          "elapsed_ms": 150,
+          "before_ms": 140
+        },
+        {
+          "case_id": "P03",
+          "ids": [
+            704,
+            1080,
+            625,
+            864,
+            1395,
+            1169,
+            1038,
+            195
+          ],
+          "elapsed_ms": 189,
+          "before_ms": 167
+        },
+        {
+          "case_id": "P04",
+          "ids": [
+            1561,
+            1715,
+            1821,
+            1560,
+            1556,
+            1562,
+            1736,
+            1721
+          ],
+          "elapsed_ms": 173,
+          "before_ms": 152
+        },
+        {
+          "case_id": "P05",
+          "ids": [
+            972,
+            557,
+            676,
+            476,
+            524,
+            1102,
+            612,
+            1293
+          ],
+          "elapsed_ms": 133,
+          "before_ms": 123
+        },
+        {
+          "case_id": "P06",
+          "ids": [
+            1755,
+            1714,
+            1819,
+            1734,
+            1829,
+            1718,
+            2433,
+            2012
+          ],
+          "elapsed_ms": 143,
+          "before_ms": 120
+        }
+      ],
+      "control_top5_unchanged": 40,
+      "baseline_median_ms": 153.5,
+      "updated_median_ms": 152.5,
+      "baseline_p95_ms": 186,
+      "updated_p95_ms": 215
+    }
+  }
+}

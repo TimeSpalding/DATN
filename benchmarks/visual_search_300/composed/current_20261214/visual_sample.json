@@ -1,0 +1,607 @@
+[
+  {
+    "id": "C300-119",
+    "source": "new_catalog",
+    "group": "change_color",
+    "query": "Đổi sang áo sơ mi màu be.",
+    "reference_id": 1488,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo sơ mi"
+          ],
+          "color": [
+            "be"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "known_target_count": 67,
+    "reference_checksum": "ba349d0b-250b-3148-86ea-85baee5c5132",
+    "result_id": 8211
+  },
+  {
+    "id": "C300-104",
+    "source": "new_catalog",
+    "group": "change_color",
+    "query": "Đổi sang áo hoodie màu vàng.",
+    "reference_id": 6190,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo hoodie"
+          ],
+          "color": [
+            "vàng"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "known_target_count": 17,
+    "reference_checksum": "1e1b1eea-cc24-3d64-a669-7a33b3aaa9da",
+    "result_id": 10897
+  },
+  {
+    "id": "C300-128",
+    "source": "new_catalog",
+    "group": "change_color",
+    "query": "Đổi sang áo thun màu vàng.",
+    "reference_id": 4024,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo thun"
+          ],
+          "color": [
+            "vàng"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "known_target_count": 41,
+    "reference_checksum": "1d26e654-0554-30fd-8447-5c8e3706e090",
+    "result_id": 6152
+  },
+  {
+    "id": "C300-114",
+    "source": "new_catalog",
+    "group": "change_color",
+    "query": "Đổi sang áo polo màu đỏ.",
+    "reference_id": 2233,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo polo"
+          ],
+          "color": [
+            "đỏ"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "known_target_count": 39,
+    "reference_checksum": "b1abef83-8f92-3f5d-8f2c-9f07d1eced32",
+    "result_id": 2017
+  },
+  {
+    "id": "C300-129",
+    "source": "new_catalog",
+    "group": "change_color",
+    "query": "Đổi sang áo polo màu trắng.",
+    "reference_id": 622,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo polo"
+          ],
+          "color": [
+            "trắng"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "known_target_count": 161,
+    "reference_checksum": "e05af0a8-a73a-39ac-b32b-60cf288c48fc",
+    "result_id": 452
+  },
+  {
+    "id": "C300-181",
+    "source": "new_catalog",
+    "group": "keep_style",
+    "query": "Giữ áo hoodie sát nách in hình, đổi sang màu be.",
+    "reference_id": 7700,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo hoodie"
+          ],
+          "color": [
+            "be"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "shape": {
+      "sleeve": "sát nách",
+      "neckline": "không cổ",
+      "pattern": "in hình"
+    },
+    "known_target_count": 34,
+    "reference_checksum": "c24e592c-2547-3e26-9881-37fc1bd70cad",
+    "result_id": 7421
+  },
+  {
+    "id": "C300-188",
+    "source": "new_catalog",
+    "group": "keep_style",
+    "query": "Giữ áo len dài tay in hình, đổi sang màu nâu.",
+    "reference_id": 8888,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo len"
+          ],
+          "color": [
+            "nâu"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "shape": {
+      "sleeve": "dài tay",
+      "neckline": "không cổ",
+      "pattern": "in hình"
+    },
+    "known_target_count": 102,
+    "reference_checksum": "260d85ae-783d-31fb-a08b-98729183ba79",
+    "result_id": 3153
+  },
+  {
+    "id": "C300-169",
+    "source": "new_catalog",
+    "group": "keep_style",
+    "query": "Giữ áo sơ mi dài tay trơn, đổi sang màu xám.",
+    "reference_id": 8735,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo sơ mi"
+          ],
+          "color": [
+            "xám"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "shape": {
+      "sleeve": "dài tay",
+      "neckline": "có cổ",
+      "pattern": "trơn"
+    },
+    "known_target_count": 45,
+    "reference_checksum": "c75317d4-b314-3d0a-9805-094e31d81105",
+    "result_id": 9968
+  },
+  {
+    "id": "C300-182",
+    "source": "new_catalog",
+    "group": "keep_style",
+    "query": "Giữ áo polo ngắn tay trơn, đổi sang màu xanh dương.",
+    "reference_id": 3409,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo polo"
+          ],
+          "color": [
+            "xanh dương"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "shape": {
+      "sleeve": "ngắn tay",
+      "neckline": "có cổ",
+      "pattern": "trơn"
+    },
+    "known_target_count": 253,
+    "reference_checksum": "4bad7d59-669d-3b0f-b0f1-7c2c6083470c",
+    "result_id": 9786
+  },
+  {
+    "id": "C300-156",
+    "source": "new_catalog",
+    "group": "keep_style",
+    "query": "Giữ áo thun ngắn tay in hình, đổi sang màu tím.",
+    "reference_id": 5224,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo thun"
+          ],
+          "color": [
+            "tím"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "shape": {
+      "sleeve": "ngắn tay",
+      "neckline": "không cổ",
+      "pattern": "in hình"
+    },
+    "known_target_count": 14,
+    "reference_checksum": "6579343c-a983-3982-bdea-f0e43b911e9b",
+    "result_id": 2734
+  },
+  {
+    "id": "C300-247",
+    "source": "new_catalog",
+    "group": "remove_pattern",
+    "query": "Bỏ họa tiết in hình, đổi sang áo khoác vàng trơn.",
+    "reference_id": 4144,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo khoác"
+          ],
+          "color": [
+            "vàng"
+          ],
+          "pattern": [
+            "trơn"
+          ]
+        },
+        "exclude": {
+          "pattern": [
+            "in hình"
+          ]
+        }
+      }
+    ],
+    "known_target_count": 6,
+    "reference_checksum": "0a10969f-1cf9-32b6-93d1-1fb6e8337ea1",
+    "result_id": 11466
+  },
+  {
+    "id": "C300-213",
+    "source": "new_catalog",
+    "group": "remove_pattern",
+    "query": "Bỏ họa tiết in hình, đổi sang áo len tím trơn.",
+    "reference_id": 10799,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo len"
+          ],
+          "color": [
+            "tím"
+          ],
+          "pattern": [
+            "trơn"
+          ]
+        },
+        "exclude": {
+          "pattern": [
+            "in hình"
+          ]
+        }
+      }
+    ],
+    "known_target_count": 28,
+    "reference_checksum": "06c0412f-dd53-32b8-a6d1-49573330c36b",
+    "result_id": 9014
+  },
+  {
+    "id": "C300-203",
+    "source": "new_catalog",
+    "group": "remove_pattern",
+    "query": "Bỏ họa tiết sọc, đổi sang áo polo be trơn.",
+    "reference_id": 1823,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo polo"
+          ],
+          "color": [
+            "be"
+          ],
+          "pattern": [
+            "trơn"
+          ]
+        },
+        "exclude": {
+          "pattern": [
+            "sọc"
+          ]
+        }
+      }
+    ],
+    "known_target_count": 51,
+    "reference_checksum": "f06b4013-f2e6-3ea5-a918-94bd37e54a98",
+    "result_id": 1831
+  },
+  {
+    "id": "C300-234",
+    "source": "new_catalog",
+    "group": "remove_pattern",
+    "query": "Bỏ họa tiết caro, đổi sang áo sơ mi hồng trơn.",
+    "reference_id": 2947,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo sơ mi"
+          ],
+          "color": [
+            "hồng"
+          ],
+          "pattern": [
+            "trơn"
+          ]
+        },
+        "exclude": {
+          "pattern": [
+            "caro"
+          ]
+        }
+      }
+    ],
+    "known_target_count": 24,
+    "reference_checksum": "b33e8e9a-edeb-3647-80e6-2cb30eff2e33",
+    "result_id": 7620
+  },
+  {
+    "id": "C300-215",
+    "source": "new_catalog",
+    "group": "remove_pattern",
+    "query": "Bỏ họa tiết caro, đổi sang áo sơ mi đỏ trơn.",
+    "reference_id": 1639,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo sơ mi"
+          ],
+          "color": [
+            "đỏ"
+          ],
+          "pattern": [
+            "trơn"
+          ]
+        },
+        "exclude": {
+          "pattern": [
+            "caro"
+          ]
+        }
+      }
+    ],
+    "known_target_count": 6,
+    "reference_checksum": "b88b358e-1d92-30ac-80a7-66a2113add17",
+    "result_id": 1084
+  },
+  {
+    "id": "C300-255",
+    "source": "new_catalog",
+    "group": "attribute_pairs",
+    "query": "Giữ áo hoodie, đổi sang vàng dài tay hoặc be sát nách.",
+    "reference_id": 11334,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo hoodie"
+          ],
+          "color": [
+            "vàng"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        "exclude": {}
+      },
+      {
+        "values": {
+          "category": [
+            "áo hoodie"
+          ],
+          "color": [
+            "be"
+          ],
+          "sleeve": [
+            "sát nách"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "known_target_count": 17,
+    "reference_checksum": "72bf699d-1f12-316f-bcd1-53d1632e5a00",
+    "result_id": 8920
+  },
+  {
+    "id": "C300-284",
+    "source": "new_catalog",
+    "group": "attribute_pairs",
+    "query": "Giữ áo len, đổi sang đen chấm bi hoặc xanh lá in hình.",
+    "reference_id": 11158,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo len"
+          ],
+          "color": [
+            "đen"
+          ],
+          "pattern": [
+            "chấm bi"
+          ]
+        },
+        "exclude": {}
+      },
+      {
+        "values": {
+          "category": [
+            "áo len"
+          ],
+          "color": [
+            "xanh lá"
+          ],
+          "pattern": [
+            "in hình"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "known_target_count": 20,
+    "reference_checksum": "6d7ad485-365d-3dbc-b90b-60d2b68783cf",
+    "result_id": 3290
+  },
+  {
+    "id": "C300-268",
+    "source": "new_catalog",
+    "group": "attribute_pairs",
+    "query": "Giữ áo sơ mi, đổi sang xanh lá dài tay hoặc hồng ngắn tay.",
+    "reference_id": 559,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo sơ mi"
+          ],
+          "color": [
+            "xanh lá"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        "exclude": {}
+      },
+      {
+        "values": {
+          "category": [
+            "áo sơ mi"
+          ],
+          "color": [
+            "hồng"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "known_target_count": 46,
+    "reference_checksum": "1a80ec22-6116-393e-9247-c5b30951ab15",
+    "result_id": 967
+  },
+  {
+    "id": "C300-252",
+    "source": "new_catalog",
+    "group": "attribute_pairs",
+    "query": "Giữ áo thun, đổi sang xanh lá in hình hoặc nâu sọc.",
+    "reference_id": 7318,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo thun"
+          ],
+          "color": [
+            "xanh lá"
+          ],
+          "pattern": [
+            "in hình"
+          ]
+        },
+        "exclude": {}
+      },
+      {
+        "values": {
+          "category": [
+            "áo thun"
+          ],
+          "color": [
+            "nâu"
+          ],
+          "pattern": [
+            "sọc"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "known_target_count": 12,
+    "reference_checksum": "9af77abc-e1eb-3a04-bd1e-30755ea4bdb5",
+    "result_id": 6264
+  },
+  {
+    "id": "C300-265",
+    "source": "new_catalog",
+    "group": "attribute_pairs",
+    "query": "Giữ áo thun, đổi sang vàng hoa hoặc trắng chấm bi.",
+    "reference_id": 2132,
+    "clauses": [
+      {
+        "values": {
+          "category": [
+            "áo thun"
+          ],
+          "color": [
+            "vàng"
+          ],
+          "pattern": [
+            "hoa"
+          ]
+        },
+        "exclude": {}
+      },
+      {
+        "values": {
+          "category": [
+            "áo thun"
+          ],
+          "color": [
+            "trắng"
+          ],
+          "pattern": [
+            "chấm bi"
+          ]
+        },
+        "exclude": {}
+      }
+    ],
+    "known_target_count": 8,
+    "reference_checksum": "4fb90d96-b982-3f37-9d35-10cf528bb494",
+    "result_id": 5689
+  }
+]

@@ -1,0 +1,17 @@
+{
+    "backend_health":  "healthy",
+    "index_full_points":  2968,
+    "index_v2_points":  5250,
+    "v2_source_images":  2968,
+    "source_images_with_detected_crops":  2963,
+    "missing_full_ids":  [
+
+                         ],
+    "unexpected_v2_ids":  [
+
+                          ],
+    "weights_sha256":  "6b581af3abe2b4ae97a84cbe9aef5ae37207a68ee966d22b0b8d7969d79e6920",
+    "benchmark_requests_with_warmup":  20,
+    "v2_mode_requests":  20,
+    "full_mode_requests":  0
+}

@@ -1,0 +1,37 @@
+{
+  "scope": "CPU-only. Archived VITON-HD paired development images as model-worn garment inputs. No test images or generated try-on images scored.",
+  "reference": "Archived VITON-HD image-parse-v3 label 5, aligned and eroded by the paired notebook. Coverage is a segmentation proxy.",
+  "upper_center_region": "Center 30–70% width, top 5–45% height of reference bbox, intersected with reference.",
+  "manifest_sha256": "ae3b9d516505ab6f459ed59885d1bfd557bd4f8c9b80c5071ad85739e81e35a9",
+  "onnx_sha256": "871c9e209dc67d6be61c73dcc79cb49e638fcf5bbc35a19b4c7429eba0bfc046",
+  "decisions": {
+    "use_cutout": 92,
+    "original_unreliable_area": 3,
+    "original_dress_conflict": 1
+  },
+  "positive_development_control": {
+    "pair_id": "B-0038",
+    "top_mask_fraction": 0.18047968546549478,
+    "dress_in_upper_center_fraction": 0.8257692307692308,
+    "decision": "original_dress_conflict"
+  },
+  "median_reference_retained": 0.9826240952541252,
+  "median_upper_center_retained": 0.9996003996003996,
+  "upper_center_evaluable": 95,
+  "empty_upper_center_ids": [
+    "D-0098"
+  ],
+  "upper_center_below_90_pct_by_decision": {
+    "use_cutout": 5,
+    "original_unreliable_area": 3,
+    "original_dress_conflict": 1
+  },
+  "weakest_upper_center_examples": [
+    "D-0049",
+    "D-0030",
+    "D-0104",
+    "D-0055",
+    "D-0003",
+    "D-0023"
+  ]
+}

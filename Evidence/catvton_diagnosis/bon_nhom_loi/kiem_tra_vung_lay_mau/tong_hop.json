@@ -1,0 +1,58 @@
+{
+  "scope": "CPU replay, select exact archived raw image or V3 result. H-S03 informed the rule.",
+  "thresholds": {
+    "reference_coverage_min": 0.8,
+    "median_chroma_max": 15.0,
+    "saturated_share_min": 0.3,
+    "saturated_chroma_min": 35.0
+  },
+  "groups": {
+    "mask_hip_pilot": {
+      "total_archived_images": 32,
+      "v3_applied": 5,
+      "v3_reverted_by_guard": 4,
+      "v3_kept": 1,
+      "blocked": [
+        {
+          "sample": "H-S03",
+          "seed": "42",
+          "arm": "baseline"
+        },
+        {
+          "sample": "H-S03",
+          "seed": "42",
+          "arm": "extended"
+        },
+        {
+          "sample": "H-S03",
+          "seed": "137",
+          "arm": "baseline"
+        },
+        {
+          "sample": "H-S03",
+          "seed": "137",
+          "arm": "extended"
+        }
+      ]
+    },
+    "paired_color_development": {
+      "total_archived_images": 96,
+      "v3_applied": 6,
+      "v3_reverted_by_guard": 0,
+      "v3_kept": 6,
+      "blocked": [],
+      "median_deltae00_vs_paired_person_on_v3_applied": {
+        "raw": 23.934916496276855,
+        "v3": 2.617165684700012,
+        "guard": 2.617165684700012
+      }
+    },
+    "unpaired_archived_v3": {
+      "total_archived_images": 100,
+      "v3_applied": 11,
+      "v3_reverted_by_guard": 0,
+      "v3_kept": 11,
+      "blocked": []
+    }
+  }
+}

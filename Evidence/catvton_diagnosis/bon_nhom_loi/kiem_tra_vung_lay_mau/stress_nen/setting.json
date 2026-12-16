@@ -1,0 +1,54 @@
+{
+  "cohorts": {
+    "validation": [
+      "D-0025",
+      "D-0026",
+      "D-0027",
+      "D-0028",
+      "D-0029",
+      "D-0030",
+      "D-0031",
+      "D-0032",
+      "D-0069",
+      "D-0070",
+      "D-0071",
+      "D-0072",
+      "D-0073",
+      "D-0074",
+      "D-0075",
+      "D-0076",
+      "D-0113",
+      "D-0114",
+      "D-0115",
+      "D-0116",
+      "D-0117",
+      "D-0118",
+      "D-0119",
+      "D-0120"
+    ],
+    "vivid_train": [
+      "D-0005",
+      "D-0007",
+      "D-0062",
+      "D-0067",
+      "D-0111",
+      "D-0060",
+      "D-0058",
+      "D-0055",
+      "D-0065",
+      "D-0047",
+      "D-0054",
+      "D-0100"
+    ]
+  },
+  "background_styles": [
+    "gray_gradient",
+    "gray_uneven"
+  ],
+  "harm_margin_deltae00": 2.0,
+  "source_manifest_sha256": "ae3b9d516505ab6f459ed59885d1bfd557bd4f8c9b80c5071ad85739e81e35a9",
+  "scope": "Controlled alteration of catalog background at V3 only. Ground truth is the archived paired photo.",
+  "guard": "Unchanged reference-only guard from the H-S03 replay.",
+  "preserved_cloth": "Pixels in the archived clean catalog foreground mask, used as approximate support.",
+  "analysis_region": "Intersection of archived worn, inpaint and paired photo garment masks."
+}

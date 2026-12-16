@@ -1,0 +1,8955 @@
+{
+  "module": "composed",
+  "ground_truth_source": "H&M Personalized Fashion Recommendations (articles.csv) — independent human labels, zero metadata_ai used",
+  "hm_ground_truth_sha256": "22c99f9d332478b22c2577b8c7acf4c9b3df2f24caa4d75dc29126d430d9b1db",
+  "hm_labeled_catalog_items": 8060,
+  "sampling_seed": 20261215,
+  "cases": [
+    {
+      "id": "HM-C001",
+      "group": "change_color_implicit",
+      "reference_id": 8907,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "giống mẫu này nhưng màu hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 32
+    },
+    {
+      "id": "HM-C002",
+      "group": "change_color_implicit",
+      "reference_id": 9982,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 34
+    },
+    {
+      "id": "HM-C003",
+      "group": "change_color_implicit",
+      "reference_id": 11572,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 68
+    },
+    {
+      "id": "HM-C004",
+      "group": "change_color_implicit",
+      "reference_id": 7099,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "trắng",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "đổi sang màu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-C005",
+      "group": "change_color_implicit",
+      "reference_id": 11505,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "đổi sang màu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 108
+    },
+    {
+      "id": "HM-C006",
+      "group": "change_color_implicit",
+      "reference_id": 7965,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xanh lá",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "giống mẫu này nhưng màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 81
+    },
+    {
+      "id": "HM-C007",
+      "group": "change_color_implicit",
+      "reference_id": 8668,
+      "reference_hm": {
+        "category": "áo ba lỗ",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 61
+    },
+    {
+      "id": "HM-C008",
+      "group": "change_color_implicit",
+      "reference_id": 5256,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "giống mẫu này nhưng màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 198
+    },
+    {
+      "id": "HM-C009",
+      "group": "change_color_implicit",
+      "reference_id": 7193,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 81
+    },
+    {
+      "id": "HM-C010",
+      "group": "change_color_implicit",
+      "reference_id": 11461,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "vàng",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 17
+    },
+    {
+      "id": "HM-C011",
+      "group": "change_color_implicit",
+      "reference_id": 4048,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "đỏ",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 133
+    },
+    {
+      "id": "HM-C012",
+      "group": "change_color_implicit",
+      "reference_id": 9346,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xám",
+        "pattern": [],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "đổi sang màu vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 39
+    },
+    {
+      "id": "HM-C013",
+      "group": "change_color_implicit",
+      "reference_id": 11632,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 24
+    },
+    {
+      "id": "HM-C014",
+      "group": "change_color_implicit",
+      "reference_id": 4615,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xám",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 254
+    },
+    {
+      "id": "HM-C015",
+      "group": "change_color_implicit",
+      "reference_id": 3549,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "vàng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 102
+    },
+    {
+      "id": "HM-C016",
+      "group": "change_color_implicit",
+      "reference_id": 5675,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "đổi sang màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 225
+    },
+    {
+      "id": "HM-C017",
+      "group": "change_color_implicit",
+      "reference_id": 11413,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "đỏ",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C018",
+      "group": "change_color_implicit",
+      "reference_id": 10766,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 68
+    },
+    {
+      "id": "HM-C019",
+      "group": "change_color_implicit",
+      "reference_id": 5305,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "đổi sang màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 89
+    },
+    {
+      "id": "HM-C020",
+      "group": "change_color_implicit",
+      "reference_id": 7744,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "đổi sang màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 156
+    },
+    {
+      "id": "HM-C021",
+      "group": "change_color_implicit",
+      "reference_id": 7623,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "be",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu tím",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-C022",
+      "group": "change_color_implicit",
+      "reference_id": 8518,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "be",
+        "pattern": [],
+        "sleeve": [
+          "sát nách"
+        ]
+      },
+      "query": "đổi sang màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 302
+    },
+    {
+      "id": "HM-C023",
+      "group": "change_color_implicit",
+      "reference_id": 3204,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "xanh lá",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-C024",
+      "group": "change_color_implicit",
+      "reference_id": 6733,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "hồng",
+        "pattern": [],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "giống mẫu này nhưng màu vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 42
+    },
+    {
+      "id": "HM-C025",
+      "group": "change_color_implicit",
+      "reference_id": 6142,
+      "reference_hm": {
+        "category": "áo hoodie",
+        "color": "xanh dương",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "giống mẫu này nhưng màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 14
+    },
+    {
+      "id": "HM-C026",
+      "group": "change_color_implicit",
+      "reference_id": 11011,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 38
+    },
+    {
+      "id": "HM-C027",
+      "group": "change_color_implicit",
+      "reference_id": 4497,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "đỏ",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "đổi sang màu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 108
+    },
+    {
+      "id": "HM-C028",
+      "group": "change_color_implicit",
+      "reference_id": 7809,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "be",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 47
+    },
+    {
+      "id": "HM-C029",
+      "group": "change_color_implicit",
+      "reference_id": 10479,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xanh dương",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 39
+    },
+    {
+      "id": "HM-C030",
+      "group": "change_color_implicit",
+      "reference_id": 5566,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 38
+    },
+    {
+      "id": "HM-C031",
+      "group": "change_color_implicit",
+      "reference_id": 5222,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu tím",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-C032",
+      "group": "change_color_implicit",
+      "reference_id": 10079,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "be",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "giống mẫu này nhưng màu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 102
+    },
+    {
+      "id": "HM-C033",
+      "group": "change_color_implicit",
+      "reference_id": 4874,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xám",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 254
+    },
+    {
+      "id": "HM-C034",
+      "group": "change_color_implicit",
+      "reference_id": 6086,
+      "reference_hm": {
+        "category": "áo hoodie",
+        "color": "đỏ",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "giống mẫu này nhưng màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 47
+    },
+    {
+      "id": "HM-C035",
+      "group": "change_color_implicit",
+      "reference_id": 3192,
+      "reference_hm": {
+        "category": "áo ba lỗ",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 25
+    },
+    {
+      "id": "HM-C036",
+      "group": "change_color_implicit",
+      "reference_id": 10466,
+      "reference_hm": {
+        "category": "áo ba lỗ",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 25
+    },
+    {
+      "id": "HM-C037",
+      "group": "change_color_implicit",
+      "reference_id": 4025,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 82
+    },
+    {
+      "id": "HM-C038",
+      "group": "change_color_implicit",
+      "reference_id": 3540,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "đổi sang màu vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 24
+    },
+    {
+      "id": "HM-C039",
+      "group": "change_color_implicit",
+      "reference_id": 3292,
+      "reference_hm": {
+        "category": "áo ba lỗ",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 25
+    },
+    {
+      "id": "HM-C040",
+      "group": "change_color_implicit",
+      "reference_id": 6488,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 129
+    },
+    {
+      "id": "HM-C041",
+      "group": "change_color_implicit",
+      "reference_id": 7521,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "xanh lá",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 65
+    },
+    {
+      "id": "HM-C042",
+      "group": "change_color_implicit",
+      "reference_id": 9343,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "đỏ",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "giống mẫu này nhưng màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 169
+    },
+    {
+      "id": "HM-C043",
+      "group": "change_color_implicit",
+      "reference_id": 3291,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "đổi sang màu nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-C044",
+      "group": "change_color_implicit",
+      "reference_id": 6057,
+      "reference_hm": {
+        "category": "áo polo",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "đổi sang màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-C045",
+      "group": "change_color_implicit",
+      "reference_id": 9163,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "vàng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu cam",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "cam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-C046",
+      "group": "change_color_implicit",
+      "reference_id": 9063,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "xám",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 27
+    },
+    {
+      "id": "HM-C047",
+      "group": "change_color_implicit",
+      "reference_id": 5245,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "đỏ",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "đổi sang màu vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 49
+    },
+    {
+      "id": "HM-C048",
+      "group": "change_color_implicit",
+      "reference_id": 11634,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xanh dương",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "đổi sang màu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 102
+    },
+    {
+      "id": "HM-C049",
+      "group": "change_color_implicit",
+      "reference_id": 9552,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 20
+    },
+    {
+      "id": "HM-C050",
+      "group": "change_color_implicit",
+      "reference_id": 8363,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "đỏ",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 32
+    },
+    {
+      "id": "HM-C051",
+      "group": "change_color_implicit",
+      "reference_id": 7233,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "đỏ",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 237
+    },
+    {
+      "id": "HM-C052",
+      "group": "change_color_implicit",
+      "reference_id": 5909,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "trắng",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "đổi sang màu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 180
+    },
+    {
+      "id": "HM-C053",
+      "group": "change_color_implicit",
+      "reference_id": 6824,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 20
+    },
+    {
+      "id": "HM-C054",
+      "group": "change_color_implicit",
+      "reference_id": 8372,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "đen",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "giống mẫu này nhưng màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 156
+    },
+    {
+      "id": "HM-C055",
+      "group": "change_color_implicit",
+      "reference_id": 7792,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 24
+    },
+    {
+      "id": "HM-C056",
+      "group": "change_color_implicit",
+      "reference_id": 10231,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "cam",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "đổi sang màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 57
+    },
+    {
+      "id": "HM-C057",
+      "group": "change_color_implicit",
+      "reference_id": 11502,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 13
+    },
+    {
+      "id": "HM-C058",
+      "group": "change_color_implicit",
+      "reference_id": 9416,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "vàng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "sát nách"
+        ]
+      },
+      "query": "đổi sang màu tím",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-C059",
+      "group": "change_color_implicit",
+      "reference_id": 9539,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "vàng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "đổi sang màu xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 47
+    },
+    {
+      "id": "HM-C060",
+      "group": "change_color_implicit",
+      "reference_id": 5181,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xám",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "giống mẫu này nhưng màu cam",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "cam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 27
+    },
+    {
+      "id": "HM-C061",
+      "group": "keep_category_change_color",
+      "reference_id": 4955,
+      "reference_hm": {
+        "category": "áo hoodie",
+        "color": "be",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu áo hoodie, đổi sang màu vàng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-C062",
+      "group": "keep_category_change_color",
+      "reference_id": 6689,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo sơ mi, đổi sang màu tím.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C063",
+      "group": "keep_category_change_color",
+      "reference_id": 7815,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "hồng",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần âu, đổi sang màu nâu.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 24
+    },
+    {
+      "id": "HM-C064",
+      "group": "keep_category_change_color",
+      "reference_id": 5033,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "đen",
+        "pattern": [
+          "caro"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu chân váy, đổi sang màu nâu.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-C065",
+      "group": "keep_category_change_color",
+      "reference_id": 6309,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "xám",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần short, đổi sang màu xanh lá.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-C066",
+      "group": "keep_category_change_color",
+      "reference_id": 7010,
+      "reference_hm": {
+        "category": "áo hoodie",
+        "color": "xanh dương",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu áo hoodie, đổi sang màu trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 14
+    },
+    {
+      "id": "HM-C067",
+      "group": "keep_category_change_color",
+      "reference_id": 6325,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "be",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần jean, đổi sang màu xám.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 34
+    },
+    {
+      "id": "HM-C068",
+      "group": "keep_category_change_color",
+      "reference_id": 9984,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần jean, đổi sang màu trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-C069",
+      "group": "keep_category_change_color",
+      "reference_id": 4322,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "tím",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu váy đầm, đổi sang màu xanh dương.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 169
+    },
+    {
+      "id": "HM-C070",
+      "group": "keep_category_change_color",
+      "reference_id": 5461,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xanh dương",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần jean, đổi sang màu đen.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 68
+    },
+    {
+      "id": "HM-C071",
+      "group": "keep_category_change_color",
+      "reference_id": 9521,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần jean, đổi sang màu xám.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 34
+    },
+    {
+      "id": "HM-C072",
+      "group": "keep_category_change_color",
+      "reference_id": 6035,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "xanh dương",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo sơ mi, đổi sang màu tím.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C073",
+      "group": "keep_category_change_color",
+      "reference_id": 6439,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo len, đổi sang màu vàng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 39
+    },
+    {
+      "id": "HM-C074",
+      "group": "keep_category_change_color",
+      "reference_id": 8652,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "đen",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu váy đầm, đổi sang màu nâu.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 17
+    },
+    {
+      "id": "HM-C075",
+      "group": "keep_category_change_color",
+      "reference_id": 3695,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ kiểu áo thun, đổi sang màu trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 225
+    },
+    {
+      "id": "HM-C076",
+      "group": "keep_category_change_color",
+      "reference_id": 8371,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "xanh lá",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần âu, đổi sang màu trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 27
+    },
+    {
+      "id": "HM-C077",
+      "group": "keep_category_change_color",
+      "reference_id": 9774,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần âu, đổi sang màu hồng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 40
+    },
+    {
+      "id": "HM-C078",
+      "group": "keep_category_change_color",
+      "reference_id": 8876,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "đỏ",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu váy đầm, đổi sang màu xanh dương.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 169
+    },
+    {
+      "id": "HM-C079",
+      "group": "keep_category_change_color",
+      "reference_id": 5697,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu áo len, đổi sang màu hồng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 89
+    },
+    {
+      "id": "HM-C080",
+      "group": "keep_category_change_color",
+      "reference_id": 5784,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu áo len, đổi sang màu tím.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-C081",
+      "group": "keep_category_change_color",
+      "reference_id": 8432,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xám",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo len, đổi sang màu đen.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 200
+    },
+    {
+      "id": "HM-C082",
+      "group": "keep_category_change_color",
+      "reference_id": 5312,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu áo khoác, đổi sang màu xanh dương.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 89
+    },
+    {
+      "id": "HM-C083",
+      "group": "keep_category_change_color",
+      "reference_id": 4291,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "vàng",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ kiểu váy đầm, đổi sang màu đen.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 302
+    },
+    {
+      "id": "HM-C084",
+      "group": "keep_category_change_color",
+      "reference_id": 10611,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "xanh dương",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ kiểu váy đầm, đổi sang màu cam.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "cam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 24
+    },
+    {
+      "id": "HM-C085",
+      "group": "keep_category_change_color",
+      "reference_id": 9937,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo sơ mi, đổi sang màu tím.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C086",
+      "group": "keep_category_change_color",
+      "reference_id": 7847,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "xám",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần short, đổi sang màu đen.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 72
+    },
+    {
+      "id": "HM-C087",
+      "group": "keep_category_change_color",
+      "reference_id": 8875,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu váy đầm, đổi sang màu đỏ.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 82
+    },
+    {
+      "id": "HM-C088",
+      "group": "keep_category_change_color",
+      "reference_id": 5024,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu áo thun, đổi sang màu tím.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 14
+    },
+    {
+      "id": "HM-C089",
+      "group": "keep_category_change_color",
+      "reference_id": 10541,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu áo thun, đổi sang màu be.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 57
+    },
+    {
+      "id": "HM-C090",
+      "group": "keep_category_change_color",
+      "reference_id": 7043,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo sơ mi, đổi sang màu nâu.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-C091",
+      "group": "keep_category_change_color",
+      "reference_id": 5711,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo thun, đổi sang màu be.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 57
+    },
+    {
+      "id": "HM-C092",
+      "group": "keep_category_change_color",
+      "reference_id": 9672,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo len, đổi sang màu xanh dương.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 163
+    },
+    {
+      "id": "HM-C093",
+      "group": "keep_category_change_color",
+      "reference_id": 10705,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "xanh dương",
+        "pattern": [
+          "caro"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo sơ mi, đổi sang màu tím.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C094",
+      "group": "keep_category_change_color",
+      "reference_id": 8895,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo len, đổi sang màu trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 81
+    },
+    {
+      "id": "HM-C095",
+      "group": "keep_category_change_color",
+      "reference_id": 11566,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "xám",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần âu, đổi sang màu be.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 74
+    },
+    {
+      "id": "HM-C096",
+      "group": "keep_category_change_color",
+      "reference_id": 9428,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "cam",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần short, đổi sang màu xám.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 43
+    },
+    {
+      "id": "HM-C097",
+      "group": "keep_category_change_color",
+      "reference_id": 9500,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "đen",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu váy đầm, đổi sang màu xám.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 45
+    },
+    {
+      "id": "HM-C098",
+      "group": "keep_category_change_color",
+      "reference_id": 5719,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "đen",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần âu, đổi sang màu nâu.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 24
+    },
+    {
+      "id": "HM-C099",
+      "group": "keep_category_change_color",
+      "reference_id": 9674,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "be",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ kiểu váy đầm, đổi sang màu xám.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 45
+    },
+    {
+      "id": "HM-C100",
+      "group": "keep_category_change_color",
+      "reference_id": 6167,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần short, đổi sang màu đỏ.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-C101",
+      "group": "keep_category_change_color",
+      "reference_id": 5785,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xanh dương",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo len, đổi sang màu cam.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "cam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 27
+    },
+    {
+      "id": "HM-C102",
+      "group": "keep_category_change_color",
+      "reference_id": 10142,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "đen",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần âu, đổi sang màu trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 27
+    },
+    {
+      "id": "HM-C103",
+      "group": "keep_category_change_color",
+      "reference_id": 4778,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu áo sơ mi, đổi sang màu đen.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 135
+    },
+    {
+      "id": "HM-C104",
+      "group": "keep_category_change_color",
+      "reference_id": 10226,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "đen",
+        "pattern": [
+          "caro"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần âu, đổi sang màu trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 27
+    },
+    {
+      "id": "HM-C105",
+      "group": "keep_category_change_color",
+      "reference_id": 4884,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo thun, đổi sang màu vàng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 49
+    },
+    {
+      "id": "HM-C106",
+      "group": "keep_category_change_color",
+      "reference_id": 5290,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "đỏ",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần âu, đổi sang màu nâu.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 24
+    },
+    {
+      "id": "HM-C107",
+      "group": "keep_category_change_color",
+      "reference_id": 6516,
+      "reference_hm": {
+        "category": "áo hoodie",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo hoodie, đổi sang màu xanh lá.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 16
+    },
+    {
+      "id": "HM-C108",
+      "group": "keep_category_change_color",
+      "reference_id": 7037,
+      "reference_hm": {
+        "category": "áo polo",
+        "color": "đen",
+        "pattern": [],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ kiểu áo polo, đổi sang màu xanh dương.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 14
+    },
+    {
+      "id": "HM-C109",
+      "group": "keep_category_change_color",
+      "reference_id": 5421,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "đen",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần âu, đổi sang màu xám.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 94
+    },
+    {
+      "id": "HM-C110",
+      "group": "keep_category_change_color",
+      "reference_id": 7013,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "nâu",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo len, đổi sang màu tím.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-C111",
+      "group": "keep_category_change_color",
+      "reference_id": 9459,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo len, đổi sang màu xám.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 180
+    },
+    {
+      "id": "HM-C112",
+      "group": "keep_category_change_color",
+      "reference_id": 4297,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "hồng",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu áo thun, đổi sang màu be.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 57
+    },
+    {
+      "id": "HM-C113",
+      "group": "keep_category_change_color",
+      "reference_id": 8719,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "cam",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu áo len, đổi sang màu be.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 97
+    },
+    {
+      "id": "HM-C114",
+      "group": "keep_category_change_color",
+      "reference_id": 6680,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "đỏ",
+        "pattern": [],
+        "sleeve": [
+          "sát nách"
+        ]
+      },
+      "query": "Giữ kiểu váy đầm, đổi sang màu xanh dương.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 169
+    },
+    {
+      "id": "HM-C115",
+      "group": "keep_category_change_color",
+      "reference_id": 10393,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xám",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo len, đổi sang màu đen.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 200
+    },
+    {
+      "id": "HM-C116",
+      "group": "keep_category_change_color",
+      "reference_id": 7453,
+      "reference_hm": {
+        "category": "áo ba lỗ",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu áo ba lỗ, đổi sang màu đỏ.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-C117",
+      "group": "keep_category_change_color",
+      "reference_id": 10072,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "đen",
+        "pattern": [],
+        "sleeve": [
+          "sát nách"
+        ]
+      },
+      "query": "Giữ kiểu áo thun, đổi sang màu xanh lá.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 47
+    },
+    {
+      "id": "HM-C118",
+      "group": "keep_category_change_color",
+      "reference_id": 8971,
+      "reference_hm": {
+        "category": "áo ba lỗ",
+        "color": "vàng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "sát nách"
+        ]
+      },
+      "query": "Giữ kiểu áo ba lỗ, đổi sang màu đen.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 74
+    },
+    {
+      "id": "HM-C119",
+      "group": "keep_category_change_color",
+      "reference_id": 10290,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "nâu",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ kiểu quần âu, đổi sang màu tím.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-C120",
+      "group": "keep_category_change_color",
+      "reference_id": 4794,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ kiểu áo thun, đổi sang màu xanh dương.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 157
+    },
+    {
+      "id": "HM-C121",
+      "group": "exclude_pattern",
+      "reference_id": 9547,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "đen",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo sơ mi, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 333
+    },
+    {
+      "id": "HM-C122",
+      "group": "exclude_pattern",
+      "reference_id": 8508,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "xanh dương",
+        "pattern": [
+          "chấm bi"
+        ],
+        "sleeve": [
+          "sát nách"
+        ]
+      },
+      "query": "Giữ váy đầm, không lấy họa tiết chấm bi.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "chấm bi"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 977
+    },
+    {
+      "id": "HM-C123",
+      "group": "exclude_pattern",
+      "reference_id": 11157,
+      "reference_hm": {
+        "category": "áo hoodie",
+        "color": "đỏ",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo hoodie, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 105
+    },
+    {
+      "id": "HM-C124",
+      "group": "exclude_pattern",
+      "reference_id": 5079,
+      "reference_hm": {
+        "category": "áo hoodie",
+        "color": "tím",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo hoodie, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 125
+    },
+    {
+      "id": "HM-C125",
+      "group": "exclude_pattern",
+      "reference_id": 9085,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "xanh dương",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ chân váy, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 151
+    },
+    {
+      "id": "HM-C126",
+      "group": "exclude_pattern",
+      "reference_id": 9210,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "xanh dương",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo thun, không lấy họa tiết sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "sọc"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 956
+    },
+    {
+      "id": "HM-C127",
+      "group": "exclude_pattern",
+      "reference_id": 9084,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "đen",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ chân váy, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 151
+    },
+    {
+      "id": "HM-C128",
+      "group": "exclude_pattern",
+      "reference_id": 11620,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "xám",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 692
+    },
+    {
+      "id": "HM-C129",
+      "group": "exclude_pattern",
+      "reference_id": 6717,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "cam",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 489
+    },
+    {
+      "id": "HM-C130",
+      "group": "exclude_pattern",
+      "reference_id": 7671,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "hồng",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "sát nách"
+        ]
+      },
+      "query": "Giữ váy đầm, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 597
+    },
+    {
+      "id": "HM-C131",
+      "group": "exclude_pattern",
+      "reference_id": 7822,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "hồng",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "sát nách"
+        ]
+      },
+      "query": "Giữ váy đầm, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 464
+    },
+    {
+      "id": "HM-C132",
+      "group": "exclude_pattern",
+      "reference_id": 4680,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "xanh dương",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo thun, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 692
+    },
+    {
+      "id": "HM-C133",
+      "group": "exclude_pattern",
+      "reference_id": 10701,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "xanh dương",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, bỏ họa tiết sọc, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "sọc"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 486
+    },
+    {
+      "id": "HM-C134",
+      "group": "exclude_pattern",
+      "reference_id": 4856,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xám",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo len, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 840
+    },
+    {
+      "id": "HM-C135",
+      "group": "exclude_pattern",
+      "reference_id": 8669,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "be",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ váy đầm, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 464
+    },
+    {
+      "id": "HM-C136",
+      "group": "exclude_pattern",
+      "reference_id": 4317,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "đen",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ chân váy, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 198
+    },
+    {
+      "id": "HM-C137",
+      "group": "exclude_pattern",
+      "reference_id": 6822,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "trắng",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 464
+    },
+    {
+      "id": "HM-C138",
+      "group": "exclude_pattern",
+      "reference_id": 3452,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "xanh dương",
+        "pattern": [
+          "chấm bi"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần short, không lấy họa tiết chấm bi.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "chấm bi"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 389
+    },
+    {
+      "id": "HM-C139",
+      "group": "exclude_pattern",
+      "reference_id": 3607,
+      "reference_hm": {
+        "category": "áo polo",
+        "color": "đỏ",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ áo polo, bỏ họa tiết sọc, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "sọc"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 47
+    },
+    {
+      "id": "HM-C140",
+      "group": "exclude_pattern",
+      "reference_id": 3163,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "xanh dương",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 659
+    },
+    {
+      "id": "HM-C141",
+      "group": "exclude_pattern",
+      "reference_id": 6902,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "xanh dương",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 489
+    },
+    {
+      "id": "HM-C142",
+      "group": "exclude_pattern",
+      "reference_id": 7695,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "trắng",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo len, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 840
+    },
+    {
+      "id": "HM-C143",
+      "group": "exclude_pattern",
+      "reference_id": 7140,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "vàng",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, bỏ họa tiết sọc, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "sọc"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 489
+    },
+    {
+      "id": "HM-C144",
+      "group": "exclude_pattern",
+      "reference_id": 8316,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "đen",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo len, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 840
+    },
+    {
+      "id": "HM-C145",
+      "group": "exclude_pattern",
+      "reference_id": 10855,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "đen",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "sát nách"
+        ]
+      },
+      "query": "Giữ váy đầm, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 464
+    },
+    {
+      "id": "HM-C146",
+      "group": "exclude_pattern",
+      "reference_id": 8782,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "be",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 692
+    },
+    {
+      "id": "HM-C147",
+      "group": "exclude_pattern",
+      "reference_id": 7996,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "xanh dương",
+        "pattern": [
+          "caro"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần short, bỏ họa tiết caro, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "caro"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 248
+    },
+    {
+      "id": "HM-C148",
+      "group": "exclude_pattern",
+      "reference_id": 6032,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "xanh dương",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "sát nách"
+        ]
+      },
+      "query": "Giữ áo sơ mi, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 498
+    },
+    {
+      "id": "HM-C149",
+      "group": "exclude_pattern",
+      "reference_id": 8799,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "xám",
+        "pattern": [
+          "caro"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, bỏ họa tiết caro, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "caro"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 486
+    },
+    {
+      "id": "HM-C150",
+      "group": "exclude_pattern",
+      "reference_id": 7657,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "be",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ áo sơ mi, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 498
+    },
+    {
+      "id": "HM-C151",
+      "group": "exclude_pattern",
+      "reference_id": 6416,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "đen",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ áo thun, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 489
+    },
+    {
+      "id": "HM-C152",
+      "group": "exclude_pattern",
+      "reference_id": 9844,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "hồng",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 692
+    },
+    {
+      "id": "HM-C153",
+      "group": "exclude_pattern",
+      "reference_id": 8426,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "trắng",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 489
+    },
+    {
+      "id": "HM-C154",
+      "group": "exclude_pattern",
+      "reference_id": 6064,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "be",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 659
+    },
+    {
+      "id": "HM-C155",
+      "group": "exclude_pattern",
+      "reference_id": 8436,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "be",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 464
+    },
+    {
+      "id": "HM-C156",
+      "group": "exclude_pattern",
+      "reference_id": 6317,
+      "reference_hm": {
+        "category": "áo ba lỗ",
+        "color": "cam",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo ba lỗ, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 224
+    },
+    {
+      "id": "HM-C157",
+      "group": "exclude_pattern",
+      "reference_id": 5921,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "xanh dương",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ váy đầm, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 464
+    },
+    {
+      "id": "HM-C158",
+      "group": "exclude_pattern",
+      "reference_id": 8743,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "tím",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ áo thun, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 692
+    },
+    {
+      "id": "HM-C159",
+      "group": "exclude_pattern",
+      "reference_id": 6839,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "xanh dương",
+        "pattern": [
+          "chấm bi"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo sơ mi, bỏ họa tiết chấm bi, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "chấm bi"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 333
+    },
+    {
+      "id": "HM-C160",
+      "group": "exclude_pattern",
+      "reference_id": 6121,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "xanh dương",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo thun, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 692
+    },
+    {
+      "id": "HM-C161",
+      "group": "exclude_pattern",
+      "reference_id": 7412,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xám",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo len, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 662
+    },
+    {
+      "id": "HM-C162",
+      "group": "exclude_pattern",
+      "reference_id": 8888,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "trắng",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo thun, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 692
+    },
+    {
+      "id": "HM-C163",
+      "group": "exclude_pattern",
+      "reference_id": 7254,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "vàng",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "sát nách"
+        ]
+      },
+      "query": "Giữ váy đầm, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 464
+    },
+    {
+      "id": "HM-C164",
+      "group": "exclude_pattern",
+      "reference_id": 9608,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "xanh dương",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ váy đầm, không lấy họa tiết sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "sọc"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 944
+    },
+    {
+      "id": "HM-C165",
+      "group": "exclude_pattern",
+      "reference_id": 8459,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "be",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ áo thun, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 489
+    },
+    {
+      "id": "HM-C166",
+      "group": "exclude_pattern",
+      "reference_id": 10562,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "đỏ",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, không lấy họa tiết sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "sọc"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 956
+    },
+    {
+      "id": "HM-C167",
+      "group": "exclude_pattern",
+      "reference_id": 8740,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "đen",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": [
+          "sát nách"
+        ]
+      },
+      "query": "Giữ áo len, bỏ họa tiết sọc, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "sọc"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 662
+    },
+    {
+      "id": "HM-C168",
+      "group": "exclude_pattern",
+      "reference_id": 7350,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "xanh dương",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, không lấy họa tiết sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "sọc"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 944
+    },
+    {
+      "id": "HM-C169",
+      "group": "exclude_pattern",
+      "reference_id": 10030,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "đen",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo len, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 662
+    },
+    {
+      "id": "HM-C170",
+      "group": "exclude_pattern",
+      "reference_id": 7587,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "xanh dương",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ áo sơ mi, không lấy họa tiết sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "sọc"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 620
+    },
+    {
+      "id": "HM-C171",
+      "group": "exclude_pattern",
+      "reference_id": 6299,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "xanh dương",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 489
+    },
+    {
+      "id": "HM-C172",
+      "group": "exclude_pattern",
+      "reference_id": 8521,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xanh dương",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo len, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 840
+    },
+    {
+      "id": "HM-C173",
+      "group": "exclude_pattern",
+      "reference_id": 9217,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "hồng",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo thun, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 489
+    },
+    {
+      "id": "HM-C174",
+      "group": "exclude_pattern",
+      "reference_id": 8635,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "vàng",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, không lấy họa tiết sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "sọc"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 956
+    },
+    {
+      "id": "HM-C175",
+      "group": "exclude_pattern",
+      "reference_id": 6629,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "đỏ",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo len, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 662
+    },
+    {
+      "id": "HM-C176",
+      "group": "exclude_pattern",
+      "reference_id": 5381,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "đen",
+        "pattern": [
+          "sọc"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo thun, không lấy họa tiết sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "sọc"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 956
+    },
+    {
+      "id": "HM-C177",
+      "group": "exclude_pattern",
+      "reference_id": 3106,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "tím",
+        "pattern": [
+          "caro"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo sơ mi, bỏ họa tiết caro, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "caro"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 333
+    },
+    {
+      "id": "HM-C178",
+      "group": "exclude_pattern",
+      "reference_id": 10189,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "xám",
+        "pattern": [
+          "caro"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, không lấy họa tiết caro.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "caro"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 763
+    },
+    {
+      "id": "HM-C179",
+      "group": "exclude_pattern",
+      "reference_id": 6030,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "đỏ",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ váy đầm, bỏ họa tiết in hình, đổi sang trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 464
+    },
+    {
+      "id": "HM-C180",
+      "group": "exclude_pattern",
+      "reference_id": 7885,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "be",
+        "pattern": [
+          "in hình"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, không lấy họa tiết in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ]
+          },
+          "exclude": {
+            "pattern": [
+              "in hình"
+            ]
+          }
+        }
+      ],
+      "hm_target_count": 659
+    },
+    {
+      "id": "HM-C181",
+      "group": "change_two_attributes",
+      "reference_id": 8062,
+      "reference_hm": {
+        "category": "áo ba lỗ",
+        "color": "đỏ",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo ba lỗ, đổi sang màu hồng sát nách.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C182",
+      "group": "change_two_attributes",
+      "reference_id": 5097,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, đổi sang màu xanh dương sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 22
+    },
+    {
+      "id": "HM-C183",
+      "group": "change_two_attributes",
+      "reference_id": 8898,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "be",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo len, đổi sang màu xanh lá dài tay.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 26
+    },
+    {
+      "id": "HM-C184",
+      "group": "change_two_attributes",
+      "reference_id": 8720,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xám",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo len, đổi sang màu xanh dương sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 26
+    },
+    {
+      "id": "HM-C185",
+      "group": "change_two_attributes",
+      "reference_id": 11360,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "xám",
+        "pattern": [],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ váy đầm, đổi sang màu đỏ ngắn tay.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-C186",
+      "group": "change_two_attributes",
+      "reference_id": 8712,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, đổi sang màu xám in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 43
+    },
+    {
+      "id": "HM-C187",
+      "group": "change_two_attributes",
+      "reference_id": 10528,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, đổi sang màu be caro.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "caro"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-C188",
+      "group": "change_two_attributes",
+      "reference_id": 9195,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo sơ mi, đổi sang màu đỏ in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-C189",
+      "group": "change_two_attributes",
+      "reference_id": 10007,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, đổi sang màu xám in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 25
+    },
+    {
+      "id": "HM-C190",
+      "group": "change_two_attributes",
+      "reference_id": 11315,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, đổi sang màu vàng in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 19
+    },
+    {
+      "id": "HM-C191",
+      "group": "change_two_attributes",
+      "reference_id": 4982,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo khoác, đổi sang màu hồng dài tay.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-C192",
+      "group": "change_two_attributes",
+      "reference_id": 4107,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "xám",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần short, đổi sang màu đen in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-C193",
+      "group": "change_two_attributes",
+      "reference_id": 7646,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ chân váy, đổi sang màu be in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C194",
+      "group": "change_two_attributes",
+      "reference_id": 9056,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "be",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, đổi sang màu vàng trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 22
+    },
+    {
+      "id": "HM-C195",
+      "group": "change_two_attributes",
+      "reference_id": 6974,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "xanh dương",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, đổi sang màu xanh lá ngắn tay.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-C196",
+      "group": "change_two_attributes",
+      "reference_id": 4187,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "đỏ",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, đổi sang màu hồng in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 32
+    },
+    {
+      "id": "HM-C197",
+      "group": "change_two_attributes",
+      "reference_id": 11551,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, đổi sang màu đỏ sát nách.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-C198",
+      "group": "change_two_attributes",
+      "reference_id": 10698,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo khoác, đổi sang màu xám in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-C199",
+      "group": "change_two_attributes",
+      "reference_id": 5120,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo len, đổi sang màu xám dài tay.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 111
+    },
+    {
+      "id": "HM-C200",
+      "group": "change_two_attributes",
+      "reference_id": 6926,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo sơ mi, đổi sang màu nâu in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C201",
+      "group": "change_two_attributes",
+      "reference_id": 4822,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "tím",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo sơ mi, đổi sang màu đỏ dài tay.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 24
+    },
+    {
+      "id": "HM-C202",
+      "group": "change_two_attributes",
+      "reference_id": 3111,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xám",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo len, đổi sang màu xanh dương sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 26
+    },
+    {
+      "id": "HM-C203",
+      "group": "change_two_attributes",
+      "reference_id": 10145,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo len, đổi sang màu xám sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-C204",
+      "group": "change_two_attributes",
+      "reference_id": 9447,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, đổi sang màu cam in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "cam"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-C205",
+      "group": "change_two_attributes",
+      "reference_id": 4897,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "xanh lá",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo sơ mi, đổi sang màu xanh dương ngắn tay.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 25
+    },
+    {
+      "id": "HM-C206",
+      "group": "change_two_attributes",
+      "reference_id": 6761,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "nâu",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần short, đổi sang màu xanh dương in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 20
+    },
+    {
+      "id": "HM-C207",
+      "group": "change_two_attributes",
+      "reference_id": 5263,
+      "reference_hm": {
+        "category": "áo ba lỗ",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo ba lỗ, đổi sang màu trắng sát nách.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-C208",
+      "group": "change_two_attributes",
+      "reference_id": 7789,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "hồng",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ chân váy, đổi sang màu cam trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "cam"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-C209",
+      "group": "change_two_attributes",
+      "reference_id": 11031,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo sơ mi, đổi sang màu xanh dương ngắn tay.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 25
+    },
+    {
+      "id": "HM-C210",
+      "group": "change_two_attributes",
+      "reference_id": 5510,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo khoác, đổi sang màu xám in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-C211",
+      "group": "change_two_attributes",
+      "reference_id": 5072,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, đổi sang màu cam dài tay.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "cam"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-C212",
+      "group": "change_two_attributes",
+      "reference_id": 6194,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, đổi sang màu trắng in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C213",
+      "group": "change_two_attributes",
+      "reference_id": 10804,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "đen",
+        "pattern": [],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo len, đổi sang màu hồng sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C214",
+      "group": "change_two_attributes",
+      "reference_id": 10783,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xám",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo len, đổi sang màu xanh lá in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-C215",
+      "group": "change_two_attributes",
+      "reference_id": 7402,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xanh dương",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ áo len, đổi sang màu vàng dài tay.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 27
+    },
+    {
+      "id": "HM-C216",
+      "group": "change_two_attributes",
+      "reference_id": 4895,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, đổi sang màu hồng sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C217",
+      "group": "change_two_attributes",
+      "reference_id": 9836,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ chân váy, đổi sang màu đỏ in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-C218",
+      "group": "change_two_attributes",
+      "reference_id": 5851,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, đổi sang màu đen sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-C219",
+      "group": "change_two_attributes",
+      "reference_id": 5545,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, đổi sang màu be caro.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "caro"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-C220",
+      "group": "change_two_attributes",
+      "reference_id": 9377,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo len, đổi sang màu hồng sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C221",
+      "group": "change_two_attributes",
+      "reference_id": 10501,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "cam",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, đổi sang màu xám caro.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "caro"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C222",
+      "group": "change_two_attributes",
+      "reference_id": 5526,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "xanh lá",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, đổi sang màu vàng sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-C223",
+      "group": "change_two_attributes",
+      "reference_id": 9802,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "be",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, đổi sang màu đen in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 43
+    },
+    {
+      "id": "HM-C224",
+      "group": "change_two_attributes",
+      "reference_id": 9245,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ váy đầm, đổi sang màu xám in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 18
+    },
+    {
+      "id": "HM-C225",
+      "group": "change_two_attributes",
+      "reference_id": 9046,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "trắng",
+        "pattern": [],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo len, đổi sang màu đỏ in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 19
+    },
+    {
+      "id": "HM-C226",
+      "group": "change_two_attributes",
+      "reference_id": 5824,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ chân váy, đổi sang màu be in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C227",
+      "group": "change_two_attributes",
+      "reference_id": 8980,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "đỏ",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ chân váy, đổi sang màu đen in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-C228",
+      "group": "change_two_attributes",
+      "reference_id": 11294,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "đỏ",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo sơ mi, đổi sang màu be in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 25
+    },
+    {
+      "id": "HM-C229",
+      "group": "change_two_attributes",
+      "reference_id": 3402,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "vàng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần short, đổi sang màu đen in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-C230",
+      "group": "change_two_attributes",
+      "reference_id": 3507,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "nâu",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo len, đổi sang màu trắng sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-C231",
+      "group": "change_two_attributes",
+      "reference_id": 10685,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ áo thun, đổi sang màu trắng sát nách.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-C232",
+      "group": "change_two_attributes",
+      "reference_id": 10363,
+      "reference_hm": {
+        "category": "áo ba lỗ",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo ba lỗ, đổi sang màu trắng sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-C233",
+      "group": "change_two_attributes",
+      "reference_id": 4642,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "đen",
+        "pattern": [],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo thun, đổi sang màu xám ngắn tay.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 22
+    },
+    {
+      "id": "HM-C234",
+      "group": "change_two_attributes",
+      "reference_id": 3237,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, đổi sang màu xanh dương sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 23
+    },
+    {
+      "id": "HM-C235",
+      "group": "change_two_attributes",
+      "reference_id": 7951,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xanh lá",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo len, đổi sang màu tím dài tay.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "tím"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-C236",
+      "group": "change_two_attributes",
+      "reference_id": 5779,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xanh lá",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo len, đổi sang màu đen sọc.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-C237",
+      "group": "change_two_attributes",
+      "reference_id": 10225,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "be",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo khoác, đổi sang màu xanh dương dài tay.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-C238",
+      "group": "change_two_attributes",
+      "reference_id": 7680,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "nâu",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, đổi sang màu trắng in hình.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 48
+    },
+    {
+      "id": "HM-C239",
+      "group": "change_two_attributes",
+      "reference_id": 3251,
+      "reference_hm": {
+        "category": "áo ba lỗ",
+        "color": "đỏ",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo ba lỗ, đổi sang màu đen sát nách.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 16
+    },
+    {
+      "id": "HM-C240",
+      "group": "change_two_attributes",
+      "reference_id": 6290,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "đen",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ chân váy, đổi sang màu trắng trơn.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-C241",
+      "group": "alternatives_or",
+      "reference_id": 8173,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần jean, đổi sang màu xanh lá hoặc xanh dương.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh lá",
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 259
+    },
+    {
+      "id": "HM-C242",
+      "group": "alternatives_or",
+      "reference_id": 5240,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xám",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần jean, đổi sang màu trắng hoặc xanh lá.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "trắng",
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-C243",
+      "group": "alternatives_or",
+      "reference_id": 5315,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần jean, đổi sang màu xanh lá hoặc trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh lá",
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-C244",
+      "group": "alternatives_or",
+      "reference_id": 3271,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần jean, đổi sang màu đen hoặc xanh lá.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "đen",
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 73
+    },
+    {
+      "id": "HM-C245",
+      "group": "alternatives_or",
+      "reference_id": 3430,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần jean, đổi sang màu xanh lá hoặc đen.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh lá",
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 73
+    },
+    {
+      "id": "HM-C246",
+      "group": "alternatives_or",
+      "reference_id": 9847,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần jean, đổi sang màu trắng hoặc đen.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "trắng",
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 78
+    },
+    {
+      "id": "HM-C247",
+      "group": "alternatives_or",
+      "reference_id": 11596,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần jean, đổi sang màu xanh dương hoặc xanh lá.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh dương",
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 259
+    },
+    {
+      "id": "HM-C248",
+      "group": "alternatives_or",
+      "reference_id": 6833,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, đổi sang màu đen hoặc đỏ.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "đen",
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 275
+    },
+    {
+      "id": "HM-C249",
+      "group": "alternatives_or",
+      "reference_id": 11477,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo len, đổi sang màu tím hoặc nâu.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "tím",
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 45
+    },
+    {
+      "id": "HM-C250",
+      "group": "alternatives_or",
+      "reference_id": 7345,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo len, đổi sang màu đen hoặc tím.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đen",
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 215
+    },
+    {
+      "id": "HM-C251",
+      "group": "alternatives_or",
+      "reference_id": 9485,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần jean, đổi sang màu trắng hoặc xám.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "trắng",
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 44
+    },
+    {
+      "id": "HM-C252",
+      "group": "alternatives_or",
+      "reference_id": 6697,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "trắng",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, đổi sang màu nâu hoặc xám.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "nâu",
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 120
+    },
+    {
+      "id": "HM-C253",
+      "group": "alternatives_or",
+      "reference_id": 8713,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, đổi sang màu nâu hoặc đen.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "nâu",
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 261
+    },
+    {
+      "id": "HM-C254",
+      "group": "alternatives_or",
+      "reference_id": 9755,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "xanh lá",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, đổi sang màu xám hoặc tím.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xám",
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 122
+    },
+    {
+      "id": "HM-C255",
+      "group": "alternatives_or",
+      "reference_id": 7019,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "đỏ",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, đổi sang màu xanh dương hoặc nâu.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xanh dương",
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 186
+    },
+    {
+      "id": "HM-C256",
+      "group": "alternatives_or",
+      "reference_id": 5582,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, đổi sang màu xanh lá hoặc xám.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh lá",
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 155
+    },
+    {
+      "id": "HM-C257",
+      "group": "alternatives_or",
+      "reference_id": 8943,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "xanh lá",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, đổi sang màu vàng hoặc xanh dương.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "vàng",
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 211
+    },
+    {
+      "id": "HM-C258",
+      "group": "alternatives_or",
+      "reference_id": 9925,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "be",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo khoác, đổi sang màu nâu hoặc trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "nâu",
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 24
+    },
+    {
+      "id": "HM-C259",
+      "group": "alternatives_or",
+      "reference_id": 9121,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "cam",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, đổi sang màu hồng hoặc trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "hồng",
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 203
+    },
+    {
+      "id": "HM-C260",
+      "group": "alternatives_or",
+      "reference_id": 4127,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "be",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, đổi sang màu vàng hoặc tím.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "vàng",
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 54
+    },
+    {
+      "id": "HM-C261",
+      "group": "alternatives_or",
+      "reference_id": 5852,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "be",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, đổi sang màu xanh dương hoặc vàng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "xanh dương",
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 157
+    },
+    {
+      "id": "HM-C262",
+      "group": "alternatives_or",
+      "reference_id": 4635,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "sát nách"
+        ]
+      },
+      "query": "Giữ áo thun, đổi sang màu vàng hoặc xanh lá.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "vàng",
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 96
+    },
+    {
+      "id": "HM-C263",
+      "group": "alternatives_or",
+      "reference_id": 6274,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ áo sơ mi, đổi sang màu xám hoặc đen.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xám",
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 146
+    },
+    {
+      "id": "HM-C264",
+      "group": "alternatives_or",
+      "reference_id": 4783,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần jean, đổi sang màu xanh lá hoặc trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh lá",
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-C265",
+      "group": "alternatives_or",
+      "reference_id": 10156,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xám",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo len, đổi sang màu xanh dương hoặc tím.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh dương",
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 178
+    },
+    {
+      "id": "HM-C266",
+      "group": "alternatives_or",
+      "reference_id": 4612,
+      "reference_hm": {
+        "category": "áo hoodie",
+        "color": "đen",
+        "pattern": [],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo hoodie, đổi sang màu tím hoặc trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "tím",
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 22
+    },
+    {
+      "id": "HM-C267",
+      "group": "alternatives_or",
+      "reference_id": 8061,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ chân váy, đổi sang màu vàng hoặc be.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "vàng",
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 36
+    },
+    {
+      "id": "HM-C268",
+      "group": "alternatives_or",
+      "reference_id": 10312,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "đỏ",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo len, đổi sang màu đen hoặc vàng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đen",
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 239
+    },
+    {
+      "id": "HM-C269",
+      "group": "alternatives_or",
+      "reference_id": 9619,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "cam",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần short, đổi sang màu xanh lá hoặc nâu.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xanh lá",
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 16
+    },
+    {
+      "id": "HM-C270",
+      "group": "alternatives_or",
+      "reference_id": 9592,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo len, đổi sang màu xanh lá hoặc nâu.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh lá",
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 75
+    },
+    {
+      "id": "HM-C271",
+      "group": "alternatives_or",
+      "reference_id": 10043,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo khoác, đổi sang màu đỏ hoặc trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "đỏ",
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 27
+    },
+    {
+      "id": "HM-C272",
+      "group": "alternatives_or",
+      "reference_id": 8691,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo khoác, đổi sang màu đỏ hoặc vàng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "đỏ",
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 34
+    },
+    {
+      "id": "HM-C273",
+      "group": "alternatives_or",
+      "reference_id": 8491,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "nâu",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo sơ mi, đổi sang màu tím hoặc trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "tím",
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 162
+    },
+    {
+      "id": "HM-C274",
+      "group": "alternatives_or",
+      "reference_id": 7462,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "be",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo sơ mi, đổi sang màu trắng hoặc xám.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "trắng",
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 166
+    },
+    {
+      "id": "HM-C275",
+      "group": "alternatives_or",
+      "reference_id": 7989,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo khoác, đổi sang màu trắng hoặc be.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "trắng",
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 38
+    },
+    {
+      "id": "HM-C276",
+      "group": "alternatives_or",
+      "reference_id": 9866,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "vàng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo khoác, đổi sang màu nâu hoặc đỏ.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "nâu",
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 39
+    },
+    {
+      "id": "HM-C277",
+      "group": "alternatives_or",
+      "reference_id": 9213,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ váy đầm, đổi sang màu xám hoặc tím.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xám",
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 57
+    },
+    {
+      "id": "HM-C278",
+      "group": "alternatives_or",
+      "reference_id": 6867,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "hồng",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, đổi sang màu đỏ hoặc xanh lá.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đỏ",
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 112
+    },
+    {
+      "id": "HM-C279",
+      "group": "alternatives_or",
+      "reference_id": 9178,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "xanh lá",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, đổi sang màu tím hoặc vàng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "tím",
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 54
+    },
+    {
+      "id": "HM-C280",
+      "group": "alternatives_or",
+      "reference_id": 3261,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần jean, đổi sang màu đen hoặc xanh lá.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "đen",
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 73
+    },
+    {
+      "id": "HM-C281",
+      "group": "alternatives_or",
+      "reference_id": 8577,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "trắng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo sơ mi, đổi sang màu nâu hoặc vàng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "nâu",
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 39
+    },
+    {
+      "id": "HM-C282",
+      "group": "alternatives_or",
+      "reference_id": 11219,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "hồng",
+        "pattern": [],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo thun, đổi sang màu tím hoặc xám.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "tím",
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 122
+    },
+    {
+      "id": "HM-C283",
+      "group": "alternatives_or",
+      "reference_id": 11552,
+      "reference_hm": {
+        "category": "áo sơ mi",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo sơ mi, đổi sang màu trắng hoặc xanh lá.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "trắng",
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 179
+    },
+    {
+      "id": "HM-C284",
+      "group": "alternatives_or",
+      "reference_id": 10746,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xám",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần jean, đổi sang màu đen hoặc trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "đen",
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 78
+    },
+    {
+      "id": "HM-C285",
+      "group": "alternatives_or",
+      "reference_id": 7224,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "be",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo len, đổi sang màu tím hoặc trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "tím",
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 96
+    },
+    {
+      "id": "HM-C286",
+      "group": "alternatives_or",
+      "reference_id": 10243,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "đen",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ chân váy, đổi sang màu xanh lá hoặc trắng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "xanh lá",
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 20
+    },
+    {
+      "id": "HM-C287",
+      "group": "alternatives_or",
+      "reference_id": 6100,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, đổi sang màu trắng hoặc hồng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "trắng",
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 67
+    },
+    {
+      "id": "HM-C288",
+      "group": "alternatives_or",
+      "reference_id": 10463,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "xám",
+        "pattern": [],
+        "sleeve": []
+      },
+      "query": "Giữ áo len, đổi sang màu xanh dương hoặc đỏ.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh dương",
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 265
+    },
+    {
+      "id": "HM-C289",
+      "group": "alternatives_or",
+      "reference_id": 5279,
+      "reference_hm": {
+        "category": "quần âu",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần âu, đổi sang màu xanh dương hoặc nâu.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "xanh dương",
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 176
+    },
+    {
+      "id": "HM-C290",
+      "group": "alternatives_or",
+      "reference_id": 7832,
+      "reference_hm": {
+        "category": "áo ba lỗ",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo ba lỗ, đổi sang màu trắng hoặc be.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "trắng",
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 73
+    },
+    {
+      "id": "HM-C291",
+      "group": "alternatives_or",
+      "reference_id": 5645,
+      "reference_hm": {
+        "category": "áo khoác",
+        "color": "vàng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo khoác, đổi sang màu đen hoặc hồng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "đen",
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 161
+    },
+    {
+      "id": "HM-C292",
+      "group": "alternatives_or",
+      "reference_id": 7576,
+      "reference_hm": {
+        "category": "quần short",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần short, đổi sang màu cam hoặc nâu.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "cam",
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 14
+    },
+    {
+      "id": "HM-C293",
+      "group": "alternatives_or",
+      "reference_id": 8020,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "query": "Giữ áo len, đổi sang màu be hoặc xám.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "be",
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 277
+    },
+    {
+      "id": "HM-C294",
+      "group": "alternatives_or",
+      "reference_id": 4196,
+      "reference_hm": {
+        "category": "quần jean",
+        "color": "xanh dương",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ quần jean, đổi sang màu xám hoặc đen.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xám",
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 102
+    },
+    {
+      "id": "HM-C295",
+      "group": "alternatives_or",
+      "reference_id": 8043,
+      "reference_hm": {
+        "category": "váy đầm",
+        "color": "xanh lá",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ váy đầm, đổi sang màu xám hoặc đen.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xám",
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 347
+    },
+    {
+      "id": "HM-C296",
+      "group": "alternatives_or",
+      "reference_id": 11245,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo thun, đổi sang màu cam hoặc hồng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "cam",
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 135
+    },
+    {
+      "id": "HM-C297",
+      "group": "alternatives_or",
+      "reference_id": 9626,
+      "reference_hm": {
+        "category": "áo len",
+        "color": "be",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo len, đổi sang màu cam hoặc hồng.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "cam",
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 116
+    },
+    {
+      "id": "HM-C298",
+      "group": "alternatives_or",
+      "reference_id": 5161,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "xám",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ áo thun, đổi sang màu tím hoặc đỏ.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "tím",
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 79
+    },
+    {
+      "id": "HM-C299",
+      "group": "alternatives_or",
+      "reference_id": 4894,
+      "reference_hm": {
+        "category": "áo thun",
+        "color": "hồng",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "query": "Giữ áo thun, đổi sang màu trắng hoặc cam.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "trắng",
+              "cam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 251
+    },
+    {
+      "id": "HM-C300",
+      "group": "alternatives_or",
+      "reference_id": 5070,
+      "reference_hm": {
+        "category": "chân váy",
+        "color": "đen",
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": []
+      },
+      "query": "Giữ chân váy, đổi sang màu hồng hoặc be.",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "hồng",
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 49
+    }
+  ]
+}

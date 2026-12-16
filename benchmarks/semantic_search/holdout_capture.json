@@ -1,0 +1,438 @@
+{
+    "captured_at":  "2026-12-14T04:02:16.0818817Z",
+    "query_sha256":  "889c50ee9d8eead8d4bca50ab197600fc1518fc047ac66c806ae49f9ee95538f",
+    "api":  "GET /visual-search/v1/search/text?mode=semantic\u0026page=1\u0026pageSize=5\u0026limit=100",
+    "backend_search_pipeline_sha256":  "eb8d9df67653cf3b8f342bf1721c905dbe6232b48a77d9f4b1f795a62f2d59c8",
+    "catalog":  [
+                    {
+                        "name":  "images",
+                        "points":  2968
+                    },
+                    {
+                        "name":  "images_v2",
+                        "points":  0
+                    }
+                ],
+    "rows":  [
+                 {
+                     "case_id":  "N01",
+                     "query":  "áo mặc đi phỏng vấn, màu tối",
+                     "total_reported":  100,
+                     "elapsed_ms":  431.25,
+                     "hits":  [
+                                  {
+                                      "image_id":  1678,
+                                      "score":  0.257508
+                                  },
+                                  {
+                                      "image_id":  1691,
+                                      "score":  0.235617
+                                  },
+                                  {
+                                      "image_id":  1781,
+                                      "score":  0.234046
+                                  },
+                                  {
+                                      "image_id":  276,
+                                      "score":  0.232868
+                                  },
+                                  {
+                                      "image_id":  1800,
+                                      "score":  0.229264
+                                  }
+                              ]
+                 },
+                 {
+                     "case_id":  "N02",
+                     "query":  "quần đi làm mặc với sơ mi trắng",
+                     "total_reported":  100,
+                     "elapsed_ms":  465.18,
+                     "hits":  [
+                                  {
+                                      "image_id":  1800,
+                                      "score":  0.289479
+                                  },
+                                  {
+                                      "image_id":  1667,
+                                      "score":  0.288645
+                                  },
+                                  {
+                                      "image_id":  816,
+                                      "score":  0.286242
+                                  },
+                                  {
+                                      "image_id":  515,
+                                      "score":  0.284328
+                                  },
+                                  {
+                                      "image_id":  1772,
+                                      "score":  0.282296
+                                  }
+                              ]
+                 },
+                 {
+                     "case_id":  "N03",
+                     "query":  "áo để mặc đá bóng buổi tối",
+                     "total_reported":  100,
+                     "elapsed_ms":  483.06,
+                     "hits":  [
+                                  {
+                                      "image_id":  3018,
+                                      "score":  0.260778
+                                  },
+                                  {
+                                      "image_id":  956,
+                                      "score":  0.236913
+                                  },
+                                  {
+                                      "image_id":  1844,
+                                      "score":  0.230915
+                                  },
+                                  {
+                                      "image_id":  1796,
+                                      "score":  0.228254
+                                  },
+                                  {
+                                      "image_id":  224,
+                                      "score":  0.226583
+                                  }
+                              ]
+                 },
+                 {
+                     "case_id":  "N04",
+                     "query":  "áo mặc đi biển ngày nóng",
+                     "total_reported":  100,
+                     "elapsed_ms":  357.56,
+                     "hits":  [
+                                  {
+                                      "image_id":  1761,
+                                      "score":  0.266077
+                                  },
+                                  {
+                                      "image_id":  627,
+                                      "score":  0.252533
+                                  },
+                                  {
+                                      "image_id":  1457,
+                                      "score":  0.251093
+                                  },
+                                  {
+                                      "image_id":  1878,
+                                      "score":  0.244513
+                                  },
+                                  {
+                                      "image_id":  172,
+                                      "score":  0.244352
+                                  }
+                              ]
+                 },
+                 {
+                     "case_id":  "R01",
+                     "query":  "áo sơ mi trắng không kẻ",
+                     "total_reported":  100,
+                     "elapsed_ms":  254.83,
+                     "hits":  [
+                                  {
+                                      "image_id":  1002,
+                                      "score":  0.322714
+                                  },
+                                  {
+                                      "image_id":  1077,
+                                      "score":  0.322456
+                                  },
+                                  {
+                                      "image_id":  1576,
+                                      "score":  0.319155
+                                  },
+                                  {
+                                      "image_id":  1547,
+                                      "score":  0.316089
+                                  },
+                                  {
+                                      "image_id":  2928,
+                                      "score":  0.313283
+                                  }
+                              ]
+                 },
+                 {
+                     "case_id":  "R02",
+                     "query":  "áo polo trắng hoặc đen",
+                     "total_reported":  37,
+                     "elapsed_ms":  285.83,
+                     "hits":  [
+                                  {
+                                      "image_id":  2562,
+                                      "score":  0.195505
+                                  },
+                                  {
+                                      "image_id":  612,
+                                      "score":  0.179064
+                                  },
+                                  {
+                                      "image_id":  2326,
+                                      "score":  0.173432
+                                  },
+                                  {
+                                      "image_id":  360,
+                                      "score":  0.169715
+                                  },
+                                  {
+                                      "image_id":  2757,
+                                      "score":  0.162817
+                                  }
+                              ]
+                 },
+                 {
+                     "case_id":  "R03",
+                     "query":  "áo thun xanh lá trơn tay ngắn",
+                     "total_reported":  11,
+                     "elapsed_ms":  329.62,
+                     "hits":  [
+                                  {
+                                      "image_id":  2748,
+                                      "score":  0.317661
+                                  },
+                                  {
+                                      "image_id":  2606,
+                                      "score":  0.315962
+                                  },
+                                  {
+                                      "image_id":  2826,
+                                      "score":  0.308523
+                                  },
+                                  {
+                                      "image_id":  2042,
+                                      "score":  0.307956
+                                  },
+                                  {
+                                      "image_id":  2817,
+                                      "score":  0.297174
+                                  }
+                              ]
+                 },
+                 {
+                     "case_id":  "R04",
+                     "query":  "quần jean dài màu đen, không rách",
+                     "total_reported":  6,
+                     "elapsed_ms":  250.76,
+                     "hits":  [
+                                  {
+                                      "image_id":  2868,
+                                      "score":  0.322527
+                                  },
+                                  {
+                                      "image_id":  2847,
+                                      "score":  0.316428
+                                  },
+                                  {
+                                      "image_id":  2963,
+                                      "score":  0.315271
+                                  },
+                                  {
+                                      "image_id":  2877,
+                                      "score":  0.310791
+                                  },
+                                  {
+                                      "image_id":  2968,
+                                      "score":  0.303792
+                                  }
+                              ]
+                 },
+                 {
+                     "case_id":  "V01",
+                     "query":  "áo polo xanh dương tay ngắn",
+                     "total_reported":  100,
+                     "elapsed_ms":  238.62,
+                     "hits":  [
+                                  {
+                                      "image_id":  500,
+                                      "score":  0.313203
+                                  },
+                                  {
+                                      "image_id":  316,
+                                      "score":  0.304614
+                                  },
+                                  {
+                                      "image_id":  19,
+                                      "score":  0.297571
+                                  },
+                                  {
+                                      "image_id":  888,
+                                      "score":  0.292734
+                                  },
+                                  {
+                                      "image_id":  1000,
+                                      "score":  0.291858
+                                  }
+                              ]
+                 },
+                 {
+                     "case_id":  "V02",
+                     "query":  "tim ao polo xanh duong tay ngan",
+                     "total_reported":  100,
+                     "elapsed_ms":  74.29,
+                     "hits":  [
+                                  {
+                                      "image_id":  888,
+                                      "score":  0.346454
+                                  },
+                                  {
+                                      "image_id":  873,
+                                      "score":  0.333457
+                                  },
+                                  {
+                                      "image_id":  693,
+                                      "score":  0.331645
+                                  },
+                                  {
+                                      "image_id":  325,
+                                      "score":  0.331482
+                                  },
+                                  {
+                                      "image_id":  1133,
+                                      "score":  0.33004
+                                  }
+                              ]
+                 },
+                 {
+                     "case_id":  "V03",
+                     "query":  "quần tây xám",
+                     "total_reported":  39,
+                     "elapsed_ms":  224.91,
+                     "hits":  [
+                                  {
+                                      "image_id":  1739,
+                                      "score":  0.247454
+                                  },
+                                  {
+                                      "image_id":  1262,
+                                      "score":  0.237181
+                                  },
+                                  {
+                                      "image_id":  486,
+                                      "score":  0.236548
+                                  },
+                                  {
+                                      "image_id":  791,
+                                      "score":  0.235727
+                                  },
+                                  {
+                                      "image_id":  1015,
+                                      "score":  0.233583
+                                  }
+                              ]
+                 },
+                 {
+                     "case_id":  "V04",
+                     "query":  "quan tay mau xam",
+                     "total_reported":  39,
+                     "elapsed_ms":  85.81,
+                     "hits":  [
+                                  {
+                                      "image_id":  345,
+                                      "score":  0.168991
+                                  },
+                                  {
+                                      "image_id":  1739,
+                                      "score":  0.166145
+                                  },
+                                  {
+                                      "image_id":  190,
+                                      "score":  0.164977
+                                  },
+                                  {
+                                      "image_id":  1265,
+                                      "score":  0.16436
+                                  },
+                                  {
+                                      "image_id":  50,
+                                      "score":  0.162746
+                                  }
+                              ]
+                 },
+                 {
+                     "case_id":  "V05",
+                     "query":  "áo phông đen in chữ",
+                     "total_reported":  24,
+                     "elapsed_ms":  316.71,
+                     "hits":  [
+                                  {
+                                      "image_id":  2796,
+                                      "score":  0.337542
+                                  },
+                                  {
+                                      "image_id":  107,
+                                      "score":  0.324586
+                                  },
+                                  {
+                                      "image_id":  2630,
+                                      "score":  0.315707
+                                  },
+                                  {
+                                      "image_id":  2681,
+                                      "score":  0.307996
+                                  },
+                                  {
+                                      "image_id":  2561,
+                                      "score":  0.306307
+                                  }
+                              ]
+                 },
+                 {
+                     "case_id":  "V06",
+                     "query":  "ao phong den in chu",
+                     "total_reported":  24,
+                     "elapsed_ms":  60.03,
+                     "hits":  [
+                                  {
+                                      "image_id":  107,
+                                      "score":  0.198313
+                                  },
+                                  {
+                                      "image_id":  117,
+                                      "score":  0.195099
+                                  },
+                                  {
+                                      "image_id":  54,
+                                      "score":  0.178073
+                                  },
+                                  {
+                                      "image_id":  2561,
+                                      "score":  0.16021
+                                  },
+                                  {
+                                      "image_id":  2408,
+                                      "score":  0.158461
+                                  }
+                              ]
+                 },
+                 {
+                     "case_id":  "X01",
+                     "query":  "áo giáp hiệp sĩ bằng thép có mũ trụ",
+                     "total_reported":  100,
+                     "elapsed_ms":  373.45,
+                     "hits":  [
+                                  {
+                                      "image_id":  2392,
+                                      "score":  0.197957
+                                  },
+                                  {
+                                      "image_id":  1063,
+                                      "score":  0.189613
+                                  },
+                                  {
+                                      "image_id":  2206,
+                                      "score":  0.184002
+                                  },
+                                  {
+                                      "image_id":  1410,
+                                      "score":  0.182079
+                                  },
+                                  {
+                                      "image_id":  235,
+                                      "score":  0.180908
+                                  }
+                              ]
+                 }
+             ]
+}
