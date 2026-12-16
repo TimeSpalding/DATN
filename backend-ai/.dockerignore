@@ -14,9 +14,12 @@ __pycache__
 .mypy_cache
 .ruff_cache
 
-# Local runtime/generated data
+# Local runtime/generated data and large model caches
 uploads
 models
+base_model_cache
+ocr_model_cache
+lora-weights
 notebooks
 tests
 scripts

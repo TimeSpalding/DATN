@@ -1,0 +1,72 @@
+{
+  "rater": "one AI visual rater on actual returned images, ranking visible; 2 full, 1 partial/unclear, 0 wrong",
+  "all": {
+    "queries": 15,
+    "full_top1": 8,
+    "full_hit_at_5": 11,
+    "full_results": 33,
+    "partial_results": 26,
+    "wrong_results": 14,
+    "returned_slots": 73,
+    "fixed_slots": 75,
+    "precision_at_5_full_only": 0.44
+  },
+  "in_scope": {
+    "queries": 14,
+    "full_top1": 8,
+    "full_hit_at_5": 11,
+    "full_results": 33,
+    "partial_results": 26,
+    "wrong_results": 11,
+    "returned_slots": 70,
+    "fixed_slots": 70,
+    "precision_at_5_full_only": 0.4714
+  },
+  "by_group": {
+    "N": {
+      "queries": 4,
+      "full_top1": 1,
+      "full_hit_at_5": 2,
+      "full_results": 3,
+      "partial_results": 6,
+      "wrong_results": 11,
+      "returned_slots": 20,
+      "fixed_slots": 20,
+      "precision_at_5_full_only": 0.15
+    },
+    "R": {
+      "queries": 4,
+      "full_top1": 4,
+      "full_hit_at_5": 4,
+      "full_results": 14,
+      "partial_results": 6,
+      "wrong_results": 0,
+      "returned_slots": 20,
+      "fixed_slots": 20,
+      "precision_at_5_full_only": 0.7
+    },
+    "V": {
+      "queries": 6,
+      "full_top1": 3,
+      "full_hit_at_5": 5,
+      "full_results": 16,
+      "partial_results": 14,
+      "wrong_results": 0,
+      "returned_slots": 30,
+      "fixed_slots": 30,
+      "precision_at_5_full_only": 0.5333
+    },
+    "X": {
+      "queries": 1,
+      "full_top1": 0,
+      "full_hit_at_5": 0,
+      "full_results": 0,
+      "partial_results": 0,
+      "wrong_results": 3,
+      "returned_slots": 3,
+      "fixed_slots": 5,
+      "precision_at_5_full_only": 0.0
+    }
+  },
+  "scores_sha256": "1747d7ef07dd4251bca73518f35869f48df56fe7089d60b0e7ae519462d31f41"
+}

@@ -1,0 +1,89 @@
+{
+  "run_id": "7a8b0f9ff397",
+  "manifest_sha256": "425eaa72af83d3b8824b47ed5919655a4b516786346606975bf94c4a59e32994",
+  "report_method": "One AI rater, A/B grades recorded before opening blind key. Length can be visible in outputs.",
+  "raters": 1,
+  "input_pairs": 6,
+  "seed_count": 2,
+  "long": {
+    "pairs": 4,
+    "paired_seed_trials": 8,
+    "TBY": {
+      "baseline": 8,
+      "extended": 8,
+      "policy": 8
+    },
+    "hem_vote": {
+      "extended": 5,
+      "không rõ": 3
+    },
+    "rescues": 0,
+    "regressions": 0,
+    "new_side_effect_trials_forced": 1,
+    "new_side_effect_trials_policy": 1
+  },
+  "controls": {
+    "pairs": 2,
+    "paired_seed_trials": 4,
+    "TBY": {
+      "baseline": 4,
+      "extended": 4,
+      "policy": 4
+    },
+    "hem_vote": {
+      "baseline": 2,
+      "không rõ": 2
+    },
+    "rescues": 0,
+    "regressions": 0,
+    "new_side_effect_trials_forced": 2,
+    "new_side_effect_trials_policy": 0
+  },
+  "all": {
+    "pairs": 6,
+    "paired_seed_trials": 12,
+    "TBY": {
+      "baseline": 12,
+      "extended": 12,
+      "policy": 12
+    },
+    "hem_vote": {
+      "extended": 5,
+      "không rõ": 5,
+      "baseline": 2
+    },
+    "rescues": 0,
+    "regressions": 0,
+    "new_side_effect_trials_forced": 3,
+    "new_side_effect_trials_policy": 1
+  },
+  "long_hem_wins_two_seeds": [
+    "T-001",
+    "T-011"
+  ],
+  "pre_registered_threshold_met": false,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "v3_sha256": "6f32c66d300336269f0217d05fc66eccecf69a1d26ac95fe8dff42f310b645fd",
+  "V3_status": {
+    "baseline": {
+      "unchanged": 6,
+      "applied": 6
+    },
+    "extended": {
+      "unchanged": 6,
+      "applied": 6
+    }
+  },
+  "median_inference_seconds": {
+    "baseline": 106.59980371450001,
+    "extended": 113.36419726999998
+  },
+  "median_v3_seconds": {
+    "baseline": 1.4740792399999805,
+    "extended": 1.4376836059999505
+  },
+  "median_deep_lower_delta_rgb_mae": 0.2106269113149848
+}

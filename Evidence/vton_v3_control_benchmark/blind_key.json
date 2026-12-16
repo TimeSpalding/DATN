@@ -1,0 +1,68 @@
+[
+  {
+    "blind_id": "M-01",
+    "pair_id": "B-0019",
+    "A": "lab_median",
+    "B": "v3"
+  },
+  {
+    "blind_id": "M-02",
+    "pair_id": "B-0060",
+    "A": "v3",
+    "B": "lab_median"
+  },
+  {
+    "blind_id": "M-03",
+    "pair_id": "B-0042",
+    "A": "v3",
+    "B": "lab_median"
+  },
+  {
+    "blind_id": "M-04",
+    "pair_id": "B-0044",
+    "A": "v3",
+    "B": "lab_median"
+  },
+  {
+    "blind_id": "M-05",
+    "pair_id": "B-0073",
+    "A": "v3",
+    "B": "lab_median"
+  },
+  {
+    "blind_id": "M-06",
+    "pair_id": "B-0056",
+    "A": "lab_median",
+    "B": "v3"
+  },
+  {
+    "blind_id": "M-07",
+    "pair_id": "B-0066",
+    "A": "v3",
+    "B": "lab_median"
+  },
+  {
+    "blind_id": "M-08",
+    "pair_id": "B-0090",
+    "A": "lab_median",
+    "B": "v3"
+  },
+  {
+    "blind_id": "M-09",
+    "pair_id": "B-0067",
+    "A": "v3",
+    "B": "lab_median"
+  },
+  {
+    "blind_id": "M-10",
+    "pair_id": "B-0057",
+    "A": "lab_median",
+    "B": "v3"
+  },
+  {
+    "blind_id": "M-11",
+    "pair_id": "B-0040",
+    "A": "lab_median",
+    "B": "v3"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "protocol": {
+    "manifest_sha256": "1bd320cb7da1f5e788cf006f6ae2fc37e4dfdb7a77d72af92afe44212dab1846",
+    "catalog_sha256": "f95e6883313c1dd6fadc91f49d3f0d9c1c6c2dabb343e8fa8b7240eb34462db1",
+    "api": "http://127.0.0.1:8080/visual-search/v1",
+    "module": "semantic",
+    "top_k": [
+      1,
+      5,
+      10
+    ],
+    "timeout_s": 30,
+    "runtime_images_sha256": "c3582358b3b898dc34b038adb24045cdbd785405a8433e7c41fb693d90249d6a",
+    "runner_sha256": "a6ac964c51b565c6f3300f8abe74a742ef035de0433ef4f35a27ac5c5c527fc8",
+    "label": "current_20261214"
+  },
+  "started_at_utc": "2026-12-14T09:04:47.583765+00:00"
+}

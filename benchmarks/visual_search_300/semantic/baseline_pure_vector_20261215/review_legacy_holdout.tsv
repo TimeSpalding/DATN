@@ -1,0 +1,76 @@
+﻿case_id	query	criteria	rank	image_id	verdict
+H-V02	tim ao polo xanh duong tay ngan	Áo polo xanh dương tay ngắn	1	888	
+H-V02	tim ao polo xanh duong tay ngan	Áo polo xanh dương tay ngắn	2	890	
+H-V02	tim ao polo xanh duong tay ngan	Áo polo xanh dương tay ngắn	3	2	
+H-V02	tim ao polo xanh duong tay ngan	Áo polo xanh dương tay ngắn	4	3	
+H-V02	tim ao polo xanh duong tay ngan	Áo polo xanh dương tay ngắn	5	873	
+H-N03	áo để mặc đá bóng buổi tối	Áo đá bóng hoặc áo thể thao phù hợp vận động, có thể có họa tiết và logo	1	11390	
+H-N03	áo để mặc đá bóng buổi tối	Áo đá bóng hoặc áo thể thao phù hợp vận động, có thể có họa tiết và logo	2	7701	
+H-N03	áo để mặc đá bóng buổi tối	Áo đá bóng hoặc áo thể thao phù hợp vận động, có thể có họa tiết và logo	3	5316	
+H-N03	áo để mặc đá bóng buổi tối	Áo đá bóng hoặc áo thể thao phù hợp vận động, có thể có họa tiết và logo	4	5165	
+H-N03	áo để mặc đá bóng buổi tối	Áo đá bóng hoặc áo thể thao phù hợp vận động, có thể có họa tiết và logo	5	10126	
+H-V06	ao phong den in chu	Áo thun đen có chữ in nhìn được, chấp nhận kèm hình	1	242	
+H-V06	ao phong den in chu	Áo thun đen có chữ in nhìn được, chấp nhận kèm hình	2	421	
+H-V06	ao phong den in chu	Áo thun đen có chữ in nhìn được, chấp nhận kèm hình	3	614	
+H-V06	ao phong den in chu	Áo thun đen có chữ in nhìn được, chấp nhận kèm hình	4	938	
+H-V06	ao phong den in chu	Áo thun đen có chữ in nhìn được, chấp nhận kèm hình	5	969	
+H-R02	áo polo trắng hoặc đen	Áo polo có màu chủ đạo trắng hoặc đen, chấp nhận chi tiết nhỏ màu khác	1	8265	
+H-R02	áo polo trắng hoặc đen	Áo polo có màu chủ đạo trắng hoặc đen, chấp nhận chi tiết nhỏ màu khác	2	5941	
+H-R02	áo polo trắng hoặc đen	Áo polo có màu chủ đạo trắng hoặc đen, chấp nhận chi tiết nhỏ màu khác	3	5942	
+H-R02	áo polo trắng hoặc đen	Áo polo có màu chủ đạo trắng hoặc đen, chấp nhận chi tiết nhỏ màu khác	4	7732	
+H-R02	áo polo trắng hoặc đen	Áo polo có màu chủ đạo trắng hoặc đen, chấp nhận chi tiết nhỏ màu khác	5	11398	
+H-V03	quần tây xám	Quần âu xám	1	792	
+H-V03	quần tây xám	Quần âu xám	2	5255	
+H-V03	quần tây xám	Quần âu xám	3	1286	
+H-V03	quần tây xám	Quần âu xám	4	2567	
+H-V03	quần tây xám	Quần âu xám	5	2318	
+H-V04	quan tay mau xam	Quần âu xám	1	242	
+H-V04	quan tay mau xam	Quần âu xám	2	421	
+H-V04	quan tay mau xam	Quần âu xám	3	614	
+H-V04	quan tay mau xam	Quần âu xám	4	179	
+H-V04	quan tay mau xam	Quần âu xám	5	420	
+H-V01	áo polo xanh dương tay ngắn	Áo polo xanh dương tay ngắn	1	3291	
+H-V01	áo polo xanh dương tay ngắn	Áo polo xanh dương tay ngắn	2	1687	
+H-V01	áo polo xanh dương tay ngắn	Áo polo xanh dương tay ngắn	3	3254	
+H-V01	áo polo xanh dương tay ngắn	Áo polo xanh dương tay ngắn	4	1702	
+H-V01	áo polo xanh dương tay ngắn	Áo polo xanh dương tay ngắn	5	3532	
+H-N04	áo mặc đi biển ngày nóng	Áo cộc tay hoặc sát nách, kiểu nhẹ và thoải mái nhìn từ ảnh, không suy đoán chất vải	1	5479	
+H-N04	áo mặc đi biển ngày nóng	Áo cộc tay hoặc sát nách, kiểu nhẹ và thoải mái nhìn từ ảnh, không suy đoán chất vải	2	3576	
+H-N04	áo mặc đi biển ngày nóng	Áo cộc tay hoặc sát nách, kiểu nhẹ và thoải mái nhìn từ ảnh, không suy đoán chất vải	3	8457	
+H-N04	áo mặc đi biển ngày nóng	Áo cộc tay hoặc sát nách, kiểu nhẹ và thoải mái nhìn từ ảnh, không suy đoán chất vải	4	9593	
+H-N04	áo mặc đi biển ngày nóng	Áo cộc tay hoặc sát nách, kiểu nhẹ và thoải mái nhìn từ ảnh, không suy đoán chất vải	5	8199	
+H-N01	áo mặc đi phỏng vấn, màu tối	Áo sơ mi, polo trơn hoặc blazer tối màu, kiểu gọn gàng phù hợp phỏng vấn	1	6558	
+H-N01	áo mặc đi phỏng vấn, màu tối	Áo sơ mi, polo trơn hoặc blazer tối màu, kiểu gọn gàng phù hợp phỏng vấn	2	7361	
+H-N01	áo mặc đi phỏng vấn, màu tối	Áo sơ mi, polo trơn hoặc blazer tối màu, kiểu gọn gàng phù hợp phỏng vấn	3	6888	
+H-N01	áo mặc đi phỏng vấn, màu tối	Áo sơ mi, polo trơn hoặc blazer tối màu, kiểu gọn gàng phù hợp phỏng vấn	4	10682	
+H-N01	áo mặc đi phỏng vấn, màu tối	Áo sơ mi, polo trơn hoặc blazer tối màu, kiểu gọn gàng phù hợp phỏng vấn	5	5213	
+H-R03	áo thun xanh lá trơn tay ngắn	Áo thun xanh lá, tay ngắn và không có họa tiết hoặc hình in lớn	1	10530	
+H-R03	áo thun xanh lá trơn tay ngắn	Áo thun xanh lá, tay ngắn và không có họa tiết hoặc hình in lớn	2	10531	
+H-R03	áo thun xanh lá trơn tay ngắn	Áo thun xanh lá, tay ngắn và không có họa tiết hoặc hình in lớn	3	7521	
+H-R03	áo thun xanh lá trơn tay ngắn	Áo thun xanh lá, tay ngắn và không có họa tiết hoặc hình in lớn	4	9385	
+H-R03	áo thun xanh lá trơn tay ngắn	Áo thun xanh lá, tay ngắn và không có họa tiết hoặc hình in lớn	5	11001	
+H-R01	áo sơ mi trắng không kẻ	Áo sơ mi trắng, không có họa tiết sọc hay caro rõ ràng	1	7043	
+H-R01	áo sơ mi trắng không kẻ	Áo sơ mi trắng, không có họa tiết sọc hay caro rõ ràng	2	9991	
+H-R01	áo sơ mi trắng không kẻ	Áo sơ mi trắng, không có họa tiết sọc hay caro rõ ràng	3	5539	
+H-R01	áo sơ mi trắng không kẻ	Áo sơ mi trắng, không có họa tiết sọc hay caro rõ ràng	4	8379	
+H-R01	áo sơ mi trắng không kẻ	Áo sơ mi trắng, không có họa tiết sọc hay caro rõ ràng	5	3596	
+H-V05	áo phông đen in chữ	Áo thun đen có chữ in nhìn được, chấp nhận kèm hình	1	1892	
+H-V05	áo phông đen in chữ	Áo thun đen có chữ in nhìn được, chấp nhận kèm hình	2	4155	
+H-V05	áo phông đen in chữ	Áo thun đen có chữ in nhìn được, chấp nhận kèm hình	3	2796	
+H-V05	áo phông đen in chữ	Áo thun đen có chữ in nhìn được, chấp nhận kèm hình	4	6066	
+H-V05	áo phông đen in chữ	Áo thun đen có chữ in nhìn được, chấp nhận kèm hình	5	1163	
+H-X01	áo giáp hiệp sĩ bằng thép có mũ trụ	Kết quả phù hợp phải thể hiện giáp hiệp sĩ bằng kim loại và mũ trụ. Ghi nhận riêng nếu hệ thống báo không có sản phẩm khớp hoặc ghi rõ chỉ là kết quả gần đúng	1	2392	
+H-X01	áo giáp hiệp sĩ bằng thép có mũ trụ	Kết quả phù hợp phải thể hiện giáp hiệp sĩ bằng kim loại và mũ trụ. Ghi nhận riêng nếu hệ thống báo không có sản phẩm khớp hoặc ghi rõ chỉ là kết quả gần đúng	2	5456	
+H-X01	áo giáp hiệp sĩ bằng thép có mũ trụ	Kết quả phù hợp phải thể hiện giáp hiệp sĩ bằng kim loại và mũ trụ. Ghi nhận riêng nếu hệ thống báo không có sản phẩm khớp hoặc ghi rõ chỉ là kết quả gần đúng	3	1063	
+H-X01	áo giáp hiệp sĩ bằng thép có mũ trụ	Kết quả phù hợp phải thể hiện giáp hiệp sĩ bằng kim loại và mũ trụ. Ghi nhận riêng nếu hệ thống báo không có sản phẩm khớp hoặc ghi rõ chỉ là kết quả gần đúng	4	10408	
+H-X01	áo giáp hiệp sĩ bằng thép có mũ trụ	Kết quả phù hợp phải thể hiện giáp hiệp sĩ bằng kim loại và mũ trụ. Ghi nhận riêng nếu hệ thống báo không có sản phẩm khớp hoặc ghi rõ chỉ là kết quả gần đúng	5	2206	
+H-N02	quần đi làm mặc với sơ mi trắng	Quần dài kiểu công sở, ưu tiên quần âu hoặc chinos, chấp nhận xanh navy, đen, xám hay be	1	8415	
+H-N02	quần đi làm mặc với sơ mi trắng	Quần dài kiểu công sở, ưu tiên quần âu hoặc chinos, chấp nhận xanh navy, đen, xám hay be	2	6693	
+H-N02	quần đi làm mặc với sơ mi trắng	Quần dài kiểu công sở, ưu tiên quần âu hoặc chinos, chấp nhận xanh navy, đen, xám hay be	3	10616	
+H-N02	quần đi làm mặc với sơ mi trắng	Quần dài kiểu công sở, ưu tiên quần âu hoặc chinos, chấp nhận xanh navy, đen, xám hay be	4	33	
+H-N02	quần đi làm mặc với sơ mi trắng	Quần dài kiểu công sở, ưu tiên quần âu hoặc chinos, chấp nhận xanh navy, đen, xám hay be	5	620	
+H-R04	quần jean dài màu đen, không rách	Quần jean dài màu đen hoặc đen bạc, phần nhìn thấy không có vết rách thiết kế	1	4535	
+H-R04	quần jean dài màu đen, không rách	Quần jean dài màu đen hoặc đen bạc, phần nhìn thấy không có vết rách thiết kế	2	11259	
+H-R04	quần jean dài màu đen, không rách	Quần jean dài màu đen hoặc đen bạc, phần nhìn thấy không có vết rách thiết kế	3	7393	
+H-R04	quần jean dài màu đen, không rách	Quần jean dài màu đen hoặc đen bạc, phần nhìn thấy không có vết rách thiết kế	4	5945	
+H-R04	quần jean dài màu đen, không rách	Quần jean dài màu đen hoặc đen bạc, phần nhìn thấy không có vết rách thiết kế	5	4802	

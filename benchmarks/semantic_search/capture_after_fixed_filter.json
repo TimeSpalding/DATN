@@ -1,0 +1,4280 @@
+{
+  "label": "proposed_nested_metadata_filter",
+  "api": "http://127.0.0.1:8080/visual-search/v1",
+  "query_sha256": "9255c68c9a23bc5b1ca99885ae44c288db0bc4b0240c56ca271fda1442e486f0",
+  "index_summary": {
+    "all": {
+      "queries": 40,
+      "responded": 40,
+      "top1_index_hits": 40,
+      "top1_index_rate": 1.0,
+      "top5_index_hits": 198,
+      "top5_slots": 200,
+      "precision_at_5_index": 0.99,
+      "hit_at_5_index": 40,
+      "hit_at_5_index_rate": 1.0,
+      "mrr_at_5_index": 1.0,
+      "latency_p50_ms": 212.05,
+      "latency_p95_ms": 378.52,
+      "latency_mean_ms": 220.94
+    },
+    "S": {
+      "queries": 10,
+      "responded": 10,
+      "top1_index_hits": 10,
+      "top1_index_rate": 1.0,
+      "top5_index_hits": 50,
+      "top5_slots": 50,
+      "precision_at_5_index": 1.0,
+      "hit_at_5_index": 10,
+      "hit_at_5_index_rate": 1.0,
+      "mrr_at_5_index": 1.0,
+      "latency_p50_ms": 234.49,
+      "latency_p95_ms": 264.72,
+      "latency_mean_ms": 236.38
+    },
+    "U": {
+      "queries": 10,
+      "responded": 10,
+      "top1_index_hits": 10,
+      "top1_index_rate": 1.0,
+      "top5_index_hits": 50,
+      "top5_slots": 50,
+      "precision_at_5_index": 1.0,
+      "hit_at_5_index": 10,
+      "hit_at_5_index_rate": 1.0,
+      "mrr_at_5_index": 1.0,
+      "latency_p50_ms": 86.9,
+      "latency_p95_ms": 135.64,
+      "latency_mean_ms": 90.25
+    },
+    "M": {
+      "queries": 10,
+      "responded": 10,
+      "top1_index_hits": 10,
+      "top1_index_rate": 1.0,
+      "top5_index_hits": 50,
+      "top5_slots": 50,
+      "precision_at_5_index": 1.0,
+      "hit_at_5_index": 10,
+      "hit_at_5_index_rate": 1.0,
+      "mrr_at_5_index": 1.0,
+      "latency_p50_ms": 331.32,
+      "latency_p95_ms": 429.5,
+      "latency_mean_ms": 346.77
+    },
+    "B": {
+      "queries": 10,
+      "responded": 10,
+      "top1_index_hits": 10,
+      "top1_index_rate": 1.0,
+      "top5_index_hits": 48,
+      "top5_slots": 50,
+      "precision_at_5_index": 0.96,
+      "hit_at_5_index": 10,
+      "hit_at_5_index_rate": 1.0,
+      "mrr_at_5_index": 1.0,
+      "latency_p50_ms": 202.63,
+      "latency_p95_ms": 270.38,
+      "latency_mean_ms": 210.37
+    }
+  },
+  "rows": [
+    {
+      "case_id": "S01",
+      "group": "S",
+      "query": "áo sơ mi trắng",
+      "expected_attributes": {
+        "category": [
+          "áo sơ mi"
+        ],
+        "color": [
+          "trắng"
+        ]
+      },
+      "total_elements": 100,
+      "ids": [
+        1576,
+        1547,
+        1077,
+        1584,
+        1002
+      ],
+      "scores": [
+        0.327261,
+        0.325985,
+        0.323737,
+        0.321527,
+        0.320125
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1576": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "1547": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "1077": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1584": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "1002": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 234.49
+    },
+    {
+      "case_id": "S02",
+      "group": "S",
+      "query": "áo sơ mi đen",
+      "expected_attributes": {
+        "category": [
+          "áo sơ mi"
+        ],
+        "color": [
+          "đen"
+        ]
+      },
+      "total_elements": 21,
+      "ids": [
+        1268,
+        1311,
+        1691,
+        2998,
+        443
+      ],
+      "scores": [
+        0.319198,
+        0.314739,
+        0.308644,
+        0.307175,
+        0.305169
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1268": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "lụa",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1311": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1691": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "2998": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải lanh",
+          "fit": "rộng (oversize)",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "burberry",
+          "view_angle": "mặt trước"
+        },
+        "443": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 184.15
+    },
+    {
+      "case_id": "S03",
+      "group": "S",
+      "query": "áo polo đỏ",
+      "expected_attributes": {
+        "category": [
+          "áo polo"
+        ],
+        "color": [
+          "đỏ"
+        ]
+      },
+      "total_elements": 27,
+      "ids": [
+        1839,
+        1861,
+        1780,
+        1040,
+        1313
+      ],
+      "scores": [
+        0.315573,
+        0.305419,
+        0.295152,
+        0.292188,
+        0.290854
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1839": {
+          "category": "áo polo",
+          "color": "đỏ",
+          "pattern": "sọc",
+          "style": "đường phố",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "gucci",
+          "view_angle": "mặt trước"
+        },
+        "1861": {
+          "category": "áo polo",
+          "color": "đỏ",
+          "pattern": "sọc",
+          "style": "phong cách y2k",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "gucci",
+          "view_angle": "mặt trước"
+        },
+        "1780": {
+          "category": "áo polo",
+          "color": "đỏ",
+          "pattern": "sọc",
+          "style": "phong cách y2k",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "gucci",
+          "view_angle": "mặt trước"
+        },
+        "1040": {
+          "category": "áo polo",
+          "color": "đỏ",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "1313": {
+          "category": "áo polo",
+          "color": "đỏ",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "gucci",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 264.72
+    },
+    {
+      "case_id": "S04",
+      "group": "S",
+      "query": "áo polo xanh lá",
+      "expected_attributes": {
+        "category": [
+          "áo polo"
+        ],
+        "color": [
+          "xanh lá"
+        ]
+      },
+      "total_elements": 41,
+      "ids": [
+        371,
+        757,
+        1595,
+        2,
+        1218
+      ],
+      "scores": [
+        0.304462,
+        0.300043,
+        0.296943,
+        0.29446,
+        0.294229
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "371": {
+          "category": "áo polo",
+          "color": "xanh lá",
+          "pattern": "caro",
+          "style": "thường ngày",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "757": {
+          "category": "áo polo",
+          "color": "xanh lá",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1595": {
+          "category": "áo polo",
+          "color": "xanh lá",
+          "pattern": "in hình",
+          "style": "cổ điển",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "2": {
+          "category": "áo polo",
+          "color": "xanh lá",
+          "pattern": "caro",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "1218": {
+          "category": "áo polo",
+          "color": "xanh lá",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 249.41
+    },
+    {
+      "case_id": "S05",
+      "group": "S",
+      "query": "áo thun đen",
+      "expected_attributes": {
+        "category": [
+          "áo thun"
+        ],
+        "color": [
+          "đen"
+        ]
+      },
+      "total_elements": 24,
+      "ids": [
+        1940,
+        2561,
+        2353,
+        2747,
+        2718
+      ],
+      "scores": [
+        0.333483,
+        0.317973,
+        0.31692,
+        0.316422,
+        0.312673
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1940": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "2561": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "2353": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "2747": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "2718": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 231.29
+    },
+    {
+      "case_id": "S06",
+      "group": "S",
+      "query": "áo thun trắng",
+      "expected_attributes": {
+        "category": [
+          "áo thun"
+        ],
+        "color": [
+          "trắng"
+        ]
+      },
+      "total_elements": 31,
+      "ids": [
+        1939,
+        2730,
+        2833,
+        342,
+        741
+      ],
+      "scores": [
+        0.325858,
+        0.324413,
+        0.317231,
+        0.315748,
+        0.311558
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1939": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "2730": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "h&m",
+          "view_angle": "mặt trước"
+        },
+        "2833": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "342": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "741": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 262.04
+    },
+    {
+      "case_id": "S07",
+      "group": "S",
+      "query": "áo đá bóng đỏ",
+      "expected_attributes": {
+        "category": [
+          "áo đá bóng"
+        ],
+        "color": [
+          "đỏ"
+        ]
+      },
+      "total_elements": 58,
+      "ids": [
+        914,
+        1802,
+        198,
+        280,
+        1811
+      ],
+      "scores": [
+        0.300014,
+        0.289426,
+        0.277845,
+        0.271096,
+        0.269896
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "914": {
+          "category": "áo đá bóng",
+          "color": "đỏ",
+          "pattern": "in hình",
+          "style": "phong cách y2k",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "trẻ em",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "manchester united",
+          "view_angle": "mặt trước"
+        },
+        "1802": {
+          "category": "áo đá bóng",
+          "color": "đỏ",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "puma",
+          "view_angle": "mặt trước"
+        },
+        "198": {
+          "category": "áo đá bóng",
+          "color": "đỏ",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "manchester united",
+          "view_angle": "mặt trước"
+        },
+        "280": {
+          "category": "áo đá bóng",
+          "color": "đỏ",
+          "pattern": "in hình",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "manchester united",
+          "view_angle": "mặt trước"
+        },
+        "1811": {
+          "category": "áo đá bóng",
+          "color": "đỏ",
+          "pattern": "in hình",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "manchester united",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 228.71
+    },
+    {
+      "case_id": "S08",
+      "group": "S",
+      "query": "quần âu đen",
+      "expected_attributes": {
+        "category": [
+          "quần âu"
+        ],
+        "color": [
+          "đen"
+        ]
+      },
+      "total_elements": 41,
+      "ids": [
+        540,
+        2954,
+        920,
+        1569,
+        2848
+      ],
+      "scores": [
+        0.207027,
+        0.202014,
+        0.200345,
+        0.199486,
+        0.197033
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "540": {
+          "category": "quần âu",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "len",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "2954": {
+          "category": "quần âu",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "thùng thình",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "burberry",
+          "view_angle": "mặt trước"
+        },
+        "920": {
+          "category": "quần âu",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "len",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1569": {
+          "category": "quần âu",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "len",
+          "fit": "bó sát",
+          "gender": "nữ",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "zara",
+          "view_angle": "mặt trước"
+        },
+        "2848": {
+          "category": "quần âu",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "burberry",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 262.08
+    },
+    {
+      "case_id": "S09",
+      "group": "S",
+      "query": "quần short xám",
+      "expected_attributes": {
+        "category": [
+          "quần short"
+        ],
+        "color": [
+          "xám"
+        ]
+      },
+      "total_elements": 22,
+      "ids": [
+        857,
+        1286,
+        1758,
+        146,
+        1028
+      ],
+      "scores": [
+        0.335533,
+        0.332102,
+        0.330367,
+        0.32979,
+        0.328726
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "857": {
+          "category": "quần short",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1286": {
+          "category": "quần short",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "thùng thình",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1758": {
+          "category": "quần short",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải lanh",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "146": {
+          "category": "quần short",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1028": {
+          "category": "quần short",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 211.45
+    },
+    {
+      "case_id": "S10",
+      "group": "S",
+      "query": "quần jean xanh dương",
+      "expected_attributes": {
+        "category": [
+          "quần jean"
+        ],
+        "color": [
+          "xanh dương"
+        ]
+      },
+      "total_elements": 20,
+      "ids": [
+        658,
+        1493,
+        631,
+        1422,
+        2866
+      ],
+      "scores": [
+        0.313014,
+        0.3122,
+        0.311576,
+        0.310547,
+        0.310471
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "658": {
+          "category": "quần jean",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải bò",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1493": {
+          "category": "quần jean",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "thường ngày",
+          "material": "vải bò",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "631": {
+          "category": "quần jean",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải bò",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1422": {
+          "category": "quần jean",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "thường ngày",
+          "material": "vải bò",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "2866": {
+          "category": "quần jean",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "đường phố",
+          "material": "vải bò",
+          "fit": "thùng thình",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "h&m",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 235.45
+    },
+    {
+      "case_id": "U01",
+      "group": "U",
+      "query": "ao phong den",
+      "expected_attributes": {
+        "category": [
+          "áo thun"
+        ],
+        "color": [
+          "đen"
+        ]
+      },
+      "total_elements": 24,
+      "ids": [
+        117,
+        107,
+        54,
+        2561,
+        2408
+      ],
+      "scores": [
+        0.197758,
+        0.195969,
+        0.173755,
+        0.170739,
+        0.161655
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "117": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "107": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "in hình",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "54": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "2561": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "2408": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 71.59
+    },
+    {
+      "case_id": "U02",
+      "group": "U",
+      "query": "ao phong trang",
+      "expected_attributes": {
+        "category": [
+          "áo thun"
+        ],
+        "color": [
+          "trắng"
+        ]
+      },
+      "total_elements": 31,
+      "ids": [
+        1118,
+        342,
+        109,
+        92,
+        786
+      ],
+      "scores": [
+        0.224234,
+        0.215012,
+        0.208975,
+        0.181489,
+        0.164159
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1118": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "342": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "109": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "92": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "in hình",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "gucci",
+          "view_angle": "mặt trước"
+        },
+        "786": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 80.4
+    },
+    {
+      "case_id": "U03",
+      "group": "U",
+      "query": "ao so mi xanh duong",
+      "expected_attributes": {
+        "category": [
+          "áo sơ mi"
+        ],
+        "color": [
+          "xanh dương"
+        ]
+      },
+      "total_elements": 100,
+      "ids": [
+        897,
+        889,
+        1641,
+        901,
+        895
+      ],
+      "scores": [
+        0.232344,
+        0.23234,
+        0.22908,
+        0.223241,
+        0.218128
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "897": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "caro",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "889": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "1641": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "901": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "caro",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "895": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "caro",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 91.49
+    },
+    {
+      "case_id": "U04",
+      "group": "U",
+      "query": "ao polo den",
+      "expected_attributes": {
+        "category": [
+          "áo polo"
+        ],
+        "color": [
+          "đen"
+        ]
+      },
+      "total_elements": 37,
+      "ids": [
+        2562,
+        612,
+        162,
+        476,
+        972
+      ],
+      "scores": [
+        0.282278,
+        0.272141,
+        0.266796,
+        0.266639,
+        0.266173
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "2562": {
+          "category": "áo polo",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "612": {
+          "category": "áo polo",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "162": {
+          "category": "áo polo",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "476": {
+          "category": "áo polo",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "972": {
+          "category": "áo polo",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 76.2
+    },
+    {
+      "case_id": "U05",
+      "group": "U",
+      "query": "ao da bong xanh duong",
+      "expected_attributes": {
+        "category": [
+          "áo đá bóng"
+        ],
+        "color": [
+          "xanh dương"
+        ]
+      },
+      "total_elements": 65,
+      "ids": [
+        420,
+        205,
+        913,
+        1447,
+        398
+      ],
+      "scores": [
+        0.222653,
+        0.201124,
+        0.200439,
+        0.198163,
+        0.19678
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "420": {
+          "category": "áo đá bóng",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "puma",
+          "view_angle": "mặt trước"
+        },
+        "205": {
+          "category": "áo đá bóng",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "manchester united",
+          "view_angle": "mặt trước"
+        },
+        "913": {
+          "category": "áo đá bóng",
+          "color": "xanh dương",
+          "pattern": "in hình",
+          "style": "phong cách y2k",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "unisex",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "adidas",
+          "view_angle": "mặt trước"
+        },
+        "1447": {
+          "category": "áo đá bóng",
+          "color": "xanh dương",
+          "pattern": "in hình",
+          "style": "phong cách y2k",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "unisex",
+          "sleeve": "dài tay",
+          "neckline": "không cổ",
+          "brand": "manchester united",
+          "view_angle": "mặt trước"
+        },
+        "398": {
+          "category": "áo đá bóng",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "lụa",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "manchester united",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 94.01
+    },
+    {
+      "case_id": "U06",
+      "group": "U",
+      "query": "quan bo xanh duong",
+      "expected_attributes": {
+        "category": [
+          "quần jean"
+        ],
+        "color": [
+          "xanh dương"
+        ]
+      },
+      "total_elements": 20,
+      "ids": [
+        1493,
+        658,
+        631,
+        538,
+        1003
+      ],
+      "scores": [
+        0.169426,
+        0.16669,
+        0.164998,
+        0.149534,
+        0.147743
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1493": {
+          "category": "quần jean",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "thường ngày",
+          "material": "vải bò",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "658": {
+          "category": "quần jean",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải bò",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "631": {
+          "category": "quần jean",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải bò",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "538": {
+          "category": "quần jean",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "thường ngày",
+          "material": "vải bò",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1003": {
+          "category": "quần jean",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "thường ngày",
+          "material": "vải bò",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 80.05
+    },
+    {
+      "case_id": "U07",
+      "group": "U",
+      "query": "quan tay den",
+      "expected_attributes": {
+        "category": [
+          "quần âu"
+        ],
+        "color": [
+          "đen"
+        ]
+      },
+      "total_elements": 41,
+      "ids": [
+        1069,
+        465,
+        1024,
+        101,
+        1022
+      ],
+      "scores": [
+        0.192656,
+        0.192351,
+        0.190621,
+        0.189232,
+        0.186935
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1069": {
+          "category": "quần âu",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "len",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "465": {
+          "category": "quần âu",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải lanh",
+          "fit": "thùng thình",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "gucci",
+          "view_angle": "mặt trước"
+        },
+        "1024": {
+          "category": "quần âu",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải lanh",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "101": {
+          "category": "quần âu",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải lanh",
+          "fit": "thùng thình",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1022": {
+          "category": "quần âu",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 88.77
+    },
+    {
+      "case_id": "U08",
+      "group": "U",
+      "query": "quan dui xam",
+      "expected_attributes": {
+        "category": [
+          "quần short"
+        ],
+        "color": [
+          "xám"
+        ]
+      },
+      "total_elements": 22,
+      "ids": [
+        1028,
+        857,
+        991,
+        702,
+        535
+      ],
+      "scores": [
+        0.181931,
+        0.180899,
+        0.1803,
+        0.175876,
+        0.175225
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1028": {
+          "category": "quần short",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "857": {
+          "category": "quần short",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "991": {
+          "category": "quần short",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "702": {
+          "category": "quần short",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "535": {
+          "category": "quần short",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 97.46
+    },
+    {
+      "case_id": "U09",
+      "group": "U",
+      "query": "ao khoac xanh duong",
+      "expected_attributes": {
+        "category": [
+          "áo khoác"
+        ],
+        "color": [
+          "xanh dương"
+        ]
+      },
+      "total_elements": 14,
+      "ids": [
+        627,
+        1615,
+        1624,
+        1629,
+        1612
+      ],
+      "scores": [
+        0.208816,
+        0.195068,
+        0.192016,
+        0.188126,
+        0.187084
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "627": {
+          "category": "áo khoác",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1615": {
+          "category": "áo khoác",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "1624": {
+          "category": "áo khoác",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "len",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "louis vuitton",
+          "view_angle": "mặt trước"
+        },
+        "1629": {
+          "category": "áo khoác",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1612": {
+          "category": "áo khoác",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 86.9
+    },
+    {
+      "case_id": "U10",
+      "group": "U",
+      "query": "ao phong trang coc tay",
+      "expected_attributes": {
+        "category": [
+          "áo thun"
+        ],
+        "color": [
+          "trắng"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "total_elements": 31,
+      "ids": [
+        1118,
+        109,
+        342,
+        92,
+        2652
+      ],
+      "scores": [
+        0.220977,
+        0.212413,
+        0.206326,
+        0.195835,
+        0.16503
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1118": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "109": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "342": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "92": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "in hình",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "gucci",
+          "view_angle": "mặt trước"
+        },
+        "2652": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "in hình",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 135.64
+    },
+    {
+      "case_id": "M01",
+      "group": "M",
+      "query": "áo sơ mi trắng dài tay",
+      "expected_attributes": {
+        "category": [
+          "áo sơ mi"
+        ],
+        "color": [
+          "trắng"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "total_elements": 54,
+      "ids": [
+        1576,
+        1547,
+        1815,
+        1077,
+        1002
+      ],
+      "scores": [
+        0.344232,
+        0.344011,
+        0.332469,
+        0.332399,
+        0.331644
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1576": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "1547": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "1815": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "1077": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1002": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 369.33
+    },
+    {
+      "case_id": "M02",
+      "group": "M",
+      "query": "áo sơ mi xanh dương kẻ caro",
+      "expected_attributes": {
+        "category": [
+          "áo sơ mi"
+        ],
+        "color": [
+          "xanh dương"
+        ],
+        "pattern": [
+          "caro"
+        ]
+      },
+      "total_elements": 100,
+      "ids": [
+        129,
+        335,
+        1712,
+        695,
+        351
+      ],
+      "scores": [
+        0.321928,
+        0.301005,
+        0.300296,
+        0.296642,
+        0.293541
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "129": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "caro",
+          "style": "thường ngày",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "335": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "caro",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1712": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "caro",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "695": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "caro",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "351": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "caro",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 330.0
+    },
+    {
+      "case_id": "M03",
+      "group": "M",
+      "query": "áo sơ mi xanh dương ngắn tay",
+      "expected_attributes": {
+        "category": [
+          "áo sơ mi"
+        ],
+        "color": [
+          "xanh dương"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "total_elements": 100,
+      "ids": [
+        2946,
+        2857,
+        129,
+        1741,
+        593
+      ],
+      "scores": [
+        0.345695,
+        0.341761,
+        0.340848,
+        0.334044,
+        0.332478
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "2946": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "2857": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "burberry",
+          "view_angle": "mặt trước"
+        },
+        "129": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "caro",
+          "style": "thường ngày",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1741": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "593": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 232.69
+    },
+    {
+      "case_id": "M04",
+      "group": "M",
+      "query": "áo polo trắng ngắn tay",
+      "expected_attributes": {
+        "category": [
+          "áo polo"
+        ],
+        "color": [
+          "trắng"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "total_elements": 87,
+      "ids": [
+        2793,
+        2566,
+        2330,
+        723,
+        2568
+      ],
+      "scores": [
+        0.238639,
+        0.2361,
+        0.232877,
+        0.226848,
+        0.223355
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "2793": {
+          "category": "áo polo",
+          "color": "trắng",
+          "pattern": "in hình",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "trẻ em",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "2566": {
+          "category": "áo polo",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "2330": {
+          "category": "áo polo",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "adidas",
+          "view_angle": "mặt trước"
+        },
+        "723": {
+          "category": "áo polo",
+          "color": "trắng",
+          "pattern": "in hình",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "2568": {
+          "category": "áo polo",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 331.32
+    },
+    {
+      "case_id": "M05",
+      "group": "M",
+      "query": "áo polo xanh dương kẻ sọc",
+      "expected_attributes": {
+        "category": [
+          "áo polo"
+        ],
+        "color": [
+          "xanh dương"
+        ],
+        "pattern": [
+          "sọc"
+        ]
+      },
+      "total_elements": 18,
+      "ids": [
+        185,
+        795,
+        2657,
+        1717,
+        1826
+      ],
+      "scores": [
+        0.322321,
+        0.313065,
+        0.30936,
+        0.30806,
+        0.302041
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "185": {
+          "category": "áo polo",
+          "color": "xanh dương",
+          "pattern": "sọc",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "795": {
+          "category": "áo polo",
+          "color": "xanh dương",
+          "pattern": "sọc",
+          "style": "thường ngày",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "2657": {
+          "category": "áo polo",
+          "color": "xanh dương",
+          "pattern": "sọc",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1717": {
+          "category": "áo polo",
+          "color": "xanh dương",
+          "pattern": "sọc",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "1826": {
+          "category": "áo polo",
+          "color": "xanh dương",
+          "pattern": "sọc",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 331.19
+    },
+    {
+      "case_id": "M06",
+      "group": "M",
+      "query": "áo thun đen in hình",
+      "expected_attributes": {
+        "category": [
+          "áo thun"
+        ],
+        "color": [
+          "đen"
+        ],
+        "pattern": [
+          "in hình"
+        ]
+      },
+      "total_elements": 7,
+      "ids": [
+        2630,
+        3009,
+        2681,
+        2796,
+        107
+      ],
+      "scores": [
+        0.34233,
+        0.339537,
+        0.331586,
+        0.323897,
+        0.318864
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "2630": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "in hình",
+          "style": "đường phố",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "3009": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "in hình",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "trẻ em",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "chanel",
+          "view_angle": "mặt trước"
+        },
+        "2681": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "in hình",
+          "style": "đường phố",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "puma",
+          "view_angle": "mặt trước"
+        },
+        "2796": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "in hình",
+          "style": "đường phố",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "balenciaga",
+          "view_angle": "mặt trước"
+        },
+        "107": {
+          "category": "áo thun",
+          "color": "đen",
+          "pattern": "in hình",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 306.87
+    },
+    {
+      "case_id": "M07",
+      "group": "M",
+      "query": "áo thun trắng trơn ngắn tay",
+      "expected_attributes": {
+        "category": [
+          "áo thun"
+        ],
+        "color": [
+          "trắng"
+        ],
+        "pattern": [
+          "trơn"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "total_elements": 22,
+      "ids": [
+        1939,
+        342,
+        1118,
+        2355,
+        2276
+      ],
+      "scores": [
+        0.332154,
+        0.32929,
+        0.324701,
+        0.322153,
+        0.319105
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1939": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "342": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1118": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "2355": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "2276": {
+          "category": "áo thun",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "đường phố",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 429.5
+    },
+    {
+      "case_id": "M08",
+      "group": "M",
+      "query": "áo đá bóng đỏ ngắn tay",
+      "expected_attributes": {
+        "category": [
+          "áo đá bóng"
+        ],
+        "color": [
+          "đỏ"
+        ],
+        "sleeve": [
+          "ngắn tay"
+        ]
+      },
+      "total_elements": 43,
+      "ids": [
+        198,
+        1802,
+        210,
+        1811,
+        212
+      ],
+      "scores": [
+        0.373474,
+        0.341506,
+        0.338391,
+        0.331896,
+        0.327063
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "198": {
+          "category": "áo đá bóng",
+          "color": "đỏ",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "manchester united",
+          "view_angle": "mặt trước"
+        },
+        "1802": {
+          "category": "áo đá bóng",
+          "color": "đỏ",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "puma",
+          "view_angle": "mặt trước"
+        },
+        "210": {
+          "category": "áo đá bóng",
+          "color": "đỏ",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "manchester united",
+          "view_angle": "mặt trước"
+        },
+        "1811": {
+          "category": "áo đá bóng",
+          "color": "đỏ",
+          "pattern": "in hình",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "manchester united",
+          "view_angle": "mặt trước"
+        },
+        "212": {
+          "category": "áo đá bóng",
+          "color": "đỏ",
+          "pattern": "in hình",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "manchester united",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 399.58
+    },
+    {
+      "case_id": "M09",
+      "group": "M",
+      "query": "áo sơ mi đen dài tay",
+      "expected_attributes": {
+        "category": [
+          "áo sơ mi"
+        ],
+        "color": [
+          "đen"
+        ],
+        "sleeve": [
+          "dài tay"
+        ]
+      },
+      "total_elements": 11,
+      "ids": [
+        1311,
+        1268,
+        1691,
+        1412,
+        848
+      ],
+      "scores": [
+        0.321403,
+        0.319134,
+        0.314329,
+        0.303849,
+        0.303666
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1311": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1268": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "lụa",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1691": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "1412": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải lanh",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "848": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 358.69
+    },
+    {
+      "case_id": "M10",
+      "group": "M",
+      "query": "áo thun xanh dương không cổ",
+      "expected_attributes": {
+        "category": [
+          "áo thun"
+        ],
+        "color": [
+          "xanh dương"
+        ],
+        "neckline": [
+          "không cổ"
+        ]
+      },
+      "total_elements": 25,
+      "ids": [
+        2164,
+        2186,
+        2759,
+        2736,
+        2592
+      ],
+      "scores": [
+        0.319819,
+        0.309387,
+        0.308975,
+        0.308362,
+        0.307934
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "2164": {
+          "category": "áo thun",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "đường phố",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "2186": {
+          "category": "áo thun",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "2759": {
+          "category": "áo thun",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "thường ngày",
+          "material": "vải bò",
+          "fit": "rộng (oversize)",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "zara",
+          "view_angle": "mặt trước"
+        },
+        "2736": {
+          "category": "áo thun",
+          "color": "xanh dương",
+          "pattern": "in hình",
+          "style": "thường ngày",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "trẻ em",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "zara",
+          "view_angle": "mặt trước"
+        },
+        "2592": {
+          "category": "áo thun",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "puma",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 378.52
+    },
+    {
+      "case_id": "B01",
+      "group": "B",
+      "query": "áo màu đỏ",
+      "expected_attributes": {
+        "category": [
+          "áo thun",
+          "áo polo",
+          "áo sơ mi",
+          "áo đá bóng",
+          "áo thể thao",
+          "áo ba lỗ",
+          "áo croptop",
+          "áo len",
+          "áo hoodie",
+          "áo khoác",
+          "áo choàng",
+          "áo dài"
+        ],
+        "color": [
+          "đỏ"
+        ]
+      },
+      "total_elements": 100,
+      "ids": [
+        2648,
+        1084,
+        964,
+        1401,
+        1795
+      ],
+      "scores": [
+        0.315573,
+        0.314202,
+        0.313203,
+        0.307874,
+        0.306361
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "2648": {
+          "category": "áo polo",
+          "color": "đỏ",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "lacoste",
+          "view_angle": "mặt trước"
+        },
+        "1084": {
+          "category": "áo sơ mi",
+          "color": "đỏ",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "964": {
+          "category": "áo sơ mi",
+          "color": "đỏ",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1401": {
+          "category": "áo sơ mi",
+          "color": "đỏ",
+          "pattern": "caro",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "burberry",
+          "view_angle": "mặt trước"
+        },
+        "1795": {
+          "category": "áo đá bóng",
+          "color": "đỏ",
+          "pattern": "sọc",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "manchester united",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 208.49
+    },
+    {
+      "case_id": "B02",
+      "group": "B",
+      "query": "áo màu đen",
+      "expected_attributes": {
+        "category": [
+          "áo thun",
+          "áo polo",
+          "áo sơ mi",
+          "áo đá bóng",
+          "áo thể thao",
+          "áo ba lỗ",
+          "áo croptop",
+          "áo len",
+          "áo hoodie",
+          "áo khoác",
+          "áo choàng",
+          "áo dài"
+        ],
+        "color": [
+          "đen"
+        ]
+      },
+      "total_elements": 100,
+      "ids": [
+        1268,
+        1311,
+        1691,
+        2998,
+        443
+      ],
+      "scores": [
+        0.319198,
+        0.314739,
+        0.308644,
+        0.307175,
+        0.305169
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1268": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "lụa",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1311": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1691": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "2998": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải lanh",
+          "fit": "rộng (oversize)",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "burberry",
+          "view_angle": "mặt trước"
+        },
+        "443": {
+          "category": "áo sơ mi",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 199.0
+    },
+    {
+      "case_id": "B03",
+      "group": "B",
+      "query": "quần màu xám",
+      "expected_attributes": {
+        "category": [
+          "quần jean",
+          "quần âu",
+          "quần short"
+        ],
+        "color": [
+          "xám"
+        ]
+      },
+      "total_elements": 64,
+      "ids": [
+        1739,
+        791,
+        1017,
+        1015,
+        1138
+      ],
+      "scores": [
+        0.34083,
+        0.331599,
+        0.326901,
+        0.321155,
+        0.31972
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1739": {
+          "category": "quần âu",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nữ",
+          "sleeve": "dài tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "791": {
+          "category": "quần âu",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải lanh",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1017": {
+          "category": "quần âu",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "vải lanh",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1015": {
+          "category": "quần âu",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải lanh",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1138": {
+          "category": "quần âu",
+          "color": "xám",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 202.63
+    },
+    {
+      "case_id": "B04",
+      "group": "B",
+      "query": "quần màu be",
+      "expected_attributes": {
+        "category": [
+          "quần jean",
+          "quần âu",
+          "quần short"
+        ],
+        "color": [
+          "be"
+        ]
+      },
+      "total_elements": 29,
+      "ids": [
+        2915,
+        493,
+        124,
+        835,
+        2777
+      ],
+      "scores": [
+        0.320821,
+        0.316823,
+        0.313494,
+        0.310673,
+        0.310453
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "2915": {
+          "category": "quần âu",
+          "color": "be",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải lanh",
+          "fit": "thùng thình",
+          "gender": "trẻ em",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "zara",
+          "view_angle": "mặt trước"
+        },
+        "493": {
+          "category": "quần âu",
+          "color": "be",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải lanh",
+          "fit": "thùng thình",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "không cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "124": {
+          "category": "quần âu",
+          "color": "be",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "835": {
+          "category": "quần âu",
+          "color": "be",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải lanh",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "zara",
+          "view_angle": "mặt trước"
+        },
+        "2777": {
+          "category": "quần âu",
+          "color": "be",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải lanh",
+          "fit": "thùng thình",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 250.08
+    },
+    {
+      "case_id": "B05",
+      "group": "B",
+      "query": "áo màu xanh",
+      "expected_attributes": {
+        "category": [
+          "áo thun",
+          "áo polo",
+          "áo sơ mi",
+          "áo đá bóng",
+          "áo thể thao",
+          "áo ba lỗ",
+          "áo croptop",
+          "áo len",
+          "áo hoodie",
+          "áo khoác",
+          "áo choàng",
+          "áo dài"
+        ],
+        "color": [
+          "xanh dương",
+          "xanh lá"
+        ]
+      },
+      "total_elements": 100,
+      "ids": [
+        1741,
+        317,
+        8,
+        1211,
+        1575
+      ],
+      "scores": [
+        0.33284,
+        0.332524,
+        0.331133,
+        0.328878,
+        0.326791
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1741": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "317": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "8": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1211": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "1575": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 194.62
+    },
+    {
+      "case_id": "B06",
+      "group": "B",
+      "query": "áo sơ mi màu xanh",
+      "expected_attributes": {
+        "category": [
+          "áo sơ mi"
+        ],
+        "color": [
+          "xanh dương",
+          "xanh lá"
+        ]
+      },
+      "total_elements": 100,
+      "ids": [
+        1741,
+        317,
+        8,
+        1211,
+        1575
+      ],
+      "scores": [
+        0.33284,
+        0.332524,
+        0.331133,
+        0.328878,
+        0.326791
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1741": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "317": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "8": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1211": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "1575": {
+          "category": "áo sơ mi",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 157.13
+    },
+    {
+      "case_id": "B07",
+      "group": "B",
+      "query": "áo polo màu xanh",
+      "expected_attributes": {
+        "category": [
+          "áo polo"
+        ],
+        "color": [
+          "xanh dương",
+          "xanh lá"
+        ]
+      },
+      "total_elements": 100,
+      "ids": [
+        2855,
+        2657,
+        2332,
+        1797,
+        1057
+      ],
+      "scores": [
+        0.243493,
+        0.199629,
+        0.192955,
+        0.19014,
+        0.189638
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "2855": {
+          "category": "áo polo",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải bò",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "zara",
+          "view_angle": "mặt trước"
+        },
+        "2657": {
+          "category": "áo polo",
+          "color": "xanh dương",
+          "pattern": "sọc",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "2332": {
+          "category": "áo polo",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1797": {
+          "category": "áo polo",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "puma",
+          "view_angle": "mặt trước"
+        },
+        "1057": {
+          "category": "áo polo",
+          "color": "xanh dương",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 270.38
+    },
+    {
+      "case_id": "B08",
+      "group": "B",
+      "query": "áo sơ mi trang trọng",
+      "expected_attributes": {
+        "category": [
+          "áo sơ mi"
+        ],
+        "style": [
+          "trang trọng"
+        ]
+      },
+      "total_elements": 100,
+      "ids": [
+        1677,
+        1745,
+        1576,
+        1790,
+        2956
+      ],
+      "scores": [
+        0.292525,
+        0.288422,
+        0.287984,
+        0.287503,
+        0.285297
+      ],
+      "matches_index": [
+        true,
+        true,
+        false,
+        true,
+        false
+      ],
+      "metadata": {
+        "1677": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1745": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "1576": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "dior",
+          "view_angle": "mặt trước"
+        },
+        "1790": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "trang trọng",
+          "material": "cotton",
+          "fit": "ôm sát",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "2956": {
+          "category": "áo sơ mi",
+          "color": "trắng",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "vải lanh",
+          "fit": "rộng (oversize)",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "burberry",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 212.05
+    },
+    {
+      "case_id": "B09",
+      "group": "B",
+      "query": "áo thể thao màu đen",
+      "expected_attributes": {
+        "category": [
+          "áo thể thao"
+        ],
+        "color": [
+          "đen"
+        ]
+      },
+      "total_elements": 59,
+      "ids": [
+        1877,
+        2084,
+        2266,
+        1984,
+        2024
+      ],
+      "scores": [
+        0.295219,
+        0.282622,
+        0.274304,
+        0.260586,
+        0.258656
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1877": {
+          "category": "áo thể thao",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "puma",
+          "view_angle": "mặt trước"
+        },
+        "2084": {
+          "category": "áo thể thao",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "lụa",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "nike",
+          "view_angle": "mặt trước"
+        },
+        "2266": {
+          "category": "áo thể thao",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "len",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "nike",
+          "view_angle": "mặt trước"
+        },
+        "1984": {
+          "category": "áo thể thao",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "unisex",
+          "sleeve": "sát nách",
+          "neckline": "không cổ",
+          "brand": "nike",
+          "view_angle": "mặt trước"
+        },
+        "2024": {
+          "category": "áo thể thao",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "bó sát",
+          "gender": "nam",
+          "sleeve": "ngắn tay",
+          "neckline": "không cổ",
+          "brand": "nike",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 202.23
+    },
+    {
+      "case_id": "B10",
+      "group": "B",
+      "query": "áo khoác màu đen",
+      "expected_attributes": {
+        "category": [
+          "áo khoác"
+        ],
+        "color": [
+          "đen"
+        ]
+      },
+      "total_elements": 11,
+      "ids": [
+        1669,
+        1463,
+        2655,
+        2588,
+        178
+      ],
+      "scores": [
+        0.316551,
+        0.309443,
+        0.292629,
+        0.288465,
+        0.285892
+      ],
+      "matches_index": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "metadata": {
+        "1669": {
+          "category": "áo khoác",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "da",
+          "fit": "rộng (oversize)",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        },
+        "1463": {
+          "category": "áo khoác",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "tối giản",
+          "material": "len",
+          "fit": "rộng (oversize)",
+          "gender": "nữ",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "zara",
+          "view_angle": "mặt trước"
+        },
+        "2655": {
+          "category": "áo khoác",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "cotton",
+          "fit": "rộng (oversize)",
+          "gender": "unisex",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "puma",
+          "view_angle": "mặt trước"
+        },
+        "2588": {
+          "category": "áo khoác",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "len",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "puma",
+          "view_angle": "mặt trước"
+        },
+        "178": {
+          "category": "áo khoác",
+          "color": "đen",
+          "pattern": "trơn",
+          "style": "phong cách thể thao",
+          "material": "nhung",
+          "fit": "dáng chuẩn",
+          "gender": "nam",
+          "sleeve": "dài tay",
+          "neckline": "có cổ",
+          "brand": "không rõ hãng",
+          "view_angle": "mặt trước"
+        }
+      },
+      "elapsed_ms": 207.05
+    }
+  ]
+}

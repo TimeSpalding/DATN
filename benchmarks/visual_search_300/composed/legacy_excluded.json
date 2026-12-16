@@ -1,0 +1,282 @@
+[
+  {
+    "id": "NAMED-C01",
+    "query": "Đổi màu chính sang trắng",
+    "reference_filename": "011363_1.jpg",
+    "known_target_filenames": "005691_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-C02",
+    "query": "Đổi sang màu đỏ",
+    "reference_filename": "002883_1.jpg",
+    "known_target_filenames": "003731_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-C03",
+    "query": "Đổi áo len sang xanh dương",
+    "reference_filename": "006470_1.jpg",
+    "known_target_filenames": "010910_1.jpg|010289_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-C04",
+    "query": "Đổi áo thun sang đen",
+    "reference_filename": "015654_1.jpg",
+    "known_target_filenames": "019119_1.jpg|005975_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-C05",
+    "query": "Đổi hoodie sang màu trắng",
+    "reference_filename": "011708_1.jpg",
+    "known_target_filenames": "014774_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-C06",
+    "query": "Đổi polo sang đỏ",
+    "reference_filename": "013391_1.jpg",
+    "known_target_filenames": "018626_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-C07",
+    "query": "Đổi váy đầm sang đỏ",
+    "reference_filename": "009323_1.jpg",
+    "known_target_filenames": "004285_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-C08",
+    "query": "Đổi polo sang vàng",
+    "reference_filename": "004061_1.jpg",
+    "known_target_filenames": "007848_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-C09",
+    "query": "Đổi màu chính sang xanh lá",
+    "reference_filename": "006868_1.jpg",
+    "known_target_filenames": "014149_1.jpg|003749_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-C10",
+    "query": "Đổi áo len sang hồng",
+    "reference_filename": "000320_1.jpg",
+    "known_target_filenames": "005213_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-K01",
+    "query": "Giữ áo thun tay ngắn, đổi sang đen",
+    "reference_filename": "018532_1.jpg",
+    "known_target_filenames": "016230_1.jpg|001101_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-K02",
+    "query": "Giữ tay ngắn, chuyển sang đen",
+    "reference_filename": "003422_1.jpg",
+    "known_target_filenames": "016183_1.jpg|005006_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-K03",
+    "query": "Giữ áo len tay dài, đổi sang trắng",
+    "reference_filename": "009084_1.jpg",
+    "known_target_filenames": "016636_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-K04",
+    "query": "Giữ áo len tay dài, đổi sang đỏ",
+    "reference_filename": "019552_1.jpg",
+    "known_target_filenames": "000320_1.jpg|010575_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-K05",
+    "query": "Giữ tay dài, đổi sang xanh lá",
+    "reference_filename": "001017_1.jpg",
+    "known_target_filenames": "005562_1.jpg|012081_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-K06",
+    "query": "Giữ tay dài, đổi sang trắng",
+    "reference_filename": "008110_1.jpg",
+    "known_target_filenames": "012964_1.jpg|016086_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-K07",
+    "query": "Giữ tay dài, đổi sang đen",
+    "reference_filename": "016206_1.jpg",
+    "known_target_filenames": "009332_1.jpg|009141_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-K08",
+    "query": "Giữ áo thun tay ngắn, đổi sang xám",
+    "reference_filename": "016254_1.jpg",
+    "known_target_filenames": "000877_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-K09",
+    "query": "Giữ tay dài, đổi sang đỏ",
+    "reference_filename": "009860_1.jpg",
+    "known_target_filenames": "012545_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-K10",
+    "query": "Giữ tay dài rồi đổi sang trắng",
+    "reference_filename": "001547_1.jpg",
+    "known_target_filenames": "015352_1.jpg|010308_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-N01",
+    "query": "Bỏ sọc, đổi sang họa tiết hoa",
+    "reference_filename": "017639_1.jpg",
+    "known_target_filenames": "006478_1.jpg|001919_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-N02",
+    "query": "Không sọc, giữ xanh dương và đổi sang họa tiết hoa",
+    "reference_filename": "001310_1.jpg",
+    "known_target_filenames": "018441_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-N03",
+    "query": "Bỏ sọc, giữ tay ngắn, đổi sang rằn ri",
+    "reference_filename": "004252_1.jpg",
+    "known_target_filenames": "016238_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-N04",
+    "query": "Bỏ sọc, giữ áo len và đổi sang rằn ri",
+    "reference_filename": "000907_1.jpg",
+    "known_target_filenames": "013665_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-N05",
+    "query": "Giữ áo len, bỏ sọc và đổi sang họa tiết hoa",
+    "reference_filename": "000339_1.jpg",
+    "known_target_filenames": "002248_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-N06",
+    "query": "Không sọc, giữ áo len và đổi sang hoa",
+    "reference_filename": "001567_1.jpg",
+    "known_target_filenames": "009074_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-N07",
+    "query": "Bỏ sọc, đổi sang áo len đỏ họa tiết hoa",
+    "reference_filename": "000706_1.jpg",
+    "known_target_filenames": "015141_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-N08",
+    "query": "Bỏ sọc, giữ áo thun và đổi sang hoa",
+    "reference_filename": "005388_1.jpg",
+    "known_target_filenames": "019302_1.jpg|003032_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-N09",
+    "query": "Giữ áo thun trắng, bỏ sọc và đổi sang hoa",
+    "reference_filename": "000943_1.jpg",
+    "known_target_filenames": "018337_1.jpg|003270_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-N10",
+    "query": "Bỏ sọc, giữ áo thun xám và đổi sang in hình",
+    "reference_filename": "006321_1.jpg",
+    "known_target_filenames": "008871_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-A01",
+    "query": "Đổi áo thun sang đỏ hoặc xanh lá",
+    "reference_filename": "016687_1.jpg",
+    "known_target_filenames": "015654_1.jpg|000192_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-A02",
+    "query": "Đổi áo thun sang xanh dương hoặc trắng",
+    "reference_filename": "004867_1.jpg",
+    "known_target_filenames": "019573_1.jpg|015861_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-A03",
+    "query": "Đổi áo thun sang đỏ hay hồng",
+    "reference_filename": "006670_1.jpg",
+    "known_target_filenames": "003935_1.jpg|014209_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-A04",
+    "query": "Đổi áo thun sang đen hoặc cam",
+    "reference_filename": "000750_1.jpg",
+    "known_target_filenames": "019119_1.jpg|016653_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-A05",
+    "query": "Cho mình áo thun xám hoặc xanh dương",
+    "reference_filename": "014209_1.jpg",
+    "known_target_filenames": "014341_1.jpg|010699_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-A06",
+    "query": "Đổi áo len sang xanh lá hoặc hồng",
+    "reference_filename": "010289_1.jpg",
+    "known_target_filenames": "016562_1.jpg|005213_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-A07",
+    "query": "Đổi áo len sang đen hoặc trắng",
+    "reference_filename": "005213_1.jpg",
+    "known_target_filenames": "009084_1.jpg|019552_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-A08",
+    "query": "Đổi áo len sang xám hoặc xanh dương",
+    "reference_filename": "009525_1.jpg",
+    "known_target_filenames": "006470_1.jpg|010910_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-A09",
+    "query": "Mình muốn polo vàng hoặc đỏ",
+    "reference_filename": "004061_1.jpg",
+    "known_target_filenames": "007848_1.jpg|018626_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  },
+  {
+    "id": "NAMED-A10",
+    "query": "Đổi váy đầm sang đen hoặc đỏ",
+    "reference_filename": "009323_1.jpg",
+    "known_target_filenames": "002226_1.jpg|004285_1.jpg",
+    "reason": "reference_filename_not_in_active_catalog"
+  }
+]

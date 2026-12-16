@@ -1,0 +1,26 @@
+{
+  "scope": "Reference-mask diagnostic only. Orange pixels are an RGB proxy and not used by IS-Net.",
+  "orange_threshold": "R-G >= 35, G-B >= 8, R >= 130",
+  "heuristic": {
+    "coverage": 0.8235460917154948,
+    "orange_share": 0.40240371921817364,
+    "orange_pixels_retained": 0.9968025457243611,
+    "lab_median": [
+      62.965980529785156,
+      0.0,
+      5.131685733795166
+    ],
+    "deltae00_vs_orange_pixel_median": 27.749462127685547
+  },
+  "isnet": {
+    "coverage": 0.3405100504557292,
+    "orange_share": 0.9679559950408532,
+    "orange_pixels_retained": 0.9913905866334172,
+    "lab_median": [
+      54.25206756591797,
+      51.524044036865234,
+      45.35189437866211
+    ],
+    "deltae00_vs_orange_pixel_median": 0.30199897289276123
+  }
+}

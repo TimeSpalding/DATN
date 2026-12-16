@@ -1,0 +1,36 @@
+{
+  "rater": "one AI visual rater; seed 20261215; five new cases per group; no baseline compared",
+  "all": {
+    "n": 20,
+    "full": 10,
+    "partial_or_uncertain": 6,
+    "incorrect": 4
+  },
+  "groups": {
+    "attribute_pairs": {
+      "n": 5,
+      "full": 2,
+      "partial_or_uncertain": 2,
+      "incorrect": 1
+    },
+    "remove_pattern": {
+      "n": 5,
+      "full": 2,
+      "partial_or_uncertain": 1,
+      "incorrect": 2
+    },
+    "keep_style": {
+      "n": 5,
+      "full": 2,
+      "partial_or_uncertain": 2,
+      "incorrect": 1
+    },
+    "change_color": {
+      "n": 5,
+      "full": 4,
+      "partial_or_uncertain": 1,
+      "incorrect": 0
+    }
+  },
+  "score_sha256": "97ba004f02a16d0e3baefa4a8449828b71edaa9570ea1882d74ad86c2630aa77"
+}

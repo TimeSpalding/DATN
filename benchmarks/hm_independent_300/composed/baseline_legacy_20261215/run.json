@@ -1,0 +1,17 @@
+{
+  "protocol": {
+    "module": "composed",
+    "label": "baseline_legacy_20261215",
+    "api": "http://127.0.0.1:8080/visual-search/v1",
+    "manifest_sha256": "0166391e845622643f77aa55d0ff48663c739ac1ae5cd88edcdaf064c41c2029",
+    "hm_ground_truth_sha256": "22c99f9d332478b22c2577b8c7acf4c9b3df2f24caa4d75dc29126d430d9b1db",
+    "runner_sha256": "d6bb4fc18cbcc1efe3c52b10b91c6269ce228f9e3dc41fafd22061ee445754c6",
+    "top_k": [
+      1,
+      5,
+      10
+    ],
+    "timeout_s": 30.0
+  },
+  "started_at_utc": "2026-12-15T09:49:52.436653+00:00"
+}

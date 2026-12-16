@@ -1,0 +1,1833 @@
+{
+  "protocol": "Offline ranking check on manually labeled external images. Both variants use the same grayscale thumbnail scores. No FashionCLIP or live API.",
+  "image_source": "royokong/fashioniq_val, Shirt and Toptee, first 40 rows per category",
+  "labels_sha256": "ede0783f6bfb34197be3ad9428ac3851b9a85e54207f59b2c5b6f016e1ad2f79",
+  "queries_sha256": "9e00fe8c02af21b6e4c9d3136338efc44c15ed56acf5b9ee6572e46e21eed423",
+  "labeled_images": 57,
+  "metrics": {
+    "independent": {
+      "queries": 24,
+      "parsed_expected_pairs": 24,
+      "queries_with_results": 24,
+      "correct_at_1": 11,
+      "correct_in_top_5": 64,
+      "returned_in_top_5": 120,
+      "crossed_in_top_5": 56
+    },
+    "bound": {
+      "queries": 24,
+      "parsed_expected_pairs": 24,
+      "queries_with_results": 24,
+      "correct_at_1": 24,
+      "correct_in_top_5": 109,
+      "returned_in_top_5": 109,
+      "crossed_in_top_5": 0
+    }
+  },
+  "cases": [
+    {
+      "id": "shirt-01",
+      "reference_id": "B003INE0Q6",
+      "query": "màu đen tay dài hoặc màu trắng tay ngắn",
+      "accepted": [
+        [
+          "đen",
+          "dài tay"
+        ],
+        [
+          "trắng",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B0038PZMTI",
+          "correct": false
+        },
+        {
+          "image_id": "B0083WOL16",
+          "correct": false
+        },
+        {
+          "image_id": "B0081ZLSWU",
+          "correct": true
+        },
+        {
+          "image_id": "B0090YV46G",
+          "correct": true
+        },
+        {
+          "image_id": "B0014UCUXU",
+          "correct": true
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B0081ZLSWU",
+          "correct": true
+        },
+        {
+          "image_id": "B0090YV46G",
+          "correct": true
+        },
+        {
+          "image_id": "B0014UCUXU",
+          "correct": true
+        },
+        {
+          "image_id": "B007A4H2IW",
+          "correct": true
+        },
+        {
+          "image_id": "B0059A4A5C",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "shirt-02",
+      "reference_id": "B004IP8H7Q",
+      "query": "áo trắng dài tay hay áo đen ngắn tay",
+      "accepted": [
+        [
+          "trắng",
+          "dài tay"
+        ],
+        [
+          "đen",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B004WSVYX8",
+          "correct": true
+        },
+        {
+          "image_id": "B0075G2YFG",
+          "correct": true
+        },
+        {
+          "image_id": "B00B8XSUSW",
+          "correct": true
+        },
+        {
+          "image_id": "B004J1JDH2",
+          "correct": true
+        },
+        {
+          "image_id": "B00AYJ94AE",
+          "correct": true
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B004WSVYX8",
+          "correct": true
+        },
+        {
+          "image_id": "B0075G2YFG",
+          "correct": true
+        },
+        {
+          "image_id": "B00B8XSUSW",
+          "correct": true
+        },
+        {
+          "image_id": "B004J1JDH2",
+          "correct": true
+        },
+        {
+          "image_id": "B00AYJ94AE",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "shirt-03",
+      "reference_id": "B00BGVUTBC",
+      "query": "áo xanh dương tay ngắn hoặc đen tay dài",
+      "accepted": [
+        [
+          "đen",
+          "dài tay"
+        ],
+        [
+          "xanh dương",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "xanh dương"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        },
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B004OP2J56",
+          "correct": false
+        },
+        {
+          "image_id": "B005XIGOL8",
+          "correct": false
+        },
+        {
+          "image_id": "B004M17G1Y",
+          "correct": true
+        },
+        {
+          "image_id": "B00EW84RMS",
+          "correct": false
+        },
+        {
+          "image_id": "B001SN7NRQ",
+          "correct": false
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B004M17G1Y",
+          "correct": true
+        },
+        {
+          "image_id": "B002P7569Q",
+          "correct": true
+        },
+        {
+          "image_id": "B008TP27PY",
+          "correct": true
+        },
+        {
+          "image_id": "B005Y4JJ0Y",
+          "correct": true
+        },
+        {
+          "image_id": "B0059A4A5C",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "shirt-04",
+      "reference_id": "B008LK6OUQ",
+      "query": "màu xanh dương tay dài hoặc màu đen tay ngắn",
+      "accepted": [
+        [
+          "xanh dương",
+          "dài tay"
+        ],
+        [
+          "đen",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "xanh dương"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B004ZIJQVM",
+          "correct": true
+        },
+        {
+          "image_id": "B004XASV0O",
+          "correct": true
+        },
+        {
+          "image_id": "B004M17G1Y",
+          "correct": false
+        },
+        {
+          "image_id": "B005XIGOL8",
+          "correct": true
+        },
+        {
+          "image_id": "B00BGVUTBC",
+          "correct": true
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B004ZIJQVM",
+          "correct": true
+        },
+        {
+          "image_id": "B004XASV0O",
+          "correct": true
+        },
+        {
+          "image_id": "B005XIGOL8",
+          "correct": true
+        },
+        {
+          "image_id": "B00BGVUTBC",
+          "correct": true
+        },
+        {
+          "image_id": "B004OP2J56",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "shirt-05",
+      "reference_id": "B004M17G1Y",
+      "query": "áo đen dài tay hay áo xám ngắn tay",
+      "accepted": [
+        [
+          "đen",
+          "dài tay"
+        ],
+        [
+          "xám",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "xám"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B004OP2J56",
+          "correct": false
+        },
+        {
+          "image_id": "B00BGVUTBC",
+          "correct": false
+        },
+        {
+          "image_id": "B005XIGOL8",
+          "correct": false
+        },
+        {
+          "image_id": "B00EW84RMS",
+          "correct": false
+        },
+        {
+          "image_id": "B007X2DHT4",
+          "correct": false
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B00BQ3R3CI",
+          "correct": true
+        },
+        {
+          "image_id": "B005AD7WZI",
+          "correct": true
+        },
+        {
+          "image_id": "B0059A4A5C",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "shirt-06",
+      "reference_id": "B008TP27PY",
+      "query": "áo đen tay ngắn hoặc xám tay dài",
+      "accepted": [
+        [
+          "xám",
+          "dài tay"
+        ],
+        [
+          "đen",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        },
+        {
+          "color": [
+            "xám"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B005AD7WZI",
+          "correct": false
+        },
+        {
+          "image_id": "B00BQ3R3CI",
+          "correct": false
+        },
+        {
+          "image_id": "B00EU03D1E",
+          "correct": true
+        },
+        {
+          "image_id": "B007X2DHT4",
+          "correct": true
+        },
+        {
+          "image_id": "B00EW84RMS",
+          "correct": true
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B00EU03D1E",
+          "correct": true
+        },
+        {
+          "image_id": "B007X2DHT4",
+          "correct": true
+        },
+        {
+          "image_id": "B00EW84RMS",
+          "correct": true
+        },
+        {
+          "image_id": "B005XIGOL8",
+          "correct": true
+        },
+        {
+          "image_id": "B00BGVUTBC",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "shirt-07",
+      "reference_id": "B00CZ7QJUG",
+      "query": "màu trắng tay dài hoặc màu xanh dương tay ngắn",
+      "accepted": [
+        [
+          "trắng",
+          "dài tay"
+        ],
+        [
+          "xanh dương",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "xanh dương"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B004M17G1Y",
+          "correct": true
+        },
+        {
+          "image_id": "B004XASV0O",
+          "correct": false
+        },
+        {
+          "image_id": "B008R7FM1A",
+          "correct": false
+        },
+        {
+          "image_id": "B003INE0Q6",
+          "correct": false
+        },
+        {
+          "image_id": "B008TP27PY",
+          "correct": true
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B004M17G1Y",
+          "correct": true
+        },
+        {
+          "image_id": "B008TP27PY",
+          "correct": true
+        },
+        {
+          "image_id": "B002P7569Q",
+          "correct": true
+        },
+        {
+          "image_id": "B0038PZMTI",
+          "correct": true
+        },
+        {
+          "image_id": "B005Y4JJ0Y",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "shirt-08",
+      "reference_id": "B0038PZMTI",
+      "query": "áo xanh dương dài tay hay áo trắng ngắn tay",
+      "accepted": [
+        [
+          "xanh dương",
+          "dài tay"
+        ],
+        [
+          "trắng",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "xanh dương"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B0014UCUXU",
+          "correct": true
+        },
+        {
+          "image_id": "B003INE0Q6",
+          "correct": true
+        },
+        {
+          "image_id": "B007A4H2IW",
+          "correct": true
+        },
+        {
+          "image_id": "B008TP27PY",
+          "correct": false
+        },
+        {
+          "image_id": "B0083WOL16",
+          "correct": false
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B0014UCUXU",
+          "correct": true
+        },
+        {
+          "image_id": "B003INE0Q6",
+          "correct": true
+        },
+        {
+          "image_id": "B007A4H2IW",
+          "correct": true
+        },
+        {
+          "image_id": "B0081ZLSWU",
+          "correct": true
+        },
+        {
+          "image_id": "B0090YV46G",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "shirt-09",
+      "reference_id": "B005Y4JJ0Y",
+      "query": "áo xám tay ngắn hoặc trắng tay dài",
+      "accepted": [
+        [
+          "trắng",
+          "dài tay"
+        ],
+        [
+          "xám",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "xám"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        },
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B00EU03D1E",
+          "correct": false
+        },
+        {
+          "image_id": "B00BQ3R3CI",
+          "correct": true
+        },
+        {
+          "image_id": "B008LK6OUQ",
+          "correct": false
+        },
+        {
+          "image_id": "B005AD7WZI",
+          "correct": true
+        },
+        {
+          "image_id": "B0081ZLSWU",
+          "correct": false
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B00BQ3R3CI",
+          "correct": true
+        },
+        {
+          "image_id": "B005AD7WZI",
+          "correct": true
+        },
+        {
+          "image_id": "B0038PZMTI",
+          "correct": true
+        },
+        {
+          "image_id": "B0083WOL16",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "shirt-10",
+      "reference_id": "B00BQ3R3CI",
+      "query": "màu xám tay dài hoặc màu trắng tay ngắn",
+      "accepted": [
+        [
+          "xám",
+          "dài tay"
+        ],
+        [
+          "trắng",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "xám"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B00EU03D1E",
+          "correct": true
+        },
+        {
+          "image_id": "B005AD7WZI",
+          "correct": false
+        },
+        {
+          "image_id": "B0038PZMTI",
+          "correct": false
+        },
+        {
+          "image_id": "B0014UCUXU",
+          "correct": true
+        },
+        {
+          "image_id": "B007A4H2IW",
+          "correct": true
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B00EU03D1E",
+          "correct": true
+        },
+        {
+          "image_id": "B0014UCUXU",
+          "correct": true
+        },
+        {
+          "image_id": "B007A4H2IW",
+          "correct": true
+        },
+        {
+          "image_id": "B0081ZLSWU",
+          "correct": true
+        },
+        {
+          "image_id": "B0090YV46G",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "shirt-11",
+      "reference_id": "B008R7FM1A",
+      "query": "áo xanh dương dài tay hay áo xám ngắn tay",
+      "accepted": [
+        [
+          "xanh dương",
+          "dài tay"
+        ],
+        [
+          "xám",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "xanh dương"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "xám"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B004XASV0O",
+          "correct": true
+        },
+        {
+          "image_id": "B004M17G1Y",
+          "correct": false
+        },
+        {
+          "image_id": "B008LK6OUQ",
+          "correct": false
+        },
+        {
+          "image_id": "B00EU03D1E",
+          "correct": false
+        },
+        {
+          "image_id": "B005Y4JJ0Y",
+          "correct": false
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B004XASV0O",
+          "correct": true
+        },
+        {
+          "image_id": "B00BQ3R3CI",
+          "correct": true
+        },
+        {
+          "image_id": "B003INE0Q6",
+          "correct": true
+        },
+        {
+          "image_id": "B005AD7WZI",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "shirt-12",
+      "reference_id": "B00EU03D1E",
+      "query": "áo xanh dương tay ngắn hoặc xám tay dài",
+      "accepted": [
+        [
+          "xám",
+          "dài tay"
+        ],
+        [
+          "xanh dương",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "xanh dương"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        },
+        {
+          "color": [
+            "xám"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B004M17G1Y",
+          "correct": true
+        },
+        {
+          "image_id": "B00BQ3R3CI",
+          "correct": false
+        },
+        {
+          "image_id": "B004XASV0O",
+          "correct": false
+        },
+        {
+          "image_id": "B008TP27PY",
+          "correct": true
+        },
+        {
+          "image_id": "B005Y4JJ0Y",
+          "correct": true
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B004M17G1Y",
+          "correct": true
+        },
+        {
+          "image_id": "B008TP27PY",
+          "correct": true
+        },
+        {
+          "image_id": "B005Y4JJ0Y",
+          "correct": true
+        },
+        {
+          "image_id": "B008LK6OUQ",
+          "correct": true
+        },
+        {
+          "image_id": "B002P7569Q",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toptee-01",
+      "reference_id": "B00CXN5WUA",
+      "query": "màu đen tay dài hoặc màu trắng tay ngắn",
+      "accepted": [
+        [
+          "đen",
+          "dài tay"
+        ],
+        [
+          "trắng",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B005LCCOI8",
+          "correct": true
+        },
+        {
+          "image_id": "B005EVZKJG",
+          "correct": true
+        },
+        {
+          "image_id": "B007GO8A00",
+          "correct": true
+        },
+        {
+          "image_id": "B008A4OUC2",
+          "correct": false
+        },
+        {
+          "image_id": "B005V9YOS4",
+          "correct": false
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B005LCCOI8",
+          "correct": true
+        },
+        {
+          "image_id": "B005EVZKJG",
+          "correct": true
+        },
+        {
+          "image_id": "B007GO8A00",
+          "correct": true
+        },
+        {
+          "image_id": "B000PZQ0MW",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toptee-02",
+      "reference_id": "B001HBKGB4",
+      "query": "áo trắng dài tay hay áo đen ngắn tay",
+      "accepted": [
+        [
+          "trắng",
+          "dài tay"
+        ],
+        [
+          "đen",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B000PZQ0MW",
+          "correct": false
+        },
+        {
+          "image_id": "B007GO8A00",
+          "correct": false
+        },
+        {
+          "image_id": "B008A4OUC2",
+          "correct": true
+        },
+        {
+          "image_id": "B005V9YOS4",
+          "correct": true
+        },
+        {
+          "image_id": "B005EVZKJG",
+          "correct": false
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B008A4OUC2",
+          "correct": true
+        },
+        {
+          "image_id": "B005V9YOS4",
+          "correct": true
+        },
+        {
+          "image_id": "B004045DEA",
+          "correct": true
+        },
+        {
+          "image_id": "B004D8QCN4",
+          "correct": true
+        },
+        {
+          "image_id": "B009I8DIC2",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toptee-03",
+      "reference_id": "B008A4OUC2",
+      "query": "áo trắng tay ngắn hoặc đen tay dài",
+      "accepted": [
+        [
+          "đen",
+          "dài tay"
+        ],
+        [
+          "trắng",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        },
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B007GO8A00",
+          "correct": true
+        },
+        {
+          "image_id": "B005V9YOS4",
+          "correct": false
+        },
+        {
+          "image_id": "B000PZQ0MW",
+          "correct": true
+        },
+        {
+          "image_id": "B005EVZKJG",
+          "correct": true
+        },
+        {
+          "image_id": "B005LCCOI8",
+          "correct": true
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B007GO8A00",
+          "correct": true
+        },
+        {
+          "image_id": "B000PZQ0MW",
+          "correct": true
+        },
+        {
+          "image_id": "B005EVZKJG",
+          "correct": true
+        },
+        {
+          "image_id": "B005LCCOI8",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toptee-04",
+      "reference_id": "B005EVZKJG",
+      "query": "màu trắng tay dài hoặc màu đen tay ngắn",
+      "accepted": [
+        [
+          "trắng",
+          "dài tay"
+        ],
+        [
+          "đen",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B005LCCOI8",
+          "correct": false
+        },
+        {
+          "image_id": "B004045DEA",
+          "correct": true
+        },
+        {
+          "image_id": "B007GO8A00",
+          "correct": false
+        },
+        {
+          "image_id": "B008A4OUC2",
+          "correct": true
+        },
+        {
+          "image_id": "B005V9YOS4",
+          "correct": true
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B004045DEA",
+          "correct": true
+        },
+        {
+          "image_id": "B008A4OUC2",
+          "correct": true
+        },
+        {
+          "image_id": "B005V9YOS4",
+          "correct": true
+        },
+        {
+          "image_id": "B004D8QCN4",
+          "correct": true
+        },
+        {
+          "image_id": "B009I8DIC2",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toptee-05",
+      "reference_id": "B009I8DIC2",
+      "query": "áo đen dài tay hay áo trắng ngắn tay",
+      "accepted": [
+        [
+          "đen",
+          "dài tay"
+        ],
+        [
+          "trắng",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B004KF5DSU",
+          "correct": false
+        },
+        {
+          "image_id": "B00DLYL2ZO",
+          "correct": false
+        },
+        {
+          "image_id": "B004045DEA",
+          "correct": false
+        },
+        {
+          "image_id": "B004D8QCN4",
+          "correct": false
+        },
+        {
+          "image_id": "B005LCCOI8",
+          "correct": true
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B005LCCOI8",
+          "correct": true
+        },
+        {
+          "image_id": "B005EVZKJG",
+          "correct": true
+        },
+        {
+          "image_id": "B007GO8A00",
+          "correct": true
+        },
+        {
+          "image_id": "B000PZQ0MW",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toptee-06",
+      "reference_id": "B004045DEA",
+      "query": "áo đen tay ngắn hoặc trắng tay dài",
+      "accepted": [
+        [
+          "trắng",
+          "dài tay"
+        ],
+        [
+          "đen",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        },
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B005LCCOI8",
+          "correct": false
+        },
+        {
+          "image_id": "B005EVZKJG",
+          "correct": false
+        },
+        {
+          "image_id": "B009I8DIC2",
+          "correct": true
+        },
+        {
+          "image_id": "B00DLYL2ZO",
+          "correct": true
+        },
+        {
+          "image_id": "B004KF5DSU",
+          "correct": true
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B009I8DIC2",
+          "correct": true
+        },
+        {
+          "image_id": "B00DLYL2ZO",
+          "correct": true
+        },
+        {
+          "image_id": "B004KF5DSU",
+          "correct": true
+        },
+        {
+          "image_id": "B004D8QCN4",
+          "correct": true
+        },
+        {
+          "image_id": "B008A4OUC2",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toptee-07",
+      "reference_id": "B002Q2O178",
+      "query": "màu đen tay dài hoặc màu trắng tay ngắn",
+      "accepted": [
+        [
+          "đen",
+          "dài tay"
+        ],
+        [
+          "trắng",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B005EVZKJG",
+          "correct": true
+        },
+        {
+          "image_id": "B004045DEA",
+          "correct": false
+        },
+        {
+          "image_id": "B005V9YOS4",
+          "correct": false
+        },
+        {
+          "image_id": "B008A4OUC2",
+          "correct": false
+        },
+        {
+          "image_id": "B005LCCOI8",
+          "correct": true
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B005EVZKJG",
+          "correct": true
+        },
+        {
+          "image_id": "B005LCCOI8",
+          "correct": true
+        },
+        {
+          "image_id": "B007GO8A00",
+          "correct": true
+        },
+        {
+          "image_id": "B000PZQ0MW",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toptee-08",
+      "reference_id": "B004D8QCN4",
+      "query": "áo trắng dài tay hay áo đen ngắn tay",
+      "accepted": [
+        [
+          "trắng",
+          "dài tay"
+        ],
+        [
+          "đen",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B005LCCOI8",
+          "correct": false
+        },
+        {
+          "image_id": "B004KF5DSU",
+          "correct": true
+        },
+        {
+          "image_id": "B009I8DIC2",
+          "correct": true
+        },
+        {
+          "image_id": "B00DLYL2ZO",
+          "correct": true
+        },
+        {
+          "image_id": "B005EVZKJG",
+          "correct": false
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B004KF5DSU",
+          "correct": true
+        },
+        {
+          "image_id": "B009I8DIC2",
+          "correct": true
+        },
+        {
+          "image_id": "B00DLYL2ZO",
+          "correct": true
+        },
+        {
+          "image_id": "B004045DEA",
+          "correct": true
+        },
+        {
+          "image_id": "B008A4OUC2",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toptee-09",
+      "reference_id": "B005V9YOS4",
+      "query": "áo trắng tay ngắn hoặc đen tay dài",
+      "accepted": [
+        [
+          "đen",
+          "dài tay"
+        ],
+        [
+          "trắng",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        },
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B008A4OUC2",
+          "correct": false
+        },
+        {
+          "image_id": "B007GO8A00",
+          "correct": true
+        },
+        {
+          "image_id": "B000PZQ0MW",
+          "correct": true
+        },
+        {
+          "image_id": "B005EVZKJG",
+          "correct": true
+        },
+        {
+          "image_id": "B005LCCOI8",
+          "correct": true
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B007GO8A00",
+          "correct": true
+        },
+        {
+          "image_id": "B000PZQ0MW",
+          "correct": true
+        },
+        {
+          "image_id": "B005EVZKJG",
+          "correct": true
+        },
+        {
+          "image_id": "B005LCCOI8",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toptee-10",
+      "reference_id": "B000PZQ0MW",
+      "query": "màu trắng tay dài hoặc màu đen tay ngắn",
+      "accepted": [
+        [
+          "trắng",
+          "dài tay"
+        ],
+        [
+          "đen",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B007GO8A00",
+          "correct": false
+        },
+        {
+          "image_id": "B008A4OUC2",
+          "correct": true
+        },
+        {
+          "image_id": "B005V9YOS4",
+          "correct": true
+        },
+        {
+          "image_id": "B005EVZKJG",
+          "correct": false
+        },
+        {
+          "image_id": "B005LCCOI8",
+          "correct": false
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B008A4OUC2",
+          "correct": true
+        },
+        {
+          "image_id": "B005V9YOS4",
+          "correct": true
+        },
+        {
+          "image_id": "B004045DEA",
+          "correct": true
+        },
+        {
+          "image_id": "B004D8QCN4",
+          "correct": true
+        },
+        {
+          "image_id": "B009I8DIC2",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toptee-11",
+      "reference_id": "B007GO8A00",
+      "query": "áo đen dài tay hay áo trắng ngắn tay",
+      "accepted": [
+        [
+          "đen",
+          "dài tay"
+        ],
+        [
+          "trắng",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        },
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B008A4OUC2",
+          "correct": false
+        },
+        {
+          "image_id": "B005V9YOS4",
+          "correct": false
+        },
+        {
+          "image_id": "B000PZQ0MW",
+          "correct": true
+        },
+        {
+          "image_id": "B005EVZKJG",
+          "correct": true
+        },
+        {
+          "image_id": "B005LCCOI8",
+          "correct": true
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B000PZQ0MW",
+          "correct": true
+        },
+        {
+          "image_id": "B005EVZKJG",
+          "correct": true
+        },
+        {
+          "image_id": "B005LCCOI8",
+          "correct": true
+        }
+      ]
+    },
+    {
+      "id": "toptee-12",
+      "reference_id": "B00DLYL2ZO",
+      "query": "áo đen tay ngắn hoặc trắng tay dài",
+      "accepted": [
+        [
+          "trắng",
+          "dài tay"
+        ],
+        [
+          "đen",
+          "ngắn tay"
+        ]
+      ],
+      "parsed_alternatives": [
+        {
+          "color": [
+            "đen"
+          ],
+          "sleeve": [
+            "ngắn tay"
+          ]
+        },
+        {
+          "color": [
+            "trắng"
+          ],
+          "sleeve": [
+            "dài tay"
+          ]
+        }
+      ],
+      "independent": [
+        {
+          "image_id": "B004KF5DSU",
+          "correct": true
+        },
+        {
+          "image_id": "B009I8DIC2",
+          "correct": true
+        },
+        {
+          "image_id": "B004045DEA",
+          "correct": true
+        },
+        {
+          "image_id": "B004D8QCN4",
+          "correct": true
+        },
+        {
+          "image_id": "B005LCCOI8",
+          "correct": false
+        }
+      ],
+      "bound": [
+        {
+          "image_id": "B004KF5DSU",
+          "correct": true
+        },
+        {
+          "image_id": "B009I8DIC2",
+          "correct": true
+        },
+        {
+          "image_id": "B004045DEA",
+          "correct": true
+        },
+        {
+          "image_id": "B004D8QCN4",
+          "correct": true
+        },
+        {
+          "image_id": "B008A4OUC2",
+          "correct": true
+        }
+      ]
+    }
+  ]
+}

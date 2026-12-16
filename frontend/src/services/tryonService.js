@@ -3,7 +3,7 @@ import apiClient, { extractApiErrorMessage } from "./apiClient";
 const TRYON_HISTORY_STORAGE_KEY = 'latelier_tryon_history';
 const USE_MOCK_TRYON = import.meta.env.VITE_USE_MOCK_SEARCH_RESULTS === 'true';
 const POLL_INTERVAL_MS = 2000;
-const DEFAULT_POLL_TIMEOUT_MS = 180000;
+const DEFAULT_POLL_TIMEOUT_MS = 300000;
 
 const INITIAL_TRYON_HISTORY = [
   {

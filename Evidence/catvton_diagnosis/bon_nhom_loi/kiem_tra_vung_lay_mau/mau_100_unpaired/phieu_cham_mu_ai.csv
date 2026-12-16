@@ -1,0 +1,29 @@
+﻿panel_id,letter,rating,flags,notes
+U3-01,A,TB,F P A,"Màu thân sát hơn, nhưng polo tay ngắn thành tay dài, còn mảng đen ở cổ tay."
+U3-01,B,TB,F P A,Áo sáng hơn nhưng sai chiều dài tay và còn viền áo đen ở cổ tay.
+U3-01,C,TB,M F P,"Thân nâu xám thay vì trắng, tay dài và còn vải tối ở cổ tay."
+U3-02,A,TB,M D P,"Sọc trắng thành tím, vùng cổ da dính tím và có mảng màu trên tay áo."
+U3-02,B,TB,M D,"Nếp và vùng ngực chuyển tím xám, làm sai phối trắng-xanh của áo."
+U3-03,A,TB,P,"Màu và hình in khá sát, nhưng còn rõ mảng vải ở hai cẳng tay."
+U3-03,B,TB,M D P A,"Thân trắng thành xám, hình in nhạt, vai có đốm trắng và cẳng tay còn vải."
+U3-04,A,TB,P A,Váy vàng chanh loang các mảng đen lớn.
+U3-04,B,TB,P,Áo gần mẫu nhưng trên váy xuất hiện nhiều mảng sáng nổi rõ.
+U3-04,C,TB,P A,"Mảng đen loang rộng trên váy, khác ảnh người gốc."
+U3-05,A,TB,D A,Thân gần trắng hơn nhưng phần chữ mất độ tương phản và viền tay có quầng.
+U3-05,B,TB,D A,"Chữ trên ngực bị bạc, vùng quanh tay có viền gắt."
+U3-05,C,TB,M D,"Thân trắng bị chuyển nâu sẫm, hình in còn méo."
+U3-06,A,TB,D A,"Logo xanh-đỏ và chữ lớn mất gần hết, viền áo gắt."
+U3-06,B,TB,D A,Thân sáng nhưng mảng thương hiệu trên ngực bị nhòe và mất màu.
+U3-06,C,TB,M D,"Áo mẫu trắng thành nâu, logo chính không còn đúng."
+U3-07,A,TB,P A,"Quần bị sinh thành váy, áo trắng sáng bệt và mất nếp."
+U3-07,B,TB,P,Quần dài của ảnh gốc bị thay bằng váy.
+U3-07,C,TB,P A,"Quần bị thay bằng váy, vải polo mất chi tiết vì quá sáng."
+U3-08,A,TB,M A,"Thân hồng nhẹ nhưng hai tay xanh nhạt và phẳng màu, chia mảng gắt."
+U3-08,B,TB,M,"Thân nâu đậm, tay nhạt, khác áo hồng đồng màu."
+U3-08,C,TB,M A,Hai tay ngả xanh sáng rõ và khác tông thân áo.
+U3-09,A,G,,"Áo đen sát mẫu, phom và quần giữ hợp lý."
+U3-09,B,TB,M,Áo đen trở thành xám sáng rõ trên toàn thân.
+U3-09,C,G,,"Áo đen đúng tông, phom và vùng ngoài áo hợp lý."
+U3-10,A,TB,M A,Sửa sáng thân nhưng còn mảng xám lớn và ranh gắt ở cuối tay áo.
+U3-10,B,TB,M A,"Mảng xám còn rõ ở tay, biên trắng quanh mảng bị gắt."
+U3-10,C,TB,M,Thân và tay áo đồng màu xám thay vì trắng kem.

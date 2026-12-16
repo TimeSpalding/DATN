@@ -105,6 +105,7 @@ public class SearchController {
             @RequestParam(value = "imageId", required = false) Long imageId,
             @RequestParam("text") String modificationText,
             @RequestParam(value = "imageWeight", required = false) Float imageWeight,
+            @RequestParam(value = "includeClosest", defaultValue = "false") boolean includeClosest,
             @RequestParam(value = "limit", required = false) Integer limit,
             @RequestParam(value = "page", required = false) Integer page,
             @RequestParam(value = "pageSize", required = false) Integer pageSize,
@@ -114,7 +115,8 @@ public class SearchController {
         String username = username(authentication);
         log.info("Entered searchByComposed API with text: '{}', imageId: {}", modificationText, imageId);
         ImageSearchResponse data = searchService.searchByComposed(
-                image, imageId, modificationText, imageWeight, username, limit, page, resolvePageSizeParam(pageSize, size)
+                image, imageId, modificationText, imageWeight, username, limit, page, resolvePageSizeParam(pageSize, size),
+                includeClosest
         );
         log.info("Completed searchByComposed API");
         return BaseResponse.success(data);

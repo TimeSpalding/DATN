@@ -1,0 +1,56 @@
+{
+  "pair": "D-0069",
+  "catalog_Lab": [
+    49.189483642578125,
+    66.13842010498047,
+    37.063968658447266
+  ],
+  "person_truth_Lab": [
+    35.65917205810547,
+    58.93696975708008,
+    38.83385467529297
+  ],
+  "raw_Lab": [
+    34.295021057128906,
+    53.68199920654297,
+    35.433692932128906
+  ],
+  "v3_Lab": [
+    46.89207077026367,
+    69.5810317993164,
+    38.00888442993164
+  ],
+  "core_raw_Lab": [
+    34.85651397705078,
+    12.087047576904297,
+    19.46209716796875
+  ],
+  "core_v3_Lab": [
+    47.57946014404297,
+    58.89991760253906,
+    33.36285400390625
+  ],
+  "share_v3_core_outside_paired_garment": 0.5773480662983426,
+  "catalog_vs_truth": 12.69913387298584,
+  "catalog_vs_raw_on_v3_region": 25.0828800201416,
+  "catalog_vs_v3_on_v3_region": 2.504098892211914,
+  "raw_vs_person": 1.914512038230896,
+  "v3_vs_person": 10.762893676757812,
+  "v3_core_pixels": 5430,
+  "paired_mask_pixels": 57702,
+  "paired_mask_recalled_in_v3_core": 0.03977331808256213,
+  "archived_worn": {
+    "status": "applied",
+    "gate_deltae00": 25.0828800201416,
+    "paired_deltae00": 10.762893676757812
+  },
+  "paired_oracle_worn": {
+    "status": "unchanged",
+    "gate_deltae00": 3.607081651687622,
+    "paired_deltae00": 1.914512038230896
+  },
+  "oracle_scope": "Paired reference mask supplies the worn region only for the diagnostic. Not an online method.",
+  "worn_mask_recall_vs_paired_mask": 0.06710339329659284,
+  "inpaint_mask_recall_vs_paired_mask": 1.0,
+  "intersection_recall_vs_paired_mask": 0.06710339329659284
+}

@@ -1,0 +1,95 @@
+{
+  "dataset": "100 previously rendered VITON-HD unpaired pairs",
+  "rater": "one retrospective AI visual inspection at 240x320 per image",
+  "grades": {
+    "G": "no obvious issue",
+    "N": "minor visual issue",
+    "X": "major visual issue"
+  },
+  "flags": {
+    "M": "color",
+    "F": "form",
+    "D": "details",
+    "P": "visible preservation error or leftover clothing",
+    "A": "artifact"
+  },
+  "physical_pixel_version_discrepancies": 11,
+  "stats": {
+    "raw": {
+      "all": {
+        "N": 30,
+        "X": 35,
+        "G": 35
+      },
+      "gate_subset": {
+        "X": 11
+      },
+      "flags_among_major": {
+        "P": 19,
+        "M": 9,
+        "F": 18,
+        "D": 5,
+        "A": 2
+      },
+      "flags_among_all": {
+        "D": 22,
+        "P": 28,
+        "M": 12,
+        "F": 23,
+        "A": 2
+      }
+    },
+    "archived_v3": {
+      "all": {
+        "N": 30,
+        "X": 34,
+        "G": 36
+      },
+      "gate_subset": {
+        "X": 10,
+        "G": 1
+      },
+      "flags_among_major": {
+        "P": 20,
+        "M": 8,
+        "A": 6,
+        "F": 18,
+        "D": 6
+      },
+      "flags_among_all": {
+        "D": 23,
+        "P": 29,
+        "M": 11,
+        "A": 6,
+        "F": 23
+      }
+    },
+    "current_v3": {
+      "all": {
+        "N": 30,
+        "X": 34,
+        "G": 36
+      },
+      "gate_subset": {
+        "X": 10,
+        "G": 1
+      },
+      "flags_among_major": {
+        "P": 21,
+        "M": 8,
+        "A": 6,
+        "F": 18,
+        "D": 6
+      },
+      "flags_among_all": {
+        "D": 23,
+        "P": 30,
+        "M": 11,
+        "A": 6,
+        "F": 23
+      }
+    }
+  },
+  "ballot_archive_sha256": "17b754439a57b45087e3b37ccfa5108c0c78f6c9c53497df113ddcd76b30e7cd",
+  "ballot_current_sha256": "9bf548f74a50502340c51d11af68a7ebb985607f34b9404b9f5ea2f24de0fdaa"
+}

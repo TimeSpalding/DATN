@@ -1,0 +1,6420 @@
+{
+  "module": "semantic",
+  "ground_truth_source": "H&M Personalized Fashion Recommendations (articles.csv) — independent human labels, zero metadata_ai used",
+  "hm_ground_truth_sha256": "22c99f9d332478b22c2577b8c7acf4c9b3df2f24caa4d75dc29126d430d9b1db",
+  "hm_labeled_catalog_items": 8060,
+  "sampling_seed": 20261215,
+  "cases": [
+    {
+      "id": "HM-S001",
+      "group": "category_color",
+      "query": "áo thun màu cam",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "cam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 26
+    },
+    {
+      "id": "HM-S002",
+      "group": "category_color",
+      "query": "áo sơ mi màu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 39
+    },
+    {
+      "id": "HM-S003",
+      "group": "category_color",
+      "query": "chân váy màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 25
+    },
+    {
+      "id": "HM-S004",
+      "group": "category_color",
+      "query": "quần short xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 45
+    },
+    {
+      "id": "HM-S005",
+      "group": "category_color",
+      "query": "váy đầm màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 302
+    },
+    {
+      "id": "HM-S006",
+      "group": "category_color",
+      "query": "áo polo xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-S007",
+      "group": "category_color",
+      "query": "quần âu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 170
+    },
+    {
+      "id": "HM-S008",
+      "group": "category_color",
+      "query": "áo len màu nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 84
+    },
+    {
+      "id": "HM-S009",
+      "group": "category_color",
+      "query": "quần jean be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 13
+    },
+    {
+      "id": "HM-S010",
+      "group": "category_color",
+      "query": "áo khoác màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 105
+    },
+    {
+      "id": "HM-S011",
+      "group": "category_color",
+      "query": "áo ba lỗ đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 74
+    },
+    {
+      "id": "HM-S012",
+      "group": "category_color",
+      "query": "áo hoodie màu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 21
+    },
+    {
+      "id": "HM-S013",
+      "group": "category_color",
+      "query": "áo thun xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 118
+    },
+    {
+      "id": "HM-S014",
+      "group": "category_color",
+      "query": "quần jean xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 258
+    },
+    {
+      "id": "HM-S015",
+      "group": "category_color",
+      "query": "chân váy màu cam",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "cam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S016",
+      "group": "category_color",
+      "query": "áo sơ mi trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 177
+    },
+    {
+      "id": "HM-S017",
+      "group": "category_color",
+      "query": "quần âu tím",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S018",
+      "group": "category_color",
+      "query": "áo khoác nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 85
+    },
+    {
+      "id": "HM-S019",
+      "group": "category_color",
+      "query": "áo ba lỗ màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 36
+    },
+    {
+      "id": "HM-S020",
+      "group": "category_color",
+      "query": "áo len màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 182
+    },
+    {
+      "id": "HM-S021",
+      "group": "category_color",
+      "query": "áo hoodie hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 16
+    },
+    {
+      "id": "HM-S022",
+      "group": "category_color",
+      "query": "áo polo đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-S023",
+      "group": "category_color",
+      "query": "quần short vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 14
+    },
+    {
+      "id": "HM-S024",
+      "group": "category_color",
+      "query": "váy đầm nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 57
+    },
+    {
+      "id": "HM-S025",
+      "group": "category_color",
+      "query": "quần âu xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 102
+    },
+    {
+      "id": "HM-S026",
+      "group": "category_color",
+      "query": "áo thun be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 148
+    },
+    {
+      "id": "HM-S027",
+      "group": "category_color",
+      "query": "áo polo màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 18
+    },
+    {
+      "id": "HM-S028",
+      "group": "category_color",
+      "query": "váy đầm màu xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 110
+    },
+    {
+      "id": "HM-S029",
+      "group": "category_color",
+      "query": "áo hoodie trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 20
+    },
+    {
+      "id": "HM-S030",
+      "group": "category_color",
+      "query": "áo sơ mi màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 164
+    },
+    {
+      "id": "HM-S031",
+      "group": "category_color",
+      "query": "áo ba lỗ màu hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 25
+    },
+    {
+      "id": "HM-S032",
+      "group": "category_color",
+      "query": "quần short đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 72
+    },
+    {
+      "id": "HM-S033",
+      "group": "category_color",
+      "query": "áo len màu tím",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-S034",
+      "group": "category_color",
+      "query": "quần jean đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 68
+    },
+    {
+      "id": "HM-S035",
+      "group": "category_color",
+      "query": "chân váy be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 53
+    },
+    {
+      "id": "HM-S036",
+      "group": "category_color",
+      "query": "áo khoác đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 22
+    },
+    {
+      "id": "HM-S037",
+      "group": "category_color",
+      "query": "áo polo trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-S038",
+      "group": "category_color",
+      "query": "quần jean trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 17
+    },
+    {
+      "id": "HM-S039",
+      "group": "category_color",
+      "query": "áo len đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 200
+    },
+    {
+      "id": "HM-S040",
+      "group": "category_color",
+      "query": "quần âu hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 40
+    },
+    {
+      "id": "HM-S041",
+      "group": "category_color",
+      "query": "áo sơ mi xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 62
+    },
+    {
+      "id": "HM-S042",
+      "group": "category_color",
+      "query": "áo ba lỗ vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 13
+    },
+    {
+      "id": "HM-S043",
+      "group": "category_color",
+      "query": "váy đầm tím",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-S044",
+      "group": "category_color",
+      "query": "áo thun hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 111
+    },
+    {
+      "id": "HM-S045",
+      "group": "category_color",
+      "query": "chân váy xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S046",
+      "group": "category_color",
+      "query": "áo hoodie be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 39
+    },
+    {
+      "id": "HM-S047",
+      "group": "category_color",
+      "query": "quần short đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S048",
+      "group": "category_color",
+      "query": "áo khoác hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 34
+    },
+    {
+      "id": "HM-S049",
+      "group": "category_color",
+      "query": "áo thun tím",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 14
+    },
+    {
+      "id": "HM-S050",
+      "group": "category_color",
+      "query": "áo hoodie màu vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-S051",
+      "group": "category_color",
+      "query": "chân váy đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 21
+    },
+    {
+      "id": "HM-S052",
+      "group": "category_color",
+      "query": "quần short xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 142
+    },
+    {
+      "id": "HM-S053",
+      "group": "category_color",
+      "query": "áo khoác be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 110
+    },
+    {
+      "id": "HM-S054",
+      "group": "category_color",
+      "query": "áo polo đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 16
+    },
+    {
+      "id": "HM-S055",
+      "group": "category_color",
+      "query": "váy đầm trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 138
+    },
+    {
+      "id": "HM-S056",
+      "group": "category_color",
+      "query": "áo sơ mi be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 103
+    },
+    {
+      "id": "HM-S057",
+      "group": "category_color",
+      "query": "quần jean xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 34
+    },
+    {
+      "id": "HM-S058",
+      "group": "category_color",
+      "query": "áo ba lỗ màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 69
+    },
+    {
+      "id": "HM-S059",
+      "group": "category_color",
+      "query": "áo len màu vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 40
+    },
+    {
+      "id": "HM-S060",
+      "group": "category_color",
+      "query": "quần âu màu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 104
+    },
+    {
+      "id": "HM-S061",
+      "group": "category_color",
+      "query": "áo len màu hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 89
+    },
+    {
+      "id": "HM-S062",
+      "group": "category_color",
+      "query": "váy đầm be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 153
+    },
+    {
+      "id": "HM-S063",
+      "group": "category_color",
+      "query": "áo sơ mi đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 135
+    },
+    {
+      "id": "HM-S064",
+      "group": "category_color",
+      "query": "chân váy xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 18
+    },
+    {
+      "id": "HM-S065",
+      "group": "category_color",
+      "query": "quần âu nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 98
+    },
+    {
+      "id": "HM-S066",
+      "group": "category_color",
+      "query": "áo khoác xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 70
+    },
+    {
+      "id": "HM-S067",
+      "group": "category_color",
+      "query": "quần short be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 61
+    },
+    {
+      "id": "HM-S068",
+      "group": "category_color",
+      "query": "áo hoodie nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 20
+    },
+    {
+      "id": "HM-S069",
+      "group": "category_color",
+      "query": "áo thun màu vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 50
+    },
+    {
+      "id": "HM-S070",
+      "group": "category_color",
+      "query": "áo ba lỗ xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 18
+    },
+    {
+      "id": "HM-S071",
+      "group": "category_color",
+      "query": "quần jean màu xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-S072",
+      "group": "category_color",
+      "query": "áo polo xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S073",
+      "group": "category_color",
+      "query": "áo len đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 102
+    },
+    {
+      "id": "HM-S074",
+      "group": "category_color",
+      "query": "áo thun đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 201
+    },
+    {
+      "id": "HM-S075",
+      "group": "category_color",
+      "query": "quần âu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 38
+    },
+    {
+      "id": "HM-S076",
+      "group": "unaccented",
+      "query": "vay dam vang ngan tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-S077",
+      "group": "unaccented",
+      "query": "ao thun trang ngan tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 48
+    },
+    {
+      "id": "HM-S078",
+      "group": "unaccented",
+      "query": "ao hoodie vang tron",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-S079",
+      "group": "unaccented",
+      "query": "vay dam do tron",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 40
+    },
+    {
+      "id": "HM-S080",
+      "group": "unaccented",
+      "query": "quan short hong",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 18
+    },
+    {
+      "id": "HM-S081",
+      "group": "unaccented",
+      "query": "vay dam xam tron",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 27
+    },
+    {
+      "id": "HM-S082",
+      "group": "unaccented",
+      "query": "ao thun den soc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S083",
+      "group": "unaccented",
+      "query": "ao thun nau soc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S084",
+      "group": "unaccented",
+      "query": "ao hoodie do tron",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S085",
+      "group": "unaccented",
+      "query": "ao so mi xanh la ngan tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S086",
+      "group": "unaccented",
+      "query": "ao len xanh duong tron",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 98
+    },
+    {
+      "id": "HM-S087",
+      "group": "unaccented",
+      "query": "chan vay be tron",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 30
+    },
+    {
+      "id": "HM-S088",
+      "group": "unaccented",
+      "query": "quan short xanh la",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 45
+    },
+    {
+      "id": "HM-S089",
+      "group": "unaccented",
+      "query": "vay dam xanh la tron",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 59
+    },
+    {
+      "id": "HM-S090",
+      "group": "unaccented",
+      "query": "chan vay den",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 81
+    },
+    {
+      "id": "HM-S091",
+      "group": "unaccented",
+      "query": "ao so mi hong ngan tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-S092",
+      "group": "unaccented",
+      "query": "ao thun xanh la dai tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 28
+    },
+    {
+      "id": "HM-S093",
+      "group": "unaccented",
+      "query": "ao so mi hong",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 47
+    },
+    {
+      "id": "HM-S094",
+      "group": "unaccented",
+      "query": "ao hoodie be tron",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 18
+    },
+    {
+      "id": "HM-S095",
+      "group": "unaccented",
+      "query": "vay dam den caro",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "caro"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-S096",
+      "group": "unaccented",
+      "query": "ao ba lo den",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 74
+    },
+    {
+      "id": "HM-S097",
+      "group": "unaccented",
+      "query": "ao so mi be caro",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "caro"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-S098",
+      "group": "unaccented",
+      "query": "ao len vang soc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-S099",
+      "group": "unaccented",
+      "query": "ao so mi xanh duong caro",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "caro"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 17
+    },
+    {
+      "id": "HM-S100",
+      "group": "unaccented",
+      "query": "quan short vang",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 14
+    },
+    {
+      "id": "HM-S101",
+      "group": "unaccented",
+      "query": "ao len hong tron",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 53
+    },
+    {
+      "id": "HM-S102",
+      "group": "unaccented",
+      "query": "ao khoac do",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 22
+    },
+    {
+      "id": "HM-S103",
+      "group": "unaccented",
+      "query": "chan vay nau",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 21
+    },
+    {
+      "id": "HM-S104",
+      "group": "unaccented",
+      "query": "quan au do",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 38
+    },
+    {
+      "id": "HM-S105",
+      "group": "unaccented",
+      "query": "ao len trang soc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S106",
+      "group": "unaccented",
+      "query": "ao khoac xanh duong dai tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-S107",
+      "group": "unaccented",
+      "query": "ao len hong dai tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 51
+    },
+    {
+      "id": "HM-S108",
+      "group": "unaccented",
+      "query": "quan jean xanh duong",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 258
+    },
+    {
+      "id": "HM-S109",
+      "group": "unaccented",
+      "query": "quan au trang caro",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "caro"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-S110",
+      "group": "unaccented",
+      "query": "ao khoac nau tron",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 73
+    },
+    {
+      "id": "HM-S111",
+      "group": "unaccented",
+      "query": "ao polo xanh duong",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 18
+    },
+    {
+      "id": "HM-S112",
+      "group": "unaccented",
+      "query": "ao polo be tron",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S113",
+      "group": "unaccented",
+      "query": "ao khoac xanh duong tron",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 76
+    },
+    {
+      "id": "HM-S114",
+      "group": "unaccented",
+      "query": "ao thun vang",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 50
+    },
+    {
+      "id": "HM-S115",
+      "group": "unaccented",
+      "query": "quan jean xanh duong tron",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 254
+    },
+    {
+      "id": "HM-S116",
+      "group": "unaccented",
+      "query": "quan short do",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S117",
+      "group": "unaccented",
+      "query": "quan au hong",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 40
+    },
+    {
+      "id": "HM-S118",
+      "group": "unaccented",
+      "query": "ao thun cam",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "cam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 26
+    },
+    {
+      "id": "HM-S119",
+      "group": "unaccented",
+      "query": "ao khoac den",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 146
+    },
+    {
+      "id": "HM-S120",
+      "group": "unaccented",
+      "query": "ao ba lo xanh la tron",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S121",
+      "group": "pattern",
+      "query": "quần âu xanh dương trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 108
+    },
+    {
+      "id": "HM-S122",
+      "group": "pattern",
+      "query": "áo len sọc màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S123",
+      "group": "pattern",
+      "query": "quần jean đen trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 66
+    },
+    {
+      "id": "HM-S124",
+      "group": "pattern",
+      "query": "áo thun hồng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 46
+    },
+    {
+      "id": "HM-S125",
+      "group": "pattern",
+      "query": "áo ba lỗ đỏ trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-S126",
+      "group": "pattern",
+      "query": "quần short in hình màu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-S127",
+      "group": "pattern",
+      "query": "áo hoodie in hình màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-S128",
+      "group": "pattern",
+      "query": "áo sơ mi vàng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S129",
+      "group": "pattern",
+      "query": "áo khoác in hình màu xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S130",
+      "group": "pattern",
+      "query": "váy đầm be trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 62
+    },
+    {
+      "id": "HM-S131",
+      "group": "pattern",
+      "query": "chân váy đỏ trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S132",
+      "group": "pattern",
+      "query": "áo polo be trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S133",
+      "group": "pattern",
+      "query": "chân váy be in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 14
+    },
+    {
+      "id": "HM-S134",
+      "group": "pattern",
+      "query": "áo hoodie trắng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-S135",
+      "group": "pattern",
+      "query": "áo len nâu trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 66
+    },
+    {
+      "id": "HM-S136",
+      "group": "pattern",
+      "query": "áo khoác nâu trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 73
+    },
+    {
+      "id": "HM-S137",
+      "group": "pattern",
+      "query": "áo ba lỗ nâu trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 16
+    },
+    {
+      "id": "HM-S138",
+      "group": "pattern",
+      "query": "quần jean xanh dương trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 254
+    },
+    {
+      "id": "HM-S139",
+      "group": "pattern",
+      "query": "váy đầm chấm bi màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "chấm bi"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-S140",
+      "group": "pattern",
+      "query": "quần short in hình màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 25
+    },
+    {
+      "id": "HM-S141",
+      "group": "pattern",
+      "query": "áo thun hồng in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 32
+    },
+    {
+      "id": "HM-S142",
+      "group": "pattern",
+      "query": "quần âu xanh dương sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-S143",
+      "group": "pattern",
+      "query": "áo polo xanh lá trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-S144",
+      "group": "pattern",
+      "query": "áo sơ mi caro màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "caro"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 17
+    },
+    {
+      "id": "HM-S145",
+      "group": "pattern",
+      "query": "áo hoodie vàng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-S146",
+      "group": "pattern",
+      "query": "áo khoác đen trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 117
+    },
+    {
+      "id": "HM-S147",
+      "group": "pattern",
+      "query": "áo polo trắng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S148",
+      "group": "pattern",
+      "query": "quần âu caro màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "caro"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-S149",
+      "group": "pattern",
+      "query": "chân váy xanh dương trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 43
+    },
+    {
+      "id": "HM-S150",
+      "group": "pattern",
+      "query": "áo len vàng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 24
+    },
+    {
+      "id": "HM-S151",
+      "group": "pattern",
+      "query": "quần short vàng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S152",
+      "group": "pattern",
+      "query": "váy đầm tím trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "tím"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-S153",
+      "group": "pattern",
+      "query": "áo thun đỏ sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S154",
+      "group": "pattern",
+      "query": "áo sơ mi xanh dương trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 68
+    },
+    {
+      "id": "HM-S155",
+      "group": "pattern",
+      "query": "áo ba lỗ đen in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-S156",
+      "group": "pattern",
+      "query": "quần jean trắng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 17
+    },
+    {
+      "id": "HM-S157",
+      "group": "pattern",
+      "query": "quần jean be trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S158",
+      "group": "pattern",
+      "query": "chân váy đen in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S159",
+      "group": "pattern",
+      "query": "áo len đỏ in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 19
+    },
+    {
+      "id": "HM-S160",
+      "group": "pattern",
+      "query": "áo thun be sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 13
+    },
+    {
+      "id": "HM-S161",
+      "group": "pattern",
+      "query": "áo sơ mi xanh dương chấm bi",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "chấm bi"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-S162",
+      "group": "pattern",
+      "query": "áo hoodie xanh dương trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-S163",
+      "group": "pattern",
+      "query": "quần short đỏ trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S164",
+      "group": "pattern",
+      "query": "áo ba lỗ be in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S165",
+      "group": "pattern",
+      "query": "quần âu trắng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 23
+    },
+    {
+      "id": "HM-S166",
+      "group": "pattern",
+      "query": "áo polo xanh dương trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 13
+    },
+    {
+      "id": "HM-S167",
+      "group": "pattern",
+      "query": "váy đầm xanh dương in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 63
+    },
+    {
+      "id": "HM-S168",
+      "group": "pattern",
+      "query": "áo khoác in hình màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-S169",
+      "group": "pattern",
+      "query": "quần jean xanh lá trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S170",
+      "group": "pattern",
+      "query": "áo sơ mi xanh dương sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 30
+    },
+    {
+      "id": "HM-S171",
+      "group": "pattern",
+      "query": "quần âu đen trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 159
+    },
+    {
+      "id": "HM-S172",
+      "group": "pattern",
+      "query": "váy đầm đỏ trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 40
+    },
+    {
+      "id": "HM-S173",
+      "group": "pattern",
+      "query": "quần short in hình màu nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S174",
+      "group": "pattern",
+      "query": "áo khoác xám in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-S175",
+      "group": "pattern",
+      "query": "áo len xanh dương sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 26
+    },
+    {
+      "id": "HM-S176",
+      "group": "pattern",
+      "query": "áo polo đen trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S177",
+      "group": "pattern",
+      "query": "chân váy nâu trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-S178",
+      "group": "pattern",
+      "query": "áo ba lỗ trắng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 41
+    },
+    {
+      "id": "HM-S179",
+      "group": "pattern",
+      "query": "áo hoodie nâu trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S180",
+      "group": "pattern",
+      "query": "áo thun in hình màu cam",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "cam"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-S181",
+      "group": "sleeve",
+      "query": "áo sơ mi xanh lá dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 34
+    },
+    {
+      "id": "HM-S182",
+      "group": "sleeve",
+      "query": "áo ba lỗ đen sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 16
+    },
+    {
+      "id": "HM-S183",
+      "group": "sleeve",
+      "query": "áo thun xanh lá dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 28
+    },
+    {
+      "id": "HM-S184",
+      "group": "sleeve",
+      "query": "váy đầm xám ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S185",
+      "group": "sleeve",
+      "query": "áo len dài tay màu tím",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "tím"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S186",
+      "group": "sleeve",
+      "query": "áo polo xanh lá ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-S187",
+      "group": "sleeve",
+      "query": "áo khoác nâu dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-S188",
+      "group": "sleeve",
+      "query": "áo hoodie đỏ dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S189",
+      "group": "sleeve",
+      "query": "áo thun ngắn tay màu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 25
+    },
+    {
+      "id": "HM-S190",
+      "group": "sleeve",
+      "query": "váy đầm cam sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "cam"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-S191",
+      "group": "sleeve",
+      "query": "áo polo ngắn tay màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-S192",
+      "group": "sleeve",
+      "query": "áo khoác xanh lá dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-S193",
+      "group": "sleeve",
+      "query": "áo hoodie xám dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 21
+    },
+    {
+      "id": "HM-S194",
+      "group": "sleeve",
+      "query": "áo sơ mi đỏ dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 24
+    },
+    {
+      "id": "HM-S195",
+      "group": "sleeve",
+      "query": "áo ba lỗ sát nách màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S196",
+      "group": "sleeve",
+      "query": "áo len be dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 125
+    },
+    {
+      "id": "HM-S197",
+      "group": "sleeve",
+      "query": "áo len hồng dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 51
+    },
+    {
+      "id": "HM-S198",
+      "group": "sleeve",
+      "query": "áo thun dài tay màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 43
+    },
+    {
+      "id": "HM-S199",
+      "group": "sleeve",
+      "query": "áo polo be dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-S200",
+      "group": "sleeve",
+      "query": "áo khoác xanh dương dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-S201",
+      "group": "sleeve",
+      "query": "áo hoodie dài tay màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 22
+    },
+    {
+      "id": "HM-S202",
+      "group": "sleeve",
+      "query": "váy đầm dài tay màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 19
+    },
+    {
+      "id": "HM-S203",
+      "group": "sleeve",
+      "query": "áo sơ mi hồng dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 19
+    },
+    {
+      "id": "HM-S204",
+      "group": "sleeve",
+      "query": "áo ba lỗ trắng sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 14
+    },
+    {
+      "id": "HM-S205",
+      "group": "sleeve",
+      "query": "váy đầm hồng dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-S206",
+      "group": "sleeve",
+      "query": "áo polo trắng dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-S207",
+      "group": "sleeve",
+      "query": "áo len nâu dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 56
+    },
+    {
+      "id": "HM-S208",
+      "group": "sleeve",
+      "query": "áo thun hồng dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 38
+    },
+    {
+      "id": "HM-S209",
+      "group": "sleeve",
+      "query": "áo hoodie hồng dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S210",
+      "group": "sleeve",
+      "query": "áo khoác be dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 17
+    },
+    {
+      "id": "HM-S211",
+      "group": "sleeve",
+      "query": "áo ba lỗ hồng sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-S212",
+      "group": "sleeve",
+      "query": "áo sơ mi xanh dương sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S213",
+      "group": "sleeve",
+      "query": "áo khoác đen dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 23
+    },
+    {
+      "id": "HM-S214",
+      "group": "sleeve",
+      "query": "áo sơ mi be sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-S215",
+      "group": "sleeve",
+      "query": "váy đầm đỏ sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S216",
+      "group": "sleeve",
+      "query": "áo polo xanh dương ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 13
+    },
+    {
+      "id": "HM-S217",
+      "group": "sleeve",
+      "query": "áo thun ngắn tay màu xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 31
+    },
+    {
+      "id": "HM-S218",
+      "group": "sleeve",
+      "query": "áo len dài tay màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 81
+    },
+    {
+      "id": "HM-S219",
+      "group": "sleeve",
+      "query": "áo hoodie đen dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 23
+    },
+    {
+      "id": "HM-S220",
+      "group": "sleeve",
+      "query": "áo khoác dài tay màu hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-S221",
+      "group": "sleeve",
+      "query": "áo sơ mi trắng ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 25
+    },
+    {
+      "id": "HM-S222",
+      "group": "sleeve",
+      "query": "áo len dài tay màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 127
+    },
+    {
+      "id": "HM-S223",
+      "group": "sleeve",
+      "query": "áo hoodie xanh dương dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 19
+    },
+    {
+      "id": "HM-S224",
+      "group": "sleeve",
+      "query": "áo thun nâu dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 24
+    },
+    {
+      "id": "HM-S225",
+      "group": "sleeve",
+      "query": "áo polo đen ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-S226",
+      "group": "sleeve",
+      "query": "váy đầm sát nách màu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S227",
+      "group": "sleeve",
+      "query": "áo hoodie dài tay màu nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S228",
+      "group": "sleeve",
+      "query": "áo polo đen dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-S229",
+      "group": "sleeve",
+      "query": "áo thun hồng ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 20
+    },
+    {
+      "id": "HM-S230",
+      "group": "sleeve",
+      "query": "áo khoác dài tay màu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-S231",
+      "group": "sleeve",
+      "query": "áo len dài tay màu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 67
+    },
+    {
+      "id": "HM-S232",
+      "group": "sleeve",
+      "query": "áo sơ mi xanh dương dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 88
+    },
+    {
+      "id": "HM-S233",
+      "group": "sleeve",
+      "query": "váy đầm đen dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 90
+    },
+    {
+      "id": "HM-S234",
+      "group": "sleeve",
+      "query": "áo thun dài tay màu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 35
+    },
+    {
+      "id": "HM-S235",
+      "group": "sleeve",
+      "query": "áo hoodie dài tay màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S236",
+      "group": "sleeve",
+      "query": "áo len dài tay màu vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 27
+    },
+    {
+      "id": "HM-S237",
+      "group": "sleeve",
+      "query": "áo sơ mi vàng dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-S238",
+      "group": "sleeve",
+      "query": "áo khoác vàng dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-S239",
+      "group": "sleeve",
+      "query": "váy đầm nâu ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-S240",
+      "group": "sleeve",
+      "query": "áo len dài tay màu cam",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "cam"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 14
+    },
+    {
+      "id": "HM-S241",
+      "group": "multi_attribute",
+      "query": "váy đầm hồng sát nách in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-S242",
+      "group": "multi_attribute",
+      "query": "áo hoodie nam màu nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "gender": [
+              "nam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-S243",
+      "group": "multi_attribute",
+      "query": "áo hoodie trắng dài tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-S244",
+      "group": "multi_attribute",
+      "query": "áo len nam màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "be"
+            ],
+            "gender": [
+              "nam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 30
+    },
+    {
+      "id": "HM-S245",
+      "group": "multi_attribute",
+      "query": "áo sơ mi hồng dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S246",
+      "group": "multi_attribute",
+      "query": "áo hoodie nam màu xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "gender": [
+              "nam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-S247",
+      "group": "multi_attribute",
+      "query": "áo khoác nam màu xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "gender": [
+              "nam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 17
+    },
+    {
+      "id": "HM-S248",
+      "group": "multi_attribute",
+      "query": "áo hoodie nữ màu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xám"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S249",
+      "group": "multi_attribute",
+      "query": "áo sơ mi xanh dương dài tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-S250",
+      "group": "multi_attribute",
+      "query": "áo thun nâu ngắn tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 14
+    },
+    {
+      "id": "HM-S251",
+      "group": "multi_attribute",
+      "query": "chân váy nữ màu xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 17
+    },
+    {
+      "id": "HM-S252",
+      "group": "multi_attribute",
+      "query": "áo ba lỗ nữ màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 44
+    },
+    {
+      "id": "HM-S253",
+      "group": "multi_attribute",
+      "query": "áo thun đỏ dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-S254",
+      "group": "multi_attribute",
+      "query": "áo hoodie đỏ dài tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-S255",
+      "group": "multi_attribute",
+      "query": "áo sơ mi nam màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "gender": [
+              "nam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 47
+    },
+    {
+      "id": "HM-S256",
+      "group": "multi_attribute",
+      "query": "áo khoác nam màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "be"
+            ],
+            "gender": [
+              "nam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 22
+    },
+    {
+      "id": "HM-S257",
+      "group": "multi_attribute",
+      "query": "áo hoodie xanh dương dài tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 8
+    },
+    {
+      "id": "HM-S258",
+      "group": "multi_attribute",
+      "query": "váy đầm nữ màu vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 31
+    },
+    {
+      "id": "HM-S259",
+      "group": "multi_attribute",
+      "query": "chân váy nữ màu cam",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "cam"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-S260",
+      "group": "multi_attribute",
+      "query": "áo sơ mi nam màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "gender": [
+              "nam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 27
+    },
+    {
+      "id": "HM-S261",
+      "group": "multi_attribute",
+      "query": "áo len nam màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "gender": [
+              "nam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 22
+    },
+    {
+      "id": "HM-S262",
+      "group": "multi_attribute",
+      "query": "váy đầm đỏ ngắn tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-S263",
+      "group": "multi_attribute",
+      "query": "quần âu nữ màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "be"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 90
+    },
+    {
+      "id": "HM-S264",
+      "group": "multi_attribute",
+      "query": "quần âu nữ màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 39
+    },
+    {
+      "id": "HM-S265",
+      "group": "multi_attribute",
+      "query": "váy đầm nữ màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đen"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 284
+    },
+    {
+      "id": "HM-S266",
+      "group": "multi_attribute",
+      "query": "áo hoodie nữ màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "đen"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 18
+    },
+    {
+      "id": "HM-S267",
+      "group": "multi_attribute",
+      "query": "áo hoodie xám dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-S268",
+      "group": "multi_attribute",
+      "query": "áo khoác be dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 17
+    },
+    {
+      "id": "HM-S269",
+      "group": "multi_attribute",
+      "query": "áo thun đen dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 32
+    },
+    {
+      "id": "HM-S270",
+      "group": "multi_attribute",
+      "query": "áo hoodie nam màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "be"
+            ],
+            "gender": [
+              "nam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 20
+    },
+    {
+      "id": "HM-S271",
+      "group": "multi_attribute",
+      "query": "áo thun đen dài tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 20
+    },
+    {
+      "id": "HM-S272",
+      "group": "multi_attribute",
+      "query": "váy đầm trắng sát nách in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 18
+    },
+    {
+      "id": "HM-S273",
+      "group": "multi_attribute",
+      "query": "áo ba lỗ nam màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "gender": [
+              "nam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-S274",
+      "group": "multi_attribute",
+      "query": "chân váy nữ màu vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-S275",
+      "group": "multi_attribute",
+      "query": "áo hoodie nữ màu hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    },
+    {
+      "id": "HM-S276",
+      "group": "multi_attribute",
+      "query": "váy đầm nữ màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "be"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 134
+    },
+    {
+      "id": "HM-S277",
+      "group": "multi_attribute",
+      "query": "váy đầm be dài tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S278",
+      "group": "multi_attribute",
+      "query": "áo khoác nữ màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "be"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 64
+    },
+    {
+      "id": "HM-S279",
+      "group": "multi_attribute",
+      "query": "áo thun trắng ngắn tay sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S280",
+      "group": "multi_attribute",
+      "query": "áo ba lỗ trắng sát nách in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 5
+    },
+    {
+      "id": "HM-S281",
+      "group": "multi_attribute",
+      "query": "áo len đỏ dài tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 14
+    },
+    {
+      "id": "HM-S282",
+      "group": "multi_attribute",
+      "query": "áo thun nam màu nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "gender": [
+              "nam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S283",
+      "group": "multi_attribute",
+      "query": "áo len xanh lá dài tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S284",
+      "group": "multi_attribute",
+      "query": "áo len nam màu xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "gender": [
+              "nam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 40
+    },
+    {
+      "id": "HM-S285",
+      "group": "multi_attribute",
+      "query": "váy đầm nữ màu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 54
+    },
+    {
+      "id": "HM-S286",
+      "group": "multi_attribute",
+      "query": "áo len xanh lá dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 42
+    },
+    {
+      "id": "HM-S287",
+      "group": "multi_attribute",
+      "query": "áo thun be dài tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-S288",
+      "group": "multi_attribute",
+      "query": "áo thun nữ màu vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 23
+    },
+    {
+      "id": "HM-S289",
+      "group": "multi_attribute",
+      "query": "áo thun hồng dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 11
+    },
+    {
+      "id": "HM-S290",
+      "group": "multi_attribute",
+      "query": "váy đầm nâu dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-S291",
+      "group": "multi_attribute",
+      "query": "áo len hồng dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 28
+    },
+    {
+      "id": "HM-S292",
+      "group": "multi_attribute",
+      "query": "áo thun nữ màu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 32
+    },
+    {
+      "id": "HM-S293",
+      "group": "multi_attribute",
+      "query": "áo thun xanh dương dài tay sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 10
+    },
+    {
+      "id": "HM-S294",
+      "group": "multi_attribute",
+      "query": "áo khoác xanh lá dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 9
+    },
+    {
+      "id": "HM-S295",
+      "group": "multi_attribute",
+      "query": "áo hoodie nam màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "gender": [
+              "nam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-S296",
+      "group": "multi_attribute",
+      "query": "áo thun nữ màu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 133
+    },
+    {
+      "id": "HM-S297",
+      "group": "multi_attribute",
+      "query": "váy đầm xanh lá dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 15
+    },
+    {
+      "id": "HM-S298",
+      "group": "multi_attribute",
+      "query": "áo sơ mi nam màu hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "gender": [
+              "nam"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 6
+    },
+    {
+      "id": "HM-S299",
+      "group": "multi_attribute",
+      "query": "áo thun nữ màu cam",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "cam"
+            ],
+            "gender": [
+              "nữ"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 12
+    },
+    {
+      "id": "HM-S300",
+      "group": "multi_attribute",
+      "query": "áo thun vàng dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ],
+      "hm_target_count": 7
+    }
+  ]
+}

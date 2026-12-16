@@ -1,0 +1,367 @@
+{
+    "mode":  "baseline",
+    "started_at":  "2026-12-14T04:40:35.3532093+00:00",
+    "cases_sha256":  "89c789e9518397ecf92a79c2551bf9c3f41a1be2bb6a259f6cf4a8339c401349",
+    "rows":  [
+                 {
+                     "case_id":  "I01",
+                     "group":  "crop",
+                     "expected_image_id":  1678,
+                     "fixture_sha256":  "c958447a6173bccd5cb18e122f79b34ede6dcd5e3fca7ebaea1564d0a810491c",
+                     "target_rank":  1,
+                     "elapsed_ms":  394.68,
+                     "ranked_ids":  [
+                                        1678,
+                                        1699,
+                                        1691,
+                                        1703,
+                                        1685,
+                                        1690,
+                                        1680,
+                                        1683,
+                                        1686,
+                                        1405
+                                    ]
+                 },
+                 {
+                     "case_id":  "I02",
+                     "group":  "crop",
+                     "expected_image_id":  3018,
+                     "fixture_sha256":  "1744f9a7b5aa5f423d166b77c16d714b0aa1605596a573465a1a23b20fb3d6fb",
+                     "target_rank":  1,
+                     "elapsed_ms":  418.35,
+                     "ranked_ids":  [
+                                        3018,
+                                        240,
+                                        952,
+                                        2694,
+                                        231,
+                                        203,
+                                        2693,
+                                        953,
+                                        269,
+                                        290
+                                    ]
+                 },
+                 {
+                     "case_id":  "I03",
+                     "group":  "crop",
+                     "expected_image_id":  1002,
+                     "fixture_sha256":  "45d1e36c0f0b35a9a25e7e62631ca7682abd9ecccb5349b87d1b6792ffbda583",
+                     "target_rank":  1,
+                     "elapsed_ms":  361.15,
+                     "ranked_ids":  [
+                                        1002,
+                                        1077,
+                                        854,
+                                        962,
+                                        1106,
+                                        848,
+                                        829,
+                                        315,
+                                        734,
+                                        1220
+                                    ]
+                 },
+                 {
+                     "case_id":  "I04",
+                     "group":  "crop",
+                     "expected_image_id":  2748,
+                     "fixture_sha256":  "c323080f4d889b2123736d7834a9a577ff7f672a50d60c985b572d7ffde90fe4",
+                     "target_rank":  1,
+                     "elapsed_ms":  535.75,
+                     "ranked_ids":  [
+                                        2748,
+                                        2826,
+                                        2825,
+                                        2747,
+                                        2824,
+                                        2746,
+                                        2828,
+                                        2822,
+                                        2835,
+                                        2744
+                                    ]
+                 },
+                 {
+                     "case_id":  "I05",
+                     "group":  "crop",
+                     "expected_image_id":  2868,
+                     "fixture_sha256":  "ad03a0e46c60747c9d8f2f342825fe04f0f45aee9ac1981e173e0424d2c8305f",
+                     "target_rank":  1,
+                     "elapsed_ms":  334.8,
+                     "ranked_ids":  [
+                                        2868,
+                                        2847,
+                                        2877,
+                                        2963,
+                                        2878,
+                                        2837,
+                                        2867,
+                                        2698,
+                                        2846,
+                                        2880
+                                    ]
+                 },
+                 {
+                     "case_id":  "I06",
+                     "group":  "crop",
+                     "expected_image_id":  1739,
+                     "fixture_sha256":  "b54559febca5bde4b4812a60efdea968e906136642e24e834c80aac5b12d9648",
+                     "target_rank":  1,
+                     "elapsed_ms":  419.32,
+                     "ranked_ids":  [
+                                        1739,
+                                        1536,
+                                        345,
+                                        725,
+                                        1569,
+                                        1064,
+                                        756,
+                                        1377,
+                                        1319,
+                                        1138
+                                    ]
+                 },
+                 {
+                     "case_id":  "I07",
+                     "group":  "background",
+                     "expected_image_id":  1691,
+                     "fixture_sha256":  "1f3ed3b2150b0d5452e0bdf016410aa3a63ab6639c92337cac0a1a470c5a731c",
+                     "target_rank":  1,
+                     "elapsed_ms":  318.62,
+                     "ranked_ids":  [
+                                        1691,
+                                        1684,
+                                        1659,
+                                        1268,
+                                        1678,
+                                        1352,
+                                        1616,
+                                        321,
+                                        1657,
+                                        1240
+                                    ]
+                 },
+                 {
+                     "case_id":  "I08",
+                     "group":  "background",
+                     "expected_image_id":  1844,
+                     "fixture_sha256":  "c3ef129fbfb60ac122b1840cfa79c0ae0f8c7febbc0ac8277dfec4467499a722",
+                     "target_rank":  1,
+                     "elapsed_ms":  375.88,
+                     "ranked_ids":  [
+                                        1844,
+                                        1770,
+                                        301,
+                                        733,
+                                        1786,
+                                        1842,
+                                        284,
+                                        2653,
+                                        265,
+                                        228
+                                    ]
+                 },
+                 {
+                     "case_id":  "I09",
+                     "group":  "background",
+                     "expected_image_id":  2748,
+                     "fixture_sha256":  "0978466f2405004c989e318b390b1e026a4b46b069bacbd869c2e57c7041d34b",
+                     "target_rank":  4,
+                     "elapsed_ms":  305.54,
+                     "ranked_ids":  [
+                                        2593,
+                                        2686,
+                                        1940,
+                                        2748,
+                                        2619,
+                                        2730,
+                                        2824,
+                                        2888,
+                                        1234,
+                                        2180
+                                    ]
+                 },
+                 {
+                     "case_id":  "I10",
+                     "group":  "background",
+                     "expected_image_id":  2877,
+                     "fixture_sha256":  "86c8bc342199d7c2103c726175adccb6fe576e695658f2b4caf7ea50758d1b7b",
+                     "target_rank":  1,
+                     "elapsed_ms":  438.83,
+                     "ranked_ids":  [
+                                        2877,
+                                        934,
+                                        2698,
+                                        936,
+                                        478,
+                                        677,
+                                        432,
+                                        2867,
+                                        101,
+                                        1243
+                                    ]
+                 },
+                 {
+                     "case_id":  "I11",
+                     "group":  "background",
+                     "expected_image_id":  1739,
+                     "fixture_sha256":  "2ea110cf4e884e70993dbf9b86a5a02dcfb6538ad69d24388700d20992e7e3cd",
+                     "target_rank":  1,
+                     "elapsed_ms":  445.24,
+                     "ranked_ids":  [
+                                        1739,
+                                        836,
+                                        1536,
+                                        935,
+                                        345,
+                                        725,
+                                        1377,
+                                        936,
+                                        1138,
+                                        1064
+                                    ]
+                 },
+                 {
+                     "case_id":  "I12",
+                     "group":  "background",
+                     "expected_image_id":  2630,
+                     "fixture_sha256":  "41550e1a304503ee49a9db802c06574bd37ed4ea916151337f9b946d95da43e0",
+                     "target_rank":  1,
+                     "elapsed_ms":  524.55,
+                     "ranked_ids":  [
+                                        2630,
+                                        107,
+                                        2686,
+                                        2619,
+                                        2631,
+                                        2652,
+                                        2577,
+                                        1940,
+                                        2201,
+                                        2615
+                                    ]
+                 },
+                 {
+                     "case_id":  "I13",
+                     "group":  "background",
+                     "expected_image_id":  1002,
+                     "fixture_sha256":  "336f53892f0f5dc55f8ef0d440b0930d5d558547ca0ccc224b3e7db82f7e4ca9",
+                     "target_rank":  5,
+                     "elapsed_ms":  557.17,
+                     "ranked_ids":  [
+                                        1547,
+                                        1077,
+                                        1576,
+                                        1815,
+                                        1002,
+                                        317,
+                                        1584,
+                                        962,
+                                        1091,
+                                        1079
+                                    ]
+                 },
+                 {
+                     "case_id":  "I14",
+                     "group":  "background",
+                     "expected_image_id":  3018,
+                     "fixture_sha256":  "d2c7865328edada0d8530a0febca942582bb50db06a8a42c46d49ff383518f25",
+                     "target_rank":  1,
+                     "elapsed_ms":  396.29,
+                     "ranked_ids":  [
+                                        3018,
+                                        952,
+                                        269,
+                                        222,
+                                        2694,
+                                        290,
+                                        299,
+                                        240,
+                                        953,
+                                        391
+                                    ]
+                 },
+                 {
+                     "case_id":  "I15",
+                     "group":  "resize",
+                     "expected_image_id":  1077,
+                     "fixture_sha256":  "82acefd24dbef46618189c4bd040d64237f3ea39d1aa09db9e7345dfe94c61f1",
+                     "target_rank":  1,
+                     "elapsed_ms":  288.55,
+                     "ranked_ids":  [
+                                        1077,
+                                        1002,
+                                        829,
+                                        854,
+                                        962,
+                                        315,
+                                        1106,
+                                        1815,
+                                        2897,
+                                        2928
+                                    ]
+                 },
+                 {
+                     "case_id":  "I16",
+                     "group":  "resize",
+                     "expected_image_id":  956,
+                     "fixture_sha256":  "af3004fbd76484e880a609c8e8956da4b664a394a74dede791e14b092f132cf3",
+                     "target_rank":  1,
+                     "elapsed_ms":  290.46,
+                     "ranked_ids":  [
+                                        956,
+                                        954,
+                                        252,
+                                        393,
+                                        216,
+                                        270,
+                                        261,
+                                        273,
+                                        401,
+                                        952
+                                    ]
+                 },
+                 {
+                     "case_id":  "I17",
+                     "group":  "resize",
+                     "expected_image_id":  2630,
+                     "fixture_sha256":  "276a935dbdcc209ae35eaf59e761868251bf706dc9fcf273b1743841c494bd63",
+                     "target_rank":  1,
+                     "elapsed_ms":  243.6,
+                     "ranked_ids":  [
+                                        2630,
+                                        2686,
+                                        2619,
+                                        107,
+                                        2577,
+                                        2631,
+                                        2650,
+                                        2796,
+                                        2652,
+                                        1940
+                                    ]
+                 },
+                 {
+                     "case_id":  "I18",
+                     "group":  "resize",
+                     "expected_image_id":  2868,
+                     "fixture_sha256":  "6c7be77e48e11db0cf3d99b549afb0a87aacb379b08ae4563569feaec453c4e6",
+                     "target_rank":  1,
+                     "elapsed_ms":  446.35,
+                     "ranked_ids":  [
+                                        2868,
+                                        2877,
+                                        2847,
+                                        2878,
+                                        2963,
+                                        934,
+                                        2867,
+                                        2698,
+                                        2837,
+                                        2968
+                                    ]
+                 }
+             ]
+}

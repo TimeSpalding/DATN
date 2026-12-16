@@ -1,0 +1,362 @@
+[
+  {
+    "id": "shirt-01",
+    "reference_id": "B003INE0Q6",
+    "query": "màu đen tay dài hoặc màu trắng tay ngắn",
+    "accepted": [
+      [
+        "đen",
+        "dài tay"
+      ],
+      [
+        "trắng",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "shirt-02",
+    "reference_id": "B004IP8H7Q",
+    "query": "áo trắng dài tay hay áo đen ngắn tay",
+    "accepted": [
+      [
+        "trắng",
+        "dài tay"
+      ],
+      [
+        "đen",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "shirt-03",
+    "reference_id": "B00BGVUTBC",
+    "query": "áo xanh dương tay ngắn hoặc đen tay dài",
+    "accepted": [
+      [
+        "đen",
+        "dài tay"
+      ],
+      [
+        "xanh dương",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "shirt-04",
+    "reference_id": "B008LK6OUQ",
+    "query": "màu xanh dương tay dài hoặc màu đen tay ngắn",
+    "accepted": [
+      [
+        "xanh dương",
+        "dài tay"
+      ],
+      [
+        "đen",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "shirt-05",
+    "reference_id": "B004M17G1Y",
+    "query": "áo đen dài tay hay áo xám ngắn tay",
+    "accepted": [
+      [
+        "đen",
+        "dài tay"
+      ],
+      [
+        "xám",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "shirt-06",
+    "reference_id": "B008TP27PY",
+    "query": "áo đen tay ngắn hoặc xám tay dài",
+    "accepted": [
+      [
+        "xám",
+        "dài tay"
+      ],
+      [
+        "đen",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "shirt-07",
+    "reference_id": "B00CZ7QJUG",
+    "query": "màu trắng tay dài hoặc màu xanh dương tay ngắn",
+    "accepted": [
+      [
+        "trắng",
+        "dài tay"
+      ],
+      [
+        "xanh dương",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "shirt-08",
+    "reference_id": "B0038PZMTI",
+    "query": "áo xanh dương dài tay hay áo trắng ngắn tay",
+    "accepted": [
+      [
+        "xanh dương",
+        "dài tay"
+      ],
+      [
+        "trắng",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "shirt-09",
+    "reference_id": "B005Y4JJ0Y",
+    "query": "áo xám tay ngắn hoặc trắng tay dài",
+    "accepted": [
+      [
+        "trắng",
+        "dài tay"
+      ],
+      [
+        "xám",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "shirt-10",
+    "reference_id": "B00BQ3R3CI",
+    "query": "màu xám tay dài hoặc màu trắng tay ngắn",
+    "accepted": [
+      [
+        "xám",
+        "dài tay"
+      ],
+      [
+        "trắng",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "shirt-11",
+    "reference_id": "B008R7FM1A",
+    "query": "áo xanh dương dài tay hay áo xám ngắn tay",
+    "accepted": [
+      [
+        "xanh dương",
+        "dài tay"
+      ],
+      [
+        "xám",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "shirt-12",
+    "reference_id": "B00EU03D1E",
+    "query": "áo xanh dương tay ngắn hoặc xám tay dài",
+    "accepted": [
+      [
+        "xám",
+        "dài tay"
+      ],
+      [
+        "xanh dương",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "toptee-01",
+    "reference_id": "B00CXN5WUA",
+    "query": "màu đen tay dài hoặc màu trắng tay ngắn",
+    "accepted": [
+      [
+        "đen",
+        "dài tay"
+      ],
+      [
+        "trắng",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "toptee-02",
+    "reference_id": "B001HBKGB4",
+    "query": "áo trắng dài tay hay áo đen ngắn tay",
+    "accepted": [
+      [
+        "trắng",
+        "dài tay"
+      ],
+      [
+        "đen",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "toptee-03",
+    "reference_id": "B008A4OUC2",
+    "query": "áo trắng tay ngắn hoặc đen tay dài",
+    "accepted": [
+      [
+        "đen",
+        "dài tay"
+      ],
+      [
+        "trắng",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "toptee-04",
+    "reference_id": "B005EVZKJG",
+    "query": "màu trắng tay dài hoặc màu đen tay ngắn",
+    "accepted": [
+      [
+        "trắng",
+        "dài tay"
+      ],
+      [
+        "đen",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "toptee-05",
+    "reference_id": "B009I8DIC2",
+    "query": "áo đen dài tay hay áo trắng ngắn tay",
+    "accepted": [
+      [
+        "đen",
+        "dài tay"
+      ],
+      [
+        "trắng",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "toptee-06",
+    "reference_id": "B004045DEA",
+    "query": "áo đen tay ngắn hoặc trắng tay dài",
+    "accepted": [
+      [
+        "trắng",
+        "dài tay"
+      ],
+      [
+        "đen",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "toptee-07",
+    "reference_id": "B002Q2O178",
+    "query": "màu đen tay dài hoặc màu trắng tay ngắn",
+    "accepted": [
+      [
+        "đen",
+        "dài tay"
+      ],
+      [
+        "trắng",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "toptee-08",
+    "reference_id": "B004D8QCN4",
+    "query": "áo trắng dài tay hay áo đen ngắn tay",
+    "accepted": [
+      [
+        "trắng",
+        "dài tay"
+      ],
+      [
+        "đen",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "toptee-09",
+    "reference_id": "B005V9YOS4",
+    "query": "áo trắng tay ngắn hoặc đen tay dài",
+    "accepted": [
+      [
+        "đen",
+        "dài tay"
+      ],
+      [
+        "trắng",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "toptee-10",
+    "reference_id": "B000PZQ0MW",
+    "query": "màu trắng tay dài hoặc màu đen tay ngắn",
+    "accepted": [
+      [
+        "trắng",
+        "dài tay"
+      ],
+      [
+        "đen",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "toptee-11",
+    "reference_id": "B007GO8A00",
+    "query": "áo đen dài tay hay áo trắng ngắn tay",
+    "accepted": [
+      [
+        "đen",
+        "dài tay"
+      ],
+      [
+        "trắng",
+        "ngắn tay"
+      ]
+    ]
+  },
+  {
+    "id": "toptee-12",
+    "reference_id": "B00DLYL2ZO",
+    "query": "áo đen tay ngắn hoặc trắng tay dài",
+    "accepted": [
+      [
+        "trắng",
+        "dài tay"
+      ],
+      [
+        "đen",
+        "ngắn tay"
+      ]
+    ]
+  }
+]

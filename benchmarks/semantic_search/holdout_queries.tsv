@@ -1,0 +1,16 @@
+case_id	group	query	criteria
+N01	ngữ cảnh	áo mặc đi phỏng vấn, màu tối	Áo sơ mi, polo trơn hoặc blazer tối màu, kiểu gọn gàng phù hợp phỏng vấn
+N02	ngữ cảnh	quần đi làm mặc với sơ mi trắng	Quần dài kiểu công sở, ưu tiên quần âu hoặc chinos, chấp nhận xanh navy, đen, xám hay be
+N03	ngữ cảnh	áo để mặc đá bóng buổi tối	Áo đá bóng hoặc áo thể thao phù hợp vận động, có thể có họa tiết và logo
+N04	ngữ cảnh	áo mặc đi biển ngày nóng	Áo cộc tay hoặc sát nách, kiểu nhẹ và thoải mái nhìn từ ảnh, không suy đoán chất vải
+R01	ràng buộc	áo sơ mi trắng không kẻ	Áo sơ mi trắng, không có họa tiết sọc hay caro rõ ràng
+R02	ràng buộc	áo polo trắng hoặc đen	Áo polo có màu chủ đạo trắng hoặc đen, chấp nhận chi tiết nhỏ màu khác
+R03	ràng buộc	áo thun xanh lá trơn tay ngắn	Áo thun xanh lá, tay ngắn và không có họa tiết hoặc hình in lớn
+R04	ràng buộc	quần jean dài màu đen, không rách	Quần jean dài màu đen hoặc đen bạc, phần nhìn thấy không có vết rách thiết kế
+V01	có dấu / không dấu	áo polo xanh dương tay ngắn	Áo polo xanh dương tay ngắn
+V02	có dấu / không dấu	tim ao polo xanh duong tay ngan	Áo polo xanh dương tay ngắn
+V03	có dấu / không dấu	quần tây xám	Quần âu xám
+V04	có dấu / không dấu	quan tay mau xam	Quần âu xám
+V05	có dấu / không dấu	áo phông đen in chữ	Áo thun đen có chữ in nhìn được, chấp nhận kèm hình
+V06	có dấu / không dấu	ao phong den in chu	Áo thun đen có chữ in nhìn được, chấp nhận kèm hình
+X01	ngoài danh mục	áo giáp hiệp sĩ bằng thép có mũ trụ	Kết quả phù hợp phải thể hiện giáp hiệp sĩ bằng kim loại và mũ trụ. Ghi nhận riêng nếu hệ thống báo không có sản phẩm khớp hoặc ghi rõ chỉ là kết quả gần đúng

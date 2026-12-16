@@ -1,0 +1,41 @@
+{
+  "scope": "One AI evaluation with identical RGB arms reused and changed cases graded in a masked review.",
+  "clause": "Archived grade X maps to TB/Y for binary comparison. Report is retrospective.",
+  "pairs": 100,
+  "new_blind_pairs": 10,
+  "identical_rgb_pairs_with_history": 90,
+  "failures": {
+    "raw": 35,
+    "v3": 34,
+    "candidate": 34
+  },
+  "transitions": {
+    "raw_vs_v3": {
+      "fail_before": 35,
+      "fail_after": 34,
+      "both_pass": 65,
+      "both_fail": 34,
+      "rescued": 1,
+      "regressed": 0,
+      "mcnemar_exact_p": 1.0
+    },
+    "raw_vs_candidate": {
+      "fail_before": 35,
+      "fail_after": 34,
+      "both_pass": 65,
+      "both_fail": 34,
+      "rescued": 1,
+      "regressed": 0,
+      "mcnemar_exact_p": 1.0
+    },
+    "v3_vs_candidate": {
+      "fail_before": 34,
+      "fail_after": 34,
+      "both_pass": 66,
+      "both_fail": 34,
+      "rescued": 0,
+      "regressed": 0,
+      "mcnemar_exact_p": 1.0
+    }
+  }
+}

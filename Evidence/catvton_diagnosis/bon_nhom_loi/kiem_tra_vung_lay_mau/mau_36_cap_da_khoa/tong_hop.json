@@ -1,0 +1,49 @@
+{
+  "pairs": 36,
+  "v3_replay_matches_archive": 34,
+  "candidate_changes_vs_v3": 1,
+  "v3_apply": 2,
+  "candidate_apply": 2,
+  "v3_vs_candidate": {
+    "intersection": {
+      "evaluable_pairs": 36,
+      "median_deltae": {
+        "raw": 3.5754460096359253,
+        "v3": 3.5754460096359253,
+        "candidate": 3.5754460096359253
+      },
+      "better_than_raw_by_more_than_two": {
+        "v3": 2,
+        "candidate": 2
+      },
+      "worse_than_raw_by_more_than_two": {
+        "v3": 0,
+        "candidate": 0
+      },
+      "candidate_vs_v3": {
+        "better_by_more_than_two": 0,
+        "worse_by_more_than_two": 0
+      }
+    },
+    "whole_truth": {
+      "evaluable_pairs": 36,
+      "median_deltae": {
+        "raw": 3.624380111694336,
+        "v3": 3.624380111694336,
+        "candidate": 3.624380111694336
+      },
+      "better_than_raw_by_more_than_two": {
+        "v3": 2,
+        "candidate": 2
+      },
+      "worse_than_raw_by_more_than_two": {
+        "v3": 0,
+        "candidate": 0
+      },
+      "candidate_vs_v3": {
+        "better_by_more_than_two": 0,
+        "worse_by_more_than_two": 0
+      }
+    }
+  }
+}

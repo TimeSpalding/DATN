@@ -1,0 +1,945 @@
+{
+  "recorded_at": "2026-12-09T08:32:22.242928+00:00",
+  "api": "http://127.0.0.1:8080/visual-search/v1/search/composed",
+  "query_sha256": "cc055a73f3e5011942c044dc48c2f08349eecda8e35235fe92165852008eb371",
+  "protocol": "Live Java API on the current local stack; prior blinded labels reused only for identical query-image IDs.",
+  "results": {
+    "all": {
+      "queries": 40,
+      "same_top_five": 40,
+      "results_returned": 40,
+      "correct_top_one": 32,
+      "wrong_top_one": 2,
+      "uncertain_top_one": 6,
+      "unreviewed_top_one": 0,
+      "empty_top_one": 0,
+      "median_latency_ms": 212.95
+    },
+    "A": {
+      "queries": 10,
+      "same_top_five": 10,
+      "results_returned": 10,
+      "correct_top_one": 9,
+      "wrong_top_one": 0,
+      "uncertain_top_one": 1,
+      "unreviewed_top_one": 0,
+      "empty_top_one": 0,
+      "median_latency_ms": 215.55
+    },
+    "K": {
+      "queries": 10,
+      "same_top_five": 10,
+      "results_returned": 10,
+      "correct_top_one": 8,
+      "wrong_top_one": 0,
+      "uncertain_top_one": 2,
+      "unreviewed_top_one": 0,
+      "empty_top_one": 0,
+      "median_latency_ms": 240.25
+    },
+    "N": {
+      "queries": 10,
+      "same_top_five": 10,
+      "results_returned": 10,
+      "correct_top_one": 8,
+      "wrong_top_one": 1,
+      "uncertain_top_one": 1,
+      "unreviewed_top_one": 0,
+      "empty_top_one": 0,
+      "median_latency_ms": 208.75
+    },
+    "P": {
+      "queries": 10,
+      "same_top_five": 10,
+      "results_returned": 10,
+      "correct_top_one": 7,
+      "wrong_top_one": 1,
+      "uncertain_top_one": 2,
+      "unreviewed_top_one": 0,
+      "empty_top_one": 0,
+      "median_latency_ms": 211.35000000000002
+    }
+  },
+  "rows": [
+    {
+      "id": "K01",
+      "query": "Giữ áo sơ mi tay dài, đổi sang trắng",
+      "current_ids": [
+        1285,
+        1256,
+        521,
+        1011,
+        582
+      ],
+      "previous_ids": [
+        1285,
+        1256,
+        521,
+        1011,
+        582
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 252.8,
+      "match_mode": "verified"
+    },
+    {
+      "id": "K02",
+      "query": "Giữ áo sơ mi tay ngắn, đổi sang xanh dương",
+      "current_ids": [
+        1666,
+        1641,
+        1653,
+        1127,
+        1122
+      ],
+      "previous_ids": [
+        1666,
+        1641,
+        1653,
+        1127,
+        1122
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 242.9,
+      "match_mode": "verified"
+    },
+    {
+      "id": "K03",
+      "query": "Giữ áo sơ mi tay dài, đổi sang đen",
+      "current_ids": [
+        1413,
+        523,
+        1280,
+        542,
+        1691
+      ],
+      "previous_ids": [
+        1413,
+        523,
+        1280,
+        542,
+        1691
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "U",
+      "elapsed_ms": 210.5,
+      "match_mode": "verified"
+    },
+    {
+      "id": "K04",
+      "query": "Giữ áo đá bóng tay ngắn, đổi sang đỏ",
+      "current_ids": [
+        250,
+        1855,
+        214,
+        249,
+        254
+      ],
+      "previous_ids": [
+        250,
+        1855,
+        214,
+        249,
+        254
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 237.6,
+      "match_mode": "verified"
+    },
+    {
+      "id": "K05",
+      "query": "Giữ áo đá bóng tay dài, đổi sang xanh dương",
+      "current_ids": [
+        2713,
+        1447,
+        1794,
+        913,
+        1799
+      ],
+      "previous_ids": [
+        2713,
+        1447,
+        1794,
+        913,
+        1799
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 280.0,
+      "match_mode": "verified"
+    },
+    {
+      "id": "K06",
+      "query": "Giữ áo thun tay ngắn, đổi sang đen",
+      "current_ids": [
+        2409,
+        2408,
+        2117,
+        2172,
+        2039
+      ],
+      "previous_ids": [
+        2409,
+        2408,
+        2117,
+        2172,
+        2039
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 287.6,
+      "match_mode": "verified"
+    },
+    {
+      "id": "K07",
+      "query": "Giữ áo thun tay ngắn, đổi sang trắng",
+      "current_ids": [
+        2086,
+        2354,
+        2418,
+        2176,
+        2162
+      ],
+      "previous_ids": [
+        2086,
+        2354,
+        2418,
+        2176,
+        2162
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 280.3,
+      "match_mode": "verified"
+    },
+    {
+      "id": "K08",
+      "query": "Giữ áo polo tay ngắn, đổi sang đỏ",
+      "current_ids": [
+        28,
+        1048,
+        573,
+        608,
+        1433
+      ],
+      "previous_ids": [
+        28,
+        1048,
+        573,
+        608,
+        1433
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 231.5,
+      "match_mode": "verified"
+    },
+    {
+      "id": "K09",
+      "query": "Giữ áo polo tay ngắn, đổi sang xanh dương",
+      "current_ids": [
+        721,
+        1251,
+        693,
+        819,
+        141
+      ],
+      "previous_ids": [
+        721,
+        1251,
+        693,
+        819,
+        141
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 203.7,
+      "match_mode": "verified"
+    },
+    {
+      "id": "K10",
+      "query": "Giữ áo polo tay ngắn, đổi sang trắng",
+      "current_ids": [
+        2638,
+        2568,
+        1419,
+        2330,
+        2331
+      ],
+      "previous_ids": [
+        2638,
+        2568,
+        1419,
+        2330,
+        2331
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "U",
+      "elapsed_ms": 208.1,
+      "match_mode": "verified"
+    },
+    {
+      "id": "N01",
+      "query": "Giữ áo sơ mi trắng, bỏ sọc",
+      "current_ids": [
+        668,
+        1111,
+        128,
+        1052,
+        113
+      ],
+      "previous_ids": [
+        668,
+        1111,
+        128,
+        1052,
+        113
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 226.1,
+      "match_mode": "verified"
+    },
+    {
+      "id": "N02",
+      "query": "Giữ áo sơ mi xanh dương, bỏ sọc rồi thêm họa tiết caro",
+      "current_ids": [
+        695,
+        553,
+        901,
+        86,
+        657
+      ],
+      "previous_ids": [
+        695,
+        553,
+        901,
+        86,
+        657
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 194.2,
+      "match_mode": "verified"
+    },
+    {
+      "id": "N03",
+      "query": "Giữ áo sơ mi đen, bỏ caro",
+      "current_ids": [
+        1691,
+        1684,
+        1659,
+        1294,
+        1657
+      ],
+      "previous_ids": [
+        1691,
+        1684,
+        1659,
+        1294,
+        1657
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 208.4,
+      "match_mode": "verified"
+    },
+    {
+      "id": "N04",
+      "query": "Giữ áo đá bóng đỏ, bỏ sọc",
+      "current_ids": [
+        2642,
+        303,
+        2359,
+        2687,
+        281
+      ],
+      "previous_ids": [
+        2642,
+        303,
+        2359,
+        2687,
+        281
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 212.9,
+      "match_mode": "verified"
+    },
+    {
+      "id": "N05",
+      "query": "Giữ áo đá bóng trắng, bỏ sọc",
+      "current_ids": [
+        2434,
+        1782,
+        2432,
+        956,
+        1843
+      ],
+      "previous_ids": [
+        2434,
+        1782,
+        2432,
+        956,
+        1843
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "N",
+      "elapsed_ms": 209.1,
+      "match_mode": "verified"
+    },
+    {
+      "id": "N06",
+      "query": "Giữ áo thun đen, bỏ in hình",
+      "current_ids": [
+        1941,
+        2686,
+        2619,
+        1940,
+        2161
+      ],
+      "previous_ids": [
+        1941,
+        2686,
+        2619,
+        1940,
+        2161
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 187.5,
+      "match_mode": "verified"
+    },
+    {
+      "id": "N07",
+      "query": "Giữ áo thun trắng, bỏ in hình",
+      "current_ids": [
+        2225,
+        2135,
+        2134,
+        2680,
+        2277
+      ],
+      "previous_ids": [
+        2225,
+        2135,
+        2134,
+        2680,
+        2277
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "U",
+      "elapsed_ms": 211.3,
+      "match_mode": "verified"
+    },
+    {
+      "id": "N08",
+      "query": "Giữ áo polo xanh dương, bỏ caro",
+      "current_ids": [
+        721,
+        693,
+        570,
+        1490,
+        758
+      ],
+      "previous_ids": [
+        721,
+        693,
+        570,
+        1490,
+        758
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 193.9,
+      "match_mode": "verified"
+    },
+    {
+      "id": "N09",
+      "query": "Giữ áo polo đỏ, bỏ sọc",
+      "current_ids": [
+        1048,
+        573,
+        1433,
+        28,
+        1318
+      ],
+      "previous_ids": [
+        1048,
+        573,
+        1433,
+        28,
+        1318
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 175.0,
+      "match_mode": "verified"
+    },
+    {
+      "id": "N10",
+      "query": "Giữ áo polo trắng, bỏ sọc",
+      "current_ids": [
+        1001,
+        625,
+        482,
+        705,
+        134
+      ],
+      "previous_ids": [
+        1001,
+        625,
+        482,
+        705,
+        134
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 213.9,
+      "match_mode": "verified"
+    },
+    {
+      "id": "A01",
+      "query": "Đổi sang áo sơ mi đen hoặc trắng",
+      "current_ids": [
+        1812,
+        515,
+        537,
+        1645,
+        534
+      ],
+      "previous_ids": [
+        1812,
+        515,
+        537,
+        1645,
+        534
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 248.9,
+      "match_mode": "verified"
+    },
+    {
+      "id": "A02",
+      "query": "Giữ áo sơ mi, đổi sang đỏ hoặc xanh dương",
+      "current_ids": [
+        1695,
+        1687,
+        1702,
+        1680,
+        1685
+      ],
+      "previous_ids": [
+        1695,
+        1687,
+        1702,
+        1680,
+        1685
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 210.6,
+      "match_mode": "verified"
+    },
+    {
+      "id": "A03",
+      "query": "Giữ áo sơ mi tay dài, đổi sang đen hoặc xanh dương",
+      "current_ids": [
+        908,
+        667,
+        460,
+        662,
+        1418
+      ],
+      "previous_ids": [
+        908,
+        667,
+        460,
+        662,
+        1418
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 213.0,
+      "match_mode": "verified"
+    },
+    {
+      "id": "A04",
+      "query": "Giữ áo đá bóng, đổi sang đỏ, hoặc trắng",
+      "current_ids": [
+        215,
+        253,
+        241,
+        226,
+        216
+      ],
+      "previous_ids": [
+        215,
+        253,
+        241,
+        226,
+        216
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "U",
+      "elapsed_ms": 241.6,
+      "match_mode": "verified"
+    },
+    {
+      "id": "A05",
+      "query": "Đổi sang áo đá bóng xanh dương hay đen",
+      "current_ids": [
+        1846,
+        2713,
+        1799,
+        1847,
+        1762
+      ],
+      "previous_ids": [
+        1846,
+        2713,
+        1799,
+        1847,
+        1762
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 218.1,
+      "match_mode": "verified"
+    },
+    {
+      "id": "A06",
+      "query": "Giữ áo thun, đổi sang đen hoặc trắng",
+      "current_ids": [
+        2172,
+        2418,
+        2409,
+        2354,
+        2173
+      ],
+      "previous_ids": [
+        2172,
+        2418,
+        2409,
+        2354,
+        2173
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 252.2,
+      "match_mode": "verified"
+    },
+    {
+      "id": "A07",
+      "query": "Đổi sang áo thun đỏ hoặc xanh dương",
+      "current_ids": [
+        2560,
+        2824,
+        2593,
+        2827,
+        2592
+      ],
+      "previous_ids": [
+        2560,
+        2824,
+        2593,
+        2827,
+        2592
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 209.5,
+      "match_mode": "verified"
+    },
+    {
+      "id": "A08",
+      "query": "Giữ áo polo tay ngắn, đổi sang đỏ hoặc đen",
+      "current_ids": [
+        28,
+        608,
+        688,
+        1318,
+        476
+      ],
+      "previous_ids": [
+        28,
+        608,
+        688,
+        1318,
+        476
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 220.7,
+      "match_mode": "verified"
+    },
+    {
+      "id": "A09",
+      "query": "Đổi sang áo polo xanh dương, hoặc trắng",
+      "current_ids": [
+        502,
+        516,
+        496,
+        1099,
+        971
+      ],
+      "previous_ids": [
+        502,
+        516,
+        496,
+        1099,
+        971
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 185.6,
+      "match_mode": "verified"
+    },
+    {
+      "id": "A10",
+      "query": "Giữ áo polo, đổi sang đen hoặc xanh dương",
+      "current_ids": [
+        1490,
+        787,
+        316,
+        707,
+        500
+      ],
+      "previous_ids": [
+        1490,
+        787,
+        316,
+        707,
+        500
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 203.3,
+      "match_mode": "verified"
+    },
+    {
+      "id": "P01",
+      "query": "Giữ áo sơ mi, đổi sang đen tay dài hoặc trắng tay ngắn",
+      "current_ids": [
+        1543,
+        97,
+        1539,
+        102,
+        1639
+      ],
+      "previous_ids": [
+        1543,
+        97,
+        1539,
+        102,
+        1639
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 235.2,
+      "match_mode": "verified"
+    },
+    {
+      "id": "P02",
+      "query": "Giữ áo đá bóng, đổi sang đỏ tay dài hoặc xanh dương tay ngắn",
+      "current_ids": [
+        1779,
+        1784,
+        1841,
+        1727,
+        1866
+      ],
+      "previous_ids": [
+        1779,
+        1784,
+        1841,
+        1727,
+        1866
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 247.0,
+      "match_mode": "verified"
+    },
+    {
+      "id": "P03",
+      "query": "Đổi sang áo đá bóng trắng tay dài hoặc đen tay ngắn",
+      "current_ids": [
+        1791,
+        1847,
+        235,
+        240,
+        953
+      ],
+      "previous_ids": [
+        1791,
+        1847,
+        235,
+        240,
+        953
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 214.3,
+      "match_mode": "verified"
+    },
+    {
+      "id": "P04",
+      "query": "Giữ áo đá bóng, đổi sang đỏ sọc hoặc xanh dương trơn",
+      "current_ids": [
+        305,
+        2666,
+        2437,
+        1837,
+        265
+      ],
+      "previous_ids": [
+        305,
+        2666,
+        2437,
+        1837,
+        265
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "N",
+      "elapsed_ms": 206.8,
+      "match_mode": "verified"
+    },
+    {
+      "id": "P05",
+      "query": "Giữ áo đá bóng, đổi sang đen trơn hoặc trắng in hình",
+      "current_ids": [
+        1844,
+        1854,
+        1791,
+        228,
+        3018
+      ],
+      "previous_ids": [
+        1844,
+        1854,
+        1791,
+        228,
+        3018
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 202.7,
+      "match_mode": "verified"
+    },
+    {
+      "id": "P06",
+      "query": "Giữ áo thun, đổi sang trắng in hình hoặc đen trơn",
+      "current_ids": [
+        2828,
+        2718,
+        2731,
+        2895,
+        2800
+      ],
+      "previous_ids": [
+        2828,
+        2718,
+        2731,
+        2895,
+        2800
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 208.4,
+      "match_mode": "verified"
+    },
+    {
+      "id": "P07",
+      "query": "Đổi sang áo thun xanh dương in hình hoặc đỏ trơn",
+      "current_ids": [
+        1955,
+        1954,
+        2617,
+        2524,
+        2455
+      ],
+      "previous_ids": [
+        1955,
+        1954,
+        2617,
+        2524,
+        2455
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "U",
+      "elapsed_ms": 187.9,
+      "match_mode": "verified"
+    },
+    {
+      "id": "P08",
+      "query": "Giữ áo thun, đổi sang đen tay dài hoặc trắng tay ngắn",
+      "current_ids": [
+        1900,
+        2194,
+        2445,
+        2065,
+        2418
+      ],
+      "previous_ids": [
+        1900,
+        2194,
+        2445,
+        2065,
+        2418
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 218.0,
+      "match_mode": "verified"
+    },
+    {
+      "id": "P09",
+      "query": "Giữ áo thun, đổi sang đen in hình hoặc xanh dương trơn",
+      "current_ids": [
+        2593,
+        2571,
+        2601,
+        2684,
+        2600
+      ],
+      "previous_ids": [
+        2593,
+        2571,
+        2601,
+        2684,
+        2600
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "U",
+      "elapsed_ms": 197.4,
+      "match_mode": "verified"
+    },
+    {
+      "id": "P10",
+      "query": "Giữ áo polo, đổi sang đỏ sọc hoặc trắng trơn",
+      "current_ids": [
+        452,
+        864,
+        324,
+        588,
+        807
+      ],
+      "previous_ids": [
+        452,
+        864,
+        324,
+        588,
+        807
+      ],
+      "top_five_identical": true,
+      "top_one_rating": "Y",
+      "elapsed_ms": 222.7,
+      "match_mode": "verified"
+    }
+  ]
+}

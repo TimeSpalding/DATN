@@ -1,0 +1,6354 @@
+{
+  "module": "semantic",
+  "sampling_seed": 20261214,
+  "catalog_size": 11028,
+  "catalog_sha256": "f95e6883313c1dd6fadc91f49d3f0d9c1c6c2dabb343e8fa8b7240eb34462db1",
+  "cases": [
+    {
+      "id": "S03",
+      "source": "legacy_queries",
+      "group": "S",
+      "query": "áo polo đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-V02",
+      "source": "legacy_holdout",
+      "group": "có dấu / không dấu",
+      "query": "tim ao polo xanh duong tay ngan",
+      "review_criteria": "Áo polo xanh dương tay ngắn"
+    },
+    {
+      "id": "S300-196",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo sơ mi trắng chấm bi",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "chấm bi"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-174",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo len vàng sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "M06",
+      "source": "legacy_queries",
+      "group": "M",
+      "query": "áo thun đen in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-116",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo đá bóng đỏ sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-098",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo thun đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-262",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo len đen sát nách trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-175",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo khoác hồng dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-282",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo khoác xám dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "M01",
+      "source": "legacy_queries",
+      "group": "M",
+      "query": "áo sơ mi trắng dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S01",
+      "source": "legacy_queries",
+      "group": "S",
+      "query": "áo sơ mi trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-081",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo hoodie tím",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-188",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo ba lỗ hồng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-N03",
+      "source": "legacy_holdout",
+      "group": "ngữ cảnh",
+      "query": "áo để mặc đá bóng buổi tối",
+      "review_criteria": "Áo đá bóng hoặc áo thể thao phù hợp vận động, có thể có họa tiết và logo"
+    },
+    {
+      "id": "M05",
+      "source": "legacy_queries",
+      "group": "M",
+      "query": "áo polo xanh dương kẻ sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "U01",
+      "source": "legacy_queries",
+      "group": "U",
+      "query": "ao phong den",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-254",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo len đen dài tay hoa",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "hoa"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-258",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo khoác xanh lá sát nách trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-069",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo choàng xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo choàng"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-150",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo thun xanh lá dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-092",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo polo trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-287",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo hoodie đen dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-202",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo polo tím trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "tím"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-080",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "váy đầm nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-263",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo hoodie xanh dương sát nách in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-239",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo hoodie xanh dương dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-129",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo polo nâu ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-204",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo khoác trắng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-277",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo sơ mi nâu dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-249",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo ba lỗ vàng sát nách hoa",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "hoa"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-180",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "váy đầm hồng in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-146",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo sơ mi hồng dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-170",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo ba lỗ cam sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "cam"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-229",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo thun hồng in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-072",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo dài trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo dài"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S08",
+      "source": "legacy_queries",
+      "group": "S",
+      "query": "quần âu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-145",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo polo xanh dương ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-283",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo polo trắng ngắn tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S05",
+      "source": "legacy_queries",
+      "group": "S",
+      "query": "áo thun đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-142",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo thun cam ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "cam"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-227",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "quần short đen sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-247",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo hoodie đỏ dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-128",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo khoác xanh lá dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-187",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo khoác đỏ trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-060",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo len vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-297",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo ba lỗ đen sát nách in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-105",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo thể thao cam",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thể thao"
+            ],
+            "color": [
+              "cam"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-241",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo ba lỗ cam sát nách trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "cam"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-272",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo thun đen ngắn tay sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-171",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo đá bóng trắng sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-082",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo đá bóng đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-101",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo khoác hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-248",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo thun trắng dài tay sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-298",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo khoác xanh dương dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-184",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo hoodie đỏ in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-136",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo khoác xám dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-208",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "quần âu be trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-292",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo đá bóng đen dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-221",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo khoác xanh lá trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-V06",
+      "source": "legacy_holdout",
+      "group": "có dấu / không dấu",
+      "query": "ao phong den in chu",
+      "review_criteria": "Áo thun đen có chữ in nhìn được, chấp nhận kèm hình"
+    },
+    {
+      "id": "S300-296",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo thun xám ngắn tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-200",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo croptop be in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo croptop"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-113",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "váy đầm hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-205",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo ba lỗ trắng sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-276",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo đá bóng trắng ngắn tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-181",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo choàng xanh dương trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo choàng"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-115",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo thun be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-269",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo sơ mi xanh dương dài tay chấm bi",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "chấm bi"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-077",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo len nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-073",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "quần short đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-231",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "váy đầm nâu trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-198",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo choàng be trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo choàng"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-218",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo hoodie be trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-233",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo thể thao đen trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thể thao"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-288",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo thun đỏ dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "M07",
+      "source": "legacy_queries",
+      "group": "M",
+      "query": "áo thun trắng trơn ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "trơn"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-234",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo croptop hồng hoa",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo croptop"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "hoa"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "B03",
+      "source": "legacy_queries",
+      "group": "B",
+      "query": "quần màu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean",
+              "quần âu",
+              "quần short"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-121",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo polo đen ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-160",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo khoác nâu dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-169",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo polo đỏ ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-206",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "chân váy hồng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-245",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo sơ mi xám ngắn tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-289",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo ba lỗ xám sát nách trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "M03",
+      "source": "legacy_queries",
+      "group": "M",
+      "query": "áo sơ mi xanh dương ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "B06",
+      "source": "legacy_queries",
+      "group": "B",
+      "query": "áo sơ mi màu xanh",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương",
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "U07",
+      "source": "legacy_queries",
+      "group": "U",
+      "query": "quan tay den",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-127",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo len tím dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "tím"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "U09",
+      "source": "legacy_queries",
+      "group": "U",
+      "query": "ao khoac xanh duong",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-193",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "quần short xanh lá in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S10",
+      "source": "legacy_queries",
+      "group": "S",
+      "query": "quần jean xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-R02",
+      "source": "legacy_holdout",
+      "group": "ràng buộc",
+      "query": "áo polo trắng hoặc đen",
+      "review_criteria": "Áo polo có màu chủ đạo trắng hoặc đen, chấp nhận chi tiết nhỏ màu khác"
+    },
+    {
+      "id": "S300-235",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo hoodie be in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-079",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "quần âu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "source": "legacy_queries",
+      "group": "B",
+      "query": "áo khoác màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-197",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "váy đầm hồng sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-158",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo thun xanh lá ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-177",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo len vàng sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-300",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo đá bóng xanh dương dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-133",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo hoodie xanh lá sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "B01",
+      "source": "legacy_queries",
+      "group": "B",
+      "query": "áo màu đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun",
+              "áo polo",
+              "áo sơ mi",
+              "áo đá bóng",
+              "áo thể thao",
+              "áo ba lỗ",
+              "áo croptop",
+              "áo len",
+              "áo hoodie",
+              "áo khoác",
+              "áo choàng",
+              "áo dài"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "U04",
+      "source": "legacy_queries",
+      "group": "U",
+      "query": "ao polo den",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-149",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo hoodie hồng sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-201",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo hoodie xám in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-183",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo croptop trắng hoa",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo croptop"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "hoa"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-100",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo sơ mi tím",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "M02",
+      "source": "legacy_queries",
+      "group": "M",
+      "query": "áo sơ mi xanh dương kẻ caro",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "caro"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-V03",
+      "source": "legacy_holdout",
+      "group": "có dấu / không dấu",
+      "query": "quần tây xám",
+      "review_criteria": "Quần âu xám"
+    },
+    {
+      "id": "S300-134",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo thun tím ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "tím"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-179",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo sơ mi nâu in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-056",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "quần short trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-074",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "chân váy xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-217",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo croptop đen trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo croptop"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-246",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo len đỏ sát nách in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-144",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo khoác tím dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "tím"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-238",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo len đen dài tay sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-086",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo choàng tím",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo choàng"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-120",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo khoác đen dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-243",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo polo xám ngắn tay sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-058",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo ba lỗ xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-102",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "quần jean xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-172",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo hoodie xám dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-140",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo đá bóng hồng ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-083",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo sơ mi xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-075",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo ba lỗ đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-141",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo hoodie nâu dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "B09",
+      "source": "legacy_queries",
+      "group": "B",
+      "query": "áo thể thao màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thể thao"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-130",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo sơ mi đỏ ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-216",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo thể thao cam trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thể thao"
+            ],
+            "color": [
+              "cam"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-260",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo đá bóng trắng sát nách in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "B05",
+      "source": "legacy_queries",
+      "group": "B",
+      "query": "áo màu xanh",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun",
+              "áo polo",
+              "áo sơ mi",
+              "áo đá bóng",
+              "áo thể thao",
+              "áo ba lỗ",
+              "áo croptop",
+              "áo len",
+              "áo hoodie",
+              "áo khoác",
+              "áo choàng",
+              "áo dài"
+            ],
+            "color": [
+              "xanh dương",
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-285",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo sơ mi vàng dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-126",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo thun be sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S04",
+      "source": "legacy_queries",
+      "group": "S",
+      "query": "áo polo xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "M10",
+      "source": "legacy_queries",
+      "group": "M",
+      "query": "áo thun xanh dương không cổ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "neckline": [
+              "không cổ"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-266",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo khoác xanh dương dài tay hoa",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "hoa"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-108",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo ba lỗ nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S06",
+      "source": "legacy_queries",
+      "group": "S",
+      "query": "áo thun trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-125",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo hoodie vàng dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S09",
+      "source": "legacy_queries",
+      "group": "S",
+      "query": "quần short xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-147",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo ba lỗ tím sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "tím"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-118",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo thun xanh dương dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-155",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo ba lỗ đỏ sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-065",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo thun nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-132",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo đá bóng xanh dương ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-215",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo choàng xám caro",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo choàng"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "caro"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-137",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo polo cam ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "cam"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-264",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo thun xanh dương ngắn tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-294",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo len xanh dương dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-295",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo hoodie vàng sát nách trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-109",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo polo tím",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "tím"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-192",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "đồ vest trắng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "đồ vest"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-V04",
+      "source": "legacy_holdout",
+      "group": "có dấu / không dấu",
+      "query": "quan tay mau xam",
+      "review_criteria": "Quần âu xám"
+    },
+    {
+      "id": "S300-166",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo thun xám ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-225",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "quần âu xám sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-124",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo đá bóng trắng ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-279",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo hoodie đỏ sát nách trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-256",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo thun xanh dương sát nách in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-143",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo len be dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-162",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo sơ mi trắng ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-257",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo ba lỗ be sát nách trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-236",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo đá bóng trắng ngắn tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S07",
+      "source": "legacy_queries",
+      "group": "S",
+      "query": "áo đá bóng đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-253",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo sơ mi xanh lá dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-V01",
+      "source": "legacy_holdout",
+      "group": "có dấu / không dấu",
+      "query": "áo polo xanh dương tay ngắn",
+      "review_criteria": "Áo polo xanh dương tay ngắn"
+    },
+    {
+      "id": "S300-063",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "váy đầm cam",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "cam"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-N04",
+      "source": "legacy_holdout",
+      "group": "ngữ cảnh",
+      "query": "áo mặc đi biển ngày nóng",
+      "review_criteria": "Áo cộc tay hoặc sát nách, kiểu nhẹ và thoải mái nhìn từ ảnh, không suy đoán chất vải"
+    },
+    {
+      "id": "S300-139",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo ba lỗ xám sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-222",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo ba lỗ xanh dương sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-199",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo thể thao xám trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thể thao"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-213",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo sơ mi xanh dương trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-251",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo polo nâu dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-280",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo thun xanh dương sát nách trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-275",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo polo đỏ ngắn tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-112",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "quần âu trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-097",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo hoodie trắng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-186",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo đá bóng xanh lá sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-270",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo len xanh dương dài tay chấm bi",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "chấm bi"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-210",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "quần short xanh lá rằn ri",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "pattern": [
+              "rằn ri"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-195",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo thun hồng hoa",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "hoa"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-250",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo khoác be dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-070",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo croptop vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo croptop"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-211",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo len đen sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-148",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo đá bóng đỏ dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-153",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo polo tím ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "tím"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-114",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo hoodie vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-104",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo croptop xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo croptop"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-117",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo hoodie trắng sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-071",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo thể thao xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thể thao"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-293",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo sơ mi xanh dương dài tay hoa",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "hoa"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-N01",
+      "source": "legacy_holdout",
+      "group": "ngữ cảnh",
+      "query": "áo mặc đi phỏng vấn, màu tối",
+      "review_criteria": "Áo sơ mi, polo trơn hoặc blazer tối màu, kiểu gọn gàng phù hợp phỏng vấn"
+    },
+    {
+      "id": "S300-099",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo đá bóng xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-190",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "quần jean xanh lá trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-224",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "quần jean xanh dương hoa",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "hoa"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-076",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo polo vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "U02",
+      "source": "legacy_queries",
+      "group": "U",
+      "query": "ao phong trang",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "trắng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-220",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo đá bóng xanh lá trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-110",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo len be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-119",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo len đen sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "M09",
+      "source": "legacy_queries",
+      "group": "M",
+      "query": "áo sơ mi đen dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-122",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo sơ mi đỏ dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-240",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo thun xanh dương ngắn tay sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-182",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo thể thao be trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thể thao"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-106",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "quần short vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-219",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo polo xám sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-159",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo len nâu sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-244",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo đá bóng be ngắn tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-226",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "đồ vest xanh dương trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "đồ vest"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-212",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo thun trắng in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-214",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "váy đầm xanh lá chấm bi",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "pattern": [
+              "chấm bi"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-066",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo đá bóng cam",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "cam"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-067",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo sơ mi hồng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "hồng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-291",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo polo xanh dương ngắn tay sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-165",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo hoodie xám sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-091",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo ba lỗ đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-237",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo sơ mi trắng dài tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-228",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo len hồng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-203",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo đá bóng cam in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "cam"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-062",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "quần âu xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-267",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo polo đen dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-223",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "chân váy be trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "be"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-191",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "quần âu đen chấm bi",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "chấm bi"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-078",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "đồ vest be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "đồ vest"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-286",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo len trắng sát nách in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-259",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo polo trắng ngắn tay sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-230",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo sơ mi đỏ trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-163",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo ba lỗ đen sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-152",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo khoác trắng dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-068",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo khoác be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-168",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo khoác xanh lá sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-094",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "đồ vest xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "đồ vest"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-084",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo khoác xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-131",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo ba lỗ nâu sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S02",
+      "source": "legacy_queries",
+      "group": "S",
+      "query": "áo sơ mi đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-R03",
+      "source": "legacy_holdout",
+      "group": "ràng buộc",
+      "query": "áo thun xanh lá trơn tay ngắn",
+      "review_criteria": "Áo thun xanh lá, tay ngắn và không có họa tiết hoặc hình in lớn"
+    },
+    {
+      "id": "M04",
+      "source": "legacy_queries",
+      "group": "M",
+      "query": "áo polo trắng ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-167",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo len hồng sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-252",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo đá bóng đen ngắn tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-R01",
+      "source": "legacy_holdout",
+      "group": "ràng buộc",
+      "query": "áo sơ mi trắng không kẻ",
+      "review_criteria": "Áo sơ mi trắng, không có họa tiết sọc hay caro rõ ràng"
+    },
+    {
+      "id": "S300-087",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo croptop nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo croptop"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-138",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo sơ mi xanh dương dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-178",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo thun xanh dương hoa",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "hoa"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-185",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo polo xanh lá sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-V05",
+      "source": "legacy_holdout",
+      "group": "có dấu / không dấu",
+      "query": "áo phông đen in chữ",
+      "review_criteria": "Áo thun đen có chữ in nhìn được, chấp nhận kèm hình"
+    },
+    {
+      "id": "S300-164",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo đá bóng xanh dương dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "U05",
+      "source": "legacy_queries",
+      "group": "U",
+      "query": "ao da bong xanh duong",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-271",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo hoodie đen sát nách in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-255",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo hoodie xám sát nách in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-299",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo polo trắng dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-090",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "chân váy xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-093",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo len xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-242",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo khoác hồng dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "B07",
+      "source": "legacy_queries",
+      "group": "B",
+      "query": "áo polo màu xanh",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xanh dương",
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-189",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "chân váy đen trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "đen"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-135",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo len đen dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-064",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo hoodie đỏ",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "đỏ"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-207",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "quần jean xanh dương sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-273",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo ba lỗ xanh dương sát nách sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-261",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo sơ mi trắng ngắn tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-089",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "quần short xanh lá",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xanh lá"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-173",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo thun đỏ ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-107",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "chân váy nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-194",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo len đỏ sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-156",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo đá bóng xanh dương sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "xanh dương"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "M08",
+      "source": "legacy_queries",
+      "group": "M",
+      "query": "áo đá bóng đỏ ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "đỏ"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-151",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo len trắng ngắn tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-278",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo len xanh lá dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo len"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-274",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo khoác đen sát nách trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "đen"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-232",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "áo choàng xám trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo choàng"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-161",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo polo xám dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "xám"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-057",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "chân váy be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "chân váy"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-103",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo choàng đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo choàng"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-111",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "đồ vest xanh dương",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "đồ vest"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-290",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo khoác nâu dài tay trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo khoác"
+            ],
+            "color": [
+              "nâu"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-268",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo đá bóng xanh lá ngắn tay sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "U06",
+      "source": "legacy_queries",
+      "group": "U",
+      "query": "quan bo xanh duong",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-096",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "váy đầm xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "váy đầm"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-X01",
+      "source": "legacy_holdout",
+      "group": "ngoài danh mục",
+      "query": "áo giáp hiệp sĩ bằng thép có mũ trụ",
+      "review_criteria": "Kết quả phù hợp phải thể hiện giáp hiệp sĩ bằng kim loại và mũ trụ. Ghi nhận riêng nếu hệ thống báo không có sản phẩm khớp hoặc ghi rõ chỉ là kết quả gần đúng"
+    },
+    {
+      "id": "S300-088",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo thể thao nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thể thao"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "B04",
+      "source": "legacy_queries",
+      "group": "B",
+      "query": "quần màu be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean",
+              "quần âu",
+              "quần short"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-095",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "quần âu vàng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần âu"
+            ],
+            "color": [
+              "vàng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-209",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "đồ vest hồng trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "đồ vest"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-265",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo ba lỗ trắng sát nách sọc",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "sọc"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "U08",
+      "source": "legacy_queries",
+      "group": "U",
+      "query": "quan dui xam",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-059",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "áo polo be",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo polo"
+            ],
+            "color": [
+              "be"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-061",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "đồ vest nâu",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "đồ vest"
+            ],
+            "color": [
+              "nâu"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "U03",
+      "source": "legacy_queries",
+      "group": "U",
+      "query": "ao so mi xanh duong",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh dương"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-281",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo ba lỗ vàng sát nách trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "vàng"
+            ],
+            "sleeve": [
+              "sát nách"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "B02",
+      "source": "legacy_queries",
+      "group": "B",
+      "query": "áo màu đen",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun",
+              "áo polo",
+              "áo sơ mi",
+              "áo đá bóng",
+              "áo thể thao",
+              "áo ba lỗ",
+              "áo croptop",
+              "áo len",
+              "áo hoodie",
+              "áo khoác",
+              "áo choàng",
+              "áo dài"
+            ],
+            "color": [
+              "đen"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-284",
+      "source": "new_catalog",
+      "group": "multi_attribute",
+      "query": "áo đá bóng trắng dài tay in hình",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo đá bóng"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ],
+            "pattern": [
+              "in hình"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-154",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo sơ mi xanh lá dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "color": [
+              "xanh lá"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-N02",
+      "source": "legacy_holdout",
+      "group": "ngữ cảnh",
+      "query": "quần đi làm mặc với sơ mi trắng",
+      "review_criteria": "Quần dài kiểu công sở, ưu tiên quần âu hoặc chinos, chấp nhận xanh navy, đen, xám hay be"
+    },
+    {
+      "id": "S300-085",
+      "source": "new_catalog",
+      "group": "category_color",
+      "query": "quần jean xám",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần jean"
+            ],
+            "color": [
+              "xám"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-123",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo ba lỗ be sát nách",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo ba lỗ"
+            ],
+            "color": [
+              "be"
+            ],
+            "sleeve": [
+              "sát nách"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "U10",
+      "source": "legacy_queries",
+      "group": "U",
+      "query": "ao phong trang coc tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo thun"
+            ],
+            "color": [
+              "trắng"
+            ],
+            "sleeve": [
+              "ngắn tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "B08",
+      "source": "legacy_queries",
+      "group": "B",
+      "query": "áo sơ mi trang trọng",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo sơ mi"
+            ],
+            "style": [
+              "trang trọng"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-176",
+      "source": "new_catalog",
+      "group": "pattern",
+      "query": "quần short xám trơn",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "quần short"
+            ],
+            "color": [
+              "xám"
+            ],
+            "pattern": [
+              "trơn"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "S300-157",
+      "source": "new_catalog",
+      "group": "sleeve",
+      "query": "áo hoodie hồng dài tay",
+      "clauses": [
+        {
+          "values": {
+            "category": [
+              "áo hoodie"
+            ],
+            "color": [
+              "hồng"
+            ],
+            "sleeve": [
+              "dài tay"
+            ]
+          },
+          "exclude": {}
+        }
+      ]
+    },
+    {
+      "id": "H-R04",
+      "source": "legacy_holdout",
+      "group": "ràng buộc",
+      "query": "quần jean dài màu đen, không rách",
+      "review_criteria": "Quần jean dài màu đen hoặc đen bạc, phần nhìn thấy không có vết rách thiết kế"
+    }
+  ]
+}

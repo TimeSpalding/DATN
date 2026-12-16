@@ -1,0 +1,16 @@
+case_id	rank_1	rank_2	rank_3	rank_4	rank_5	note
+N01	2	2	1	0	1	Hai sơ mi tối màu hợp yêu cầu. Hạng 3 và 5 là sơ mi trắng. Hạng 4 là áo bóng đá.
+N02	0	0	0	0	0	Cả 5 là ảnh sản phẩm sơ mi trắng. Quần xuất hiện trong ảnh phối đồ, thường chỉ thấy phần trên. Metadata của cả 5 cũng ghi sơ mi.
+N03	2	2	2	2	2	Cả 5 là áo bóng đá hoặc áo thể thao có thể dùng khi đá bóng.
+N04	0	0	0	0	0	Cả 5 là áo khoác dài tay, trong đó có áo chần bông. Không có áo nhẹ cộc tay hoặc sát nách theo tiêu chí.
+R01	2	2	2	2	2	Cả 5 là sơ mi trắng không thấy sọc hoặc caro. Đây là kết quả trên một ca phủ định.
+R02	2	2	2	2	2	Tất cả là polo đen hoặc đen rất đậm, thỏa một trong hai màu. Kết quả đầu không đại diện cho lựa chọn màu trắng.
+R03	1	2	2	2	2	Hạng 1 có tông xanh lam ngả lục đậm, chưa rõ xanh lá. Hạng 2–5 có tông xanh lá hoặc xanh ô liu và không có hình in lớn.
+R04	2	2	2	2	2	Cả 5 là jean dài đen hoặc đen bạc. Chấp nhận gấu tua ở hạng 4–5 vì không thấy lỗ rách ở thân ống.
+V01	1	1	1	1	1	Đúng dải màu và tay ngắn nhưng cả 5 là sơ mi cài cúc toàn thân. Metadata của cả 5 lại ghi polo.
+V02	1	2	2	2	2	Hạng 1 là sơ mi caro xanh. Hạng 2–5 là polo tay ngắn với các sắc độ xanh dương.
+V03	2	2	2	2	2	Cả 5 là quần âu xám.
+V04	2	2	1	2	2	Hạng 3 rất sáng, gần màu kem nên chỉ chấm khớp một phần. Các hạng còn lại là quần âu xám.
+V05	2	2	1	2	1	Hạng 1, 2 và 4 có chữ trên áo. Hạng 3 thiên về hình minh họa, hạng 5 là áo trơn.
+V06	2	2	1	1	1	Hạng 1 và 2 có chữ. Hạng 3 và 4 là áo trơn. Hạng 5 có biểu tượng nhỏ và không thấy chữ.
+X01	0	0	0	0	0	API báo 100 kết quả trong giới hạn truy vấn và không có trường trạng thái gần đúng. Cả 5 ảnh đều sai, hạng 2 chỉ là ảnh có chữ PREMIUM.

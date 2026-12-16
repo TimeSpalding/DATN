@@ -27,6 +27,7 @@ export const searchByImage = async ({ image, page = 1, pageSize, size = 20, limi
       page,
       pageSize: pageSize ?? size,
       limit,
+      includeClosest,
     },
     headers: {
       "Content-Type": "multipart/form-data",
@@ -43,6 +44,7 @@ export const searchByComposed = async ({
   imageId,
   modificationText,
   imageWeight = 0.6,
+  includeClosest = false,
   page = 1,
   pageSize,
   size = 20,
@@ -66,6 +68,7 @@ export const searchByComposed = async ({
       page,
       pageSize: pageSize ?? size,
       limit,
+      includeClosest,
     },
     headers: {
       "Content-Type": "multipart/form-data",

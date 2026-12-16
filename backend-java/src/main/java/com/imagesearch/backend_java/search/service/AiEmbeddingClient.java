@@ -117,6 +117,7 @@ public class AiEmbeddingClient {
                     .imageEmbedding(composedRequest.getImageEmbedding())
                     .modificationText(composedRequest.getModificationText())
                     .imageWeight(composedRequest.getImageWeight())
+                    .includeClosest(composedRequest.isIncludeClosest())
                     .excludedImageId(excludedImageId)
                     .limit(limit)
                     .offset(offset)
@@ -138,6 +139,7 @@ public class AiEmbeddingClient {
         if (composedRequest.getStoragePath() != null) body.put("storagePath", composedRequest.getStoragePath());
         body.put("modificationText", composedRequest.getModificationText());
         body.put("imageWeight", composedRequest.getImageWeight());
+        body.put("includeClosest", composedRequest.isIncludeClosest());
         body.put("limit", limit);
         body.put("offset", offset);
         if (pageSize != null) body.put("pageSize", pageSize);
@@ -391,7 +393,17 @@ public class AiEmbeddingClient {
                     }
                 }
             }
-            return new ComposedSearchDetails(keep, change, exclude, issues);
+            String matchMode = compMap.get("matchMode") instanceof String mode ? mode : null;
+            boolean closestAvailable = Boolean.TRUE.equals(compMap.get("closestAvailable"));
+            List<String> unverifiedClauses = compMap.get("unverifiedClauses") instanceof List<?> clauses
+                    ? clauses.stream().filter(String.class::isInstance).map(String.class::cast).toList()
+                    : List.of();
+            List<Map<String, List<String>>> alternatives = compMap.get("alternatives") instanceof List<?> options
+                    ? (List<Map<String, List<String>>>) options
+                    : List.of();
+            return new ComposedSearchDetails(
+                    keep, change, exclude, issues, matchMode, closestAvailable, unverifiedClauses, alternatives
+            );
         }
         return null;
     }
@@ -420,6 +432,7 @@ public class AiEmbeddingClient {
         private String query;
         private String modificationText;
         private Float imageWeight;
+        private Boolean includeClosest;
         private Long excludedImageId;
         private Integer limit;
         private Integer offset;

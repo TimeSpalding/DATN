@@ -1,0 +1,116 @@
+{
+  "rater": "one AI visual reviewer",
+  "ballot_sha256": "3b88dfc7bca5b6eb357ce568ac429b1c2a715255c064fb504cdcf2510b5fa2d8",
+  "summary": {
+    "mau_giong_ao_mau": {
+      "v3": 7,
+      "tie": 2,
+      "lab_median": 2
+    },
+    "nep_vai_tu_nhien": {
+      "v3": 8,
+      "tie": 3
+    }
+  },
+  "cases": [
+    {
+      "blind_id": "M-01",
+      "pair_id": "B-0019",
+      "A": "lab_median",
+      "B": "v3",
+      "mau_giong_ao_mau": "v3",
+      "nep_vai_tu_nhien": "v3",
+      "note": "B gần xanh áo mẫu hơn và không có mảng đen lớn ở vai. Cả hai chưa giữ được sọc trắng."
+    },
+    {
+      "blind_id": "M-02",
+      "pair_id": "B-0060",
+      "A": "v3",
+      "B": "lab_median",
+      "mau_giong_ao_mau": "tie",
+      "nep_vai_tu_nhien": "tie",
+      "note": "Hai bản đều để nền áo ngả kaki. Hình in khác độ tương phản nhưng không đủ để chọn tổng thể; nếp vải tương đương."
+    },
+    {
+      "blind_id": "M-03",
+      "pair_id": "B-0042",
+      "A": "v3",
+      "B": "lab_median",
+      "mau_giong_ao_mau": "lab_median",
+      "nep_vai_tu_nhien": "tie",
+      "note": "B giữ màu hình in sát mẫu hơn, cả hai nền vải vẫn xám và nếp khó phân biệt."
+    },
+    {
+      "blind_id": "M-04",
+      "pair_id": "B-0044",
+      "A": "v3",
+      "B": "lab_median",
+      "mau_giong_ao_mau": "v3",
+      "nep_vai_tu_nhien": "v3",
+      "note": "A có màu nền dịu hơn. B bị mảng sáng gắt ở thân; cả hai mất màu hình in."
+    },
+    {
+      "blind_id": "M-05",
+      "pair_id": "B-0073",
+      "A": "v3",
+      "B": "lab_median",
+      "mau_giong_ao_mau": "v3",
+      "nep_vai_tu_nhien": "v3",
+      "note": "A giữ sắc đen và ren vùng eo đọc rõ hơn. B bệt đen; lỗi vùng dưới áo hiện diện cả hai."
+    },
+    {
+      "blind_id": "M-06",
+      "pair_id": "B-0056",
+      "A": "lab_median",
+      "B": "v3",
+      "mau_giong_ao_mau": "v3",
+      "nep_vai_tu_nhien": "v3",
+      "note": "B gần trắng kem của áo mẫu và bề mặt đều hơn. A bị hạt và tương phản gắt."
+    },
+    {
+      "blind_id": "M-07",
+      "pair_id": "B-0066",
+      "A": "v3",
+      "B": "lab_median",
+      "mau_giong_ao_mau": "v3",
+      "nep_vai_tu_nhien": "v3",
+      "note": "A giữ màu trắng trung tính và chuyển sáng tối gần tay liền hơn. B có vùng sáng gắt trên thân."
+    },
+    {
+      "blind_id": "M-08",
+      "pair_id": "B-0090",
+      "A": "lab_median",
+      "B": "v3",
+      "mau_giong_ao_mau": "v3",
+      "nep_vai_tu_nhien": "v3",
+      "note": "Màu hồng trên thân B đều hơn và ít mảng tương phản gắt. Hai tay áo vẫn sai màu."
+    },
+    {
+      "blind_id": "M-09",
+      "pair_id": "B-0067",
+      "A": "v3",
+      "B": "lab_median",
+      "mau_giong_ao_mau": "lab_median",
+      "nep_vai_tu_nhien": "v3",
+      "note": "B sát trắng trung tính hơn, đồng thời cháy sáng mạnh. A còn thấy chi tiết nhỏ trên áo."
+    },
+    {
+      "blind_id": "M-10",
+      "pair_id": "B-0057",
+      "A": "lab_median",
+      "B": "v3",
+      "mau_giong_ao_mau": "tie",
+      "nep_vai_tu_nhien": "tie",
+      "note": "Màu đen, nếp và độ rủ gần nhau."
+    },
+    {
+      "blind_id": "M-11",
+      "pair_id": "B-0040",
+      "A": "lab_median",
+      "B": "v3",
+      "mau_giong_ao_mau": "v3",
+      "nep_vai_tu_nhien": "v3",
+      "note": "B giữ màu áo sáng đều hơn. A có mảng cháy sáng ở ngực và thân gắt hơn."
+    }
+  ]
+}

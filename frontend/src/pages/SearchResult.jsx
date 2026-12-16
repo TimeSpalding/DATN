@@ -68,6 +68,7 @@ const normalizeSearchResponse = (response) => {
     totalPages: data.totalPages || 0,
     processingTimeMs: data.processingTimeMs,
     queryImageUrl: data.queryImageUrl || null,
+    queryImageId: data.queryImageId ?? null,
     composition: data.composition,
   };
 };
@@ -83,7 +84,7 @@ const getApiErrorMessage = (error, fallback) => {
 
 export const SearchResult = () => {
 
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const location = useLocation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -108,6 +109,7 @@ export const SearchResult = () => {
   const query = searchParams.get("q") || searchState.query || "";
   const modificationText = searchParams.get("text") || searchState.modificationText || query || "";
   const imageId = searchParams.get("imageId") || searchState.imageId || null;
+  const includeClosest = isComposedSearch && searchParams.get("matches") === "closest";
   const mode = (searchParams.get("mode") || searchState.mode || "SEMANTIC").toUpperCase();
 
   const size = Number(searchParams.get("size")) || PAGE_SIZE;
@@ -135,6 +137,7 @@ export const SearchResult = () => {
     imageFile?.lastModified,
     imageId,
     modificationText,
+    includeClosest,
   ];
   const searchKeyString = JSON.stringify(searchQueryKey);
   const isSearchCancelled = cancelledSearchKey === searchKeyString;
@@ -154,10 +157,13 @@ export const SearchResult = () => {
 
       try {
         if (isComposedSearch) {
+          const savedImageId = queryClient.getQueryData(searchQueryKey)?.pages?.[0]?.data?.queryImageId;
+          const referenceId = imageId || savedImageId;
           const res = await searchByComposed({
-            image: imageFile,
-            imageId: imageId ? Number(imageId) : null,
+            image: referenceId ? null : imageFile,
+            imageId: referenceId ? Number(referenceId) : null,
             modificationText: modificationText,
+            includeClosest,
             page: pageParam,
             size,
             signal,
@@ -243,9 +249,21 @@ export const SearchResult = () => {
       results: allResults,
       totalElements: firstPageInfo.totalElements,
       queryImageUrl: firstPageInfo.queryImageUrl,
+      queryImageId: firstPageInfo.queryImageId,
       composition: firstPageInfo.composition,
     };
   }, [searchQuery.data]);
+
+  const changeMatchMode = () => {
+    setSearchParams((current) => {
+      const next = new URLSearchParams(current);
+      next.delete("page");
+      if (searchData.queryImageId) next.set("imageId", searchData.queryImageId);
+      if (includeClosest) next.delete("matches");
+      else next.set("matches", "closest");
+      return next;
+    }, { state: location.state });
+  };
 
   const { ref: loadMoreRef, inView } = useInView({
     rootMargin: '200px',
@@ -709,7 +727,7 @@ export const SearchResult = () => {
         </div>
 
         {isComposedSearch && !searchQuery.isPlaceholderData && !searchQuery.isError && searchData.composition && (
-          <ComposedSearchSummary composition={searchData.composition} />
+          <ComposedSearchSummary composition={searchData.composition} onChangeMatchMode={changeMatchMode} />
         )}
 
         {canAdminBulkDelete && searchData.results.length > 0 && (
@@ -829,7 +847,11 @@ export const SearchResult = () => {
         </div>
       ) : searchData.results.length === 0 ? (
         <div className="border border-[#E5E0D8] bg-[#FAF8F5] p-16 text-center text-xs text-[#6B655D]">
-          Không tìm thấy thiết kế hoặc hình ảnh phù hợp với tiêu chí tra cứu.
+          {searchData.composition?.matchMode === "verified"
+            ? "Chưa tìm thấy ảnh khớp tất cả điều kiện đã nhận diện."
+            : searchData.composition?.matchMode === "needsClarification"
+              ? "Hãy làm rõ mô tả để tìm ảnh khớp tất cả điều kiện."
+              : "Không tìm thấy thiết kế hoặc hình ảnh phù hợp với tiêu chí tra cứu."}
         </div>
       ) : (
         <>

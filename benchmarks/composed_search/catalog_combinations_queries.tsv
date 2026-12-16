@@ -1,0 +1,41 @@
+case_id	reference_id	category	query	options	exclude
+K01	523	áo sơ mi	Giữ áo sơ mi tay dài, đổi sang trắng	[{"color":"trắng","sleeve":"dài tay"}]	{}
+K02	1670	áo sơ mi	Giữ áo sơ mi tay ngắn, đổi sang xanh dương	[{"color":"xanh dương","sleeve":"ngắn tay"}]	{}
+K03	1602	áo sơ mi	Giữ áo sơ mi tay dài, đổi sang đen	[{"color":"đen","sleeve":"dài tay"}]	{}
+K04	731	áo đá bóng	Giữ áo đá bóng tay ngắn, đổi sang đỏ	[{"color":"đỏ","sleeve":"ngắn tay"}]	{}
+K05	1449	áo đá bóng	Giữ áo đá bóng tay dài, đổi sang xanh dương	[{"color":"xanh dương","sleeve":"dài tay"}]	{}
+K06	2052	áo thun	Giữ áo thun tay ngắn, đổi sang đen	[{"color":"đen","sleeve":"ngắn tay"}]	{}
+K07	2080	áo thun	Giữ áo thun tay ngắn, đổi sang trắng	[{"color":"trắng","sleeve":"ngắn tay"}]	{}
+K08	1279	áo polo	Giữ áo polo tay ngắn, đổi sang đỏ	[{"color":"đỏ","sleeve":"ngắn tay"}]	{}
+K09	1387	áo polo	Giữ áo polo tay ngắn, đổi sang xanh dương	[{"color":"xanh dương","sleeve":"ngắn tay"}]	{}
+K10	2637	áo polo	Giữ áo polo tay ngắn, đổi sang trắng	[{"color":"trắng","sleeve":"ngắn tay"}]	{}
+N01	1338	áo sơ mi	Giữ áo sơ mi trắng, bỏ sọc	[{"color":"trắng"}]	{"pattern":"sọc"}
+N02	774	áo sơ mi	Giữ áo sơ mi xanh dương, bỏ sọc rồi thêm họa tiết caro	[{"color":"xanh dương","pattern":"caro"}]	{"pattern":"sọc"}
+N03	1687	áo sơ mi	Giữ áo sơ mi đen, bỏ caro	[{"color":"đen"}]	{"pattern":"caro"}
+N04	2665	áo đá bóng	Giữ áo đá bóng đỏ, bỏ sọc	[{"color":"đỏ"}]	{"pattern":"sọc"}
+N05	1776	áo đá bóng	Giữ áo đá bóng trắng, bỏ sọc	[{"color":"trắng"}]	{"pattern":"sọc"}
+N06	2524	áo thun	Giữ áo thun đen, bỏ in hình	[{"color":"đen"}]	{"pattern":"in hình"}
+N07	2674	áo thun	Giữ áo thun trắng, bỏ in hình	[{"color":"trắng"}]	{"pattern":"in hình"}
+N08	36	áo polo	Giữ áo polo xanh dương, bỏ caro	[{"color":"xanh dương"}]	{"pattern":"caro"}
+N09	1490	áo polo	Giữ áo polo đỏ, bỏ sọc	[{"color":"đỏ"}]	{"pattern":"sọc"}
+N10	1345	áo polo	Giữ áo polo trắng, bỏ sọc	[{"color":"trắng"}]	{"pattern":"sọc"}
+A01	1656	áo sơ mi	Đổi sang áo sơ mi đen hoặc trắng	[{"color":"đen"},{"color":"trắng"}]	{}
+A02	1704	áo sơ mi	Giữ áo sơ mi, đổi sang đỏ hoặc xanh dương	[{"color":"đỏ"},{"color":"xanh dương"}]	{}
+A03	657	áo sơ mi	Giữ áo sơ mi tay dài, đổi sang đen hoặc xanh dương	[{"color":"đen","sleeve":"dài tay"},{"color":"xanh dương","sleeve":"dài tay"}]	{}
+A04	260	áo đá bóng	Giữ áo đá bóng, đổi sang đỏ, hoặc trắng	[{"color":"đỏ"},{"color":"trắng"}]	{}
+A05	1791	áo đá bóng	Đổi sang áo đá bóng xanh dương hay đen	[{"color":"xanh dương"},{"color":"đen"}]	{}
+A06	2408	áo thun	Giữ áo thun, đổi sang đen hoặc trắng	[{"color":"đen"},{"color":"trắng"}]	{}
+A07	2564	áo thun	Đổi sang áo thun đỏ hoặc xanh dương	[{"color":"đỏ"},{"color":"xanh dương"}]	{}
+A08	573	áo polo	Giữ áo polo tay ngắn, đổi sang đỏ hoặc đen	[{"color":"đỏ","sleeve":"ngắn tay"},{"color":"đen","sleeve":"ngắn tay"}]	{}
+A09	1235	áo polo	Đổi sang áo polo xanh dương, hoặc trắng	[{"color":"xanh dương"},{"color":"trắng"}]	{}
+A10	1322	áo polo	Giữ áo polo, đổi sang đen hoặc xanh dương	[{"color":"đen"},{"color":"xanh dương"}]	{}
+P01	1596	áo sơ mi	Giữ áo sơ mi, đổi sang đen tay dài hoặc trắng tay ngắn	[{"color":"đen","sleeve":"dài tay"},{"color":"trắng","sleeve":"ngắn tay"}]	{}
+P02	2556	áo đá bóng	Giữ áo đá bóng, đổi sang đỏ tay dài hoặc xanh dương tay ngắn	[{"color":"đỏ","sleeve":"dài tay"},{"color":"xanh dương","sleeve":"ngắn tay"}]	{}
+P03	1793	áo đá bóng	Đổi sang áo đá bóng trắng tay dài hoặc đen tay ngắn	[{"color":"trắng","sleeve":"dài tay"},{"color":"đen","sleeve":"ngắn tay"}]	{}
+P04	302	áo đá bóng	Giữ áo đá bóng, đổi sang đỏ sọc hoặc xanh dương trơn	[{"color":"đỏ","pattern":"sọc"},{"color":"xanh dương","pattern":"trơn"}]	{}
+P05	1875	áo đá bóng	Giữ áo đá bóng, đổi sang đen trơn hoặc trắng in hình	[{"color":"đen","pattern":"trơn"},{"color":"trắng","pattern":"in hình"}]	{}
+P06	2747	áo thun	Giữ áo thun, đổi sang trắng in hình hoặc đen trơn	[{"color":"trắng","pattern":"in hình"},{"color":"đen","pattern":"trơn"}]	{}
+P07	2028	áo thun	Đổi sang áo thun xanh dương in hình hoặc đỏ trơn	[{"color":"xanh dương","pattern":"in hình"},{"color":"đỏ","pattern":"trơn"}]	{}
+P08	2219	áo thun	Giữ áo thun, đổi sang đen tay dài hoặc trắng tay ngắn	[{"color":"đen","sleeve":"dài tay"},{"color":"trắng","sleeve":"ngắn tay"}]	{}
+P09	2592	áo thun	Giữ áo thun, đổi sang đen in hình hoặc xanh dương trơn	[{"color":"đen","pattern":"in hình"},{"color":"xanh dương","pattern":"trơn"}]	{}
+P10	975	áo polo	Giữ áo polo, đổi sang đỏ sọc hoặc trắng trơn	[{"color":"đỏ","pattern":"sọc"},{"color":"trắng","pattern":"trơn"}]	{}

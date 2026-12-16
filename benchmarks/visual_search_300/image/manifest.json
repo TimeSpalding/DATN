@@ -1,0 +1,2408 @@
+{
+  "module": "image",
+  "sampling_seed": 20261214,
+  "catalog_size": 11028,
+  "catalog_sha256": "f95e6883313c1dd6fadc91f49d3f0d9c1c6c2dabb343e8fa8b7240eb34462db1",
+  "cases": [
+    {
+      "id": "I03",
+      "source": "legacy_fixture",
+      "group": "crop",
+      "image_id": 1002,
+      "input_checksum": "6f620f50-473a-3647-a3b7-e84445baf5dd",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-050",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 7952,
+      "input_checksum": "1f07e1a6-eba5-377e-8ad1-db372d9f3d9c",
+      "category": "váy đầm ngủ"
+    },
+    {
+      "id": "I300-196",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 9551,
+      "input_checksum": "2e6c9be3-8371-3ed2-8c6d-f2a4bcccbef5",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-174",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 661,
+      "input_checksum": "4ba3f241-df91-3cbd-8a8a-52e6e81ed608",
+      "category": "quần short"
+    },
+    {
+      "id": "I300-026",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 6438,
+      "input_checksum": "fa8fa7fd-a783-3ad9-9984-4afcee3e6b18",
+      "category": "quần short"
+    },
+    {
+      "id": "I300-116",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 4775,
+      "input_checksum": "f617b7fa-a4c4-370c-946e-7d59816d6801",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-098",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 6416,
+      "input_checksum": "6fbf386f-e7ad-3c7f-98a8-b815cd1d652a",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I300-262",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 6694,
+      "input_checksum": "d486e088-e2ef-389a-91f2-d9b2fed2b91d",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-175",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 11040,
+      "input_checksum": "94985be7-8f31-390f-a0b7-d10019483661",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I300-282",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 9319,
+      "input_checksum": "6ea655c2-d0ad-3365-84bc-b2d00d8a8202",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-021",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 4970,
+      "input_checksum": "b0e60910-fe1b-34ab-84a8-eebe3456fd68",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I01",
+      "source": "legacy_fixture",
+      "group": "crop",
+      "image_id": 1678,
+      "input_checksum": "7a3eeb4a-8fa6-3e3d-a54f-a8b93a2062ad",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-081",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 10161,
+      "input_checksum": "1dd2ecf2-9faa-3083-aa2e-28412ef5da4a",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-188",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 1119,
+      "input_checksum": "73c9a979-5509-383e-a9a0-903f25204b60",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-043",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 4301,
+      "input_checksum": "24983e10-6c26-393c-bd94-aa3f71eb489c",
+      "category": "quần short"
+    },
+    {
+      "id": "I300-025",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 11048,
+      "input_checksum": "12654017-8e13-354e-a1c0-bde1cb71aa4a",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I11",
+      "source": "legacy_fixture",
+      "group": "background",
+      "image_id": 1739,
+      "input_checksum": "0a203d85-0744-3447-8706-1d0ddf35f807",
+      "category": "quần âu"
+    },
+    {
+      "id": "I300-254",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 6558,
+      "input_checksum": "ae319b68-3eae-389c-b642-696b9626df46",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-258",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 449,
+      "input_checksum": "e78f9627-c0ac-3aa7-9266-0d0354543e86",
+      "category": "quần âu"
+    },
+    {
+      "id": "I300-069",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 1831,
+      "input_checksum": "3ae51e5c-bfbb-3e5a-afd2-174112ff6342",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-150",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 1967,
+      "input_checksum": "37b41f54-0a6a-3dc9-9d0c-337326e011c4",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-092",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 5139,
+      "input_checksum": "3d6a8c34-0dd7-3455-a536-ace3daf925a2",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-287",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 4272,
+      "input_checksum": "bbd45775-51f3-3de9-8216-6174dd2143ce",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I300-202",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 15,
+      "input_checksum": "01e6e808-d343-3bd6-a24c-f9e8a3f0050e",
+      "category": "quần âu"
+    },
+    {
+      "id": "I300-080",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 6915,
+      "input_checksum": "1beddfd1-ba9c-3b41-a172-76e62e41c485",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-263",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 2462,
+      "input_checksum": "2d90e937-e482-3cc6-9864-b6fde9f66ab1",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-239",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 1617,
+      "input_checksum": "05b2ed49-816f-325d-ae82-c139b3bf1d66",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-129",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 7718,
+      "input_checksum": "e2aaeb30-530d-3cde-bc02-048a4cadea0d",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-204",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 4322,
+      "input_checksum": "b91a26b3-ca29-36f8-a189-213c684d16b3",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I300-277",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 2918,
+      "input_checksum": "8582360e-e594-38b6-ad07-72ebb1a02b33",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-249",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 2968,
+      "input_checksum": "76ebb1b1-b5a5-3ee7-83a2-eb2243429a67",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-180",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 8917,
+      "input_checksum": "cb5bbd09-1fef-3739-9ce8-3b2fe7057e97",
+      "category": "váy đầm ngủ"
+    },
+    {
+      "id": "I300-146",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 979,
+      "input_checksum": "6e83bf05-95d4-3a65-ae18-ba20011da560",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-170",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 11395,
+      "input_checksum": "d9ca8b8d-f07b-3cf3-b728-1af7ae8bfe6b",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-229",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 9137,
+      "input_checksum": "7ab39eb8-57a8-37bf-9997-ec3fa5f728a0",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-072",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 11358,
+      "input_checksum": "3bc4bc27-fa27-3b46-92a0-6908a3dd55d4",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I08",
+      "source": "legacy_fixture",
+      "group": "background",
+      "image_id": 1844,
+      "input_checksum": "3fbd5a9d-9fa6-37a7-b5b9-d4202731ae7e",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-145",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 7437,
+      "input_checksum": "4cac9326-01b1-34ab-96b9-82c580e1be25",
+      "category": "quần âu"
+    },
+    {
+      "id": "I300-283",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 7519,
+      "input_checksum": "fea47d3b-7ed4-336c-8223-a7f4e0dc7a42",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I05",
+      "source": "legacy_fixture",
+      "group": "crop",
+      "image_id": 2868,
+      "input_checksum": "1a925f3c-8549-36df-9017-50580d2ac929",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-142",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 8980,
+      "input_checksum": "f0845882-aed6-3754-8b98-fbef3a302bcb",
+      "category": "váy đầm ngủ"
+    },
+    {
+      "id": "I300-227",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 10411,
+      "input_checksum": "e773f859-68b4-348e-b293-2ff349723f3b",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-247",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 7215,
+      "input_checksum": "b978f9a4-b767-374c-ae1d-129fc5b39690",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I300-128",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 7350,
+      "input_checksum": "5b8a5d99-7677-3064-b89c-6b9d394e24ad",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I300-187",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 6674,
+      "input_checksum": "b7520a1d-5496-39b3-a5b7-c4c3d08b4655",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-060",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 1286,
+      "input_checksum": "c9efb949-a7b4-37ae-982d-f958d60c736e",
+      "category": "quần short"
+    },
+    {
+      "id": "I300-297",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 5813,
+      "input_checksum": "bea2c9f2-bc6c-38fa-bfcb-dbd553f97863",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-105",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 545,
+      "input_checksum": "a2cea8ab-27b0-3b21-9729-e91b1f08e3b2",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-241",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 6465,
+      "input_checksum": "6fb7ad90-d242-3325-978d-074152861452",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-272",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 3358,
+      "input_checksum": "b4e3eb10-7eb4-3bd2-b68b-0c1f5dec49eb",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-171",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 7216,
+      "input_checksum": "1ba605eb-9ffe-361d-ae21-42de72fac02a",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I300-082",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 7734,
+      "input_checksum": "aeff5abd-59ab-355b-87a8-ca65c2834dca",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-101",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 9958,
+      "input_checksum": "63e5c45a-31a5-396c-9c12-325ecb933207",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-248",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 106,
+      "input_checksum": "c997fca8-5f4a-37d9-82e5-5e94170374c3",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-298",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 2442,
+      "input_checksum": "9835667f-f4a9-37f6-99ae-55ee784cda5a",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-184",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 7516,
+      "input_checksum": "8e79a7a0-2f43-32c4-ba1a-939aa2ece193",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-136",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 5467,
+      "input_checksum": "e34ea516-f77b-3694-b826-b3c276d7a541",
+      "category": "quần short"
+    },
+    {
+      "id": "I300-208",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 7287,
+      "input_checksum": "98df332b-e583-378e-8f74-356834a87e99",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-292",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 11404,
+      "input_checksum": "aaf7d737-5b13-350a-a7e3-cab5dc6ca263",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-221",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 11570,
+      "input_checksum": "edad7ed4-e724-38a7-aa18-a51710604839",
+      "category": "quần âu"
+    },
+    {
+      "id": "I300-054",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 744,
+      "input_checksum": "984280ab-ed18-3db1-b708-a2c5830379da",
+      "category": "quần âu"
+    },
+    {
+      "id": "I300-296",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 730,
+      "input_checksum": "c4fefcf4-2928-3688-8b90-1e288005e021",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-200",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 1663,
+      "input_checksum": "d163a1b7-9fd9-38a5-b5bd-d0d75ec34bb5",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-113",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 7881,
+      "input_checksum": "66bdd374-2549-3f0e-8101-facdfba02411",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-205",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 213,
+      "input_checksum": "ad88d583-7d52-376b-9336-b12539d5ef8c",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-276",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 789,
+      "input_checksum": "8ab4f326-d070-387e-89a3-8a19fef60486",
+      "category": "quần âu"
+    },
+    {
+      "id": "I300-181",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 11290,
+      "input_checksum": "bc6224b8-5bd0-35a8-960e-fae7d38a5ce0",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-115",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 7951,
+      "input_checksum": "b3629ace-74cf-39d7-92ac-170a69801ed2",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-269",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 5073,
+      "input_checksum": "b9b66ae7-c6d8-3a9c-81e6-543312ad7e85",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I300-077",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 5229,
+      "input_checksum": "0220d9d1-b008-3cde-b1a0-0e96f82496ef",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-073",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 6221,
+      "input_checksum": "5691ac18-5cf8-38c5-8a06-9de4018800c9",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-231",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 692,
+      "input_checksum": "a4f8a52d-cdda-3056-82b8-4945d12c9e80",
+      "category": "quần short"
+    },
+    {
+      "id": "I300-198",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 5200,
+      "input_checksum": "5f12e2c3-aad3-3502-a9aa-a104ec60dea4",
+      "category": "áo dài"
+    },
+    {
+      "id": "I300-218",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 10761,
+      "input_checksum": "45cc2fc9-4021-39b8-ae22-bb6f70b27146",
+      "category": "váy đầm ngủ"
+    },
+    {
+      "id": "I300-233",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 4484,
+      "input_checksum": "a8efa0c5-04ef-398f-8b63-3686ca31dcbb",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-288",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 9695,
+      "input_checksum": "bce6b5db-6589-3bed-8bc2-1b3fd50c5429",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-027",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 9396,
+      "input_checksum": "415071a9-e334-3e60-a308-e463968fa969",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I300-234",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 7095,
+      "input_checksum": "0a3dcf85-833f-3040-ab77-04eccc1f8f00",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-033",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 8500,
+      "input_checksum": "e81409f3-29b4-33ef-9a22-5ec9a4f7c53f",
+      "category": "váy đầm ngủ"
+    },
+    {
+      "id": "I300-121",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 5956,
+      "input_checksum": "642f2a02-9497-357b-bfff-10039ab76f44",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-160",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 10549,
+      "input_checksum": "fb1958d9-b747-37da-a5a5-e0d19c6aba80",
+      "category": "áo dài"
+    },
+    {
+      "id": "I300-169",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 10800,
+      "input_checksum": "fb02f676-442f-3695-a53b-3278dcfea104",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-206",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 11096,
+      "input_checksum": "931f022a-969f-3db2-bb99-407f0aee59f3",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-245",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 2511,
+      "input_checksum": "b2d960cb-7b06-3dee-943e-cb07682a4981",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-289",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 10781,
+      "input_checksum": "6265c4e3-72b5-344c-9f7e-995e5388b940",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-023",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 2412,
+      "input_checksum": "b9a07e56-5a08-346d-bb99-25253de87e19",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-036",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 2234,
+      "input_checksum": "0c1825be-9ff9-3573-bedc-9f830d1d8b0d",
+      "category": "áo polo"
+    },
+    {
+      "id": "I17",
+      "source": "legacy_fixture",
+      "group": "resize",
+      "image_id": 2630,
+      "input_checksum": "b268bfbc-d4e8-3157-a32f-2110e3cd5dda",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-127",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 1042,
+      "input_checksum": "2f4ccfab-0395-3d45-86a5-1a2ac373670e",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-019",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 2012,
+      "input_checksum": "5ac02108-2345-335a-88f7-a25992c1fb5e",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-193",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 6521,
+      "input_checksum": "fd748f1c-1dcc-30aa-a47f-4d7f68557425",
+      "category": "quần short"
+    },
+    {
+      "id": "I10",
+      "source": "legacy_fixture",
+      "group": "background",
+      "image_id": 2877,
+      "input_checksum": "0aca7fca-7a7f-3098-b258-2b957eb913dc",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-046",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 5026,
+      "input_checksum": "976713f6-b788-37e3-a348-f8c2f38bf2fa",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-235",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 9955,
+      "input_checksum": "363eb785-7d8e-37d0-a963-7a50d7cc62c8",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-079",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 7888,
+      "input_checksum": "9de45574-e409-37c2-9645-b4c5109dc695",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I300-040",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 1890,
+      "input_checksum": "5008ea67-013b-32f4-bd5b-fe56262b2e46",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-197",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 6557,
+      "input_checksum": "0e97a500-4641-3c87-be80-207c2fd473d9",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-158",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 6775,
+      "input_checksum": "66488d71-b537-3a4a-8fd3-f2ec71af8e10",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-177",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 5935,
+      "input_checksum": "29069090-9b70-3c9d-8435-57f26da736d5",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-300",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 6956,
+      "input_checksum": "4606c188-ad4b-3a7c-9e6d-53451ee7a7e5",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I300-133",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 7668,
+      "input_checksum": "a5e33476-d0d0-35df-b8c6-846446c3e423",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I300-031",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 242,
+      "input_checksum": "f4ad3bd4-07f8-3cb7-bddb-d7f8f17cc40c",
+      "category": "áo dài"
+    },
+    {
+      "id": "I14",
+      "source": "legacy_fixture",
+      "group": "background",
+      "image_id": 3018,
+      "input_checksum": "a8c91599-940e-3915-ba9a-eb1b09a5a8b8",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-149",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 6659,
+      "input_checksum": "46574001-fd93-3e7e-8296-9b7126727a37",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-201",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 2140,
+      "input_checksum": "6481f9e4-fa7e-34e4-b2f1-5f1001564d1b",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-183",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 425,
+      "input_checksum": "587fe7a8-e5a7-398a-9e10-54489d01d8d9",
+      "category": "quần âu"
+    },
+    {
+      "id": "I300-100",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 5004,
+      "input_checksum": "7bb28762-8cc6-3e79-9f02-68763e2de9e4",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-022",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 9199,
+      "input_checksum": "99b7da8a-025b-34bf-8402-703eb9e7712b",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-051",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 5725,
+      "input_checksum": "16433211-a23f-326f-be84-cd4ab81c2f71",
+      "category": "mũ"
+    },
+    {
+      "id": "I300-134",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 10008,
+      "input_checksum": "13c860ec-c2e6-3b1a-8580-3ba61ad0256b",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-179",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 614,
+      "input_checksum": "92ff5831-a3e3-3f62-a2b9-879bf2800fd4",
+      "category": "áo dài"
+    },
+    {
+      "id": "I300-056",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 10405,
+      "input_checksum": "96fcc056-e5ae-34b5-9189-436a2e6fb68e",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-074",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 973,
+      "input_checksum": "b2eb8782-95cb-34ba-a745-2ff8e1876f6b",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-217",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 4056,
+      "input_checksum": "1ed0eeac-5de0-31a3-a353-bb678ece811e",
+      "category": "áo dài"
+    },
+    {
+      "id": "I300-246",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 9087,
+      "input_checksum": "41df6c70-80c6-31ed-97bd-bc0d39b428eb",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-144",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 9867,
+      "input_checksum": "8ab023f7-64a7-3977-a120-53bfac409a47",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-238",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 6902,
+      "input_checksum": "4856ca31-defb-30ec-bc8f-e7afd44adc6e",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-086",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 2478,
+      "input_checksum": "e66d4e2f-873b-3693-8195-4500bc593169",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-120",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 11460,
+      "input_checksum": "f7b8a4f8-d9de-3f30-8029-799148d94b55",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-243",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 7143,
+      "input_checksum": "cc56866e-6df8-367c-8cbb-174f3c425453",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-058",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 9397,
+      "input_checksum": "1ece76e4-1b29-3932-bac9-0ef9f3a3faca",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-102",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 9446,
+      "input_checksum": "d8017023-3f75-30e5-aade-570e206391f3",
+      "category": "áo dài"
+    },
+    {
+      "id": "I300-172",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 4895,
+      "input_checksum": "098daae5-7548-3430-b00a-24a3c5ab13ce",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-140",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 6652,
+      "input_checksum": "2f8c0235-0c21-3cfa-a961-7f4f841721bf",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-083",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 11353,
+      "input_checksum": "7525f9a4-c9ea-3546-8d77-27231ccfca02",
+      "category": "áo dài"
+    },
+    {
+      "id": "I300-075",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 9225,
+      "input_checksum": "f46def54-710f-30e2-9474-249e7646231f",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-141",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 10283,
+      "input_checksum": "b2d94b65-d20d-30ab-b4b0-05d8a54894b2",
+      "category": "áo dài"
+    },
+    {
+      "id": "I300-039",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 7351,
+      "input_checksum": "52631488-4fd3-3e7a-b797-1a3a2113953a",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-130",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 9940,
+      "input_checksum": "b0331ec9-5192-325d-83bf-685aafb830e5",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-216",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 9123,
+      "input_checksum": "ce5ac51c-d880-372d-868f-40b0160b7592",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-260",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 8448,
+      "input_checksum": "bda9e561-dc92-36d4-891d-cada91a56b3a",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I300-035",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 7853,
+      "input_checksum": "1131edd7-23a0-33d7-a678-1a8aa1b907f0",
+      "category": "mũ"
+    },
+    {
+      "id": "I300-285",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 5117,
+      "input_checksum": "b9e7072f-063c-384a-9334-e1a92cb5b5e4",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-126",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 10760,
+      "input_checksum": "21bb1058-07c5-3e31-bdad-10d47fe2af15",
+      "category": "quần âu"
+    },
+    {
+      "id": "I04",
+      "source": "legacy_fixture",
+      "group": "crop",
+      "image_id": 2748,
+      "input_checksum": "e69ee2ee-3a15-3e8d-981f-b2c629544f50",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-030",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 9598,
+      "input_checksum": "5e5c795a-fdd4-3159-88e7-bd4090fd8b3f",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-266",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 2597,
+      "input_checksum": "9f8b451e-3e27-32a9-b88f-4bb0f0dfae13",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-108",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 9337,
+      "input_checksum": "7e5a25b1-30f0-3abe-84ad-00a75ec01102",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I06",
+      "source": "legacy_fixture",
+      "group": "crop",
+      "image_id": 1739,
+      "input_checksum": "0a203d85-0744-3447-8706-1d0ddf35f807",
+      "category": "quần âu"
+    },
+    {
+      "id": "I300-125",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 6271,
+      "input_checksum": "16c18f8b-7fbb-302f-936b-dcc6b6e2467d",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I09",
+      "source": "legacy_fixture",
+      "group": "background",
+      "image_id": 2748,
+      "input_checksum": "e69ee2ee-3a15-3e8d-981f-b2c629544f50",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-147",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 5990,
+      "input_checksum": "693c7b22-a6ba-3c61-acdb-c7dbb90e1a39",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I300-118",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 10955,
+      "input_checksum": "999fa667-972f-3797-9ba6-f5a2e217aa2b",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I300-155",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 7818,
+      "input_checksum": "df46e27c-a620-38a6-a7f6-db5a3a1235a8",
+      "category": "quần short"
+    },
+    {
+      "id": "I300-065",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 10516,
+      "input_checksum": "b5e7a7eb-eaa1-3b75-9801-26beaf6fbaef",
+      "category": "áo dài"
+    },
+    {
+      "id": "I300-132",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 9708,
+      "input_checksum": "32427dda-4577-3325-bd4b-073652faa800",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-215",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 4911,
+      "input_checksum": "29b11be1-34e7-3494-9501-b79dff12a41a",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-137",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 5816,
+      "input_checksum": "f0106266-f6a9-3b69-bf97-20d66076ef80",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I300-264",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 5897,
+      "input_checksum": "f8f6f40b-8f7e-3ff8-a34e-876d9498f6c2",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-294",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 779,
+      "input_checksum": "60f3fae6-67bc-3747-806e-bd730bdee005",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-295",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 4798,
+      "input_checksum": "fc65220b-a842-33ff-b1a9-ddd6057304af",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I300-109",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 10165,
+      "input_checksum": "94fba903-11fc-38b8-8e17-2874ae059b28",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I300-192",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 192,
+      "input_checksum": "b8db331a-c083-35d3-94e5-0abfff320142",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-052",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 1564,
+      "input_checksum": "9fc6923e-1a62-3005-8031-a8aaa7089bde",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-166",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 6990,
+      "input_checksum": "6e44e53f-e49b-38de-a686-7b3fd67f10e3",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I300-225",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 343,
+      "input_checksum": "673ce962-9437-398f-8e11-8fc35e13de21",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-124",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 8071,
+      "input_checksum": "84e858b1-b0b6-3f13-81f6-73b2ac1d5ecb",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-279",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 2517,
+      "input_checksum": "72717b75-d5d7-3db8-b4e1-b1a68193155f",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-256",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 1705,
+      "input_checksum": "c703ff9d-bbea-3920-9466-cc50ee868d5a",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-143",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 2333,
+      "input_checksum": "28aa1074-2cb4-3f77-9cec-607216312a4f",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-162",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 1731,
+      "input_checksum": "2b79f800-7ac7-37b3-b1fb-2a2ba817cb7d",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-257",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 639,
+      "input_checksum": "ff189f77-6594-3cde-885f-881e70b6bf18",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-236",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 9979,
+      "input_checksum": "af748765-2f0d-391e-a145-f192deba35a2",
+      "category": "áo dài"
+    },
+    {
+      "id": "I07",
+      "source": "legacy_fixture",
+      "group": "background",
+      "image_id": 1691,
+      "input_checksum": "b15f386e-22ed-3270-85cc-5a13bff9b5d6",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-253",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 7293,
+      "input_checksum": "3bfe6c35-ad29-327e-a2aa-420c2b023778",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-049",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 5729,
+      "input_checksum": "99f04a87-91b8-3a51-ba80-5df480777b3e",
+      "category": "túi xách"
+    },
+    {
+      "id": "I300-063",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 4912,
+      "input_checksum": "9acd01e1-0e03-3325-854d-d8c55020edd9",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-044",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 5705,
+      "input_checksum": "4c8bbf56-162e-3e3e-a99f-1c5549072136",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I300-139",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 8720,
+      "input_checksum": "69cecfc8-fe1c-3c05-800a-6a0a689ef954",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-222",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 2897,
+      "input_checksum": "b37ff0c4-821e-3afe-90d3-fcb4c6da7865",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-199",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 11039,
+      "input_checksum": "a67e5512-995e-3961-ab36-2bec0c77fc55",
+      "category": "váy đầm ngủ"
+    },
+    {
+      "id": "I300-213",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 11104,
+      "input_checksum": "0d2be52b-62d2-38c8-afa9-e4ac475c8d42",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I300-251",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 3302,
+      "input_checksum": "39332047-0ad1-3982-9aff-a2a7ed288628",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I300-280",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 4501,
+      "input_checksum": "3808e1d7-a772-3c2d-9ed9-8cdef44f5c7b",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-275",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 11090,
+      "input_checksum": "eda6d6f6-094d-3694-b78b-590c8fe61d43",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-112",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 3521,
+      "input_checksum": "39ba79b2-336b-371d-a5bb-a0bfd4e23181",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-097",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 6309,
+      "input_checksum": "f3221f88-73c2-3633-9a48-998eeb02f2f2",
+      "category": "quần short"
+    },
+    {
+      "id": "I300-186",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 6085,
+      "input_checksum": "1f2b478e-42e0-365e-aeaa-5cebe74c50ef",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-270",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 8281,
+      "input_checksum": "67eb45ec-e993-3444-abf2-dccac284a0cf",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-210",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 5208,
+      "input_checksum": "2445dbdd-6d1b-3f0b-94fd-cf75a88885a2",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-195",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 6961,
+      "input_checksum": "ed515599-72ac-3cf7-8cb5-47b58880884d",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-250",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 7988,
+      "input_checksum": "88176955-0fd4-3bb8-8ba6-e96d217e69de",
+      "category": "quần short"
+    },
+    {
+      "id": "I300-070",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 1463,
+      "input_checksum": "dfb45746-b38e-3d34-915b-ffb57b3f1846",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-211",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 2878,
+      "input_checksum": "5fb1142b-e085-3d5e-b9aa-80df74d769e1",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-148",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 2728,
+      "input_checksum": "70210958-54e7-35f6-8c36-00b1b94ba936",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-153",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 2530,
+      "input_checksum": "0ca96782-14d7-3ed1-adb2-ec73f29cabd7",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-114",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 10217,
+      "input_checksum": "d0c32118-6c4b-3e7a-8f27-7c052ca24f37",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I300-104",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 11139,
+      "input_checksum": "a7973bcd-d226-3884-b8a3-4fa823ce3875",
+      "category": "váy đầm ngủ"
+    },
+    {
+      "id": "I300-117",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 1426,
+      "input_checksum": "d3c4c1e7-3a5f-3683-b077-fc11913b2413",
+      "category": "quần short"
+    },
+    {
+      "id": "I300-071",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 4657,
+      "input_checksum": "3b7eb04c-dd03-31ba-8902-c3e59f60ba94",
+      "category": "quần âu"
+    },
+    {
+      "id": "I300-293",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 8033,
+      "input_checksum": "9936f928-4296-3cbb-881e-2ba38645b6d5",
+      "category": "quần âu"
+    },
+    {
+      "id": "I300-041",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 1086,
+      "input_checksum": "36d75a77-3516-3bdd-a9b9-bcaa5de0a009",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-099",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 6678,
+      "input_checksum": "74237b1a-d2c8-3eeb-b6de-4a32b97fb072",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-190",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 6977,
+      "input_checksum": "c43ba899-aeb9-3ca8-a6ec-57b75a1c1aba",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I300-224",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 1671,
+      "input_checksum": "e031bd4d-62df-3087-bebc-1a8e2e1a82da",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-076",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 9265,
+      "input_checksum": "0212d29e-4ac7-35af-8ae7-c145516195a1",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I12",
+      "source": "legacy_fixture",
+      "group": "background",
+      "image_id": 2630,
+      "input_checksum": "b268bfbc-d4e8-3157-a32f-2110e3cd5dda",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-220",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 5293,
+      "input_checksum": "ae1a25be-6585-335f-b28e-4d7002e7c483",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-110",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 952,
+      "input_checksum": "779f7390-80e4-37a0-ae63-1f08f7dc9cbf",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-119",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 5794,
+      "input_checksum": "046f9dd9-28bd-3cf1-9978-7987e8f63afd",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-029",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 4817,
+      "input_checksum": "b3c91217-0d5d-36a3-9b5c-631a13478973",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-122",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 7173,
+      "input_checksum": "16ebee9b-92b1-3a38-832a-dc028d04d5bd",
+      "category": "áo dài"
+    },
+    {
+      "id": "I300-240",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 3298,
+      "input_checksum": "3bc8d8be-4481-3498-b914-ae873864ad92",
+      "category": "quần âu"
+    },
+    {
+      "id": "I300-182",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 5056,
+      "input_checksum": "97b94249-8b6a-39d5-84d4-1709bc3d6e57",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-106",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 6243,
+      "input_checksum": "d726ff3b-4ac2-3602-bb07-5f9fb69345d0",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-219",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 1372,
+      "input_checksum": "4dfc27e4-9b18-3458-baf0-0879e973ab8d",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-159",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 7757,
+      "input_checksum": "aa585888-70b9-3193-b3e0-b811670254ba",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-244",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 6475,
+      "input_checksum": "ded83041-f332-3b61-8be9-30e473ac7dce",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-226",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 2098,
+      "input_checksum": "4ed1be22-524c-3e29-a28c-af4a6d4d065d",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-212",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 10311,
+      "input_checksum": "fa7362ba-8593-3eb5-b2b7-bd71fbe7e50b",
+      "category": "quần short"
+    },
+    {
+      "id": "I300-214",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 7401,
+      "input_checksum": "b048ef2c-0a76-35f0-ae76-a39e11162496",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-066",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 7584,
+      "input_checksum": "36408b48-2d3b-3a48-a183-be4da122357b",
+      "category": "túi xách"
+    },
+    {
+      "id": "I300-067",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 3571,
+      "input_checksum": "a9f8afb4-87e6-38b1-9b17-cc50c3a9f420",
+      "category": "váy đầm ngủ"
+    },
+    {
+      "id": "I300-291",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 588,
+      "input_checksum": "0258753a-eed4-3e22-bd48-ce9c4adc78b9",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-165",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 10043,
+      "input_checksum": "23bf8108-eace-3c34-ba87-f533773a9749",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-091",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 10600,
+      "input_checksum": "6f46a613-f37e-3406-850e-99bb9094def3",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-237",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 9627,
+      "input_checksum": "34d7cf11-c256-38f4-9e77-3d178a99b7ab",
+      "category": "váy đầm ngủ"
+    },
+    {
+      "id": "I300-228",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 10765,
+      "input_checksum": "b703a797-3d2d-3768-a6f2-db578b75521d",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I300-203",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 1213,
+      "input_checksum": "f3e01251-820b-3f11-b80e-f3d309aba8f7",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-062",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 6966,
+      "input_checksum": "284c8986-c0b7-3c9f-bfa7-4bf45cb9b801",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-267",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 5102,
+      "input_checksum": "8c910259-a59c-3a79-bb91-e126fc25d979",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-223",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 8470,
+      "input_checksum": "5309aa63-f88d-3fdc-8b47-43fd8d920cde",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I300-191",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 8639,
+      "input_checksum": "98dec422-6d7e-3153-aa0b-7d83270329cb",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-078",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 8694,
+      "input_checksum": "207c75a6-826e-3d4d-a274-fc5681f74bdd",
+      "category": "quần short"
+    },
+    {
+      "id": "I300-286",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 1034,
+      "input_checksum": "509d8c2a-0a4e-390f-ae4b-5dd940b6d95f",
+      "category": "quần short"
+    },
+    {
+      "id": "I300-259",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 5620,
+      "input_checksum": "c31c1979-9898-3ba4-a4a3-bb4289b4d695",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-230",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 3306,
+      "input_checksum": "5c435f06-d6f3-3777-a78a-08b02e2a6bf7",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-163",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 2198,
+      "input_checksum": "020a3aae-099b-3b99-80e7-012a21713977",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-152",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 941,
+      "input_checksum": "8486ad87-8611-34a2-97c9-411c0c602ad9",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I300-068",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 7613,
+      "input_checksum": "42d4548f-dd0e-39e8-90ac-0cb0a5f3ce2a",
+      "category": "mũ"
+    },
+    {
+      "id": "I300-168",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 7370,
+      "input_checksum": "3cc77b5a-ffc3-382c-b39b-f0d0566577ad",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-094",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 2269,
+      "input_checksum": "4eb9a467-0564-3397-afc1-a975777fe155",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I300-084",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 1381,
+      "input_checksum": "93b59356-e25c-3eec-b066-03c26a69b3ec",
+      "category": "túi xách"
+    },
+    {
+      "id": "I300-131",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 2500,
+      "input_checksum": "4231824f-ab2e-3a22-980f-82517fc5b8a9",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I02",
+      "source": "legacy_fixture",
+      "group": "crop",
+      "image_id": 3018,
+      "input_checksum": "a8c91599-940e-3915-ba9a-eb1b09a5a8b8",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-047",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 11061,
+      "input_checksum": "3056ef7e-d04b-327e-9c86-28fa70754d09",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-024",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 8553,
+      "input_checksum": "2d0eefd1-4ffe-3670-810f-7c446c2b42e3",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-167",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 392,
+      "input_checksum": "d118ddd0-6106-37ef-b70c-0f74a618cf3c",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-252",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 11531,
+      "input_checksum": "9be0c0ce-c9c8-3335-9ec2-17ed52d69c2d",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-045",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 9883,
+      "input_checksum": "66414624-f232-3701-a8ab-2a911cd49486",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-087",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 3496,
+      "input_checksum": "8ce67744-455a-39ac-8656-dc73f8f5e024",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-138",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 10284,
+      "input_checksum": "493c8d14-5f38-3344-9cfc-c160b548061d",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-178",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 5767,
+      "input_checksum": "6eb2625f-a826-3f9e-8524-5ea269e138de",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-185",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 6554,
+      "input_checksum": "a768ad83-f8b5-3b5a-b109-932149e2b5ba",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I300-053",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 9640,
+      "input_checksum": "014ec51d-5ace-3da7-ad8f-8af50427cdd5",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-164",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 9142,
+      "input_checksum": "035c8e3e-f701-3070-b6f3-2169e4ec306a",
+      "category": "quần âu"
+    },
+    {
+      "id": "I15",
+      "source": "legacy_fixture",
+      "group": "resize",
+      "image_id": 1077,
+      "input_checksum": "65a0167f-a890-3b48-8d23-7f5db26630bd",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-271",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 9895,
+      "input_checksum": "eddce00a-bedc-3248-adc2-048a16ad46fe",
+      "category": "áo choàng"
+    },
+    {
+      "id": "I300-255",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 8751,
+      "input_checksum": "0db8f427-9e4c-3f83-9cee-4b36bcf961a5",
+      "category": "váy đầm ngủ"
+    },
+    {
+      "id": "I300-299",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 3678,
+      "input_checksum": "c8b9a608-bc8f-3cd7-a2ed-f4e0a295d3b0",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-090",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 4075,
+      "input_checksum": "70ad9a0a-2b6d-345d-bcf9-37cd29593493",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-093",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 8170,
+      "input_checksum": "974101b6-fe82-3103-8185-0633339b7977",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-242",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 11462,
+      "input_checksum": "a356b8fb-c504-34ed-9055-77293858c874",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I300-037",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 4217,
+      "input_checksum": "9211dc93-f349-31f9-8953-c3bfdcfe71ce",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-189",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 8506,
+      "input_checksum": "d1516fcc-c318-3da2-aa80-984c1fdbf179",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-135",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 8173,
+      "input_checksum": "ae87fad8-6e40-34a0-83a5-d0f58353929b",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-064",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 7089,
+      "input_checksum": "65c016d3-63a5-3a7f-a08a-f1438af2b233",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-207",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 2121,
+      "input_checksum": "0c232080-fe75-32cb-96c6-dadcc296e3d7",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-273",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 4726,
+      "input_checksum": "8b230c35-1a3a-3b27-831b-063d05871f2a",
+      "category": "váy đầm ngủ"
+    },
+    {
+      "id": "I300-261",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 7602,
+      "input_checksum": "6ed451a2-4dae-356a-9b81-746f5a4405d3",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-089",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 9267,
+      "input_checksum": "7c9fe7b8-9298-3fe6-91ec-5903a3cf108b",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I300-173",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 5315,
+      "input_checksum": "54ef40de-4fe1-37b4-9680-acfd6e1110e8",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-107",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 1569,
+      "input_checksum": "5112ae76-cdf6-3a51-8cc8-d2138e71c5c3",
+      "category": "quần âu"
+    },
+    {
+      "id": "I300-194",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 5348,
+      "input_checksum": "83bbd3f5-ca45-3e43-b84c-7b8d035524ef",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I300-156",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 4474,
+      "input_checksum": "548bd29b-47f4-39b3-b998-800debd5b6a6",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I300-028",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 8494,
+      "input_checksum": "7467ddb4-667b-3516-a4c2-9152c65350c1",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-151",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 8693,
+      "input_checksum": "812e0926-613c-39d5-a3e4-aa7df759cc2e",
+      "category": "áo len"
+    },
+    {
+      "id": "I300-278",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 6235,
+      "input_checksum": "90faf6e7-9879-3bb2-a16d-4145ff6166bb",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I300-274",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 1169,
+      "input_checksum": "c82ba1d5-e651-3eac-8679-873b4b77d364",
+      "category": "áo polo"
+    },
+    {
+      "id": "I300-232",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 4509,
+      "input_checksum": "75861001-2b1c-39c8-8af0-ca90a4204c42",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I300-161",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 11044,
+      "input_checksum": "39cee00a-8353-3827-a337-41139351024d",
+      "category": "váy đầm ngủ"
+    },
+    {
+      "id": "I300-057",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 2212,
+      "input_checksum": "4c6982c1-c73b-32e9-bcb4-e7776a597010",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-103",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 9075,
+      "input_checksum": "731688b5-0493-3c19-8e8f-e28a10617f9b",
+      "category": "túi xách"
+    },
+    {
+      "id": "I300-111",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 9204,
+      "input_checksum": "ed64b74d-0363-397f-8420-670627d16bb9",
+      "category": "áo ba lỗ"
+    },
+    {
+      "id": "I300-290",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 3121,
+      "input_checksum": "b0a162c5-49f5-37dc-ae58-b11b5c23066f",
+      "category": "đồ vest"
+    },
+    {
+      "id": "I300-268",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 11638,
+      "input_checksum": "f8c98077-64f4-3cf0-9f89-a4e7d430e08b",
+      "category": "quần short"
+    },
+    {
+      "id": "I16",
+      "source": "legacy_fixture",
+      "group": "resize",
+      "image_id": 956,
+      "input_checksum": "7592f368-13ab-35ad-810e-0feae1835690",
+      "category": "áo đá bóng"
+    },
+    {
+      "id": "I300-096",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 3277,
+      "input_checksum": "27be8cdc-0d58-3559-82c8-cafd74e2cbfc",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-055",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 5997,
+      "input_checksum": "9f41efb8-0ef0-312c-8a5b-cbf718c93eb0",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I300-088",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 3205,
+      "input_checksum": "b192fb10-b0b3-3aed-8019-3feda9606ad6",
+      "category": "quần âu"
+    },
+    {
+      "id": "I300-034",
+      "source": "new_catalog",
+      "group": "crop",
+      "image_id": 2559,
+      "input_checksum": "e51a966f-9bee-3e46-8f0e-a83d2e88a36d",
+      "category": "giày sneaker"
+    },
+    {
+      "id": "I300-095",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 5209,
+      "input_checksum": "aaac7136-a347-3237-9304-186c7633ff02",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-209",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 7557,
+      "input_checksum": "46fff361-fded-3c80-ad7e-d2c654398be6",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I300-265",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 5654,
+      "input_checksum": "fd0d8402-e978-32a3-9e3f-7f325c481e4a",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I18",
+      "source": "legacy_fixture",
+      "group": "resize",
+      "image_id": 2868,
+      "input_checksum": "1a925f3c-8549-36df-9017-50580d2ac929",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-059",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 5999,
+      "input_checksum": "355130d5-58ac-3253-9e6f-c01667efb71a",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I300-061",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 7739,
+      "input_checksum": "5b14464c-7394-3b80-aad1-8a40c53a3cb9",
+      "category": "áo croptop"
+    },
+    {
+      "id": "I13",
+      "source": "legacy_fixture",
+      "group": "background",
+      "image_id": 1002,
+      "input_checksum": "6f620f50-473a-3647-a3b7-e84445baf5dd",
+      "category": "áo sơ mi"
+    },
+    {
+      "id": "I300-281",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 1924,
+      "input_checksum": "49527527-4329-3230-9206-dc576d7566a0",
+      "category": "áo thể thao"
+    },
+    {
+      "id": "I300-032",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 9866,
+      "input_checksum": "1e7408c3-5db4-31d3-b776-3cd8cb832d7f",
+      "category": "túi xách"
+    },
+    {
+      "id": "I300-284",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 9197,
+      "input_checksum": "b94dfd62-829e-3163-a001-4d7e0c0e57d2",
+      "category": "áo thun"
+    },
+    {
+      "id": "I300-154",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 11307,
+      "input_checksum": "23739377-dd6e-3e8d-a050-1d0e1aa7c175",
+      "category": "quần jean"
+    },
+    {
+      "id": "I300-042",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 11166,
+      "input_checksum": "0b7e5135-cc74-3a7e-9d59-938dba3e69bd",
+      "category": "áo hoodie"
+    },
+    {
+      "id": "I300-085",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 11398,
+      "input_checksum": "1240064f-aa86-3b86-af00-32eba1afcfd3",
+      "category": "váy đầm ngủ"
+    },
+    {
+      "id": "I300-123",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 6234,
+      "input_checksum": "f3940850-8b9d-3d83-b1a2-801b7c68f8d0",
+      "category": "váy đầm ngủ"
+    },
+    {
+      "id": "I300-020",
+      "source": "new_catalog",
+      "group": "compression",
+      "image_id": 11029,
+      "input_checksum": "d61334b5-0dc6-33fe-b5e7-7c03b88819dc",
+      "category": "áo khoác"
+    },
+    {
+      "id": "I300-038",
+      "source": "new_catalog",
+      "group": "resize",
+      "image_id": 9010,
+      "input_checksum": "2a61fe11-911f-33d4-8622-f8015354c835",
+      "category": "váy đầm"
+    },
+    {
+      "id": "I300-176",
+      "source": "new_catalog",
+      "group": "lighting",
+      "image_id": 8202,
+      "input_checksum": "cfe3f623-75aa-3c6d-a850-558a6dd71b6d",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-157",
+      "source": "new_catalog",
+      "group": "background",
+      "image_id": 6388,
+      "input_checksum": "d2246b9a-62d9-3d8a-8372-dbe458d5f668",
+      "category": "chân váy"
+    },
+    {
+      "id": "I300-048",
+      "source": "new_catalog",
+      "group": "occlusion",
+      "image_id": 9906,
+      "input_checksum": "14f26ae6-2b62-33ec-a5c6-4a98a3651255",
+      "category": "áo dài"
+    }
+  ]
+}

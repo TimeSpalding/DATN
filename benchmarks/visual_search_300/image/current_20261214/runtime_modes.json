@@ -1,0 +1,1511 @@
+{
+    "window_from":  "2026-12-14T09:06:23.197822+00:00",
+    "window_to":  "2026-12-14T09:08:04.229889+00:00",
+    "warmup_modes":  [
+                         "images_v2",
+                         "images_full",
+                         "images_v2"
+                     ],
+    "measured_modes":  [
+                           {
+                               "case_id":  "I03",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-050",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-196",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-174",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-026",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-116",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-098",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-262",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-175",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-282",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-021",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I01",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-081",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-188",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-043",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-025",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I11",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-254",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-258",
+                               "group":  "resize",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-069",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-150",
+                               "group":  "resize",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-092",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-287",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-202",
+                               "group":  "resize",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-080",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-263",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-239",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-129",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-204",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-277",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-249",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-180",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-146",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-170",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-229",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-072",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I08",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-145",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-283",
+                               "group":  "crop",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I05",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-142",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-227",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-247",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-128",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-187",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-060",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-297",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-105",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-241",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-272",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-171",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-082",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-101",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-248",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-298",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-184",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-136",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-208",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-292",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-221",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-054",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-296",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-200",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-113",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-205",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-276",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-181",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-115",
+                               "group":  "resize",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-269",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-077",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-073",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-231",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-198",
+                               "group":  "compression",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-218",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-233",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-288",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-027",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-234",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-033",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-121",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-160",
+                               "group":  "occlusion",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-169",
+                               "group":  "compression",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-206",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-245",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-289",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-023",
+                               "group":  "resize",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-036",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I17",
+                               "group":  "resize",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-127",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-019",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-193",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I10",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-046",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-235",
+                               "group":  "compression",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-079",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-040",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-197",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-158",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-177",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-300",
+                               "group":  "lighting",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-133",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-031",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I14",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-149",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-201",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-183",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-100",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-022",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-051",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-134",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-179",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-056",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-074",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-217",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-246",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-144",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-238",
+                               "group":  "occlusion",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-086",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-120",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-243",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-058",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-102",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-172",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-140",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-083",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-075",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-141",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-039",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-130",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-216",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-260",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-035",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-285",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-126",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I04",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-030",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-266",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-108",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I06",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-125",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I09",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-147",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-118",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-155",
+                               "group":  "occlusion",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-065",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-132",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-215",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-137",
+                               "group":  "compression",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-264",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-294",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-295",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-109",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-192",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-052",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-166",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-225",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-124",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-279",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-256",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-143",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-162",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-257",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-236",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I07",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-253",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-049",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-063",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-044",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-139",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-222",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-199",
+                               "group":  "background",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-213",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-251",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-280",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-275",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-112",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-097",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-186",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-270",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-210",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-195",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-250",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-070",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-211",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-148",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-153",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-114",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-104",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-117",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-071",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-293",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-041",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-099",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-190",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-224",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-076",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I12",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-220",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-110",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-119",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-029",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-122",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-240",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-182",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-106",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-219",
+                               "group":  "resize",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-159",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-244",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-226",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-212",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-214",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-066",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-067",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-291",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-165",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-091",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-237",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-228",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-203",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-062",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-267",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-223",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-191",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-078",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-286",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-259",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-230",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-163",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-152",
+                               "group":  "resize",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-068",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-168",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-094",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-084",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-131",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I02",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-047",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-024",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-167",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-252",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-045",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-087",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-138",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-178",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-185",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-053",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-164",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I15",
+                               "group":  "resize",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-271",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-255",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-299",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-090",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-093",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-242",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-037",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-189",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-135",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-064",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-207",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-273",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-261",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-089",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-173",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-107",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-194",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-156",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-028",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-151",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-278",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-274",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-232",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-161",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-057",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-103",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-111",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-290",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-268",
+                               "group":  "resize",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I16",
+                               "group":  "resize",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-096",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-055",
+                               "group":  "crop",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-088",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-034",
+                               "group":  "crop",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-095",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-209",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-265",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I18",
+                               "group":  "resize",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-059",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-061",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I13",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-281",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-032",
+                               "group":  "resize",
+                               "mode":  "images_full"
+                           },
+                           {
+                               "case_id":  "I300-284",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-154",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-042",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-085",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-123",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-020",
+                               "group":  "compression",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-038",
+                               "group":  "resize",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-176",
+                               "group":  "lighting",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-157",
+                               "group":  "background",
+                               "mode":  "images_v2"
+                           },
+                           {
+                               "case_id":  "I300-048",
+                               "group":  "occlusion",
+                               "mode":  "images_v2"
+                           }
+                       ]
+}

@@ -1,0 +1,3 @@
+﻿/visual-search-engine-backend-java-1 sha256:374a7a573b69b247e40d5c5ce0f1f2e3c33f38a6c54335782a1ee1c31df29a9f your-container-registry.example.com/visual-search/backend-java:latest
+/visual-search-engine-backend-ai-1 sha256:9a87a91a13169f65b8d93064449f0a56a77b66f05e05f0559d640d261294ac1c your-container-registry.example.com/visual-search/backend-ai:latest
+/visual-search-engine-qdrant-1 sha256:d774e7bb65744454984c6021637a0da89271f30df15e48601a9fafc926d26b1f qdrant/qdrant:v1.12.1

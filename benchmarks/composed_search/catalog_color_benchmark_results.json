@@ -1,0 +1,822 @@
+{
+  "query_sha256": "1a80535ba8cc490436d3934e1cf2a62f75bbfcae267c73c059cd90bb4e4b29c4",
+  "detector_sha256": "6b581af3abe2b4ae97a84cbe9aef5ae37207a68ee966d22b0b8d7969d79e6920",
+  "palette_share": 0.2,
+  "pool_size": 20,
+  "top_k": 5,
+  "rows": [
+    {
+      "case_id": "S01",
+      "reference_id": 1695,
+      "target_category": "áo sơ mi",
+      "target_color": "đỏ",
+      "text": "Giữ kiểu áo sơ mi, đổi sang màu đỏ.",
+      "baseline": [
+        1084,
+        902,
+        615,
+        587,
+        964
+      ],
+      "candidate": [
+        1084,
+        902,
+        615,
+        587,
+        964
+      ],
+      "warnings": [],
+      "blind": {
+        "A": 615,
+        "B": 1084,
+        "C": 587,
+        "D": 902,
+        "E": 964
+      }
+    },
+    {
+      "case_id": "S02",
+      "reference_id": 1574,
+      "target_category": "áo sơ mi",
+      "target_color": "trắng",
+      "text": "Giữ kiểu áo sơ mi, đổi sang màu trắng.",
+      "baseline": [
+        1740,
+        1605,
+        1576,
+        1815,
+        1760
+      ],
+      "candidate": [
+        1740,
+        1605,
+        1576,
+        1815,
+        1760
+      ],
+      "warnings": [],
+      "blind": {
+        "A": 1740,
+        "B": 1760,
+        "C": 1576,
+        "D": 1605,
+        "E": 1815
+      }
+    },
+    {
+      "case_id": "S03",
+      "reference_id": 467,
+      "target_category": "áo sơ mi",
+      "target_color": "đen",
+      "text": "Giữ kiểu áo sơ mi, đổi sang màu đen.",
+      "baseline": [
+        443,
+        1294,
+        1412,
+        542,
+        321
+      ],
+      "candidate": [
+        443,
+        1294,
+        1412,
+        542,
+        321
+      ],
+      "warnings": [],
+      "blind": {
+        "A": 321,
+        "B": 443,
+        "C": 542,
+        "D": 1412,
+        "E": 1294
+      }
+    },
+    {
+      "case_id": "S04",
+      "reference_id": 1657,
+      "target_category": "áo sơ mi",
+      "target_color": "xanh dương",
+      "text": "Giữ kiểu áo sơ mi, đổi sang màu xanh dương.",
+      "baseline": [
+        1633,
+        1670,
+        1638,
+        1041,
+        1373
+      ],
+      "candidate": [
+        1633,
+        1670,
+        1041,
+        1373,
+        1240
+      ],
+      "warnings": [
+        1638
+      ],
+      "blind": {
+        "A": 1373,
+        "B": 1041,
+        "C": 1240,
+        "D": 1633,
+        "E": 1670,
+        "F": 1638
+      }
+    },
+    {
+      "case_id": "J01",
+      "reference_id": 1814,
+      "target_category": "áo đá bóng",
+      "target_color": "đỏ",
+      "text": "Giữ kiểu áo đá bóng, đổi sang màu đỏ.",
+      "baseline": [
+        268,
+        1729,
+        1858,
+        226,
+        280
+      ],
+      "candidate": [
+        268,
+        1858,
+        226,
+        280,
+        281
+      ],
+      "warnings": [
+        1729
+      ],
+      "blind": {
+        "A": 268,
+        "B": 280,
+        "C": 281,
+        "D": 1729,
+        "E": 226,
+        "F": 1858
+      }
+    },
+    {
+      "case_id": "J02",
+      "reference_id": 2296,
+      "target_category": "áo đá bóng",
+      "target_color": "trắng",
+      "text": "Giữ kiểu áo đá bóng, đổi sang màu trắng.",
+      "baseline": [
+        2512,
+        1854,
+        2361,
+        2311,
+        228
+      ],
+      "candidate": [
+        1854,
+        2361,
+        2311,
+        228,
+        1844
+      ],
+      "warnings": [
+        2512
+      ],
+      "blind": {
+        "A": 1854,
+        "B": 228,
+        "C": 2311,
+        "D": 2361,
+        "E": 1844,
+        "F": 2512
+      }
+    },
+    {
+      "case_id": "J03",
+      "reference_id": 420,
+      "target_category": "áo đá bóng",
+      "target_color": "đen",
+      "text": "Giữ kiểu áo đá bóng, đổi sang màu đen.",
+      "baseline": [
+        3018,
+        240,
+        237,
+        1847,
+        211
+      ],
+      "candidate": [
+        3018,
+        240,
+        237,
+        1847,
+        211
+      ],
+      "warnings": [],
+      "blind": {
+        "A": 3018,
+        "B": 1847,
+        "C": 240,
+        "D": 211,
+        "E": 237
+      }
+    },
+    {
+      "case_id": "J04",
+      "reference_id": 1773,
+      "target_category": "áo đá bóng",
+      "target_color": "xanh dương",
+      "text": "Giữ kiểu áo đá bóng, đổi sang màu xanh dương.",
+      "baseline": [
+        1810,
+        271,
+        1794,
+        296,
+        395
+      ],
+      "candidate": [
+        1810,
+        1794,
+        296,
+        395,
+        2695
+      ],
+      "warnings": [
+        271
+      ],
+      "blind": {
+        "A": 271,
+        "B": 1810,
+        "C": 296,
+        "D": 1794,
+        "E": 2695,
+        "F": 395
+      }
+    },
+    {
+      "case_id": "T01",
+      "reference_id": 2594,
+      "target_category": "áo thun",
+      "target_color": "đỏ",
+      "text": "Giữ kiểu áo thun, đổi sang màu đỏ.",
+      "baseline": [
+        1954,
+        2524,
+        806,
+        103,
+        2827
+      ],
+      "candidate": [
+        1954,
+        2524,
+        806,
+        103,
+        2827
+      ],
+      "warnings": [],
+      "blind": {
+        "A": 2827,
+        "B": 806,
+        "C": 103,
+        "D": 1954,
+        "E": 2524
+      }
+    },
+    {
+      "case_id": "T02",
+      "reference_id": 2684,
+      "target_category": "áo thun",
+      "target_color": "trắng",
+      "text": "Giữ kiểu áo thun, đổi sang màu trắng.",
+      "baseline": [
+        2134,
+        1939,
+        2639,
+        2087,
+        2523
+      ],
+      "candidate": [
+        2134,
+        1939,
+        2639,
+        2087,
+        2523
+      ],
+      "warnings": [],
+      "blind": {
+        "A": 2639,
+        "B": 1939,
+        "C": 2134,
+        "D": 2523,
+        "E": 2087
+      }
+    },
+    {
+      "case_id": "T03",
+      "reference_id": 2227,
+      "target_category": "áo thun",
+      "target_color": "đen",
+      "text": "Giữ kiểu áo thun, đổi sang màu đen.",
+      "baseline": [
+        2317,
+        2133,
+        2678,
+        2531,
+        2201
+      ],
+      "candidate": [
+        2317,
+        2133,
+        2678,
+        2531,
+        2201
+      ],
+      "warnings": [],
+      "blind": {
+        "A": 2531,
+        "B": 2317,
+        "C": 2201,
+        "D": 2678,
+        "E": 2133
+      }
+    },
+    {
+      "case_id": "T04",
+      "reference_id": 2565,
+      "target_category": "áo thun",
+      "target_color": "xanh dương",
+      "text": "Giữ kiểu áo thun, đổi sang màu xanh dương.",
+      "baseline": [
+        2560,
+        2824,
+        2593,
+        2592,
+        2571
+      ],
+      "candidate": [
+        2560,
+        2824,
+        2593,
+        2592,
+        2571
+      ],
+      "warnings": [],
+      "blind": {
+        "A": 2571,
+        "B": 2592,
+        "C": 2824,
+        "D": 2560,
+        "E": 2593
+      }
+    },
+    {
+      "case_id": "P01",
+      "reference_id": 783,
+      "target_category": "áo polo",
+      "target_color": "đỏ",
+      "text": "Giữ kiểu áo polo, đổi sang màu đỏ.",
+      "baseline": [
+        1754,
+        608,
+        1048,
+        533,
+        2648
+      ],
+      "candidate": [
+        1754,
+        608,
+        1048,
+        533,
+        2648
+      ],
+      "warnings": [],
+      "blind": {
+        "A": 2648,
+        "B": 1048,
+        "C": 608,
+        "D": 533,
+        "E": 1754
+      }
+    },
+    {
+      "case_id": "P02",
+      "reference_id": 721,
+      "target_category": "áo polo",
+      "target_color": "trắng",
+      "text": "Giữ kiểu áo polo, đổi sang màu trắng.",
+      "baseline": [
+        195,
+        704,
+        1038,
+        1080,
+        625
+      ],
+      "candidate": [
+        195,
+        704,
+        1038,
+        1080,
+        625
+      ],
+      "warnings": [],
+      "blind": {
+        "A": 1080,
+        "B": 625,
+        "C": 704,
+        "D": 1038,
+        "E": 195
+      }
+    },
+    {
+      "case_id": "P03",
+      "reference_id": 2793,
+      "target_category": "áo polo",
+      "target_color": "đen",
+      "text": "Giữ kiểu áo polo, đổi sang màu đen.",
+      "baseline": [
+        2757,
+        2723,
+        2953,
+        2821,
+        863
+      ],
+      "candidate": [
+        2757,
+        2723,
+        2953,
+        2821,
+        863
+      ],
+      "warnings": [],
+      "blind": {
+        "A": 2821,
+        "B": 2757,
+        "C": 2953,
+        "D": 2723,
+        "E": 863
+      }
+    },
+    {
+      "case_id": "P04",
+      "reference_id": 2632,
+      "target_category": "áo polo",
+      "target_color": "xanh dương",
+      "text": "Giữ kiểu áo polo, đổi sang màu xanh dương.",
+      "baseline": [
+        2332,
+        1251,
+        721,
+        693,
+        325
+      ],
+      "candidate": [
+        2332,
+        1251,
+        721,
+        693,
+        819
+      ],
+      "warnings": [
+        325
+      ],
+      "blind": {
+        "A": 1251,
+        "B": 721,
+        "C": 693,
+        "D": 325,
+        "E": 819,
+        "F": 2332
+      }
+    }
+  ],
+  "metrics": {
+    "baseline": {
+      "slots": 80,
+      "shown": 80,
+      "correct": 60,
+      "wrong_color": 3,
+      "wrong_category": 3,
+      "uncertain": 15,
+      "queries_with_match": 16,
+      "hits_at_1": 12,
+      "precision_at_1": 0.75,
+      "precision_at_5": 0.75,
+      "mrr_at_5": 0.8645833333333334,
+      "wrong_color_rate_when_shown": 0.0375
+    },
+    "candidate": {
+      "slots": 80,
+      "shown": 80,
+      "correct": 63,
+      "wrong_color": 2,
+      "wrong_category": 2,
+      "uncertain": 14,
+      "queries_with_match": 16,
+      "hits_at_1": 13,
+      "precision_at_1": 0.8125,
+      "precision_at_5": 0.7875,
+      "mrr_at_5": 0.8958333333333334,
+      "wrong_color_rate_when_shown": 0.025
+    }
+  },
+  "paired_changes": {
+    "removed_correct": 2,
+    "removed_wrong_color": 1,
+    "gained_correct": 5,
+    "precision_at_5_paired_bootstrap_interval": [
+      0.0,
+      0.075
+    ]
+  },
+  "judgements": [
+    {
+      "case_id": "S01",
+      "judge": {
+        "A": "YY",
+        "B": "YY",
+        "C": "YY",
+        "D": "YY",
+        "E": "YY"
+      },
+      "baseline": {
+        "correct": 5,
+        "wrong_color": 0
+      },
+      "candidate": {
+        "correct": 5,
+        "wrong_color": 0
+      }
+    },
+    {
+      "case_id": "S02",
+      "judge": {
+        "A": "YY",
+        "B": "UY",
+        "C": "YY",
+        "D": "UY",
+        "E": "YY"
+      },
+      "baseline": {
+        "correct": 3,
+        "wrong_color": 0
+      },
+      "candidate": {
+        "correct": 3,
+        "wrong_color": 0
+      }
+    },
+    {
+      "case_id": "S03",
+      "judge": {
+        "A": "YY",
+        "B": "UY",
+        "C": "UY",
+        "D": "YY",
+        "E": "UY"
+      },
+      "baseline": {
+        "correct": 2,
+        "wrong_color": 0
+      },
+      "candidate": {
+        "correct": 2,
+        "wrong_color": 0
+      }
+    },
+    {
+      "case_id": "S04",
+      "judge": {
+        "A": "YY",
+        "B": "YY",
+        "C": "YY",
+        "D": "UY",
+        "E": "YY",
+        "F": "YY"
+      },
+      "baseline": {
+        "correct": 4,
+        "wrong_color": 0
+      },
+      "candidate": {
+        "correct": 4,
+        "wrong_color": 0
+      }
+    },
+    {
+      "case_id": "J01",
+      "judge": {
+        "A": "YY",
+        "B": "YY",
+        "C": "YY",
+        "D": "NY",
+        "E": "NY",
+        "F": "YY"
+      },
+      "baseline": {
+        "correct": 3,
+        "wrong_color": 2
+      },
+      "candidate": {
+        "correct": 4,
+        "wrong_color": 1
+      }
+    },
+    {
+      "case_id": "J02",
+      "judge": {
+        "A": "YY",
+        "B": "YY",
+        "C": "UN",
+        "D": "YN",
+        "E": "YY",
+        "F": "YN"
+      },
+      "baseline": {
+        "correct": 2,
+        "wrong_color": 0
+      },
+      "candidate": {
+        "correct": 3,
+        "wrong_color": 0
+      }
+    },
+    {
+      "case_id": "J03",
+      "judge": {
+        "A": "YY",
+        "B": "YY",
+        "C": "YY",
+        "D": "YY",
+        "E": "YY"
+      },
+      "baseline": {
+        "correct": 5,
+        "wrong_color": 0
+      },
+      "candidate": {
+        "correct": 5,
+        "wrong_color": 0
+      }
+    },
+    {
+      "case_id": "J04",
+      "judge": {
+        "A": "YY",
+        "B": "NY",
+        "C": "YY",
+        "D": "YY",
+        "E": "YY",
+        "F": "YY"
+      },
+      "baseline": {
+        "correct": 4,
+        "wrong_color": 1
+      },
+      "candidate": {
+        "correct": 4,
+        "wrong_color": 1
+      }
+    },
+    {
+      "case_id": "T01",
+      "judge": {
+        "A": "YY",
+        "B": "YY",
+        "C": "YY",
+        "D": "YY",
+        "E": "YY"
+      },
+      "baseline": {
+        "correct": 5,
+        "wrong_color": 0
+      },
+      "candidate": {
+        "correct": 5,
+        "wrong_color": 0
+      }
+    },
+    {
+      "case_id": "T02",
+      "judge": {
+        "A": "YY",
+        "B": "UY",
+        "C": "YY",
+        "D": "YY",
+        "E": "YY"
+      },
+      "baseline": {
+        "correct": 4,
+        "wrong_color": 0
+      },
+      "candidate": {
+        "correct": 4,
+        "wrong_color": 0
+      }
+    },
+    {
+      "case_id": "T03",
+      "judge": {
+        "A": "YY",
+        "B": "YY",
+        "C": "YY",
+        "D": "YY",
+        "E": "YY"
+      },
+      "baseline": {
+        "correct": 5,
+        "wrong_color": 0
+      },
+      "candidate": {
+        "correct": 5,
+        "wrong_color": 0
+      }
+    },
+    {
+      "case_id": "T04",
+      "judge": {
+        "A": "UY",
+        "B": "UY",
+        "C": "UY",
+        "D": "YY",
+        "E": "UY"
+      },
+      "baseline": {
+        "correct": 1,
+        "wrong_color": 0
+      },
+      "candidate": {
+        "correct": 1,
+        "wrong_color": 0
+      }
+    },
+    {
+      "case_id": "P01",
+      "judge": {
+        "A": "YY",
+        "B": "YY",
+        "C": "YY",
+        "D": "YY",
+        "E": "YY"
+      },
+      "baseline": {
+        "correct": 5,
+        "wrong_color": 0
+      },
+      "candidate": {
+        "correct": 5,
+        "wrong_color": 0
+      }
+    },
+    {
+      "case_id": "P02",
+      "judge": {
+        "A": "YY",
+        "B": "UY",
+        "C": "YY",
+        "D": "UY",
+        "E": "YY"
+      },
+      "baseline": {
+        "correct": 3,
+        "wrong_color": 0
+      },
+      "candidate": {
+        "correct": 3,
+        "wrong_color": 0
+      }
+    },
+    {
+      "case_id": "P03",
+      "judge": {
+        "A": "YY",
+        "B": "YY",
+        "C": "YY",
+        "D": "YY",
+        "E": "YY"
+      },
+      "baseline": {
+        "correct": 5,
+        "wrong_color": 0
+      },
+      "candidate": {
+        "correct": 5,
+        "wrong_color": 0
+      }
+    },
+    {
+      "case_id": "P04",
+      "judge": {
+        "A": "YY",
+        "B": "YY",
+        "C": "YY",
+        "D": "UY",
+        "E": "YY",
+        "F": "YY"
+      },
+      "baseline": {
+        "correct": 4,
+        "wrong_color": 0
+      },
+      "candidate": {
+        "correct": 5,
+        "wrong_color": 0
+      }
+    }
+  ]
+}
