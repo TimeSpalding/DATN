@@ -329,9 +329,17 @@ class CLIPModelWrapper:
         self.translator_tokenizer = MarianTokenizer.from_pretrained(
             _VI_EN_TRANSLATOR_NAME, cache_dir=cache_dir
         )
-        self.translator_model = MarianMTModel.from_pretrained(
-            _VI_EN_TRANSLATOR_NAME, cache_dir=cache_dir
-        ).to(self.device).eval()
+        try:
+            self.translator_model = MarianMTModel.from_pretrained(
+                _VI_EN_TRANSLATOR_NAME, cache_dir=cache_dir
+            ).to(self.device).eval()
+        except OSError:
+            logger.warning(
+                "Retrying MarianMT load with weights_only=False for legacy checkpoint compatibility"
+            )
+            self.translator_model = MarianMTModel.from_pretrained(
+                _VI_EN_TRANSLATOR_NAME, cache_dir=cache_dir, weights_only=False
+            ).to(self.device).eval()
         logger.info("Load model dịch thuật thành công")
 
         # Sinh sẵn vector mẫu cho 7 nhóm thuộc tính — chỉ chạy 1 lần lúc khởi động,

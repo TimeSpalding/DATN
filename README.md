@@ -27,33 +27,35 @@ flowchart TB
     end
 
     subgraph CoreServices["Tầng dịch vụ ứng dụng"]
-        BackendJava["Backend Java (Spring Boot: 8080)<br/>- Quản lý định danh JWT<br/>- Nghiệp vụ thương mại điện tử<br/>- Điều phối tìm kiếm & Indexing"]
-        BackendAI["Backend AI (FastAPI: 8000)<br/>- FashionCLIP Embedding (512-dim)<br/>- Bóc tách thuộc tính Zero-shot<br/>- Điều phối tác vụ Try-On"]
+        BackendJava["Backend Java (Spring Boot 4.1: 8080)<br/>- Xác thực JWT và phân quyền<br/>- Nghiệp vụ thương mại điện tử<br/>- Điều phối tìm kiếm, Indexing và Try-On"]
+        RabbitMQ["RabbitMQ 3.13 (Port: 5672)<br/>- Search RPC<br/>- Hàng đợi Indexing và Try-On"]
+        BackendAI["Backend AI (FastAPI: 8000)<br/>- FashionCLIP ViT-B/32 + MarianMT<br/>- YOLOv8n ONNX (Crop V2)<br/>- Worker Indexing và cổng gọi CatVTON"]
     end
 
     subgraph DataStorage["Tầng lưu trữ dữ liệu"]
-        Postgres[("PostgreSQL 16 (Port: 5432)<br/>Quan hệ: Users, Orders, Metadata")]
-        Qdrant[("Qdrant Vector DB (Port: 6333 / 6334)<br/>Vector: 512-dim Cosine Distance")]
-        MinIO[("MinIO S3 (Port: 9000 / 9001)<br/>Đối tượng: Ảnh sản phẩm, Try-On")]
+        Postgres[("PostgreSQL 16 (Port: 5432)<br/>Users, Catalog, Orders, Jobs, History")]
+        Redis[("Redis 7 (Port: 6379)<br/>Refresh Token")]
+        Qdrant[("Qdrant 1.12.1 (Port: 6333 / 6334)<br/>Vector 512d (images, images_v2)")]
+        MinIO[("MinIO S3 (Port: 9000 / 9001)<br/>Ảnh sản phẩm, ảnh thử đồ (chặn ẩn danh tryon/*)")]
     end
 
     subgraph RemoteInference["Tầng tính toán GPU từ xa"]
-        CatVTON["CatVTON Service (Kaggle/Colab GPU)<br/>Mô hình khuếch tán thử đồ ảo"]
+        CatVTON["CatVTON Service (Kaggle Tesla T4)<br/>DDIM 50 bước + hậu xử lý màu V3"]
     end
 
     Client -->|HTTP / SPA| Edge
-    Edge -->|/api/visual-search/v1| BackendJava
-    Edge -->|/api/v1/tryon| BackendAI
-    Edge -->|/minio/images| MinIO
+    Edge -->|/api/* -> /visual-search/v1/*| BackendJava
+    Edge -->|/images/*| MinIO
     
     BackendJava -->|JDBC Pool| Postgres
-    BackendJava -->|HTTP RPC| BackendAI
+    BackendJava -->|Refresh Token| Redis
     BackendJava -->|S3 Client| MinIO
-    BackendJava -->|REST/Vector Query| Qdrant
+    BackendJava <-->|AMQP| RabbitMQ
+    RabbitMQ <-->|AMQP| BackendAI
 
     BackendAI -->|Vector Search & Indexing| Qdrant
     BackendAI -->|Truy vấn Metadata| Postgres
-    BackendAI -->|Lưu ảnh kết quả| MinIO
+    BackendAI -->|Tải / Lưu ảnh| MinIO
     BackendAI -->|HTTPS / ngrok tunnel| CatVTON
 ```
 
@@ -74,26 +76,27 @@ Bảng dưới đây thống kê chi tiết toàn bộ các cổng mạng (liste
 | **6334** | 6334 | gRPC | `qdrant` (gRPC) | `localhost:6334` | Kênh truyền thông gRPC hiệu năng cao phục vụ truy vấn vector hàng loạt | N/A (Internal RPC) |
 | **9000** | 9000 | HTTP | `minio` (S3 API) | `http://localhost:9000` | Dịch vụ lưu trữ đối tượng tương thích Amazon S3 lưu ảnh gốc và ảnh trung gian | `mc ready local` |
 | **9001** | 9001 | HTTP | `minio` (Console) | `http://localhost:9001` | Giao diện đồ họa web quản trị bucket, chính sách truy cập và tệp đối tượng MinIO | N/A (Web UI) |
-| **8000 (GPU)** | 8000 | HTTPS | `catvton-service` | Đường hầm qua `pyngrok` (`https://*.ngrok-free.app/api/tryon`) | Máy chủ tính toán suy luận mô hình khuếch tán CatVTON chạy trên GPU NVIDIA T4/P100 | `GET /health` |
+| **5672 / 15672** | AMQP / HTTP | `rabbitmq` | `localhost:5672` | Hàng đợi thông điệp điều phối Search RPC, Indexing và Virtual Try-On | `rabbitmq-diagnostics ping` |
+| **6379** | 6379 | TCP | `redis` | `localhost:6379` | Lưu trữ và thu hồi Refresh Token cho xác thực JWT | `redis-cli ping` |
+| **8000 (GPU)** | 8000 | HTTPS | `catvton-service` | Đường hầm qua `pyngrok` (`https://*.ngrok-free.app/api/tryon`) | Máy chủ tính toán suy luận mô hình khuếch tán CatVTON chạy trên GPU NVIDIA T4 | `GET /api/health` |
 
 ### Quy tắc định tuyến của Nginx Reverse Proxy (Cổng 3000)
 
 Khi khởi chạy bằng Docker Compose, container `frontend` tiếp nhận toàn bộ lưu lượng tại cổng 3000 và phân luồng như sau:
-- `/api/visual-search/v1/*` được chuyển tiếp tới `http://backend-java:8080/visual-search/v1/*`
-- `/api/v1/tryon/*` được chuyển tiếp tới `http://backend-ai:8000/api/v1/tryon/*`
-- `/minio/images/*` được chuyển tiếp tới `http://minio:9000/images/*`
+- `/api/*` (cắt tiền tố `/api`) được chuyển tiếp tới `http://backend-java:8080/*` (ví dụ `/api/visual-search/v1/*` $\to$ `/visual-search/v1/*`)
+- `/images/*` được chuyển tiếp tới `http://minio:9000/images/*` (chính sách MinIO chặn truy cập ẩn danh đối với nhánh `tryon/*`)
 - Các đường dẫn còn lại được chuyển tới tệp tĩnh `index.html` của ứng dụng React Single Page Application (SPA).
 
 ---
 
 ## 4. Dữ liệu và nguồn tài nguyên trong kho mã nguồn
 
-Hệ thống được đóng gói với đầy đủ dữ liệu cấu hình, tập mẫu trang phục, cơ sở dữ liệu giả lập và sổ tay huấn luyện/suy luận:
+Hệ thống được đóng gói với cấu hình triển khai, sổ tay suy luận/thực nghiệm và bộ minh chứng đánh giá:
 
 ### 4.1. Mô hình trí tuệ nhân tạo và sổ tay tính toán (`backend-ai/notebooks`)
-- `backend-ai/notebooks/cat-vton.ipynb`: Quy trình nạp mô hình khuếch tán CatVTON, tiền xử lý mặt nạ trang phục, chuẩn hóa tỷ lệ kích thước ảnh và kiểm thử suy luận thử đồ trên dữ liệu mẫu chuẩn VITON-HD.
-- `backend-ai/notebooks/catvton-api-server.ipynb`: Mã nguồn máy chủ FastAPI hoàn chỉnh chạy trên môi trường Google Colab hoặc Kaggle (GPU T4 x2/P100), tích hợp thư viện `pyngrok` để tạo đường hầm HTTPS phục vụ trực tiếp cho API `/api/v1/tryon`.
-- `OpenCLIP ViT-B-32-quickgelu`: Mô hình thị giác máy tính trích xuất vector 512 chiều được nạp tự động vào bộ nhớ đệm container (`base_model_cache`).
+- `backend-ai/notebooks/catvton-api-server.ipynb`: Mã nguồn máy chủ FastAPI chạy trên Kaggle GPU Tesla T4 (FP16, DDIM 50 bước, hậu xử lý màu V3 kèm phục hồi vải trắng), mở đường hầm HTTPS qua `pyngrok` phục vụ `/api/tryon`.
+- `backend-ai/notebooks/experiments/`: Tập hợp các sổ tay thực nghiệm phân tích lỗi CatVTON, đối chứng V3, LoRA, nới mặt nạ và đánh giá mù.
+- `FashionCLIP (patrickjohncyh/fashion-clip)` và `YOLOv8n ONNX (louisJLN/yolo8-fashionpedia)`: Mô hình trích xuất vector 512 chiều và phát hiện vùng trang phục (tải trọng số ONNX bằng `scripts/setup_onnx_model.py`).
 
 ### 4.2. Dữ liệu mẫu trang phục và người mẫu thực tế (`frontend/public/samples/`)
 - Mẫu trang phục thực tế chuẩn bị sẵn cho phòng thử đồ Studio:
@@ -141,11 +144,12 @@ Hệ thống phân loại đa thuộc tính phục vụ lọc kết quả tìm k
 | **Frontend** | React 19, Vite 8, Tailwind CSS 4 | Giao diện Single Page Application hiện đại, tải trang nhanh |
 | **State & Data Fetching** | TanStack React Query 5, Axios | Quản lý bộ nhớ đệm dữ liệu máy chủ, phân trang vô hạn, đồng bộ trạng thái |
 | **UI Components & Icons** | Lucide React, SweetAlert2 | Bộ biểu tượng vector chuẩn doanh nghiệp, hộp thoại xác nhận trực quan |
-| **Backend Core** | Java 21, Spring Boot 3.3.0 | API Gateway, xác thực bảo mật, xử lý giao dịch nghiệp vụ thương mại điện tử |
-| **Bảo mật** | Spring Security, JWT, HttpOnly Cookie | Cơ chế Access Token ngắn hạn và Refresh Token tự động gửi an toàn |
+| **Backend Core** | Java 21, Spring Boot 4.1.0 | API Gateway, xác thực bảo mật, xử lý giao dịch nghiệp vụ thương mại điện tử |
+| **Bảo mật** | Spring Security, JWT, HttpOnly Cookie, Redis 7 | Access Token ngắn hạn, Refresh Token lưu Redis và lọc an toàn tệp tải lên |
 | **Cơ sở dữ liệu** | PostgreSQL 16, Spring Data JPA, Flyway | Lưu trữ quan hệ đảm bảo tính toàn vẹn dữ liệu ACID |
-| **Backend AI** | Python 3.10, FastAPI, Uvicorn | Dịch vụ tính toán thị giác máy tính và bóc tách thuộc tính thời trang |
-| **Thị giác máy tính** | OpenCLIP (`ViT-B-32-quickgelu`), PyTorch | Mô hình sinh vector ngữ nghĩa hình ảnh và văn bản chung không gian vector |
+| **Hàng đợi thông điệp** | RabbitMQ 3.13 | Search RPC, hàng đợi lập chỉ mục và xử lý thử đồ ảo bất đồng bộ |
+| **Backend AI** | Python 3.11, FastAPI, Uvicorn | Dịch vụ thị giác máy tính, tìm kiếm đa phương thức và điều phối thử đồ |
+| **Thị giác máy tính** | FashionCLIP (`ViT-B/32`), YOLOv8n ONNX, MarianMT | Sinh vector ngữ nghĩa 512 chiều, cắt vùng trang phục và dịch Việt--Anh |
 | **Thử đồ ảo (VTON)** | CatVTON (Diffusion Model), pyngrok | Suy luận ghép trang phục lên người mẫu dựa trên mạng khuếch tán |
 | **Cơ sở dữ liệu vector** | Qdrant 1.12.1 | Tìm kiếm vector lân cận xấp xỉ (ANN) với bộ lọc thuộc tính |
 | **Lưu trữ đối tượng** | MinIO (S3 Compatible Storage) | Lưu trữ tệp ảnh sản phẩm và ảnh thử đồ có chính sách bảo mật |
@@ -210,7 +214,7 @@ Kết quả hiển thị trạng thái `healthy` hoặc `Up` cho toàn bộ các
 4. Lấy địa chỉ công khai (ví dụ: `https://xxxx-xx-xx-xx.ngrok-free.app`), gắn thêm đường dẫn API `/api/tryon` và cập nhật vào biến `CATVTON_SERVICE_URL` trong tệp `.env`:
    ```env
    CATVTON_SERVICE_URL=https://xxxx-xx-xx-xx.ngrok-free.app/api/tryon
-   CATVTON_TIMEOUT_SECONDS=120
+   CATVTON_TIMEOUT_SECONDS=240
    ```
 5. Khởi động lại dịch vụ `backend-ai` để nạp cấu hình mới:
    ```bash
@@ -275,43 +279,35 @@ DATN/
 ├── docker-compose.yml           # Khai báo điều phối cụm dịch vụ hệ thống
 ├── docker-compose.build.yml     # Khai báo cấu hình xây dựng image cục bộ
 ├── README.md                    # Tài liệu hướng dẫn kỹ thuật chính của dự án
-├── thiet-ke-he-thong-chi-tiet.md# Tài liệu thiết kế hệ thống chi tiết (System Design Document)
 │
 ├── backend-ai/                  # Dịch vụ trí tuệ nhân tạo (FastAPI & PyTorch)
-│   ├── app/                     # Mã nguồn ứng dụng FastAPI
-│   │   ├── api/routes/          # Các endpoint: search, indexing, tryon
-│   │   ├── clients/             # Trình kết nối: Postgres, Qdrant, MinIO
-│   │   ├── embedding/           # Logic trích xuất vector FashionCLIP
-│   │   └── services/            # Tác vụ lập chỉ mục ngầm và xử lý ảnh
-│   ├── notebooks/               # Sổ tay tính toán CatVTON và máy chủ API
-│   │   ├── cat-vton.ipynb       # Quy trình thử đồ khuếch tán trên Colab/Kaggle
-│   │   └── catvton-api-server.ipynb # Máy chủ phục vụ API thử đồ qua ngrok
+│   ├── app/                     # Mã nguồn ứng dụng FastAPI (api, clients, detector, embedding, mq, security, services)
+│   ├── notebooks/               # Sổ tay máy chủ suy diễn CatVTON và thư mục experiments/
+│   │   ├── catvton-api-server.ipynb # Máy chủ phục vụ API thử đồ (DDIM 50 bước + V3)
+│   │   └── experiments/         # Các sổ tay thực nghiệm chẩn đoán lỗi, V3, LoRA và mặt nạ
+│   ├── tests/                   # Bộ kiểm thử tự động pytest
 │   ├── Dockerfile               # Định nghĩa container dịch vụ AI
 │   └── requirements.txt         # Danh mục thư viện Python phụ thuộc
 │
-├── backend-java/                # Dịch vụ nghiệp vụ và API Gateway (Spring Boot)
-│   ├── src/main/java/           # Mã nguồn Java: auth, search, tryon, index
+├── backend-java/                # Dịch vụ nghiệp vụ và API Gateway (Spring Boot 4.1)
+│   ├── src/main/java/           # Mã nguồn Java: auth, ecommerce, search, tryon, index, mq, security
 │   ├── src/main/resources/      # Cấu hình ứng dụng và Flyway migration
-│   ├── visual-search-engine-api-docs.md # Đặc tả chi tiết các REST API
+│   ├── src/test/java/           # Bộ kiểm thử tự động JUnit 5 / MockMvc
+│   ├── visual-search-engine-api-docs.md # Đặc tả REST API
 │   ├── Dockerfile               # Định nghĩa container dịch vụ Java
 │   └── pom.xml                  # Quản lý thư viện phụ thuộc Maven
 │
-└── frontend/                    # Giao diện ứng dụng web (React 19 + Vite + Tailwind)
-    ├── public/samples/          # Mẫu trang phục và người mẫu Studio thực tế
-    ├── src/
-    │   ├── components/
-    │   │   ├── common/          # FittingStudio, GarmentCatalog, CartDrawer,...
-    │   │   └── ui/              # Navbar, Footer, SidebarAdmin,...
-    │   ├── contexts/            # CartContext, WishlistContext, AuthContext
-    │   ├── layouts/             # MainLayout, AdminLayout
-    │   ├── mocks/               # catalogData (24 SKU), searchResultsMock
-    │   ├── pages/               # Home, Catalog, ProductDetail, TryOn, Cart, Checkout, Orders
-    │   │   └── admin/           # AdminDashboard, AdminProducts, AdminOrders,...
-    │   ├── routes/              # AppRoutes quản lý định tuyến và phân quyền
-    │   └── services/            # catalogService, orderService, tryonService,...
-    ├── Dockerfile               # Định nghĩa container đóng gói qua Nginx
-    ├── nginx.conf               # Cấu hình Nginx reverse proxy phân luồng
-    └── package.json             # Danh mục thư viện phụ thuộc Node.js
+├── frontend/                    # Giao diện ứng dụng web (React 19 + Vite 8 + Tailwind CSS 4)
+│   ├── public/samples/          # Mẫu trang phục và người mẫu Studio
+│   ├── src/                     # components, contexts, layouts, pages, routes, services
+│   ├── Dockerfile               # Định nghĩa container đóng gói qua Nginx
+│   ├── nginx.conf               # Cấu hình Nginx reverse proxy phân luồng
+│   └── package.json             # Danh mục thư viện phụ thuộc Node.js
+│
+├── benchmarks/                  # Bộ benchmark tìm kiếm (300 truy vấn H&M, ảnh biến đổi, tổ hợp)
+├── Evidence/                    # Minh chứng thực nghiệm theo tuần (W04--W10, chẩn đoán VTON, GPU E2E)
+├── scripts/                     # Kịch bản kiểm thử, đánh giá hiệu năng, hậu xử lý V3 và triển khai
+└── terraform/                   # Hạ tầng triển khai AWS (IaC)
 ```
 
 ---
