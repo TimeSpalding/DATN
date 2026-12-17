@@ -7,6 +7,7 @@ and saves complete JSON evidence plus downloaded PNG outputs in `Evidence/vton_e
 from datetime import datetime, timezone
 import io
 import json
+import os
 from pathlib import Path
 import statistics
 import time
@@ -15,10 +16,11 @@ from urllib.request import Request, urlopen
 
 from PIL import Image
 
-API = "http://127.0.0.1:8080/visual-search/v1"
-GPU_HEALTH = "https://cactaceous-tatum-semiadhesively.ngrok-free.dev/api/health"
-INPUT_DIR = Path(r"E:\DATN\step6_kiem_chung_tay_input")
-OUT_DIR = Path(r"E:\DATN\Evidence\vton_e2e_gpu")
+REPO_ROOT = Path(__file__).resolve().parents[1]
+API = os.environ.get("VISUAL_SEARCH_API_URL", "http://127.0.0.1:8080/visual-search/v1")
+GPU_HEALTH = os.environ.get("CATVTON_HEALTH_URL", "http://127.0.0.1:8001/api/health")
+INPUT_DIR = Path(os.environ.get("VTON_E2E_INPUT_DIR", str(REPO_ROOT / "evaluation" / "step6_kiem_chung_tay_input")))
+OUT_DIR = Path(os.environ.get("VTON_E2E_OUT_DIR", str(REPO_ROOT / "Evidence" / "vton_e2e_gpu")))
 
 PAIRS = [
     ("E2E-01", INPUT_DIR / "people" / "s1.jpg", INPUT_DIR / "cloth" / "v1.jpg", "upper"),
