@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { Clock, Trash2, AlertCircle, Loader2, RefreshCw, ImageOff, Maximize2 } from 'lucide-react';
 import FittingStudio from '../components/common/FittingStudio';
@@ -6,8 +6,87 @@ import GarmentCatalog from '../components/common/GarmentCatalog';
 import StudioBenefits from '../components/common/StudioBenefits';
 import BlurredPageBackdrop from '../components/ui/BlurredPageBackdrop';
 import { ImagePreviewModal } from '../components/common/ImagePreviewModal';
-import { getTryOnHistory, deleteTryOnHistory } from '../services/tryonService';
+import {
+  getTryOnHistory,
+  deleteTryOnHistory,
+  fetchPrivateTryOnImageBlob,
+} from '../services/tryonService';
 import { useCart } from '../contexts/CartContext';
+
+const isNumericHistoryId = (id) => /^\d+$/.test(String(id ?? ''));
+
+function PrivateTryOnHistoryImage({ item, onPreview }) {
+  const [blobUrl, setBlobUrl] = useState(null);
+  const [failed, setFailed] = useState(false);
+  const usePrivateApi = isNumericHistoryId(item?.id);
+
+  useEffect(() => {
+    if (!usePrivateApi || !item?.id) return undefined;
+    let active = true;
+    let createdUrl = null;
+    const controller = new AbortController();
+
+    fetchPrivateTryOnImageBlob(item.id, 'result', controller.signal)
+      .then((blob) => {
+        if (!active) return;
+        createdUrl = URL.createObjectURL(blob);
+        setBlobUrl(createdUrl);
+        setFailed(false);
+      })
+      .catch(() => {
+        if (active && !controller.signal.aborted) {
+          setFailed(true);
+        }
+      });
+
+    return () => {
+      active = false;
+      controller.abort();
+      if (createdUrl) {
+        URL.revokeObjectURL(createdUrl);
+      }
+    };
+  }, [item?.id, usePrivateApi]);
+
+  const resolvedSrc = usePrivateApi ? blobUrl : item?.resultImageUrl;
+
+  if (failed) {
+    return (
+      <div className="flex flex-col items-center justify-center text-center p-4 gap-2 text-[#8C8476]">
+        <ImageOff className="w-6 h-6" />
+        <span className="text-[10.5px] font-medium uppercase tracking-wider">
+          Ảnh kết quả không khả dụng
+        </span>
+      </div>
+    );
+  }
+
+  if (!resolvedSrc) {
+    return (
+      <div className="flex flex-col items-center justify-center text-center p-4 gap-2 text-[#8C8476]">
+        <Loader2 className="w-5 h-5 animate-spin" />
+      </div>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      onClick={() => onPreview({ ...item, resolvedPreviewUrl: resolvedSrc })}
+      className="relative w-full h-full block cursor-zoom-in group/img"
+      title="Nhấn để phóng to kết quả thử đồ"
+    >
+      <img
+        src={resolvedSrc}
+        alt="Phiên thử đồ"
+        className="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105"
+      />
+      <span className="absolute top-2.5 right-2.5 w-7 h-7 bg-[#FAF8F5]/90 border border-[#E5E0D8] text-[#161514] flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity">
+        <Maximize2 className="w-3.5 h-3.5" />
+      </span>
+    </button>
+  );
+}
 
 const HISTORY_STATUS_CONFIG = {
   QUEUED: { label: 'Đang chờ', className: 'bg-[#F3EFE6] text-[#8C8476] border-[#D8D2C5]' },
@@ -118,21 +197,10 @@ export default function TryOn() {
                     >
                       <div className="relative aspect-[3/4] bg-[#F3EFE6] overflow-hidden flex items-center justify-center">
                         {item.resultImageUrl ? (
-                          <button
-                            type="button"
-                            onClick={() => setPreviewHistoryItem(item)}
-                            className="relative w-full h-full block cursor-zoom-in group/img"
-                            title="Nhấn để phóng to kết quả thử đồ"
-                          >
-                            <img
-                              src={item.resultImageUrl}
-                              alt="Phiên thử đồ"
-                              className="w-full h-full object-cover transition-transform duration-500 group-hover/img:scale-105"
-                            />
-                            <span className="absolute top-2.5 right-2.5 w-7 h-7 bg-[#FAF8F5]/90 border border-[#E5E0D8] text-[#161514] flex items-center justify-center opacity-0 group-hover/img:opacity-100 transition-opacity">
-                              <Maximize2 className="w-3.5 h-3.5" />
-                            </span>
-                          </button>
+                          <PrivateTryOnHistoryImage
+                            item={item}
+                            onPreview={setPreviewHistoryItem}
+                          />
                         ) : status === 'FAILED' ? (
                           <div className="flex flex-col items-center justify-center text-center p-4 gap-2 text-[#C05A39]">
                             <AlertCircle className="w-6 h-6" />
@@ -150,6 +218,13 @@ export default function TryOn() {
                             <Loader2 className="w-6 h-6 animate-spin" />
                             <span className="text-[10.5px] font-medium uppercase tracking-wider">
                               Đang xử lý...
+                            </span>
+                          </div>
+                        ) : status === 'CANCELLED' ? (
+                          <div className="flex flex-col items-center justify-center text-center p-4 gap-2 text-[#8C8476]">
+                            <ImageOff className="w-6 h-6" />
+                            <span className="text-[10.5px] font-medium uppercase tracking-wider">
+                              Phiên thử đồ đã hủy
                             </span>
                           </div>
                         ) : status === 'COMPLETED' ? (
@@ -212,7 +287,7 @@ export default function TryOn() {
 
       {previewHistoryItem && (
         <ImagePreviewModal
-          imageUrl={previewHistoryItem.resultImageUrl}
+          imageUrl={previewHistoryItem.resolvedPreviewUrl || previewHistoryItem.resultImageUrl}
           alt="Kết quả phiên thử đồ"
           title={`Phiên thử đồ (${new Date(previewHistoryItem.createdAt).toLocaleDateString('vi-VN')})`}
           onClose={() => setPreviewHistoryItem(null)}

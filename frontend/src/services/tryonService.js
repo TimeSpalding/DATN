@@ -173,6 +173,28 @@ const IMAGE_EXTENSION_BY_MIME = {
   'image/webp': 'webp',
 };
 
+const detectMimeFromMagicBytes = async (blob) => {
+  try {
+    const buf = new Uint8Array(await blob.slice(0, 12).arrayBuffer());
+    if (buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) {
+      return 'image/jpeg';
+    }
+    if (buf.length >= 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47) {
+      return 'image/png';
+    }
+    if (
+      buf.length >= 12 &&
+      buf[0] === 0x52 && buf[1] === 0x49 && buf[2] === 0x46 && buf[3] === 0x46 &&
+      buf[8] === 0x57 && buf[9] === 0x45 && buf[10] === 0x42 && buf[11] === 0x50
+    ) {
+      return 'image/webp';
+    }
+  } catch {
+    return '';
+  }
+  return '';
+};
+
 const prepareTryOnImage = async (image, label, filename, signal = null) => {
   if (image instanceof File) {
     validateTryOnUploadFile(image);
@@ -200,11 +222,33 @@ const prepareTryOnImage = async (image, label, filename, signal = null) => {
     throw new Error(`Không tải được ${label} đã chọn. Hãy thử lại hoặc tải ảnh từ máy.`, { cause: error });
   }
 
-  const extension = IMAGE_EXTENSION_BY_MIME[blob.type];
+  let normalizedMime = (blob.type || '').split(';')[0].trim().toLowerCase();
+  if (!IMAGE_EXTENSION_BY_MIME[normalizedMime]) {
+    normalizedMime = await detectMimeFromMagicBytes(blob);
+  }
+  const extension = IMAGE_EXTENSION_BY_MIME[normalizedMime];
   if (!extension) throw new Error(`${label} phải có định dạng JPG, PNG hoặc WebP.`);
-  const file = new File([blob], `${filename}.${extension}`, { type: blob.type });
+  const file = new File([blob], `${filename}.${extension}`, { type: normalizedMime });
   validateTryOnUploadFile(file);
   return file;
+};
+
+/**
+ * Tải ảnh thử đồ riêng tư (person / cloth / result) thông qua API có xác thực JWT.
+ * Cần dùng thay cho URL MinIO trực tiếp vì nhánh tryon/* chặn truy cập ẩn danh (403).
+ */
+export const fetchPrivateTryOnImageBlob = async (historyId, imageType = 'result', signal = null) => {
+  if (!historyId) {
+    throw new Error('Không tìm thấy mã lịch sử thử đồ.');
+  }
+  const response = await apiClient.get(
+    `/tryon/history/${encodeURIComponent(historyId)}/image/${encodeURIComponent(imageType)}`,
+    {
+      responseType: 'blob',
+      signal,
+    }
+  );
+  return response.data;
 };
 
 /**

@@ -4,8 +4,25 @@ import ImageUploader from './ImageUploader';
 import ResultViewer from './ResultViewer';
 import TryOnButton from './TryOnButton';
 import { PRESET_MODELS, CATALOG_PRODUCTS } from '../../mocks/catalogData';
-import { requestTryOn, cancelTryOnJob, validateTryOnUploadFile } from '../../services/tryonService';
+import {
+  requestTryOn,
+  cancelTryOnJob,
+  validateTryOnUploadFile,
+  fetchPrivateTryOnImageBlob,
+} from '../../services/tryonService';
 import { useCart } from '../../contexts/CartContext';
+import { resolveImageUrl } from '../../utils/imageUrl';
+
+const normalizeTryOnCategory = (rawCategory) => {
+  const value = String(rawCategory || '').trim().toLowerCase();
+  if (value === 'lower' || value.includes('quần') || value.includes('skirt') || value.includes('chân váy')) {
+    return 'lower';
+  }
+  if (value === 'overall' || value === 'dress' || value.includes('đầm') || value.includes('váy') || value.includes('áo dài')) {
+    return 'overall';
+  }
+  return 'upper';
+};
 
 const STATUS_BADGE_MAP = {
   QUEUED: {
@@ -30,14 +47,15 @@ export default function FittingStudio({ initialGarment = null }) {
   const { addToCart, showToast } = useCart();
 
   const defaultGarment = initialGarment || CATALOG_PRODUCTS[0];
+  const initialClothUrl = resolveImageUrl(defaultGarment?.image);
   const [personImg, setPersonImg] = useState(PRESET_MODELS[0].image);
-  const [clothImg, setClothImg] = useState(defaultGarment.image);
+  const [clothImg, setClothImg] = useState(initialClothUrl);
   const [personPreview, setPersonPreview] = useState(PRESET_MODELS[0].image);
-  const [clothPreview, setClothPreview] = useState(defaultGarment.image);
+  const [clothPreview, setClothPreview] = useState(initialClothUrl);
   const [selectedModelId, setSelectedModelId] = useState('studio-female');
   const [isCustomModel, setIsCustomModel] = useState(false);
   const [selectedGarment, setSelectedGarment] = useState(defaultGarment);
-  const [category, setCategory] = useState(defaultGarment?.category || 'upper');
+  const [category, setCategory] = useState(normalizeTryOnCategory(defaultGarment?.category));
   const [loading, setLoading] = useState(false);
   const [jobStatus, setJobStatus] = useState(null);
   const [resultImgUrl, setResultImgUrl] = useState(null);
@@ -74,11 +92,12 @@ export default function FittingStudio({ initialGarment = null }) {
   }, [revokeObjectUrl]);
 
   const loadGarmentPreset = useCallback((garment) => {
+    const resolvedUrl = resolveImageUrl(garment?.image);
     setSelectedGarment(garment);
-    setCategory(garment.category || 'upper');
+    setCategory(normalizeTryOnCategory(garment?.category));
     revokeObjectUrl(clothObjectUrlRef);
-    setClothPreview(garment.image);
-    setClothImg(garment.image);
+    setClothPreview(resolvedUrl);
+    setClothImg(resolvedUrl);
   }, [revokeObjectUrl]);
 
   useEffect(() => () => {
@@ -203,9 +222,27 @@ export default function FittingStudio({ initialGarment = null }) {
         },
       });
 
-      if (response?.data?.resultImageUrl) {
+      if (response?.data?.resultImageUrl || response?.data?.historyId) {
+        let displayUrl = response.data.resultImageUrl;
+        if (response.data.historyId) {
+          try {
+            const blob = await fetchPrivateTryOnImageBlob(
+              response.data.historyId,
+              'result',
+              controller.signal
+            );
+            revokeObjectUrl(resultObjectUrlRef);
+            displayUrl = URL.createObjectURL(blob);
+            resultObjectUrlRef.current = displayUrl;
+          } catch (blobErr) {
+            if (controller.signal.aborted || blobErr?.name === 'AbortError' || blobErr?.code === 'ERR_CANCELED') {
+              return;
+            }
+            console.warn('Fallback to direct resultImageUrl after private fetch error:', blobErr?.message);
+          }
+        }
         setJobStatus('COMPLETED');
-        setResultImgUrl(response.data.resultImageUrl);
+        setResultImgUrl(displayUrl);
         showToast('Ướm thử hoàn tất. Kết quả hiển thị trên gương soi.');
       } else {
         throw new Error('Không nhận được dữ liệu kết quả từ phòng đo.');
