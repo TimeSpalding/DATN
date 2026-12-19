@@ -175,6 +175,8 @@ export default function VisualSearchPanel() {
       return;
     }
 
+    searchStore.imageFile = null;
+
     const mode = activeMode.id === 'ocr' ? 'OCR' : 'SEMANTIC';
     const searchParams = new URLSearchParams({
       type: 'text',

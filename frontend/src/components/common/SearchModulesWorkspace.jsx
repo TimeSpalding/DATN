@@ -65,9 +65,10 @@ export default function SearchModulesWorkspace({
     return URL.createObjectURL(localComposedFile);
   }, [localComposedFile]);
 
-  const effectiveComposedFile = localComposedFile || (!dismissedInheritedImage ? activeImageFile : null);
+  const effectiveComposedFile =
+    localComposedFile || (!dismissedInheritedImage && !activeImageId ? activeImageFile : null);
   const effectiveComposedImageId =
-    !localComposedFile && !dismissedInheritedImage && !activeImageFile ? activeImageId : null;
+    !localComposedFile && !dismissedInheritedImage ? activeImageId : null;
   const effectiveComposedPreviewUrl =
     localComposedPreviewUrl || (!dismissedInheritedImage ? activePreviewUrl : null);
   const hasComposedReference = Boolean(effectiveComposedFile || effectiveComposedImageId);
@@ -163,6 +164,7 @@ export default function SearchModulesWorkspace({
     }
 
     if (effectiveComposedImageId) {
+      searchStore.imageFile = null;
       navigate(
         `/search-result?type=composed&imageId=${effectiveComposedImageId}&text=${encodeURIComponent(trimmed)}&page=1&size=${pageSize}`,
         {
@@ -170,6 +172,7 @@ export default function SearchModulesWorkspace({
             type: 'composed',
             imageId: effectiveComposedImageId,
             modificationText: trimmed,
+            previewImageUrl: effectiveComposedPreviewUrl,
           },
         }
       );
@@ -180,6 +183,8 @@ export default function SearchModulesWorkspace({
     event.preventDefault();
     const trimmed = textInput.trim();
     if (!trimmed) return;
+
+    searchStore.imageFile = null;
 
     const params = new URLSearchParams({
       type: 'text',

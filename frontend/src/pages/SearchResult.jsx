@@ -114,7 +114,10 @@ export const SearchResult = () => {
 
   const size = Number(searchParams.get("size")) || PAGE_SIZE;
 
-  const imageFile = searchState.imageFile || searchStore.imageFile;
+  const usesUploadedImageFile = isImageSearch || (isComposedSearch && !imageId);
+  const imageFile = usesUploadedImageFile
+    ? (searchState.imageFile || searchStore.imageFile)
+    : null;
 
   const canSearch = isImageSearch
     ? !!imageFile
@@ -255,14 +258,27 @@ export const SearchResult = () => {
   }, [searchQuery.data]);
 
   const changeMatchMode = () => {
+    const resolvedImageId = imageId || searchData.queryImageId;
+    if (resolvedImageId) {
+      searchStore.imageFile = null;
+    }
     setSearchParams((current) => {
       const next = new URLSearchParams(current);
       next.delete("page");
-      if (searchData.queryImageId) next.set("imageId", searchData.queryImageId);
+      if (resolvedImageId) next.set("imageId", resolvedImageId);
       if (includeClosest) next.delete("matches");
       else next.set("matches", "closest");
       return next;
-    }, { state: location.state });
+    }, {
+      state: resolvedImageId
+        ? {
+            ...searchState,
+            imageFile: null,
+            imageId: resolvedImageId,
+            previewImageUrl: searchData.queryImageUrl || searchState.previewImageUrl || null,
+          }
+        : location.state,
+    });
   };
 
   const { ref: loadMoreRef, inView } = useInView({
@@ -377,7 +393,13 @@ export const SearchResult = () => {
   }, [inView, hasNextPage, isFetchingNextPage, isLoadMoreCancelled, fetchNextPage]);
 
   useEffect(() => {
-    if (!((isImageSearch || isComposedSearch) && imageFile)) {
+    if (!usesUploadedImageFile) {
+      searchStore.imageFile = null;
+    }
+  }, [usesUploadedImageFile]);
+
+  useEffect(() => {
+    if (!(usesUploadedImageFile && imageFile)) {
       queueMicrotask(() => setImageFilePreviewUrl(null));
       return undefined;
     }
@@ -388,12 +410,14 @@ export const SearchResult = () => {
     return () => {
       URL.revokeObjectURL(objectUrl);
     };
-  }, [imageFile, isImageSearch, isComposedSearch]);
+  }, [imageFile, usesUploadedImageFile]);
 
   const queryImageUrl = searchData?.queryImageUrl;
-  const previewImageUrl = imageFilePreviewUrl
-    || ((isSimilarSearch || isComposedSearch) && (queryImageUrl || imageId)
-      ? resolveImageUrl(queryImageUrl, imageId)
+  const fallbackReferenceUrl = queryImageUrl || searchState.previewImageUrl || null;
+  const previewImageUrl = usesUploadedImageFile
+    ? imageFilePreviewUrl
+    : ((isSimilarSearch || isComposedSearch) && (fallbackReferenceUrl || imageId)
+      ? resolveImageUrl(fallbackReferenceUrl, imageId)
       : null);
 
   useEffect(() => {
@@ -559,8 +583,19 @@ export const SearchResult = () => {
     if (!result?.imageId) return;
 
     setSelectedResult(null);
+    searchStore.imageFile = null;
 
-    navigate(`/search-result?type=similar&imageId=${result.imageId}&page=1&size=${size}`);
+    const resultPreviewUrl = resolveImageUrl(
+      result.imageUrl || result.storagePath || result.thumbnailUrl || result.thumbnailPath,
+      result.imageId
+    );
+    navigate(`/search-result?type=similar&imageId=${result.imageId}&page=1&size=${size}`, {
+      state: {
+        type: "similar",
+        imageId: result.imageId,
+        previewImageUrl: resultPreviewUrl,
+      },
+    });
     window.scrollTo(0, 0);
   };
 

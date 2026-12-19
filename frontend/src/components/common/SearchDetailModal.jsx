@@ -18,6 +18,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { formatScore } from "../../utils/formatScore";
 import { getCleanGarmentTitle } from "../../utils/garmentTitle";
 import { resolveImageUrl } from "../../utils/imageUrl";
+import { searchStore } from "../../utils/searchStore";
 import { saveBookmark } from "../../services/bookmarkService";
 import { ImageWithFallback } from "./ImageWithFallback";
 import { ImagePreviewModal } from "./ImagePreviewModal";
@@ -154,11 +155,21 @@ function SearchDetailDialog({ result, onClose, onSearchSimilar }) {
   const handleComposedSearch = (event) => {
     event.preventDefault();
     if (!composedText.trim() || !result?.imageId) return;
+    const trimmedText = composedText.trim();
+    searchStore.imageFile = null;
     onClose?.();
     navigate(
       `/search-result?type=composed&imageId=${result.imageId}&text=${encodeURIComponent(
-        composedText.trim()
-      )}&page=1&size=20`
+        trimmedText
+      )}&page=1&size=20`,
+      {
+        state: {
+          type: "composed",
+          imageId: result.imageId,
+          modificationText: trimmedText,
+          previewImageUrl: imageUrl,
+        },
+      }
     );
     window.scrollTo({ top: 0, behavior: "smooth" });
   };

@@ -27,7 +27,6 @@ export const searchByImage = async ({ image, page = 1, pageSize, size = 20, limi
       page,
       pageSize: pageSize ?? size,
       limit,
-      includeClosest,
     },
     headers: {
       "Content-Type": "multipart/form-data",
