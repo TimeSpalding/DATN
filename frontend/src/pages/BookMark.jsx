@@ -1,15 +1,15 @@
-import { useInfiniteQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useInView } from "react-intersection-observer";
 import { useEffect, useState } from "react";
 import { FaArrowUp, FaImage, FaTrash, FaTrashRestore, FaTimes, FaExpand } from "react-icons/fa";
 import { Link, useNavigate } from "react-router-dom";
 import { deleteBookmark, getBookmarks } from "../services/bookmarkService";
+import { catalogService } from "../services/catalogService";
 import { getImageBlob } from "../services/imageService";
 import { resolveImageUrl, resolveStorageUrl } from "../utils/imageUrl";
 import { ImagePreviewModal } from "../components/common/ImagePreviewModal";
 import { getCleanGarmentTitle } from "../utils/garmentTitle";
 import { useWishlist } from "../contexts/WishlistContext";
-import { CATALOG_PRODUCTS } from "../mocks/catalogData";
 
 const PAGE_SIZE = 20;
 let nextToastSeq = 0;
@@ -225,7 +225,20 @@ export const BookMark = () => {
         return normalizedPage.results || [];
       }) || [];
 
-  const savedProducts = CATALOG_PRODUCTS.filter((prod) => wishlistItems.includes(prod.id));
+  const { data: savedProducts = [], isLoading: isWishlistLoading } = useQuery({
+    queryKey: ["wishlist-products", wishlistItems],
+    enabled: wishlistItems.length > 0,
+    staleTime: 60 * 1000,
+    queryFn: async ({ signal }) => {
+      const settled = await Promise.allSettled(
+        wishlistItems.map((prodId) => catalogService.getProductById(prodId, { signal }))
+      );
+      return settled
+        .filter((res) => res.status === "fulfilled" && res.value?.data)
+        .map((res) => res.value.data);
+    },
+  });
+
   const bookmarkData = normalizeBookmarkResponse(data?.pages?.[0]);
   const totalSavedCount = (isError ? 0 : bookmarkData.totalElements) + savedProducts.length;
 
@@ -330,7 +343,7 @@ export const BookMark = () => {
         </div>
       </div>
 
-      {isLoading && savedProducts.length === 0 ? (
+      {(isLoading || isWishlistLoading) && savedProducts.length === 0 ? (
         <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
           {Array.from({ length: 5 }).map((_, index) => (
             <div key={index} className="aspect-[3/4] animate-pulse bg-[#F3EFE6] border border-[#E5E0D8]" />

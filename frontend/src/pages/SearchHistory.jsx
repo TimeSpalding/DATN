@@ -10,6 +10,7 @@ const PAGE_SIZE = 20;
 const filters = [
   { label: "Tất cả", value: "" },
   { label: "Hình ảnh tham chiếu", value: "IMAGE_TO_IMAGE" },
+  { label: "Kết hợp ảnh & mô tả", value: "COMPOSED" },
   { label: "Mô tả chất liệu", value: "TEXT_SEMANTIC" },
 ];
 

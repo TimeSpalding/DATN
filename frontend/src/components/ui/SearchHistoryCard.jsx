@@ -1,4 +1,4 @@
-import { FaAlignLeft, FaClock, FaFont, FaImage } from "react-icons/fa";
+import { FaAlignLeft, FaClock, FaFont, FaImage, FaSlidersH } from "react-icons/fa";
 import { resolveImageUrl } from "../../utils/imageUrl";
 import { ImageWithFallback } from "../common/ImageWithFallback";
 import { formatDateTime } from "../../utils/formatDateTime";
@@ -8,6 +8,11 @@ const searchTypeConfig = {
     label: "Hình ảnh tham chiếu",
     Icon: FaImage,
     className: "border border-[#161514] bg-[#161514] text-[#FAF8F5]",
+  },
+  COMPOSED: {
+    label: "Kết hợp ảnh & mô tả",
+    Icon: FaSlidersH,
+    className: "border border-[#161514] bg-[#FAF8F5] text-[#161514]",
   },
   TEXT_SEMANTIC: {
     label: "Mô tả chất liệu & phong cách",
@@ -45,9 +50,11 @@ export const SearchHistoryCard = ({ history, onClick }) => {
   const config = searchTypeConfig[searchType] || searchTypeConfig.TEXT_SEMANTIC;
   const Icon = config.Icon;
   const isImageSearch = searchType === "IMAGE_TO_IMAGE";
+  const isComposedSearch = searchType === "COMPOSED";
   const historyId = getHistoryId(history);
   const imagePath = getHistoryImagePath(history);
-  const imageUrl = resolveImageUrl(imagePath);
+  const imageUrl = resolveImageUrl(imagePath, history.queryImageId);
+  const hasVisualPreview = (isImageSearch || isComposedSearch) && Boolean(imageUrl || history.queryImageId);
   const queryText = history.queryText || history.query_text || history.query || "Không có nội dung tìm kiếm";
 
   return (
@@ -56,7 +63,7 @@ export const SearchHistoryCard = ({ history, onClick }) => {
       className="group flex h-full cursor-pointer flex-col border border-[#E5E0D8] bg-[#FAF8F5] hover:border-[#161514] transition-all duration-300"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-[#F3EFE6]">
-        {isImageSearch && imageUrl ? (
+        {hasVisualPreview ? (
           <ImageWithFallback
             src={imageUrl}
             imageId={history.queryImageId}
@@ -76,7 +83,7 @@ export const SearchHistoryCard = ({ history, onClick }) => {
           </div>
         )}
 
-        {isImageSearch && (
+        {hasVisualPreview && (
           <span className={`absolute left-3 top-3 inline-flex items-center gap-1.5 px-2.5 py-1 text-[9.5px] uppercase tracking-widest font-medium shadow-xs ${config.className}`}>
             <Icon className="h-2.5 w-2.5" />
             {config.label}
