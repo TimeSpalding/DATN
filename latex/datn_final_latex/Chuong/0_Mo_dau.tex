@@ -1,0 +1,42 @@
+\chapter*{MỞ ĐẦU}
+\phantomsection
+\addcontentsline{toc}{chapter}{MỞ ĐẦU}
+\markboth{MỞ ĐẦU}{}
+
+\section*{Tóm tắt}
+
+Đề tài xây dựng ứng dụng web thương mại điện tử thời trang tích hợp tìm kiếm ngữ nghĩa (semantic search), tìm kiếm bằng ảnh (image-to-image search), tìm kiếm kết hợp ảnh và văn bản (composed image retrieval -- CIR), cùng chức năng thử đồ ảo (virtual try-on -- VTON). Hệ thống sử dụng FashionCLIP và Qdrant cho bài toán truy xuất ảnh (image retrieval), CatVTON cho bài toán sinh ảnh thử đồ và RabbitMQ để điều phối yêu cầu thử đồ bất đồng bộ (asynchronous processing).
+
+Đóng góp chính của đề tài gồm thiết kế tầng xử lý truy vấn kết hợp nhiều vế, truy xuất ảnh theo vùng trang phục (crop-based image search V2) và quy trình chẩn đoán thực nghiệm theo từng khâu đường ống (pipeline) thử đồ ảo đi kèm bản vá hậu xử lý màu (color post-processing) V3 phạm vi hẹp có cổng kích hoạt (gating threshold) cho nhóm lệch màu nặng. Các mô-đun này được tích hợp vào một ứng dụng web thương mại điện tử sử dụng hàng đợi thông điệp bất đồng bộ (asynchronous message queue) RabbitMQ và các lớp bảo mật tệp tải lên (file upload security).
+
+Trên kho 11.028 ảnh đã lập chỉ mục (indexed), mỗi chế độ tìm kiếm được đối chiếu với phương án cơ sở (baseline) trên 300 truy vấn. Số truy vấn có kết quả khớp ở hạng nhất tăng từ 70 lên 135 với tìm kiếm ngữ nghĩa, từ 200 lên 241 với tìm kiếm bằng ảnh và từ 127 lên 179 với tìm kiếm kết hợp. Hai chế độ dùng văn bản đối chiếu theo nhãn từ H\&M, còn tìm kiếm bằng ảnh đối chiếu theo ID ảnh nguồn. Trên 100 cặp thử đồ VITON-HD, hậu xử lý V3 giảm sai lệch màu ở 11 cặp và đưa số ảnh ở mức trung bình hoặc yếu (TB/Y) từ 35 xuống 34. Với bộ giải (solver) DDIM 50 bước, trung vị (median) thời gian suy diễn (inference) trên GPU Tesla T4 đạt khoảng 106--115 giây.
+
+Từ khóa: tìm kiếm ảnh thời trang, tìm kiếm kết hợp, thử đồ ảo, CatVTON, xử lý bất đồng bộ.
+
+\subsection*{Bài toán thực tế và giá trị thực tiễn}
+
+Trong các hệ thống thương mại điện tử thời trang hiện nay, trải nghiệm người dùng thường gặp hai rào cản lớn. Rào cản thứ nhất nằm ở khâu tìm kiếm, khi ngôn từ thuần túy thường không đủ để diễn tả chính xác kiểu dáng, họa tiết, chất liệu hay phong cách của một món đồ (hạn chế của tìm kiếm văn bản truyền thống); người dùng nhiều khi có sẵn hình ảnh sản phẩm nhưng không biết cách mô tả bằng chữ, hoặc câu mô tả chưa được hệ thống tìm kiếm từ khóa truyền thống đáp ứng hiệu quả. Rào cản thứ hai là rào cản thị giác, khi người mua trực tuyến không thể hình dung trang phục khi mặc lên cơ thể người mặc sẽ hiển thị như thế nào, dẫn đến rủi ro chọn sản phẩm không phù hợp phom dáng và làm gia tăng tỷ lệ hoàn trả hàng.
+
+Việc tích hợp mô hình FashionCLIP giúp giải quyết bài toán tìm kiếm theo nhu cầu thị giác, hỗ trợ khách hàng tìm đúng sản phẩm thông qua hình ảnh hoặc kết hợp đa phương thức (Composed Search). Song song đó, mô hình CatVTON giải quyết bài toán trải nghiệm cá nhân hóa, giúp người mua hình dung trang phục trực quan hơn trước khi đặt hàng. Đối với doanh nghiệp bán lẻ, hai tính năng này góp phần trực tiếp nâng cao tỷ lệ chuyển đổi đơn hàng và giảm thiểu chi phí kho bãi, vận chuyển phát sinh do tỷ lệ hoàn trả hàng giảm xuống.
+
+\subsection*{Sự khác biệt so với bài tập môn học thông thường}
+
+Đề tài thể hiện mức độ phức tạp của một hệ thống phần mềm thực tế trên nhiều khía cạnh kỹ thuật. Về mặt kiến trúc phân tán (distributed architecture), giao diện React giao tiếp với máy chủ nghiệp vụ Spring Boot qua REST; Spring Boot xử lý logic thương mại điện tử và chuyển tiếp các tác vụ AI qua RabbitMQ đến lớp dịch vụ FastAPI để thực thi tìm kiếm, đánh chỉ mục (indexing) và điều phối dịch vụ CatVTON chạy trên GPU. Về hạ tầng triển khai, do mô hình CatVTON đòi hỏi dung lượng bộ nhớ GPU lớn, dịch vụ suy diễn AI được triển khai trên nền tảng Kaggle và kết nối với máy chủ cục bộ thông qua đường hầm mạng (network tunneling) ngrok.
+
+Trong bài toán truy xuất, hệ thống tích hợp cơ sở dữ liệu vector (vector database) Qdrant sử dụng thuật toán HNSW cùng độ đo tương đồng cosine (cosine similarity) trong không gian 512 chiều, kết hợp bộ lọc siêu dữ liệu (payload filter) thay vì chỉ dựa vào truy vấn SQL truyền thống. Về xử lý đồng thời (concurrency) và bảo mật, hệ thống áp dụng cơ chế khóa bi quan (pessimistic locking) trong PostgreSQL để ngăn ngừa xung đột dữ liệu (race condition) khi đặt hàng và trừ tồn kho, đồng thời triển khai các bước kiểm tra an toàn tệp tải lên theo khuyến nghị OWASP như kiểm tra chữ ký tệp nhị phân (Magic Bytes), kiểm thử giải mã ảnh (decode test), xóa siêu dữ liệu EXIF và ẩn danh hóa tên tệp bằng UUID (UUID obfuscation). Quá trình thực nghiệm truy xuất sử dụng các chỉ số thứ hạng và độ trễ (latency) API, còn phân hệ thử đồ đánh giá mức độ bảo toàn vùng ngoài mặt nạ (unmasked region), độ tương đồng với áo mẫu, độ lệch màu và lỗi thị giác theo các giao thức trình bày chi tiết tại Mục~\ref{sec:exp_design}.
+
+\subsection*{Mục tiêu, phạm vi, phương pháp và cấu trúc báo cáo}
+
+Mục tiêu của đề tài là xây dựng một nền tảng thương mại điện tử chuyên ngành thời trang kết hợp hai mô-đun trí tuệ nhân tạo nhằm giải quyết các rào cản tìm kiếm và ướm thử trang phục trong thực tế. Phạm vi thực hiện bao gồm tìm kiếm bằng ảnh, tìm kiếm theo mô tả văn bản, truy vấn kết hợp ảnh với mô tả, cùng tính năng thử đồ ảo trên ảnh tĩnh với mô-đun cải tiến màu V3 tập trung vào nhóm trang phục thân trên. Hệ thống nhận diện các danh mục sản phẩm thời trang phổ biến như áo, quần, váy và xử lý trọn vẹn nghiệp vụ thương mại điện tử gồm quản lý sản phẩm, biến thể tồn kho, giỏ hàng, đặt hàng bên cạnh phân hệ tìm kiếm và sinh ảnh AI.
+
+Về phương pháp nghiên cứu và thực nghiệm, FashionCLIP và CatVTON được sử dụng làm các mô hình nền tảng (backbone models). Nhóm thực hiện thiết kế quy trình truy xuất và tái xếp hạng (reranking) cho tìm kiếm trực quan, khảo sát hai phiên bản bộ điều hợp (adapter) LoRA cho thử đồ ảo và xây dựng mô-đun hậu xử lý màu V3; cấu hình thử đồ cuối cùng giữ trọng số (weights) CatVTON gốc kết hợp với V3. Đối với đánh giá truy xuất, lượt khảo sát ban đầu sử dụng 108 truy vấn trên kho 1.000 sản phẩm, còn lượt đối chứng chính sử dụng 300 truy vấn độc lập cho mỗi chế độ trên kho 11.028 ảnh đã lập chỉ mục. Đối với thử đồ ảo, mỗi cặp kiểm thử gồm một ảnh người và một ảnh áo cần thử ở chế độ ghép khác cặp (unpaired, trong đó người mẫu ở ảnh gốc mặc trang phục khác với áo được chọn thử), thực hiện trên bộ nội bộ 0b và bộ 100 cặp trích từ tập kiểm thử VITON-HD. Chất lượng ảnh được đánh giá bằng cách so sánh CatVTON gốc với CatVTON kết hợp V3 trên cùng cặp người--áo; hiệu năng được đo trực tiếp bằng thời gian suy diễn trên GPU và kiểm thử riêng luồng hàng đợi trên Docker với dịch vụ mô hình giả lập (mock service).
+
+Ngoài phần Mở đầu, Tài liệu tham khảo và các Phụ lục, nội dung chính của báo cáo được tổ chức thành sáu chương:
+\begin{itemize}
+    \item Chương I trình bày bối cảnh thực tế, bài toán, các mục tiêu, phạm vi đề tài và danh mục sản phẩm bàn giao.
+    \item Chương II trình bày cơ sở lý thuyết về truy xuất đa phương thức, tìm kiếm xấp xỉ gần nhất, sinh ảnh thử đồ ảo, các công trình liên quan và lý do lựa chọn công nghệ.
+    \item Chương III phân tích yêu cầu chức năng và phi chức năng, đặc tả bộ dữ liệu, quy trình tiền xử lý, phương pháp đề xuất và giao thức thực nghiệm.
+    \item Chương IV trình bày thiết kế kiến trúc hệ thống, mô hình dữ liệu, các luồng xử lý, đặc tả API, thiết kế mô-đun AI và cơ chế bảo mật.
+    \item Chương V trình bày môi trường cài đặt, kết quả triển khai giao diện chức năng, kết quả thực nghiệm định lượng và phân tích lỗi.
+    \item Chương VI đối chiếu kết quả đạt được với mục tiêu đề ra, tổng hợp đóng góp chính, hạn chế và hướng phát triển.
+\end{itemize}

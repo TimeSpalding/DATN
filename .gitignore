@@ -204,7 +204,13 @@ docs/
 
 # Thu muc thuc nghiem noi bo
 evaluation/
-latex/
+latex/*
+!latex/datn_final_latex/
+!latex/datn_slide_latex_v3/
+!latex/drawio_sources/
+!latex/Mau_quyen_DATN_Khoa_CNTT1.pdf
+!latex/Slide_DATN_Nhom8_HoidongDoan11_v4.pdf
+!latex/KH05_Slide_Bao_ve_DATN_PTIT_v2.pptx
 Evidence/W08/Bao_cao_cap_nhat_quyen_do_an_tuan_8_chuan_hoa.docx
 
 /image_*

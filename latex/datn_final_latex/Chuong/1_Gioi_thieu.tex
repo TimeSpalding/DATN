@@ -1,0 +1,169 @@
+\chapter{GIỚI THIỆU ĐỀ TÀI}
+\label{chap:intro}
+
+\section{Bối cảnh và lý do chọn đề tài}
+
+\subsection{Nhu cầu và khó khăn hiện tại}
+
+Trong hoạt động mua sắm thời trang trực tuyến, trải nghiệm của khách hàng vẫn tồn tại hai hạn chế lớn về khả năng tìm kiếm và trực quan hóa sản phẩm. Thứ nhất, các hệ thống tìm kiếm truyền thống dựa trên từ khóa gặp khó khăn khi người dùng cần diễn đạt chính xác màu sắc, phong cách, hoa văn hoặc chất liệu bằng văn bản thuần túy. Nhiều trường hợp khách hàng sở hữu hình ảnh của một sản phẩm mong muốn nhưng không biết cách mô tả thành cụm từ tìm kiếm phù hợp. Bên cạnh đó, nhu cầu tìm kiếm kết hợp đa phương thức xuất hiện phổ biến trong thực tế, chẳng hạn người dùng tải lên ảnh một chiếc áo thun và bổ sung yêu cầu đổi sang màu đen để tìm sản phẩm cùng kiểu dáng nhưng khác màu sắc.
+
+Thứ hai, việc thiếu trải nghiệm trực quan hóa khiến khách hàng mua sắm trực tuyến không thể hình dung chính xác trang phục khi mặc lên cơ thể người mặc sẽ trông như thế nào. Khoảng trống về thông tin thị giác này tạo ra rào cản lớn trong quyết định đặt hàng và làm gia tăng tỷ lệ hoàn trả sản phẩm.
+
+\subsection{Người dùng mục tiêu và đối tượng hưởng lợi}
+
+Hệ thống hướng tới hai nhóm đối tượng hưởng lợi trực tiếp. Nhóm thứ nhất là khách hàng mua sắm trực tuyến, đây là nhóm thụ hưởng chính các tiện ích như tìm kiếm sản phẩm đa phương thức, quản lý lịch sử tìm kiếm và thử đồ ảo trực tiếp trên ảnh chụp cá nhân trong môi trường riêng tư và có kiểm soát an toàn dữ liệu.
+
+Nhóm thứ hai là quản trị viên và đơn vị vận hành nền tảng thương mại điện tử. Thông qua cơ chế lập chỉ mục tự động theo lô (batch indexing), mô-đun AI tự động bóc tách các thuộc tính thời trang như danh mục, màu sắc, họa tiết và kiểu dáng mà không cần nhập liệu thủ công toàn bộ, qua đó giảm đáng kể chi phí nhân lực quản trị danh mục sản phẩm.
+
+\subsection{Số liệu thực tiễn về nhu cầu thị trường}
+
+Nhiều khảo sát thị trường gần đây ghi nhận nhu cầu rõ nét đối với tính năng thử đồ ảo và tìm kiếm trực quan trong thương mại điện tử. Theo khảo sát của DJS Research do Samsung tài trợ năm 2023, 48\% người tiêu dùng bày tỏ mong muốn sử dụng phòng thử đồ ảo, dù hơn một nửa số người được hỏi (53\%) vẫn cho rằng họ tiếp tục thử đồ theo cách truyền thống tại nhà hoặc tại cửa hàng (\url{https://djsresearch.co.uk/insights/almost-half-consumers-would-like-to-use-virtual-dressing-rooms-to-try-on-clothes-finds-survey-05463}). Khảo sát của Vertebrae tại thị trường Mỹ cho thấy 44\% người mua hàng trực tuyến từng sử dụng tính năng thử đồ ảo (VTON), trong đó 69\% đã thực hiện giao dịch mua; 77\% nhóm chưa từng sử dụng mong muốn được trải nghiệm và 49\% có xu hướng ưu tiên mua sắm từ thương hiệu cung cấp VTON, với ba lý do hữu ích hàng đầu là đánh giá độ hợp dáng (63\%), độ hợp màu sắc (51\%) và cảm nhận kích cỡ (46\%) (\url{https://chainstoreage.com/survey-virtual-try-becomes-real-phenomenon}).
+
+Ở khía cạnh tìm kiếm, báo cáo năm 2025 của Coveo khảo sát trên 4.000 người tiêu dùng tại Mỹ và Anh chỉ ra rằng 72\% người dùng sẽ rời khỏi trang web nếu kết quả tìm kiếm không đáp ứng nhu cầu, 36\% chuyển sang mua hàng từ đối thủ cạnh tranh và 43\% truy cập thẳng vào thanh tìm kiếm khi đã xác định được mục tiêu mua sắm (\url{https://ir.coveo.com/en/news-events/press-releases/detail/438/leading-brands-use-coveo-ai-to-transform-their-ecommerce}). Trước đó, khảo sát của eMarketer và Bizrate năm 2022 cũng ghi nhận 30\% người tiêu dùng Mỹ từ 34 tuổi trở xuống từng dùng tìm kiếm trực quan (visual search) khi mua sắm (12\% sử dụng thường xuyên), cao hơn mức 22\% và 8\% ở toàn bộ nhóm người trưởng thành (\url{https://www.emarketer.com/content/younger-shoppers-trying-visual-search}).
+
+\section{Mục tiêu và câu hỏi nghiên cứu/kỹ thuật}
+
+\subsection{Mục tiêu}
+
+Mục tiêu tổng quát của đề tài là xây dựng một nền tảng thương mại điện tử thời trang tích hợp AI đa phương thức (Multimodal AI) và AI tạo sinh (Generative AI), cho phép tìm kiếm đa phương thức phản hồi nhanh và thử đồ ảo xử lý bất đồng bộ qua hàng đợi thông điệp (message queue). Để hiện thực hóa mục tiêu này, đồ án đặt ra ba mục tiêu cụ thể: ứng dụng mô hình FashionCLIP để trích xuất đặc trưng (feature extraction) phục vụ bài toán tìm kiếm bằng hình ảnh, văn bản và kết hợp; triển khai cơ sở dữ liệu vector Qdrant sử dụng thuật toán HNSW nhằm tối ưu độ trễ (latency) truy xuất; và thiết kế kiến trúc phân tán kết hợp giữa máy chủ cục bộ với môi trường GPU đám mây (Kaggle và đường hầm mạng ngrok) nhằm vận hành mô hình khuếch tán (diffusion model) CatVTON cho tính năng thử đồ ảo mà không gây nghẽn máy chủ ứng dụng.
+
+\subsection{Phương án cơ sở sử dụng}
+
+Để đánh giá định lượng hiệu quả cải tiến, phân hệ tìm kiếm trực quan sử dụng các phương án cơ sở (baseline) tương ứng với từng chế độ: truy xuất tương đồng cosine thuần túy cho tìm kiếm ngữ nghĩa (Semantic Search), truy xuất trên toàn khung ảnh V1 cho tìm kiếm bằng ảnh (Search by Image) và bộ xử lý truy vấn kết hợp thế hệ trước cho tìm kiếm kết hợp (Composed Search). Phân hệ thử đồ ảo đối chiếu trực tiếp với ảnh sinh từ mô hình CatVTON gốc trên cùng cặp đầu vào và cấu hình suy diễn; ngoài ra, hai biến thể bộ điều hợp LoRA cũng được huấn luyện thử nghiệm để đối chứng khi lựa chọn phương án hậu xử lý màu V3.
+
+\subsection{Chi tiết mục tiêu và các chỉ số đánh giá}
+
+Các mục tiêu nghiên cứu, chỉ số đo lường tương ứng và kỳ vọng nghiệm thu của toàn đề tài được hệ thống hóa trong Bảng~\ref{tab:objectives}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\caption{Mục tiêu nghiên cứu của đề tài}
+\label{tab:objectives}
+\begin{tabular}{p{3.6cm}p{3.4cm}p{7.2cm}}
+\toprule
+\textbf{Mục tiêu} & \textbf{Chỉ số} & \textbf{Kỳ vọng} \\
+\midrule
+Obj 1: Đánh giá chất lượng truy xuất của hệ thống tìm kiếm đa phương thức & Recall@K, mAP, MRR@10 & So sánh phương án cơ sở và phương án đề xuất trên 300 truy vấn mỗi chế độ. Tìm kiếm ngữ nghĩa và tìm kiếm kết hợp dùng tiêu chí đối chiếu H\&M; tìm kiếm bằng ảnh dùng ID ảnh nguồn. Phép đo 108 truy vấn trên 1.000 sản phẩm báo cáo mAP riêng. Mục tiêu trên DeepFashion chưa được đo trực tiếp. \\
+Obj 2: Đánh giá chất lượng ảnh thử đồ và tác động của hậu xử lý V3 & $\Delta E_{00}$, CLIP-I, SSIM, KID, LPIPS ngoài mặt nạ, tỷ lệ ảnh mức TB/Y & So sánh CatVTON gốc với CatVTON kết hợp V3 trên cùng cặp người--áo và cùng cấu hình suy diễn. Đánh giá độ lệch màu so với áo mẫu, mức tương đồng trang phục, khả năng bảo toàn vùng ngoài mặt nạ và tỷ lệ ảnh bị chấm lỗi rõ hoặc lỗi nặng. Kết quả được báo cáo riêng cho từng bộ kiểm thử. \\
+Obj 3: Đánh giá hiệu năng tìm kiếm và thử đồ ảo & Độ trễ (Latency) và VRAM đỉnh & Đặt mục tiêu truy vấn Qdrant dưới 100~ms, API tìm kiếm văn bản dưới 200~ms và p95 của API tìm kiếm bằng ảnh dưới 500~ms. Với thử đồ ảo, mục tiêu ban đầu là suy diễn không quá 60~giây mỗi cặp và VRAM đỉnh không quá 14~GB trên GPU Tesla T4. Kết quả được ghi theo đúng tầng đo và cấu hình chạy. \\
+Obj 4: Kiểm chứng các luồng sử dụng chính của ứng dụng web & Kiểm thử kịch bản người dùng & Kiểm tra các luồng duyệt và tìm kiếm sản phẩm, tạo và theo dõi yêu cầu thử đồ, thêm sản phẩm vào giỏ và đặt hàng. Hoạt động điều phối tác vụ trên Docker và kiểm chứng toàn luồng qua GPU thực tế được ghi nhận thành hai hạng mục riêng kèm mã nguồn triển khai và video minh họa. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Đối tượng, phạm vi và giới hạn}
+
+\subsection{Phạm vi thực hiện và giới hạn của phiên bản}
+
+Trong phạm vi thực hiện, đề tài xây dựng nền tảng thương mại điện tử thời trang tích hợp công cụ tìm kiếm đa phương thức và tính năng thử đồ ảo cho trang phục. Hệ thống tích hợp mô hình FashionCLIP và CatVTON, trong đó phân hệ thử đồ xây dựng luồng xử lý bất đồng bộ qua hàng đợi thông điệp, thực hiện quy trình chẩn đoán các dạng lỗi và bổ sung bước hiệu chỉnh màu vùng áo V3 sau suy diễn.
+
+Phiên bản hiện tại có ba giới hạn chính. Thứ nhất, đề tài không huấn luyện các mô hình nền tảng từ đầu (training from scratch); nhóm thực hiện chỉ huấn luyện các bộ điều hợp (adapter) LoRA phục vụ nghiên cứu đối chứng và giữ nguyên trọng số (weights) CatVTON gốc cho quy trình thử đồ cuối cùng. Thứ hai, hệ thống chưa hỗ trợ thử đồ ảo phức tạp nhiều lớp trang phục cùng lúc (multi-layer try-on, chẳng hạn kết hợp đồng thời áo thun, áo khoác và phụ kiện trên một ảnh). Thứ ba, hệ thống chỉ xử lý trên ảnh tĩnh hai chiều (2D) và chưa hỗ trợ xử lý video thời gian thực.
+
+\subsection{Dữ liệu sử dụng và các ràng buộc hệ thống}
+
+Nguồn dữ liệu và phạm vi sử dụng trong thực nghiệm được phân tách rõ ràng giữa hai phân hệ. Đối với tìm kiếm trực quan, bộ kiểm thử sử dụng chỉ mục ảnh nội bộ của hệ thống kết hợp nhãn thương mại đã chuẩn hóa từ tập dữ liệu H\&M~\cite{hm2022recommendations}. Đối với thử đồ ảo, các phép đo sử dụng danh sách cặp từ bộ dữ liệu VITON-HD~\cite{choi2021vitonhd} cùng các bộ cặp kiểm thử do nhóm thực hiện tự xây dựng.
+
+Về lưu trữ và vòng đời dữ liệu người dùng, ảnh đầu vào và ảnh kết quả của từng lượt thử đồ được lưu kèm lịch sử để người dùng xem lại. Hệ thống kiểm tra quyền sở hữu tài khoản thông qua API truy vấn lịch sử và tự động dọn dẹp các lượt thử đồ vượt quá thời hạn lưu trữ mặc định 7 ngày; phân quyền truy cập tại lớp lưu trữ được trình bày chi tiết tại phần bảo mật ở Chương~IV.
+
+Về ràng buộc phần cứng và chi phí, mô hình CatVTON được triển khai trên GPU Tesla T4 dung lượng 16~GB của nền tảng Kaggle ở độ chính xác bán phần FP16 (half-precision), kết nối với máy chủ cục bộ thông qua đường hầm HTTPS. Năng lực phục vụ thực tế phụ thuộc vào thời lượng khả dụng của phiên GPU và số lượng tiến trình xử lý (worker) đang hoạt động. Ở khía cạnh pháp lý và đạo đức, do AI tạo sinh tiềm ẩn rủi ro liên quan đến giả mạo hình ảnh (deepfake), phạm vi sinh ảnh của hệ thống được giới hạn chặt chẽ trong bài toán ghép trang phục, không can thiệp thay đổi khuôn mặt người dùng và áp dụng kiểm duyệt đầu vào (input validation) để ngăn chặn tải lên các tệp không hợp lệ hoặc nội dung nhạy cảm.
+
+\subsection{Sản phẩm khả thi tối thiểu và mục tiêu mở rộng}
+
+Phạm vi tính năng cốt lõi thuộc sản phẩm khả thi tối thiểu (MVP) và các mục tiêu mở rộng (Stretch Goals) được tổng hợp trong Bảng~\ref{tab:mvp_stretch}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\caption{Sản phẩm khả thi tối thiểu (MVP) và mục tiêu mở rộng}
+\label{tab:mvp_stretch}
+\begin{tabular}{p{4.2cm}p{10.0cm}}
+\toprule
+\textbf{Hạng mục} & \textbf{Chi tiết các tính năng} \\
+\midrule
+Sản phẩm khả thi tối thiểu (MVP) & Giao diện web cho phép tải ảnh hoặc nhập văn bản tiếng Việt để tìm kiếm trang phục tương đồng; hỗ trợ tìm kiếm theo thời gian thực thông qua cơ sở dữ liệu vector; hỗ trợ tính năng thử đồ ảo cho nhóm trang phục nửa trên; đóng gói và triển khai toàn bộ hệ thống dưới dạng các container Docker. \\
+Mục tiêu mở rộng (Stretch Goals) & Mở rộng phạm vi thử đồ ảo cho trang phục nửa dưới và toàn thân; tích hợp bộ nhớ đệm Redis nhằm tăng tốc phản hồi cho các truy vấn lặp lại; hoàn thiện hệ thống quản lý tài khoản người dùng để lưu trữ và tra cứu lịch sử thử đồ. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Sơ đồ tổng quan hệ thống}
+
+Để khái quát hóa ranh giới hệ thống và kiến trúc triển khai tổng thể, Hình~\ref{fig:context} mô tả sơ đồ ngữ cảnh (context diagram) giữa hệ thống web thời trang với khách hàng, quản trị viên và các dịch vụ suy diễn bên ngoài, còn Hình~\ref{fig:arch_overall} minh họa kiến trúc tổng thể ở mức container sau khi tích hợp hoàn chỉnh phân hệ tìm kiếm đa phương thức và phân hệ thử đồ ảo bất đồng bộ (biểu đồ ca sử dụng theo từng tác nhân được trình bày tại Hình~\ref{fig:usecase_actors} ở Chương~III).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Hinhve/fig01_context_diagram.png}
+    \caption{Sơ đồ ngữ cảnh hệ thống}
+    \label{fig:context}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth,height=0.38\textheight,keepaspectratio]{Hinhve/fig03_architecture_overall.png}
+    \caption{Kiến trúc tổng thể của hệ thống}
+    \label{fig:arch_overall}
+\end{figure}
+
+\section{Kết quả và đóng góp}
+
+\subsection{Các sản phẩm bàn giao}
+
+Các sản phẩm bàn giao (deliverables) của đề tài được phân chia thành ba nhóm chính gồm phần mềm, dữ liệu cùng mô hình, và hồ sơ nghiên cứu. Đối với nhóm phần mềm, toàn bộ mã nguồn của hệ thống (giao diện frontend, máy chủ nghiệp vụ Java Spring Boot và máy chủ AI Python FastAPI) được lưu trữ tại kho mã nguồn GitHub \url{https://github.com/TimeSpalding/DATN} (nhánh \texttt{main}, thẻ phát hành hoàn thiện \texttt{v1.2.0} tại commit \texttt{af1ef41}). Đi kèm với mã nguồn là cấu hình tự động hóa triển khai \texttt{docker-compose.yml} cho phép khởi tạo đồng bộ các dịch vụ PostgreSQL, Qdrant, MinIO, RabbitMQ, Redis và ứng dụng web bằng một lệnh, cùng sổ tay Kaggle Notebook vận hành dịch vụ thử đồ ảo trên GPU đám mây.
+
+Đối với nhóm dữ liệu và mô hình, sản phẩm bàn giao gồm tập dữ liệu mẫu trích xuất từ DeepFashion và VITON đã qua làm sạch và chuẩn hóa kích thước phục vụ trình diễn; bản sao lưu cơ sở dữ liệu vector (Qdrant snapshots) chứa các đặc trưng sản phẩm đã trích xuất sẵn; và hệ thống hồ sơ thực nghiệm lưu trữ tệp kê khai (manifest), cấu hình chạy, mã cặp, ảnh đối chiếu và phiếu chấm nhằm bảo đảm khả năng tái lập (reproducibility) đối chứng mà không cần phân phối lại toàn bộ bộ ảnh nguồn trong báo cáo. Riêng phân hệ thử đồ ảo cung cấp notebook GPU, mã tích hợp hàng đợi, mô-đun hậu xử lý V3 và các điểm kiểm tra (checkpoint) LoRA phục vụ đối chứng. Đối với nhóm nghiên cứu, kết quả bàn giao gồm quyển báo cáo đồ án tốt nghiệp hoàn chỉnh, các tập lệnh Jupyter Notebook tính toán chỉ số đánh giá định lượng và bộ tài liệu trình bày bảo vệ trước hội đồng.
+
+\subsection{Đóng góp của từng thành viên}
+
+Trong quá trình thực hiện đồ án, công việc được phân công rõ ràng theo từng mảng chuyên môn giữa hai thành viên của nhóm. Lê Như Tùng (Trưởng nhóm) phụ trách nghiên cứu các luồng AI gồm FashionCLIP và CatVTON, xây dựng máy chủ AI bằng FastAPI (Python), tích hợp cơ sở dữ liệu vector Qdrant và thực thi các kịch bản đo lường chỉ số đánh giá. Thành viên này đồng thời đảm nhận quy trình chẩn đoán lỗi thử đồ ảo theo đầu vào, mặt nạ, cấu hình suy diễn và các lỗi tồn đọng; thực hiện đối chứng mô-đun V3 với CatVTON gốc, so sánh với mô hình LoRA và kiểm chứng phương án nới mặt nạ theo phom dáng trang phục.
+
+Nguyễn Đình Tiến (Thành viên) phụ trách xây dựng máy chủ nghiệp vụ bằng Java Spring Boot, thiết kế và quản trị cơ sở dữ liệu quan hệ PostgreSQL cùng hệ thống lưu trữ đối tượng MinIO, đồng thời xây dựng hạ tầng đóng gói và triển khai Docker. Thành viên này cũng phụ trách thiết kế, lập trình giao diện ứng dụng web (Frontend), tối ưu trải nghiệm tương tác người dùng (UX/UI) và tích hợp giao tiếp dữ liệu qua API với các phân hệ backend.
+
+\subsection{Danh mục tạo tác (artifact) có phiên bản}
+
+Để bảo đảm tính minh bạch và khả năng truy vết (traceability) giữa báo cáo và kho mã nguồn, danh mục các tạo tác (artifact) kèm đường dẫn và thông tin phiên bản được liệt kê trong Bảng~\ref{tab:artifacts}.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.18}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{5.5cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-8.4cm-6\tabcolsep-4\arrayrulewidth\relax}|}
+\caption{Danh sách tạo tác (artifact) của hệ thống}\label{tab:artifacts}\\
+\hline
+\textbf{Loại tạo tác (artifact)} & \textbf{Tên tạo tác / Đường dẫn} & \textbf{Phiên bản và ghi chú} \\
+\hline
+\endfirsthead
+\multicolumn{3}{l}{\textit{(Tiếp theo Bảng~\ref{tab:artifacts})}}\\
+\hline
+\textbf{Loại tạo tác (artifact)} & \textbf{Tên tạo tác / Đường dẫn} & \textbf{Phiên bản và ghi chú} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+Mã nguồn hệ thống & Kho GitHub: \url{https://github.com/TimeSpalding/DATN} & Nhánh \texttt{main}, thẻ phát hành \texttt{v1.2.0} (commit \texttt{af1ef41}). Các mốc đối chiếu phát triển trước đó gồm \texttt{9177351} (06/12/2026) và \texttt{v1.1.0} (\texttt{e06195c}) đã được hợp nhất đầy đủ vào nhánh chính. \\
+\hline
+Dịch vụ thử đồ trên GitHub & \texttt{backend-\allowbreak ai/\allowbreak notebooks/\allowbreak catvton-\allowbreak api-\allowbreak server.\allowbreak ipynb} và thư mục \texttt{backend-\allowbreak ai/\allowbreak notebooks/\allowbreak experiments/} & Sổ tay suy luận bàn giao thống nhất dùng DDIM 50 bước, $g = 2{,}5$, FP16 và hậu xử lý màu V3 (kèm phục hồi vải trắng); các sổ tay thực nghiệm được tổ chức tập trung tại thư mục \texttt{experiments/}. \\
+\hline
+Đánh giá thử đồ W07 & \texttt{Evidence/\allowbreak W07/\allowbreak vton-\allowbreak evalution-\allowbreak metrics.\allowbreak ipynb} và \texttt{vton\_\allowbreak metrics\_\allowbreak top100\_\allowbreak updated-\allowbreak v3.\allowbreak xlsx} & Notebook tính chỉ số và bảng kết quả trên 100 cặp ghép khác cặp lưu trên GitHub. \\
+\hline
+Tìm kiếm theo vùng trang phục & Nhánh \texttt{feature/\allowbreak crop-\allowbreak based-\allowbreak image-\allowbreak search} (commit \texttt{e1999d4}); \texttt{scripts/\allowbreak setup\_\allowbreak onnx\_\allowbreak model.\allowbreak py} & Mã nguồn lưu trên GitHub; trọng số YOLOv8n ONNX khoảng 12,27~MB được tải về \texttt{backend-\allowbreak ai/\allowbreak models/} khi triển khai (không lưu trực tiếp trong git); collection \texttt{images\_v2} lưu vector 512 chiều trên Qdrant. \\
+\hline
+Dữ liệu triển khai & Ảnh danh mục, ảnh trang phục tham chiếu và dữ liệu chỉ mục & Ảnh lưu trên MinIO, vector lưu trên Qdrant; kịch bản \texttt{scripts/\allowbreak import\_\allowbreak datacard.\allowbreak sql} chứa 1.000 sản phẩm mốc W04, còn kho đối chứng chính gồm 11.028 ảnh đã lập chỉ mục. \\
+\hline
+Bảo mật và thực nghiệm W09 & Các commit \texttt{2b9320c}, \texttt{f391363}, \texttt{e92d69f} và hai notebook trong \texttt{backend-\allowbreak ai/\allowbreak notebooks/} & Mã nguồn, notebook, phiếu chấm 311 ảnh \texttt{Evidence/\allowbreak W09/\allowbreak step1\_\allowbreak unblinded\_\allowbreak full.\allowbreak csv} và bảng \texttt{step1\_\allowbreak ket\_\allowbreak qua\_\allowbreak ablation.\allowbreak xlsx} lưu trên GitHub. \\
+\hline
+Kiểm thử hệ thống W10 và GPU E2E & \texttt{Evidence/\allowbreak W10/\allowbreak w10-\allowbreak e2e-\allowbreak benchmark.\allowbreak json}, \texttt{kaggle-\allowbreak catvton-\allowbreak benchmark.\allowbreak json}, \texttt{vector-\allowbreak pagination-\allowbreak benchmark.\allowbreak json}, \texttt{Evidence/\allowbreak vton\_\allowbreak e2e\_\allowbreak gpu/} & Lưu trữ trên GitHub phục vụ tái kiểm chứng độ trễ, phân trang và kiểm thử đầu--cuối trên Tesla T4. \\
+\hline
+Đối chứng tìm kiếm & \texttt{benchmarks/\allowbreak hm\_\allowbreak independent\_\allowbreak 300/} và \texttt{benchmarks/\allowbreak visual\_\allowbreak search\_\allowbreak 300/\allowbreak image/} & Bộ 300 truy vấn cho mỗi chế độ lưu trên GitHub, gồm manifest, nhật ký từng truy vấn và số liệu hai phiên bản đối chứng. \\
+\hline
+Đối chứng V3, LoRA và chẩn đoán & \texttt{Evidence/\allowbreak vton\_\allowbreak v3\_\allowbreak control\_\allowbreak benchmark/}, \texttt{Evidence/\allowbreak catvton\_\allowbreak diagnosis/\allowbreak bon\_\allowbreak nhom\_\allowbreak loi/}, \texttt{scripts/\allowbreak vton\_\allowbreak color\_\allowbreak v3.\allowbreak py} & Lưu trên GitHub gồm kết quả đối chứng V3 (\texttt{summary.\allowbreak json}, \texttt{per\_\allowbreak pair.\allowbreak csv}) và bộ chẩn đoán 4 nhóm lỗi; tệp tổng hợp LoRA (\texttt{step6\_\allowbreak lora\_\allowbreak reuse\_\allowbreak summary.\allowbreak json}) lưu trong gói kết quả Kaggle ngoài kho git. \\
+\end{longtable}
+\endgroup
+
+\section{Cấu trúc đồ án}
+
+Báo cáo đồ án tốt nghiệp gồm sáu chương nội dung chính, cùng phần Mở đầu, Tài liệu tham khảo và các Phụ lục. Chương~I trình bày bối cảnh, bài toán thực tế, các mục tiêu, phạm vi đề tài và danh mục sản phẩm bàn giao. Chương~II giới thiệu cơ sở lý thuyết về truy xuất đa phương thức, tìm kiếm xấp xỉ gần nhất, sinh ảnh thử đồ ảo, các công trình liên quan và lý do lựa chọn công nghệ. Chương~III mô tả phân tích yêu cầu hệ thống, đặc tả dữ liệu, phương pháp đề xuất và giao thức đánh giá thực nghiệm. Chương~IV trình bày kiến trúc tổng thể, thiết kế cơ sở dữ liệu, các luồng tìm kiếm, lập chỉ mục, thử đồ ảo và cơ chế bảo mật. Chương~V trình bày cài đặt, triển khai, giao diện ứng dụng, kết quả thực nghiệm định lượng và phân tích lỗi. Chương~VI đối chiếu kết quả đạt được với các mục tiêu ban đầu, tổng hợp đóng góp chính, hạn chế hiện tại và định hướng phát triển tiếp theo.

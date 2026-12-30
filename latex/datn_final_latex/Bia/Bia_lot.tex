@@ -1,0 +1,45 @@
+\thispagestyle{empty}
+\begingroup
+\setstretch{1.0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\begin{tikzpicture}[remember picture, overlay]
+  % Khung bìa lót (trang lẻ twoside: lề trái 3.0cm, lề phải 2.0cm, lệch sang phải khỏi gáy đóng ghim)
+  \draw[line width=1.2pt]
+    ($(current page.north west) + (2.4cm,-1.5cm)$) rectangle
+    ($(current page.south east) + (-1.4cm,1.5cm)$);
+\end{tikzpicture}
+
+\vspace*{-0.3cm}
+{\centering
+  {\fontsize{13pt}{15pt}\selectfont\bfseries HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG}\\[2pt]
+  {\fontsize{14pt}{16pt}\selectfont\bfseries KHOA CÔNG NGHỆ THÔNG TIN 1}\\[-5pt]
+  \rule{5.2cm}{0.6pt}\par}
+
+\vspace{3.0cm}
+{\centering
+  {\fontsize{22pt}{26pt}\selectfont\bfseries ĐỒ ÁN}\\[8pt]
+  {\fontsize{20pt}{24pt}\selectfont\bfseries TỐT NGHIỆP ĐẠI HỌC}\par}
+
+\vspace{1.8cm}
+\hspace*{0.8cm}
+\begin{minipage}{0.88\textwidth}
+  \fontsize{13.5pt}{18.5pt}\selectfont
+  \textbf{\textit{Đề tài:}} \textbf{XÂY DỰNG ỨNG DỤNG WEB QUẢN LÝ CỬA HÀNG QUẦN ÁO TÍCH HỢP TÌM KIẾM ĐA PHƯƠNG THỨC VÀ THỬ ĐỒ ẢO}
+\end{minipage}
+
+\vspace{2.8cm}
+\hspace*{1.8cm}
+\begin{tabular}{@{}ll@{}}
+  \textbf{\textit{Sinh viên thực hiện:}} & -- Lê Như Tùng (B22DCKH114) \\[4pt]
+                                          & -- Nguyễn Đình Tiến (B22DCKH108) \\[12pt]
+  \textbf{\textit{Giảng viên hướng dẫn:}} & TS. Nguyễn Tất Thắng \\
+\end{tabular}
+
+\vfill
+{\centering
+  {\fontsize{13pt}{16pt}\selectfont Hà Nội \hspace{0.3em} 2026}\par}
+\vspace*{0.4cm}
+
+\endgroup

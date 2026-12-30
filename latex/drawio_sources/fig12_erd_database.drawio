@@ -1,0 +1,73 @@
+<mxGraphModel adaptiveColors="auto" dx="1240" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1220" pageHeight="760" math="0" shadow="0">
+  <root>
+    <mxCell id="0"/>
+    <mxCell id="1" parent="0"/>
+    <mxCell id="title" value="&lt;b&gt;SƠ ĐỒ QUAN HỆ DỮ LIỆU NGHIỆP VỤ (ERD)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=24;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="290" y="8" width="640" height="32" as="geometry"/>
+    </mxCell>
+    <mxCell id="g1" value="&lt;b&gt;Nhóm 1: Danh mục, sản phẩm, ảnh và lập chỉ mục&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#000000;strokeWidth=1.2;dashed=1;dashPattern=5 3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=17;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="20" y="50" width="1180" height="278" as="geometry"/>
+    </mxCell>
+    <mxCell id="g2" value="&lt;b&gt;Nhóm 2: Tài khoản, giỏ hàng, đơn hàng và thử đồ ảo&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fafafa;strokeColor=#000000;strokeWidth=1.2;dashed=1;dashPattern=5 3;verticalAlign=top;align=left;spacingLeft=10;spacingTop=6;fontSize=17;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="20" y="346" width="1180" height="352" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_cat" value="&lt;b&gt;categories&lt;/b&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;&gt;PK id&lt;br&gt;code, name" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontColor=#000000;" vertex="1" parent="g1">
+      <mxGeometry x="22" y="42" width="205" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_prod" value="&lt;b&gt;products&lt;/b&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;&gt;PK id&lt;br&gt;FK category_id" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontColor=#000000;" vertex="1" parent="g1">
+      <mxGeometry x="295" y="42" width="248" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_pimg" value="&lt;b&gt;product_images&lt;/b&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;&gt;PK id&lt;br&gt;FK product_id, image_id" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontColor=#000000;" vertex="1" parent="g1">
+      <mxGeometry x="615" y="42" width="240" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_img" value="&lt;b&gt;images&lt;/b&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;&gt;PK id&lt;br&gt;storage_path, metadata_ai" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontColor=#000000;" vertex="1" parent="g1">
+      <mxGeometry x="926" y="42" width="232" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_var1" value="&lt;b&gt;product_variants&lt;/b&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;&gt;PK id&lt;br&gt;FK product_id, stock_quantity" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontColor=#000000;" vertex="1" parent="g1">
+      <mxGeometry x="295" y="174" width="248" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_job" value="&lt;b&gt;indexing_jobs&lt;/b&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;&gt;PK id&lt;br&gt;status, processed_items" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontColor=#000000;" vertex="1" parent="g1">
+      <mxGeometry x="615" y="174" width="240" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_jitem" value="&lt;b&gt;indexing_job_items&lt;/b&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;&gt;PK id&lt;br&gt;FK job_id, image_id" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontColor=#000000;" vertex="1" parent="g1">
+      <mxGeometry x="926" y="174" width="232" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_cp" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15;fontColor=#000000;labelBackgroundColor=#fafafa;" edge="1" source="t_cat" target="t_prod" parent="g1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_pv" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15;fontColor=#000000;labelBackgroundColor=#fafafa;" edge="1" source="t_prod" target="t_var1" parent="g1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_pp" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15;fontColor=#000000;labelBackgroundColor=#fafafa;" edge="1" source="t_prod" target="t_pimg" parent="g1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_ip" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15;fontColor=#000000;labelBackgroundColor=#fafafa;" edge="1" source="t_img" target="t_pimg" parent="g1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_ij" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15;fontColor=#000000;labelBackgroundColor=#fafafa;" edge="1" source="t_img" target="t_jitem" parent="g1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_jj" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15;fontColor=#000000;labelBackgroundColor=#fafafa;" edge="1" source="t_job" target="t_jitem" parent="g1"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="t_usr" value="&lt;b&gt;users&lt;/b&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;&gt;PK id&lt;br&gt;email, role" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontColor=#000000;" vertex="1" parent="g2">
+      <mxGeometry x="22" y="144" width="205" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_cart" value="&lt;b&gt;carts&lt;/b&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;&gt;PK id&lt;br&gt;FK user_id (1 : 1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontColor=#000000;" vertex="1" parent="g2">
+      <mxGeometry x="295" y="42" width="248" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_ord" value="&lt;b&gt;orders&lt;/b&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;&gt;PK id&lt;br&gt;FK user_id, order_status" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontColor=#000000;" vertex="1" parent="g2">
+      <mxGeometry x="295" y="144" width="248" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_try" value="&lt;b&gt;tryon_history&lt;/b&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;&gt;PK id, job_id&lt;br&gt;FK user_id, status" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontColor=#000000;" vertex="1" parent="g2">
+      <mxGeometry x="295" y="246" width="248" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_citem" value="&lt;b&gt;cart_items&lt;/b&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;&gt;PK id&lt;br&gt;FK cart_id, variant_id" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontColor=#000000;" vertex="1" parent="g2">
+      <mxGeometry x="615" y="42" width="240" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_oitem" value="&lt;b&gt;order_items&lt;/b&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;&gt;PK id&lt;br&gt;FK order_id, variant_id" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1.5;fontSize=15;fontColor=#000000;" vertex="1" parent="g2">
+      <mxGeometry x="615" y="144" width="240" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="t_var2" value="&lt;b&gt;product_variants&lt;/b&gt;&lt;hr size=&quot;1&quot; color=&quot;#000000&quot;&gt;Khóa tra cứu biến thể&lt;br&gt;(tham chiếu từ Nhóm 1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f2f2f2;strokeColor=#000000;strokeWidth=1.5;dashed=1;fontSize=15;fontColor=#000000;" vertex="1" parent="g2">
+      <mxGeometry x="926" y="92" width="232" height="84" as="geometry"/>
+    </mxCell>
+    <mxCell id="e_uc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endFill=1;labelBackgroundColor=#ffffff;" edge="1" source="t_usr" target="t_cart" parent="g2"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="262" y="186"/><mxPoint x="262" y="84"/></Array></mxGeometry></mxCell>
+    <mxCell id="e_uo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endFill=1;labelBackgroundColor=#ffffff;" edge="1" source="t_usr" target="t_ord" parent="g2"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_ut" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endFill=1;labelBackgroundColor=#ffffff;" edge="1" source="t_usr" target="t_try" parent="g2"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="262" y="186"/><mxPoint x="262" y="288"/></Array></mxGeometry></mxCell>
+    <mxCell id="e_cc" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15;fontColor=#000000;labelBackgroundColor=#fafafa;" edge="1" source="t_cart" target="t_citem" parent="g2"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_oo" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endFill=1;fontSize=15;fontColor=#000000;labelBackgroundColor=#fafafa;" edge="1" source="t_ord" target="t_oitem" parent="g2"><mxGeometry relative="1" as="geometry"/></mxCell>
+    <mxCell id="e_vc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endFill=1;labelBackgroundColor=#ffffff;" edge="1" source="t_var2" target="t_citem" parent="g2"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="890" y="134"/><mxPoint x="890" y="84"/></Array></mxGeometry></mxCell>
+    <mxCell id="e_vo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endFill=1;labelBackgroundColor=#ffffff;" edge="1" source="t_var2" target="t_oitem" parent="g2"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="890" y="134"/><mxPoint x="890" y="186"/></Array></mxGeometry></mxCell>
+    <mxCell id="note" value="&lt;i&gt;Mũi tên đi từ bảng được tham chiếu (khóa chính) đến bảng chứa khóa ngoại. Bảng product_variants hiển thị ở cả hai nhóm để tránh cắt chéo đường nối.&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=15;fontColor=#000000;" vertex="1" parent="1">
+      <mxGeometry x="40" y="708" width="1140" height="24" as="geometry"/>
+    </mxCell>
+  </root>
+</mxGraphModel>

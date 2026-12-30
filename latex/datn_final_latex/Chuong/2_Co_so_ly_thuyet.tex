@@ -1,0 +1,165 @@
+\chapter{CƠ SỞ LÝ THUYẾT VÀ CÔNG TRÌNH LIÊN QUAN}
+\label{chap:theory}
+
+\section{Kiến thức nền tảng}
+
+\subsection{Mô hình ngôn ngữ -- thị giác (Vision-Language Model) và FashionCLIP}
+
+FashionCLIP~\cite{chia2022fashionclip} là phiên bản mô hình CLIP được tinh chỉnh (fine-tuning) chuyên biệt trên tập dữ liệu hình ảnh và mô tả sản phẩm thời trang. Hệ thống sử dụng trọng số công khai \texttt{patrickjohncyh/\allowbreak fashion-\allowbreak clip}, gồm bộ mã hóa ảnh (image encoder) ViT-B/32 và bộ mã hóa văn bản (text encoder) Transformer tiếp nhận hai dạng đầu vào riêng biệt rồi ánh xạ đầu ra về cùng không gian vector 512 chiều. Nhờ chia sẻ chung không gian đặc trưng (shared embedding space), hệ thống có thể thực hiện cả phép so sánh giữa ảnh với ảnh lẫn phép so sánh giữa mô tả văn bản với ảnh sản phẩm.
+
+Trong mỗi lô huấn luyện (training batch) gồm $N$ cặp ảnh--mô tả, CLIP~\cite{radford2021clip} xây dựng ma trận điểm tương đồng kích thước $N \times N$, trong đó các phần tử trên đường chéo chính tương ứng với các cặp ghép đúng. Hàm mất mát cross-entropy đối xứng (symmetric cross-entropy loss) được tính theo cả chiều từ ảnh tìm mô tả và từ mô tả tìm ảnh nhằm tối đa hóa điểm tương đồng của cặp đúng so với các cặp ghép chéo. Khi suy diễn, hệ thống chuẩn hóa từng vector theo chuẩn $L_2$ ($L_2$ normalization). Với hai vector khác không $u$ và $v$, độ tương đồng cosine (cosine similarity) được xác định theo Công thức~\eqref{eq:cosine_sim}:
+\begin{equation}
+\label{eq:cosine_sim}
+\cos(u, v) = \frac{u \cdot v}{\|u\|_2 \, \|v\|_2}
+\end{equation}
+
+Giá trị cosine nằm trong đoạn $[-1, 1]$ và tăng khi hai vector càng gần cùng hướng. Khi $u$ và $v$ đều là vector đơn vị (có chuẩn bằng 1), độ tương đồng cosine rút gọn thành tích vô hướng (dot product) $u \cdot v$. Trong hệ thống, $u$ đóng vai trò vector truy vấn và $v$ là vector của ảnh đã lập chỉ mục. Quá trình huấn luyện tương phản (contrastive pre-training) và cơ chế dự đoán không cần mẫu huấn luyện bổ sung (zero-shot prediction) của CLIP được minh họa trên Hình~\ref{fig:clip}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Hinhve/fig04_clip_contrastive.png}
+    \caption{Huấn luyện tương phản và dự đoán zero-shot của CLIP (nguồn: Radford và cộng sự~\cite{radford2021clip})}
+    \label{fig:clip}
+\end{figure}
+
+Để gán thuộc tính theo cơ chế zero-shot, hệ thống mã hóa trước các câu mô tả nhãn như ``áo tay dài'' hoặc ``cổ chữ V''. Vector đặc trưng của ảnh sau đó được đối chiếu với các vector mô tả trong từng nhóm thuộc tính để chọn nhãn có độ tương đồng cosine cao nhất. Do cùng một nhãn (ví dụ kiểu tay áo) có thể được diễn đạt bằng nhiều mẫu câu khác nhau, mã triển khai tính trung bình cộng các vector câu lệnh (prompt) và chuẩn hóa lại nhằm tạo thành một vector đại diện duy nhất cho nhãn đó.
+
+Đối với chế độ tìm kiếm kết hợp trình bày tại Mục~\ref{sec:cir}, ký hiệu $v_{\text{img}}$ là vector ảnh tham chiếu và $v_{\text{text}}$ là vector mô tả đích được sinh từ ý định truy vấn. Vì hai vector cùng nằm trong một không gian tọa độ, một tổ hợp tuyến tính có khả năng giữ lại một phần tín hiệu thị giác từ ảnh gốc đồng thời dịch chuyển hướng truy vấn về phía mô tả mục tiêu. Hệ thống tính vector kết hợp theo Công thức~\eqref{eq:v_mix} với hệ số trọng số mặc định $w = 0{,}6$:
+\begin{equation}
+\label{eq:v_mix}
+v_{\text{mix}} = \text{L}_2\text{Norm}\left(w \cdot v_{\text{img}} + (1 - w) \cdot v_{\text{text}}\right)
+\end{equation}
+
+Phép chuẩn hóa $\text{L}_2\text{Norm}$ đưa vector kết quả về độ dài đơn vị để phục vụ tính điểm tương đồng sinh tập ứng viên. Trong mã nguồn triển khai, một nhánh truy xuất song song áp dụng các điều kiện lọc thuộc tính để bổ sung ứng viên, sau đó bộ lọc hậu kiểm (post-filtering) kiểm tra các yêu cầu giữ, đổi, loại trừ hoặc chọn giữa nhiều tổ hợp thuộc tính (chẳng hạn màu đen đi cùng tay dài phải cùng thỏa mãn trong một vế của điều kiện ``đen tay dài hoặc trắng tay ngắn'').
+
+Do vector toàn ảnh tổng hợp tín hiệu từ toàn bộ khung hình, các chi tiết cục bộ như cổ áo, gấu tay hoặc họa tiết chữ in có thể đóng góp trọng số ít hơn màu sắc và phom dáng tổng thể. Vì vậy, hệ thống bổ sung truy xuất theo vùng cắt tại Mục~\ref{sec:crop_v2} và kiểm tra đối chiếu thuộc tính ở bước tái xếp hạng. Chất lượng bước kiểm tra này vẫn phụ thuộc vào độ chính xác của nhãn danh mục sản phẩm; chẳng hạn trong mẫu thử nghiệm tìm kiếm kết hợp, một áo hoodie màu be tay dài từng xếp đầu cho truy vấn hoodie màu be sát nách do sản phẩm đó mang nhãn sát nách bị gán sai trong dữ liệu gốc.
+
+\subsection{Tìm kiếm xấp xỉ gần nhất (Approximate Nearest Neighbor -- ANN) và thuật toán HNSW}
+
+Cơ sở dữ liệu Qdrant sử dụng thuật toán đồ thị phân tầng điều hướng thế giới nhỏ (Hierarchical Navigable Small World -- HNSW)~\cite{malkov2018hnsw, qdrant2024filtering} để thực hiện tìm kiếm xấp xỉ các vector lân cận gần nhất với vector truy vấn. Chỉ mục biểu diễn mỗi vector dưới dạng một đỉnh trong cấu trúc đồ thị nhiều tầng. Tầng đáy chứa toàn bộ tập đỉnh, trong khi các tầng cao hơn có mật độ thưa dần nhằm tạo các bước nhảy đường dài. Quá trình suy diễn bắt đầu từ điểm vào tại tầng cao nhất, di chuyển tham lam (greedy search) sang lân cận gần truy vấn hơn và hạ dần xuống các tầng thấp để tinh chỉnh vùng tìm kiếm chi tiết, như minh họa trên Hình~\ref{fig:hnsw}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.60\textwidth,height=0.42\textheight,keepaspectratio]{Hinhve/fig05_hnsw_graph.png}
+    \caption{Minh họa đường tìm trên đồ thị HNSW nhiều tầng (nguồn: Malkov và Yashunin~\cite{malkov2018hnsw})}
+    \label{fig:hnsw}
+\end{figure}
+
+Tại tầng đáy, thuật toán duy trì một danh sách ứng viên có kích thước giới hạn. Các tham số gồm bậc liên kết tối đa, độ rộng tìm kiếm lúc xây dựng chỉ mục và độ rộng tìm kiếm lúc truy vấn quyết định sự đánh đổi giữa dung lượng bộ nhớ, độ trễ và tỷ lệ thu hồi (recall). Thuật toán HNSW chỉ tìm kiếm trong tập các điểm đã được lập chỉ mục và đồng thời thỏa mãn điều kiện lọc siêu dữ liệu. Tại Chương~V, độ trễ toàn API được đo tách biệt với truy vấn HNSW thuần túy do thời gian phản hồi API còn bao gồm bước mã hóa đặc trưng, lọc và tái xếp hạng.
+
+\subsection{AI tạo sinh và cơ chế CatVTON}
+
+CatVTON~\cite{chong2025catvton} là mô hình thử đồ ảo dựa trên cơ chế khuếch tán trong không gian tiềm ẩn (latent diffusion). Phiên bản sử dụng mặt nạ mà hệ thống áp dụng kế thừa từ kiến trúc Stable Diffusion v1.5 Inpainting, tiếp nhận ảnh người, ảnh trang phục tham chiếu và mặt nạ vùng thử đồ để tạo sinh ảnh RGB đầu ra. Tác giả của CatVTON cũng giới thiệu một biến thể không cần mặt nạ được huấn luyện riêng; trong phạm vi đồ án, phiên bản triển khai sử dụng trọng số CatVTON gốc và áp dụng mô-đun hiệu chỉnh màu V3 sau khi ảnh đã được sinh.
+
+\subsubsection{Khuếch tán trong không gian tiềm ẩn (Latent Diffusion)}
+
+Bộ mã hóa tự động biến phân (Variational Autoencoder -- VAE) nén ảnh RGB đầu vào về biểu diễn tiềm ẩn (latent representation) $z_0$ có kích thước không gian nhỏ hơn, giúp quá trình khử nhiễu (denoising) diễn ra hiệu quả hơn về mặt tính toán~\cite{rombach2022ldm}. Trong quá trình huấn luyện, nhiễu Gaussian được bổ sung dần vào $z_0$ theo bước thời gian $t$, sau đó mạng UNet học dự đoán thành phần nhiễu dựa trên trạng thái tiềm ẩn đã bị nhiễu và thông tin điều kiện~\cite{ho2020ddpm}. Quá trình khuếch tán thuận (forward diffusion process) được biểu diễn qua Công thức~\eqref{eq:diffusion_forward}:
+\begin{equation}
+\label{eq:diffusion_forward}
+z_t = \sqrt{\bar{\alpha}_t}\, z_0 + \sqrt{1 - \bar{\alpha}_t}\, \varepsilon
+\end{equation}
+trong đó $\varepsilon$ là nhiễu Gaussian chuẩn và $\bar{\alpha}_t$ biểu thị tỷ lệ tín hiệu gốc còn lại tại bước $t$ theo lịch nhiễu (noise schedule) định trước. Khi suy diễn, quy trình khởi đầu từ vector tiềm ẩn nhiễu ngẫu nhiên; ở mỗi bước lặp, mạng UNet dự đoán thành phần nhiễu và bộ lấy mẫu (sampler) cập nhật trạng thái tiềm ẩn về mức nhiễu thấp hơn, từng bước tái tạo ảnh thử đồ phù hợp với ngữ cảnh người mặc và trang phục.
+
+\subsubsection{Ghép không gian tiềm ẩn (latent concatenation) và tạo mặt nạ (mask)}
+
+Đối với ảnh đầu vào kích thước $768 \times 1024$ điểm ảnh, bộ mã hóa VAE chuyển đổi riêng ảnh người đã được che vùng áo và ảnh trang phục tham chiếu thành hai tensor tiềm ẩn kích thước $4 \times 128 \times 96$. Hai tensor này được ghép nối theo chiều cao để các lớp self-attention trong mạng UNet trao đổi trực tiếp thông tin giữa vùng cơ thể và vùng trang phục, đồng thời kiến trúc loại bỏ hoàn toàn các lớp cross-attention văn bản. Mặt nạ phía ảnh người được thu nhỏ về độ phân giải tiềm ẩn, trong khi nửa phía ảnh áo có giá trị mặt nạ bằng 0. Mạng UNet nhận đầu vào là tensor $9 \times 256 \times 96$ gồm 4 kênh nhiễu, 1 kênh mặt nạ và 4 kênh điều kiện; kết thúc vòng lặp khử nhiễu, bộ giải mã VAE chỉ khôi phục nửa không gian tiềm ẩn tương ứng với ảnh người. Mặt nạ nhị phân $M$ đi vào pipeline theo hai đường song song: ở không gian ảnh, ảnh người được chuẩn hóa về $[-1, 1]$ và tính ảnh đã che $P(1 - M)$ trước khi qua VAE (vùng $M = 1$ trở về mức 0 trung tính); song song đó, mặt nạ được thu nhỏ về lưới tiềm ẩn và đưa thẳng vào kênh điều kiện của UNet. Do vậy, mọi thay đổi trên mặt nạ vừa làm thay đổi thông tin ảnh người đưa vào VAE, vừa thay đổi kênh chỉ dẫn vùng cần vẽ của UNet. Ngoài ra, giá trị 0 ở nửa áo của kênh mặt nạ không đóng băng trạng thái nhiễu nửa áo trong các bước cập nhật DDIM, và mã suy luận không có bước biến dạng hình học (warping) tường minh từ áo phẳng lên thân người.
+
+Trong luồng triển khai thực tế, mô-đun DensePose~\cite{guler2018densepose} đảm nhận việc định vị các vùng bề mặt cơ thể, còn mô hình SCHP~\cite{li2022schp} thực hiện phân đoạn ngữ nghĩa (semantic segmentation) theo từng điểm ảnh cho các vùng tóc, cánh tay, áo và quần. Thành phần AutoMasker kết hợp kết quả từ DensePose với hai phiên bản SCHP theo chuẩn ATR và LIP nhằm sinh mặt nạ vùng cần thay thế trang phục và bảo vệ các vùng bất biến lân cận, như minh họa trên Hình~\ref{fig:catvton_flow}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Hinhve/fig06_catvton_flow.png}
+    \caption{Luồng tạo ảnh thử đồ với CatVTON}
+    \label{fig:catvton_flow}
+\end{figure}
+
+Độ chính xác của mặt nạ ảnh hưởng trực tiếp tới chất lượng ảnh sinh: vùng che quá hẹp có thể để sót dấu vết trang phục cũ, ngược lại vùng che quá rộng dễ làm biến dạng vùng cánh tay hoặc phần quần trong quá trình khử nhiễu. Ngoài ra, sau khi ghép không gian tiềm ẩn, mạng phải tái tạo logo và họa tiết trang phục theo tư thế mới của người mặc, khiến các chi tiết nhỏ có thể bị nhòe dù ảnh áo đầu vào sắc nét. Chương~V sẽ đối chiếu cụ thể các hiện tượng này thông qua thay đổi đầu vào, mặt nạ và kiểm tra biểu diễn tiềm ẩn trung gian.
+
+\subsubsection{Classifier-free guidance trong CatVTON}
+
+Trong quá trình huấn luyện CatVTON, điều kiện ảnh áo được loại bỏ ngẫu nhiên ở 10\% mẫu nhằm hỗ trợ cơ chế điều hướng không cần bộ phân loại (Classifier-Free Guidance)~\cite{chong2025catvton, ho2022cfg}. Khi suy diễn với hệ số điều hướng $g > 1$, mạng UNet thực thi đồng thời hai nhánh trong cùng một lô: hai nhánh chia sẻ chung tensor nhiễu, mặt nạ và ảnh người đã che, nhưng nhánh có điều kiện giữ nguyên latent áo trong khi nhánh đối chứng thay latent áo bằng tensor 0. Hai dự đoán nhiễu $\varepsilon_c$ và $\varepsilon_u$ được kết hợp theo Công thức~\eqref{eq:cfg_catvton}:
+\begin{equation}
+\label{eq:cfg_catvton}
+\varepsilon_g = \varepsilon_u + g \left(\varepsilon_c - \varepsilon_u\right)
+\end{equation}
+
+Hệ số $g$ khuếch đại chênh lệch giữa hai dự đoán nhiễu, qua đó điều chỉnh mức độ ảnh hưởng của trang phục tham chiếu lên ảnh kết quả. Theo khảo sát của nhóm tác giả CatVTON~\cite{chong2025catvton}, việc tăng $g$ giúp chi tiết trang phục rõ nét hơn nhưng các mức vượt quá $3{,}5$ có thể gây sai lệch màu sắc (color shift) và xuất hiện nhiễu tần số cao (high-frequency artifacts); do đó giá trị phù hợp cần được lựa chọn dựa trên bộ dữ liệu và cấu hình suy diễn cụ thể.
+
+\subsubsection{DDIM, DPM++ 2M Karras và cách đọc đối chứng}
+
+Bộ lấy mẫu (sampler) quy định chuỗi các mức nhiễu và công thức cập nhật trạng thái tiềm ẩn ở mỗi bước khử nhiễu. Thuật toán DDIM~\cite{song2021ddim} sử dụng dự đoán nhiễu tại bước hiện tại để ước lượng mẫu sạch rồi nội suy sang trạng thái tiềm ẩn của bước kế tiếp, trong đó tham số $\eta$ kiểm soát lượng nhiễu ngẫu nhiên bổ sung. Khi $\eta = 0$, quy tắc cập nhật của DDIM vận hành tất định (deterministic) nếu cố định latent khởi tạo, điều kiện đầu vào và môi trường phần cứng. Do mã nguồn CatVTON đặt giá trị mặc định $\eta = 1{,}0$, các phép đo cần ghi nhận đầy đủ hạt giống ngẫu nhiên (seed) và đối tượng sinh số ngẫu nhiên (generator) để bảo đảm tính tái lập.
+
+Trong khi đó, bộ giải (solver) DPM-Solver++~\cite{lu2022dpmsolverpp} áp dụng phương pháp giải số cho phương trình vi phân khử nhiễu; biến thể 2M là bộ giải đa bước bậc hai (second-order multistep solver) kết hợp dự đoán ở bước hiện tại và bước liền trước, còn lịch nhiễu Karras (Karras noise schedule) xác định cách phân bố các mức nhiễu $\sigma$. Việc thay đổi sampler làm thay đổi quỹ đạo cập nhật latent dù vẫn sử dụng cùng trọng số mạng UNet. Notebook trình diễn của hệ thống áp dụng cấu hình DDIM 50 bước với $g = 2{,}5$, trong khi các cấu hình DPM++ 2M Karras 12 hoặc 20 bước được ghi nhận riêng cho từng đợt khảo sát. Trên cùng 56 cặp kiểm thử ở tuần 9 với DPM++ 20 bước, việc giảm $g$ từ $4{,}5$ (cấu hình C0$'$) xuống $2{,}5$ (cấu hình C1) làm số ảnh đạt mức trung bình hoặc yếu (TB/Y) tăng từ 26 lên 29 (5 trường hợp chuyển từ TB/Y sang tốt hoặc lỗi nhỏ, nhưng 8 trường hợp diễn biến theo chiều ngược lại). Do cấu hình C1 và C2 có cùng $g = 2{,}5$ nhưng khác nhau đồng thời về loại sampler và số bước lặp, độ chênh lệch tổng hợp chưa tách riêng được tác động của từng yếu tố; số liệu chi tiết và cỡ mẫu của cấu hình C3 được trình bày tại Bảng~\ref{tab:vton_4configs} ở Chương~V.
+
+\subsection{YOLOv8n cho tìm kiếm theo vùng trang phục}
+
+Mô hình YOLOv8n~\cite{jocher2023yolov8} xử lý ảnh đầu vào đã qua chuẩn hóa kích thước và đệm viền (padding) trong một lượt suy diễn duy nhất, trích xuất đặc trưng đa tỷ lệ (multi-scale features) để dự đoán hộp giới hạn (bounding box) kèm điểm tin cậy (confidence score) theo từng lớp trang phục. Hệ thống sử dụng trọng số đã huấn luyện trên tập dữ liệu Fashionpedia~\cite{jia2020fashionpedia, louisjln2024yolo8fashionpedia} và chuyển đổi sang định dạng ONNX để suy diễn trên CPU thông qua ONNX Runtime~\cite{onnxruntime2024docs}. Phiên bản nano đáp ứng yêu cầu độ trễ thấp ở khâu phát hiện đối tượng (object detection). Hộp giới hạn dự đoán được ánh xạ ngược về hệ tọa độ ảnh gốc, nới rộng biên trước khi cắt và đưa vào bộ mã hóa FashionCLIP.
+
+Trong trường hợp bộ phát hiện không tìm thấy hộp giới hạn đủ độ tin cậy hoặc lớp dự đoán không khớp với danh mục người dùng chỉ định, hệ thống dự phòng (fallback) quay về truy xuất trên toàn ảnh. Với các ảnh có trang phục kích thước rất nhỏ hoặc bị che khuất (occlusion) mạnh, bộ phát hiện có thể bỏ sót hộp hoặc cắt thiếu chi tiết; thử nghiệm thu nhỏ ảnh đạt 12/50 trường hợp tìm đúng mã định danh ở hạng nhất, phản ánh đồng thời ảnh hưởng của cả bước phát hiện vùng và bước truy xuất đặc trưng phía sau.
+
+\subsection{MarianMT cho truy vấn tiếng Việt}
+
+MarianMT~\cite{junczys2018marian} là kiến trúc dịch máy chuỗi--sang--chuỗi (sequence-to-sequence) dạng encoder--decoder, trong đó bộ mã hóa biểu diễn các token tiếng Việt và bộ giải mã sinh tuần tự chuỗi token tiếng Anh theo cơ chế tự hồi quy (autoregressive decoding). Đường ống xử lý sử dụng trọng số \texttt{Helsinki-\allowbreak NLP/\allowbreak opus-\allowbreak mt-\allowbreak vi-\allowbreak en} chạy cục bộ khi bộ kiểm tra nhận diện được ký tự có dấu tiếng Việt, đồng thời kết hợp từ điển thuật ngữ thời trang chuyên ngành nhằm hạn chế dịch sai ngữ nghĩa trước khi đưa qua FashionCLIP. Đối với truy vấn tiếng Việt không dấu, hệ thống không thực hiện khôi phục dấu (diacritic restoration) trước khi dịch mà tận dụng tập từ đồng nghĩa không dấu ở khâu bóc tách thuộc tính để lọc trên Qdrant. Nếu kết quả dịch làm thất lạc thông tin màu sắc, kiểu cổ áo hoặc họa tiết, vector truy vấn sẽ phản ánh sai mô tả; tác động của hiện tượng này trên nhóm truy vấn không dấu được phân tích chi tiết tại Mục~\ref{sec:error_analysis}. Quy trình tiền xử lý tổng thể đối với đầu vào ảnh và văn bản trước khi đưa vào FashionCLIP được thể hiện trên Hình~\ref{fig:preprocess_clip}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Hinhve/fig07_fashionclip_preprocess.png}
+    \caption{Tiền xử lý ảnh và văn bản trước FashionCLIP}
+    \label{fig:preprocess_clip}
+\end{figure}
+
+\section{Công trình và hệ thống liên quan}
+
+\subsection{Các công trình và hệ thống liên quan}
+
+Trong lĩnh vực truy xuất và tạo sinh thời trang, nhiều công trình học thuật và nền tảng thương mại đã đặt nền móng cho kiến trúc của hệ thống. Về phía mô hình ngôn ngữ--thị giác, FashionCLIP~\cite{chia2022fashionclip} ứng dụng học tương phản (contrastive learning) để tinh chỉnh mô hình CLIP cho dữ liệu sản phẩm thời trang quy mô lớn. Đối với bài toán truy xuất kết hợp ảnh và văn bản chỉnh sửa (Composed Image Retrieval), các phương pháp tiêu biểu như TIRG~\cite{vo2019tirg} và CLIP4Cir~\cite{baldrati2022clip4cir} sử dụng cơ chế cổng dư (residual gating) hoặc mạng tổ hợp trên nền CLIP. Do yêu cầu không huấn luyện lại bộ mã hóa trên tập Fashion IQ~\cite{wu2021fashioniq}, đề tài áp dụng hướng tổ hợp tuyến tính vector đa phương thức kết hợp tầng phân tách ý định thuộc tính (giữ, đổi, loại trừ và lựa chọn nhiều vế) trên FashionCLIP.
+
+Đối với bài toán thử đồ ảo, CP-VTON~\cite{wang2018cpvton} là công trình tiên phong sử dụng mạng sinh đối nghịch (GAN) kết hợp kỹ thuật biến dạng hình học tấm mỏng (TPS warping), song gặp hạn chế về độ phân giải thấp và biến dạng họa tiết phức tạp. HR-VITON~\cite{lee2022hrviton} khắc phục vấn đề độ phân giải của CP-VTON bằng mô-đun điều kiện thử đồ độ phân giải cao, tuy nhiên đòi hỏi chuỗi tiền xử lý nặng về tư thế và phân đoạn người. Gần đây hơn, TryOnDiffusion~\cite{zhu2023tryondiffusion} ứng dụng mô hình khuếch tán với kiến trúc hai nhánh UNet song song (Parallel-UNet); IDM-VTON~\cite{choi2024idmvton} và OOTDiffusion~\cite{xu2024ootdiffusion} sử dụng mạng mã hóa trang phục song song (GarmentNet hoặc Outfitting UNet) kết hợp bộ điều hợp đặc trưng để bảo toàn chi tiết hoa văn tốt hơn nhưng đòi hỏi số tham số và dung lượng bộ nhớ GPU cao hơn (khoảng 16--24~GB VRAM); trong khi CatVTON~\cite{chong2025catvton} đơn giản hóa việc ghép đặc trưng không gian tiềm ẩn theo chiều cao trong một mạng UNet thống nhất, phù hợp hơn với giới hạn 16~GB VRAM của GPU Tesla T4.
+
+Ở góc độ hệ thống thực tế, các nền tảng thương mại như Pinterest Lens hay Google Lens cung cấp khả năng tìm kiếm bằng hình ảnh quy mô lớn dựa trên biểu diễn vector và tìm kiếm lân cận xấp xỉ, nhưng đóng mã nguồn và không hỗ trợ thử đồ ảo cá nhân hóa; trong khi tính năng thử đồ của các sàn thương mại điện tử lớn như Amazon hay Walmart thường gắn chặt trong hệ sinh thái đóng. Về hạ tầng chỉ mục vector, thuật toán HNSW~\cite{malkov2018hnsw} được tích hợp trong nhiều công cụ tìm kiếm hiện đại; bên cạnh thư viện FAISS~\cite{douze2024faiss} chuyên dụng cho tính toán vector tốc độ cao trong bộ nhớ, đề tài lựa chọn Qdrant~\cite{qdrant2024filtering} nhằm hỗ trợ đồng thời giao thức API REST, lưu trữ bền vững và bộ lọc siêu dữ liệu trực tiếp trên chỉ mục.
+
+\subsection{Bảng so sánh các công trình liên quan}
+
+Sự đối chiếu giữa các công trình nghiên cứu, hệ thống thương mại tiêu biểu và hệ thống đề xuất của đề tài theo phương pháp cốt lõi, tập dữ liệu, chỉ số đánh giá và các hạn chế chính được tổng hợp trong Bảng~\ref{tab:related_works}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\caption{Đối chiếu phương pháp, dữ liệu và giới hạn của các công trình liên quan}
+\label{tab:related_works}
+\begin{tabular}{p{2.5cm}p{2.9cm}p{2.4cm}p{2.4cm}p{3.6cm}}
+\toprule
+\textbf{Công trình / Hệ thống} & \textbf{Phương pháp cốt lõi} & \textbf{Dữ liệu} & \textbf{Chỉ số đánh giá} & \textbf{Hạn chế} \\
+\midrule
+FashionCLIP (2022) & Học tương phản (VLM tinh chỉnh) & Farfetch & Recall@K, mAP & Chỉ hỗ trợ truy xuất, không có khả năng sinh ảnh thử đồ. \\
+CP-VTON (2018) & Mạng GAN kết hợp biến dạng TPS & VITON & IS, SSIM & Làm méo họa tiết trang phục phức tạp, độ phân giải thấp ($256 \times 192$). \\
+HR-VITON (2022) & GAN với mô-đun điều kiện thử đồ & VITON-HD & FID, SSIM & Đòi hỏi tiền xử lý nặng (tư thế, phân đoạn), không phù hợp suy diễn thời gian thực. \\
+TryOnDiffusion (Google, 2023) & Mô hình khuếch tán Parallel-UNet & Dữ liệu riêng (4 triệu cặp) & FID, LPIPS & Đóng mã nguồn, yêu cầu tài nguyên tính toán lớn. \\
+Pinterest Lens / Google Lens & Biểu diễn vector kết hợp ANN & Dữ liệu web độc quyền & Độ trễ, tỷ lệ nhấp & Không hỗ trợ thử đồ ảo cá nhân hóa, hệ thống đóng. \\
+Hệ thống đề xuất của đề tài & FashionCLIP kết hợp Qdrant HNSW và CatVTON & 11.028 ảnh catalog (8.060 ảnh H\&M), VITON-HD & Hit@K, MRR@10, $\Delta E_{00}$, LPIPS, SSIM, KID, độ trễ & Phụ thuộc thời lượng khả dụng của GPU đám mây (Kaggle), độ trễ sinh ảnh qua API còn cao. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Công nghệ và lý do lựa chọn}
+
+Các mô-đun AI của hệ thống được triển khai trên nền tảng PyTorch~\cite{pytorch2024docs} và thư viện Hugging Face Transformers~\cite{hf2024clip} (vận hành FashionCLIP và MarianMT), kết hợp ONNX Runtime~\cite{onnxruntime2024docs} cho bộ phát hiện trang phục YOLOv8n. Các quyết định lựa chọn kiến trúc và công nghệ cho hệ thống được cân nhắc dựa trên sự đánh đổi giữa tính ổn định nghiệp vụ thương mại điện tử, khả năng kết hợp lọc thuộc tính với tìm kiếm vector, chi phí hạ tầng GPU và tốc độ suy diễn trên CPU. Bảng~\ref{tab:tech_choices} trình bày chi tiết từng hạng mục lựa chọn, phương án thay thế đã loại bỏ, tiêu chí ưu tiên và các điểm đánh đổi cần chấp nhận.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\caption{Lựa chọn công nghệ và đánh đổi kiến trúc của hệ thống}
+\label{tab:tech_choices}
+\begin{tabular}{p{2.3cm}p{2.7cm}p{2.4cm}p{3.2cm}p{3.2cm}}
+\toprule
+\textbf{Hạng mục} & \textbf{Lựa chọn sử dụng} & \textbf{Phương án loại bỏ} & \textbf{Tiêu chí ưu tiên} & \textbf{Đánh đổi phải chấp nhận} \\
+\midrule
+Kiến trúc hệ thống backend & Hai backend tách biệt (Java Spring Boot cho nghiệp vụ và Python FastAPI cho AI) & Một backend duy nhất bằng Python FastAPI & Bảo đảm tính toàn vẹn giao dịch ACID và quản lý ORM (JPA/Hibernate) ổn định cho nghiệp vụ thương mại điện tử. & Tăng độ phức tạp triển khai với nhiều container Docker và công sức thiết kế giao tiếp liên dịch vụ. \\
+Cơ sở dữ liệu vector & Qdrant & FAISS & Tích hợp sẵn REST API, hỗ trợ lưu trữ bền vững (persistence) và kết hợp tốt tìm kiếm vector với lọc siêu dữ liệu. & Tốc độ truy xuất thuần chậm hơn nhẹ so với xử lý trực tiếp trên RAM của FAISS và tiêu tốn nhiều RAM hơn. \\
+Hạ tầng chạy mô hình AI tạo sinh & GPU đám mây miễn phí (Kaggle kết hợp đường hầm ngrok) & Chạy cục bộ hoặc thuê GPU đám mây trả phí (AWS/GCP) & Khắc phục giới hạn VRAM máy cá nhân với chi phí thuê GPU bằng 0. & Phụ thuộc giới hạn thời gian phiên của Kaggle, cần khởi chạy lại máy chủ thủ công và độ trễ chịu ảnh hưởng từ mạng ngrok. \\
+Phát hiện vùng trang phục (Visual Search V2) & YOLOv8n~\cite{jocher2023yolov8} huấn luyện trên Fashionpedia~\cite{jia2020fashionpedia}, xuất ONNX chạy trên CPU~\cite{onnxruntime2024docs} & Trích xuất vector toàn khung (V1) và bộ dò giả lập & Kích thước nhẹ (12,27~MB), chạy CPU khoảng 50,71~ms/ảnh (Bảng~\ref{tab:vs_cpu_breakdown}), cắt đúng vùng trang phục giúp giảm nhiễu nền và thiên kiến tư thế (pose bias). & Chỉ trả về hộp giới hạn (không có mặt nạ phân đoạn -- segmentation mask), phụ thuộc trọng số cộng đồng, hạn chế với trang phục nhiều lớp hoặc ảnh thu nhỏ mạnh (12/50 ca ở nhóm thu nhỏ, xem Bảng~\ref{tab:bench_300_groups}). \\
+\bottomrule
+\end{tabular}
+\end{table}

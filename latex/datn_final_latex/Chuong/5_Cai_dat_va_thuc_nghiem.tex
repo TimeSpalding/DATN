@@ -1,0 +1,892 @@
+\chapter{CÀI ĐẶT, TRIỂN KHAI VÀ THỰC NGHIỆM}
+
+\section{Môi trường và cài đặt}\label{sec:deploy_env}
+
+Hệ thống sử dụng cụm Docker Compose để vận hành ứng dụng web và phân hệ truy xuất đa phương thức, trong khi tác vụ sinh ảnh thử đồ ảo được chuyển tiếp đến máy chủ CatVTON triển khai trên GPU Kaggle. Bảng~\ref{tab:deploy_components} liệt kê các thành phần phần mềm chính cùng phiên bản và vai trò trong kiến trúc triển khai.
+
+\begin{table}[htbp]
+\centering
+\caption{Các thành phần phần mềm triển khai trong hệ thống}
+\label{tab:deploy_components}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{2.8cm}|p{4.8cm}|X|}
+\hline
+\textbf{Thành phần} & \textbf{Phiên bản / cấu hình} & \textbf{Vai trò} \\
+\hline
+Giao diện & React 19, Tailwind CSS, TanStack Query và Nginx & Phục vụ giao diện SPA và proxy \texttt{/api/}, \texttt{/images/}. \\
+\hline
+Backend nghiệp vụ & Java 21 và Spring Boot 4.1.0 & Xác thực, quản lý sản phẩm, đơn hàng và tiếp nhận tác vụ thử đồ. \\
+\hline
+Dịch vụ AI & Python 3.11, FastAPI và FashionCLIP~\cite{chia2022fashionclip} & Mã hóa ảnh, văn bản và truy xuất; MarianMT~\cite{junczys2018marian} hỗ trợ dịch Việt--Anh. \\
+\hline
+Lưu trữ và truy xuất & PostgreSQL 16, Qdrant 1.12.1 và MinIO & Lưu dữ liệu nghiệp vụ, chỉ mục vector và tệp ảnh. \\
+\hline
+Điều phối và phiên & RabbitMQ 3.13 và Redis 7 & Trao đổi thông điệp giữa các dịch vụ và lưu dữ liệu phiên xác thực. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Môi trường và dữ liệu phục vụ từng phép đo thực nghiệm được tổng hợp trong Bảng~\ref{tab:exp_env}. Kịch bản kiểm thử tích hợp Docker sử dụng 25 ảnh để kiểm tra quy trình lập chỉ mục, tìm kiếm và điều phối tác vụ, trong đó máy chủ sinh ảnh ở kịch bản hàng đợi là dịch vụ mô phỏng; các phép đo suy luận thực tế trên mô hình CatVTON được thực hiện tách biệt trên GPU Tesla T4 tại Kaggle.
+
+\begin{table}[htbp]
+\centering
+\caption{Dữ liệu và môi trường thực nghiệm}
+\label{tab:exp_env}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{3.4cm}|X|}
+\hline
+\textbf{Phép đo} & \textbf{Dữ liệu và môi trường} \\
+\hline
+Đối chứng truy xuất & 108 truy vấn trên kho 1.000 sản phẩm, sử dụng FashionCLIP và MarianMT theo giao thức ở Mục~\ref{sec:bench_108}. \\
+\hline
+Đo API tìm kiếm & Đối chứng 300 truy vấn mỗi chế độ trên kho 11.028 ảnh; hai phiên bản nhận cùng bảng kê (manifest) qua API Spring Boot cục bộ; văn bản và truy vấn kết hợp đối chiếu nhãn H\&M, tìm bằng ảnh đối chiếu mã ảnh nguồn. \\
+\hline
+Phân rã độ trễ Crop V2 & Bộ xử lý AMD Ryzen 7 8840HS, RAM 16 GB, chạy CPU; YOLOv8n ONNX FP32 ở đầu vào $640 \times 640$; đo 30 lượt trên cùng một ảnh sau 5 lượt làm nóng. \\
+\hline
+Khảo sát tốc độ CatVTON & Kaggle GPU Tesla T4 (16 GB VRAM), FP16, ảnh $768 \times 1024$; DPM++ 2M Karras~\cite{lu2022dpmsolverpp} với 12 hoặc 20 bước trên 8 cặp phân tầng; hạt giống ngẫu nhiên đọc từ bản ghi từng cặp. \\
+\hline
+Đối chứng màu V3 & 100 cặp ghép khác cặp từ VITON-HD trên Kaggle GPU Tesla T4; CatVTON~\cite{chong2025catvton} chạy DDIM 50 bước, FP16 và guidance $2{,}5$; hai nhánh dùng chung ảnh sinh rồi áp dụng V3 ở nhánh hiệu chỉnh. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Quy trình khởi chạy hệ thống gồm ba bước chính:
+\begin{enumerate}
+    \item Chuẩn bị cụm Docker: khai báo biến môi trường theo mẫu \texttt{.env.example}, nạp ảnh container từ registry hoặc xây dựng theo \texttt{docker-\allowbreak compose.\allowbreak build.\allowbreak yml}, rồi khởi động cụm bằng Docker Compose với cổng mặc định của giao diện là 3000.
+    \item Khởi động máy chủ thử đồ: thực thi sổ tay trình diễn \texttt{backend-\allowbreak ai/\allowbreak notebooks/\allowbreak catvton-\allowbreak api-\allowbreak server.\allowbreak ipynb} trên Kaggle với GPU Tesla T4; sổ tay phục vụ FastAPI tại cổng 8000 và công bố địa chỉ HTTPS qua \texttt{ngrok}, cần kiểm tra điểm cuối \texttt{/api/health} trước khi gửi yêu cầu thử đồ.
+    \item Kết nối dịch vụ AI: gán biến \texttt{CATVTON\_SERVICE\_URL} bằng địa chỉ HTTPS kết thúc bởi \texttt{/api/tryon} rồi khởi tạo lại container \texttt{backend-ai} để nạp cấu hình mới theo luồng mô tả tại Mục~\ref{sec:api_tryon}.
+\end{enumerate}
+
+Mã nguồn hoàn chỉnh của đề tài được lưu trữ tại \url{https://github.com/TimeSpalding/DATN} (nhánh \texttt{main}, thẻ phát hành \texttt{v1.2.0} tại commit \texttt{af1ef41}); các phép đo đối chứng lịch sử trong quá trình phát triển được tham chiếu kèm mốc commit \texttt{9177351} (06/12/2026). Bản phát hành \texttt{v1.2.0} bao gồm đầy đủ tìm kiếm kết hợp V2, bộ lọc \texttt{metadata\_ai}, chính sách chặn truy cập ẩn danh tiền tố \texttt{tryon/*} trong \texttt{docker-compose.yml}, bộ minh chứng thực nghiệm, cơ chế tương thích nạp trọng số MarianMT trên PyTorch 2.6+, sổ tay bàn giao DDIM 50 bước kèm V3 duy nhất tại \texttt{backend-\allowbreak ai/\allowbreak notebooks/\allowbreak catvton-\allowbreak api-\allowbreak server.\allowbreak ipynb} và toàn bộ sổ tay thực nghiệm tổ chức trong \texttt{backend-\allowbreak ai/\allowbreak notebooks/\allowbreak experiments/}. Cấu hình đo kiểm và dấu vân tay của từng lượt đối chứng tìm kiếm được lưu trong hai tệp \texttt{run.json} và \texttt{summary.json} tại các thư mục minh chứng tương ứng.
+
+\section{Kết quả triển khai chức năng}
+
+Các màn hình và luồng nghiệp vụ triển khai đã được đối chiếu trực tiếp với mã nguồn và bộ kiểm thử tích hợp. Ở trang chủ và không gian tìm kiếm (\texttt{SearchModulesWorkspace}), giao diện tích hợp ba chế độ truy vấn trực quan gồm tìm bằng hình ảnh, tìm kiếm kết hợp (ảnh và văn bản) và tìm bằng mô tả văn bản, đồng thời hỗ trợ kéo thả ảnh, cắt vùng trang phục mục tiêu qua \texttt{CropModal} và nhập liệu giọng nói. Trang kết quả hiển thị thanh tóm tắt \texttt{ComposedSearchSummary} kèm ảnh mẫu gốc, thẻ ý định giữ/đổi/loại trừ, cảnh báo cần làm rõ hoặc tùy chọn xem kết quả gần đúng, điểm tương đồng phần trăm và lưới hiển thị Masonry hỗ trợ tải thêm trang liên tục thông qua \texttt{@tanstack/\allowbreak react-\allowbreak query}; hộp thoại chi tiết sản phẩm bổ sung nút ``Tìm kiểu này với mô tả khác'' để chuyển trực tiếp sản phẩm đang xem làm ảnh tham chiếu cho truy vấn kết hợp. Hình~\ref{fig:ui_home} và Hình~\ref{fig:ui_search} minh họa giao diện trang chủ cục bộ và màn hình kết quả truy vấn thực tế.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth,height=0.38\textheight,keepaspectratio]{Hinhve/fig16_ui_home.png}
+    \caption{Trang chủ của ứng dụng web trên môi trường cục bộ}
+    \label{fig:ui_home}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth,height=0.38\textheight,keepaspectratio]{Hinhve/fig17_ui_search_results.png}
+    \caption{Kết quả truy vấn áo sơ mi nam dài tay màu xanh kẻ sọc}
+    \label{fig:ui_search}
+\end{figure}
+
+Đối với chức năng thử đồ ảo tại thành phần \texttt{FittingStudio.jsx}, người dùng tải lên ảnh người mẫu và ảnh trang phục, lựa chọn loại trang phục (\texttt{upper}, \texttt{lower} hoặc \texttt{overall}), theo dõi thời gian xử lý (\texttt{elapsedTime}) và nhận ảnh kết quả khi tác vụ hoàn tất. Trình khách gửi yêu cầu \texttt{POST /\allowbreak visual-\allowbreak search/\allowbreak v1/\allowbreak tryon}, nhận mã HTTP 202 kèm \texttt{jobId}, sau đó truy vấn \texttt{GET /\allowbreak visual-\allowbreak search/\allowbreak v1/\allowbreak tryon/\allowbreak jobs/\allowbreak \{jobId\}} cho tới khi nhận trạng thái \texttt{COMPLETED} để hiển thị ảnh kết quả qua \texttt{resultImageUrl}; thời gian xử lý thực tế ở máy chủ (\texttt{processingTimeMs}) được ghi nhận trong bảng \texttt{tryon\_history} và kiểm tra quyền sở hữu khi đọc hoặc xóa lịch sử. Hình~\ref{fig:ui_fitting} minh họa giao diện phòng thử đồ theo thứ tự ảnh người mặc, trang phục áo sơ mi hồng và ảnh kết quả ở cấu hình DDIM 50 bước, guidance $2{,}5$, FP16, seed 42.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Hinhve/fig18_ui_fitting_studio.png}
+    \caption{Giao diện phòng thử đồ với ảnh người mặc, áo sơ mi hồng và ảnh kết quả (DDIM 50 bước, guidance 2,5, FP16, seed 42)}
+    \label{fig:ui_fitting}
+\end{figure}
+
+Trong luồng khép kín từ chi tiết sản phẩm đến đặt hàng, trang chi tiết nhận dữ liệu từ API Spring Boot và cung cấp nút mở phòng thử đồ kèm đối tượng \texttt{selectedGarment} chuyển qua trạng thái điều hướng \texttt{location.state} của React. Từ kết quả thử đồ tại \texttt{ResultViewer}, nút thêm vào giỏ hàng tự động chọn biến thể đang hoạt động và còn tồn kho đầu tiên của sản phẩm danh mục rồi mở ngăn giỏ hàng. Tại màn hình đặt hàng (\texttt{Checkout.jsx}), khách hàng xác nhận sản phẩm, số lượng và thông tin giao hàng; máy chủ Java khóa bi quan bản ghi biến thể liên quan, trừ tồn kho khi đủ hàng trong giao dịch ACID và trả mã HTTP 201 kèm mã đơn hàng. Với truy vấn hình ảnh từ web, pipeline vùng cắt V2 tự động chọn vùng trang phục phù hợp hoặc chuyển về vector toàn ảnh khi không có vùng đủ điều kiện. Hai bộ kịch bản \texttt{test\_ecommerce\_apis.\allowbreak py} và \texttt{test\_cart\_order\_flow.\allowbreak py} đã kiểm tra các API nghiệp vụ này. Hình~\ref{fig:ui_detail} minh họa màn hình hiển thị chi tiết sản phẩm và mức độ tương đồng khi xem kết quả tìm kiếm; toàn bộ giao diện từ Hình~\ref{fig:ui_home} đến Hình~\ref{fig:ui_detail} được ghi nhận trên môi trường triển khai cục bộ.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth,height=0.38\textheight,keepaspectratio]{Hinhve/fig19_ui_product_detail.png}
+    \caption{Hiển thị chi tiết ảnh sản phẩm và mức độ tương đồng}
+    \label{fig:ui_detail}
+\end{figure}
+
+\section{Kết quả thực nghiệm}\label{sec:exp_results}
+
+\subsection{Kết quả thực nghiệm tìm kiếm đa phương thức}\label{sec:vs_results}
+
+\subsubsection{Đối chứng chính trên 300 truy vấn mỗi chế độ}
+
+Bảng~\ref{tab:bench_300} tổng hợp kết quả so sánh giữa phương án cơ sở và phương án đề xuất trên 300 truy vấn cho mỗi chế độ tìm kiếm. Các cột \texttt{Hit@k} ghi nhận số truy vấn có ít nhất một kết quả khớp trong $k$ hạng đầu trên tổng mẫu số cố định 300. Toàn bộ các lượt đo đều trả về mã trạng thái HTTP 200; ở chế độ tìm kiếm kết hợp đề xuất, 296/300 truy vấn có danh sách kết quả trả về.
+
+\begin{table}[htbp]
+\centering
+\caption{Đối chứng truy xuất trên 300 truy vấn mỗi chế độ}
+\label{tab:bench_300}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{1.5cm}|c|c|c|>{\raggedright\arraybackslash}X|p{1.6cm}|p{1.4cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Chế độ (300 ca)} & \textbf{Hit@1} & \textbf{Hit@5} & \textbf{Hit@10} & \textbf{Tập giao Top-1} & \textbf{Verified P@5*} & \textbf{MRR@10} & \textbf{p50 / p95 (ms)} \\
+\hline
+Tìm kiếm ngữ nghĩa & 70 $\to$ 135 & 121 $\to$ 241 & 142 $\to$ 260 & 68/164 $\to$ 104/164 (41,46\% $\to$ 63,41\%) & 33,48\% $\to$ 64,39\% & 0,3006 $\to$ 0,5948 & 262,72 $\to$ 400,75 / 441,14 $\to$ 638,82 \\
+\hline
+Tìm kiếm bằng ảnh & 200 $\to$ 241 & 245 $\to$ 254 & 251 $\to$ 260 & 200/300 $\to$ 241/300 (66,67\% $\to$ 80,33\%) & --- & 0,7284 $\to$ 0,8229 & 236,71 $\to$ 268,06 / 318,39 $\to$ 324,54 \\
+\hline
+Tìm kiếm kết hợp & 127 $\to$ 179 & 189 $\to$ 278 & 215 $\to$ 289 & 124/258 $\to$ 176/258 (48,06\% $\to$ 68,22\%) & 41,08\% $\to$ 67,75\% & 0,5188 $\to$ 0,7363 & 722,49 $\to$ 237,27 / 934,08 $\to$ 308,87 \\
+\hline
+\end{tabularx}
+\end{table}
+
+Trên mẫu số cố định 300 truy vấn, tỷ lệ khớp hạng nhất tăng $21{,}67$ điểm phần trăm ở tìm kiếm ngữ nghĩa ($70 \to 135$), $13{,}67$ điểm phần trăm ở tìm kiếm bằng ảnh ($200 \to 241$) và $17{,}33$ điểm phần trăm ở tìm kiếm kết hợp ($127 \to 179$). Trên cùng tập truy vấn của mỗi chế độ, số trường hợp chuyển từ chưa xác nhận khớp sang khớp hạng nhất lần lượt là 73, 51 và 74, trong khi số trường hợp chuyển theo chiều ngược lại là 8, 10 và 22. Để loại trừ ảnh hưởng do thay đổi tập ảnh có nhãn H\&M giữa hai phiên bản, cột Tập giao Top-1 (matched Top-1 intersection) chỉ xét các truy vấn mà cả hai bản cùng trả về ảnh hạng nhất có đủ nhãn H\&M: tìm kiếm ngữ nghĩa tăng từ $68/164$ lên $104/164$ ($+21{,}95$ điểm phần trăm) và tìm kiếm kết hợp tăng từ $124/258$ lên $176/258$ ($+20{,}16$ điểm phần trăm). Chỉ số \texttt{Verified P@5*} tính tỷ lệ vị trí khớp trên tổng số vị trí thuộc top 5 có nhãn H\&M của riêng từng phiên bản (tìm kiếm ngữ nghĩa có 926 và 1.039 vị trí; tìm kiếm kết hợp có 1.385 và 1.293 vị trí).
+
+Về độ trễ, phân vị p95 tăng ở tìm kiếm ngữ nghĩa ($441{,}14 \to 638{,}82$ ms) và tìm kiếm bằng ảnh ($318{,}39 \to 324{,}54$ ms); các khâu bổ sung như lọc trên Qdrant và phát hiện vùng YOLOv8n có thể góp phần làm tăng thời gian xử lý, tuy nhiên số liệu hiện có là độ trễ toàn API nên chưa tách riêng tỷ trọng từng khâu. Ngược lại, trung vị API tìm kiếm kết hợp giảm từ $722{,}49$ xuống $237{,}27$ ms (nhanh hơn khoảng $3{,}05$ lần) do hàm \texttt{composed\_target\_prompt()} ánh xạ trực tiếp thuộc tính sang tiếng Anh chuẩn giúp giảm kích hoạt dịch MarianMT, đồng thời thay đổi luồng lọc và xếp hạng. Kiểm định McNemar hai phía chính xác~\cite{mcnemar1947note} trên hạng nhất xác nhận mức cải thiện có ý nghĩa thống kê rất cao ở cả ba chế độ: tìm kiếm ngữ nghĩa (73 ca cải thiện so với 8 ca suy giảm, $p = 2{,}98 \times 10^{-14}$; trên tập giao 164 ca đủ nhãn: 42 so với 6, $p = 1{,}01 \times 10^{-7}$), tìm kiếm bằng ảnh (51 so với 10, $p = 9{,}62 \times 10^{-8}$) và tìm kiếm kết hợp (74 so với 22, $p = 9{,}44 \times 10^{-8}$; trên tập giao 258 ca đủ nhãn: 71 so với 19, $p = 3{,}13 \times 10^{-8}$). Trong hai lượt tìm kiếm ngữ nghĩa, số truy vấn có ảnh hạng nhất đủ nhãn để chấm tăng từ 188 lên 223 trên 300, còn ở tìm kiếm kết hợp số này giảm từ 280 xuống 269 trên 300; một ảnh ngoài phần kho được H\&M bao phủ có thể phù hợp về mặt thị giác nhưng không được tính là lượt khớp xác nhận.
+
+Bảng~\ref{tab:bench_300_groups} phân rã kết quả theo từng nhóm truy vấn trên bộ 300 với mẫu số cố định. Ở nhóm tiếng Việt không dấu (45 truy vấn), mức $35/45$ tương ứng $77{,}78\%$ trên mẫu số cố định và $35/37$ ($94{,}59\%$) trên số truy vấn có kết quả top 5 đủ nhãn H\&M. Ở nhóm nhiều lựa chọn của tìm kiếm kết hợp, \texttt{Hit@1} giảm nhẹ từ $42/60$ xuống $41/60$ trong khi \texttt{Hit@5} đạt $60/60$ và \texttt{MRR@10} tăng từ $0{,}7560$ lên $0{,}8153$.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-9.7cm-10\tabcolsep-6\arrayrulewidth\relax}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.6cm}|>{\centering\arraybackslash}p{2.6cm}|}
+\caption{Đối chứng chi tiết theo từng nhóm truy vấn trên bộ 300 với mẫu số cố định}\label{tab:bench_300_groups}\\
+\hline
+\textbf{Chế độ} & \textbf{Nhóm truy vấn ($n$ cố định)} & \textbf{Hit@1} & \textbf{Hit@5} & \textbf{MRR@10} \\
+\hline
+\endfirsthead
+\multicolumn{5}{l}{\textit{(Tiếp theo Bảng~\ref{tab:bench_300_groups})}}\\
+\hline
+\textbf{Chế độ} & \textbf{Nhóm truy vấn ($n$ cố định)} & \textbf{Hit@1} & \textbf{Hit@5} & \textbf{MRR@10} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+Ngữ nghĩa & Danh mục và màu (75) & 36/75 $\to$ 52/75 & 51/75 $\to$ 68/75 & 0,5623 $\to$ 0,7841 \\
+\hline
+Ngữ nghĩa & Tiếng Việt không dấu (45)* & 0/45 $\to$ 15/45 & 0/45 $\to$ 35/45 & 0,0037 $\to$ 0,4946 \\
+\hline
+Ngữ nghĩa & Họa tiết (60) & 16/60 $\to$ 24/60 & 24/60 $\to$ 49/60 & 0,3085 $\to$ 0,5685 \\
+\hline
+Ngữ nghĩa & Độ dài tay áo (60) & 8/60 $\to$ 19/60 & 19/60 $\to$ 41/60 & 0,2179 $\to$ 0,4754 \\
+\hline
+Ngữ nghĩa & Đa thuộc tính (60) & 10/60 $\to$ 25/60 & 27/60 $\to$ 48/60 & 0,2710 $\to$ 0,5788 \\
+\hline
+Theo ảnh & Đổi nền nhiễu (50) & 27/50 $\to$ 48/50 & 44/50 $\to$ 50/50 & 0,6776 $\to$ 0,9800 \\
+\hline
+Theo ảnh & Cắt khung (50) & 45/50 $\to$ 50/50 & 49/50 $\to$ 50/50 & 0,9342 $\to$ 1,0000 \\
+\hline
+Theo ảnh & Nén JPEG (50) & 42/50 $\to$ 47/50 & 48/50 $\to$ 49/50 & 0,8923 $\to$ 0,9542 \\
+\hline
+Theo ảnh & Che khuất một phần (50) & 46/50 $\to$ 48/50 & 49/50 $\to$ 49/50 & 0,9450 $\to$ 0,9640 \\
+\hline
+Theo ảnh & Thay đổi ánh sáng (50) & 32/50 $\to$ 36/50 & 45/50 $\to$ 42/50 & 0,7455 $\to$ 0,7817 \\
+\hline
+Theo ảnh & Thu nhỏ mạnh $120 \times 160$ (50) & 8/50 $\to$ 12/50 & 10/50 $\to$ 14/50 & 0,1758 $\to$ 0,2578 \\
+\hline
+Kết hợp & Loại trừ họa tiết (60) & 8/60 $\to$ 41/60 & 20/60 $\to$ 56/60 & 0,2313 $\to$ 0,7794 \\
+\hline
+Kết hợp & Đổi hai thuộc tính (60) & 9/60 $\to$ 24/60 & 17/60 $\to$ 49/60 & 0,2127 $\to$ 0,5890 \\
+\hline
+Kết hợp & Giữ loại, đổi màu (60) & 33/60 $\to$ 37/60 & 50/60 $\to$ 57/60 & 0,6760 $\to$ 0,7540 \\
+\hline
+Kết hợp & Đổi màu ngầm định (60) & 35/60 $\to$ 36/60 & 53/60 $\to$ 56/60 & 0,7178 $\to$ 0,7439 \\
+\hline
+Kết hợp & Nhiều lựa chọn ``hoặc'' (60) & 42/60 $\to$ 41/60 & 49/60 $\to$ 60/60 & 0,7560 $\to$ 0,8153 \\
+\end{longtable}
+\endgroup
+
+Bảng~\ref{tab:hm_agreement} đối chiếu mức độ đồng thuận giữa nhãn suy diễn tự động (\texttt{metadata\_ai}) và nhãn H\&M chuẩn hóa trên 8.060 ảnh liên kết được. Mức đồng thuận danh mục đạt $69{,}39\%$ lý giải khoảng cách giữa độ tuân thủ bộ lọc trên nhãn nội bộ và kết quả đo trên nhãn H\&M độc lập, đặc biệt ở các truy vấn dựa vào thuộc tính suy diễn từ ảnh tham chiếu; tuy nhiên việc định lượng đóng góp riêng của từng trường vẫn cần thực nghiệm thay nhãn độc lập.
+
+\begin{table}[htbp]
+\centering
+\caption{Đối chiếu độ đồng thuận giữa nhãn zero-shot (\texttt{metadata\_ai}) và nhãn H\&M trên 8.060 ảnh}
+\label{tab:hm_agreement}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|X|c|c|}
+\hline
+\textbf{Thuộc tính} & \textbf{Số ảnh đồng thuận / Tổng có nhãn H\&M} & \textbf{Tỷ lệ đồng thuận} \\
+\hline
+Màu sắc (\texttt{color}) & 6.564 / 7.995 & 82,10\% \\
+\hline
+Họa tiết (\texttt{pattern}) & 5.894 / 7.279 & 80,97\% \\
+\hline
+Độ dài tay áo (\texttt{sleeve}) & 2.155 / 2.922 & 73,75\% \\
+\hline
+Danh mục (\texttt{category}) & 5.175 / 7.458 & 69,39\% \\
+\hline
+Giới tính (\texttt{gender}) & 5.548 / 7.998 & 69,37\% \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Các phép thử thành phần và kiểm chứng logic tổ hợp}
+
+Bảng~\ref{tab:component_tests} tổng hợp các phép thử thành phần trên từng tập truy vấn nhỏ bên cạnh kết quả đối chứng chính tại Bảng~\ref{tab:bench_300}. Ở phép thử tìm kiếm ngữ nghĩa trên 40 truy vấn cố định, việc đọc nhãn thuộc tính trong \texttt{metadata\_ai} khi lọc Qdrant giúp lượt chấm ảnh đạt 35 kết quả hạng nhất khớp, 4 kết quả chưa rõ ràng và 1 trường hợp sai; phép thử 15 truy vấn mới cho thấy hệ thống vẫn trả về ảnh ở câu truy vấn ngoài danh mục. Ở tìm kiếm bằng ảnh trên 18 truy vấn biến đổi từ 12 ảnh nguồn, nhật ký ghi nhận Crop V2 được kích hoạt ở toàn bộ 20 lượt tính cả làm nóng với trung vị độ trễ API tăng từ $394{,}68$ lên $920{,}42$ ms và lợi ích hạng nhất đến từ một trường hợp đổi nền. Trong phép kiểm tìm kiếm kết hợp, câu truy vấn ``đen tay dài hoặc trắng tay ngắn'' minh họa yêu cầu bảo toàn cặp thuộc tính trong từng vế; lượt kiểm lại API trả về kết quả ở 40/40 truy vấn với 32/40 kết quả hạng nhất khớp và trung vị độ trễ $212{,}95$ ms.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả các phép thử thành phần của ba chế độ tìm kiếm}
+\label{tab:component_tests}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{3.6cm}|p{4.8cm}|X|}
+\hline
+\textbf{Phép thử và phạm vi} & \textbf{Kết quả chính} & \textbf{Độ trễ hoặc đối chứng} \\
+\hline
+Tìm kiếm ngữ nghĩa, 40 truy vấn cố định & Top 1 đúng qua chấm ảnh: 23/40 $\to$ 35/40; Top 1 theo nhãn chỉ mục: 19/40 $\to$ 40/40. & p95 API: 391,66 $\to$ 378,52 ms (so sánh trước và sau sửa bộ lọc). \\
+\hline
+Tìm kiếm ngữ nghĩa, 15 truy vấn mới & Top 1 khớp đầy đủ: 9/15; có ít nhất một kết quả khớp trong top 5: 11/15. & Trong 14 câu thuộc phạm vi: 9/14 và 11/14; p95: 483,06 ms. \\
+\hline
+Tìm kiếm bằng ảnh, Full so với Crop V2 & Top 1 tìm đúng mã gốc: 16/18 $\to$ 17/18; Top 5 và Top 10: 18/18 ở cả hai bản. & Nhóm đổi nền: 6/8 $\to$ 7/8 ở top 1; p95: 557,17 $\to$ 1.650,49 ms. \\
+\hline
+Tìm kiếm kết hợp, 40 truy vấn giữ, đổi, loại và tổ hợp & Top 1 đúng: 25/40 $\to$ 32/40; riêng nhóm tổ hợp: 0/10 $\to$ 7/10. & Nhóm tổ hợp trả kết quả: 0/10 $\to$ 10/10; top 5 của 30 truy vấn đối chứng giữ nguyên. \\
+\hline
+Tìm kiếm kết hợp, 16 câu đổi màu giữ loại áo & Precision@5: 51/80 $\to$ 60/80; Hit@5: 15/16 $\to$ 16/16. & Top 1 giữ 12/16; ảnh sai màu rõ: 6/80 $\to$ 3/80; cơ sở đối chiếu là commit \texttt{9177351}. \\
+\hline
+Tìm kiếm kết hợp, xếp lại top 5 để giữ kiểu & Top 1 đạt đồng thời màu, loại và kiểu: 7/12 $\to$ 8/12 (tập phát triển), 6/12 $\to$ 7/12 (tập giữ riêng). & Đo API trên 24 câu: p95 tăng từ 186,00 lên 215,00 ms. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Để kiểm chứng độc lập tầng xử lý điều kiện tổ hợp, phép kiểm ngoại tuyến được thực hiện trên 57 ảnh thuộc nhóm Shirt và Toptee của tập Fashion IQ~\cite{wu2021fashioniq} cùng 24 truy vấn tiếng Việt. Cả hai phương án đều nhận cùng tập ứng viên, cùng nhãn màu và tay áo đã rà soát và cùng điểm tương đồng từ ảnh thu nhỏ chuyển xám; điểm khác biệt duy nhất là cách lưu và áp dụng điều kiện trong từng vế. Kết quả cho thấy số trường hợp khớp ở hạng nhất tăng từ $11/24$ lên $24/24$ và số vị trí ghép chéo màu--tay trong top 5 giảm từ 56 xuống 0 (hai phương án trả về lần lượt 120 và 109 vị trí trong top 5). Các số liệu này đo riêng tầng xử lý điều kiện, còn đối chứng truy xuất qua API nằm tại Bảng~\ref{tab:bench_300}.
+
+\subsubsection{Tổng hợp hiệu năng truy xuất và phân rã độ trễ Crop-based V2}
+
+Bảng~\ref{tab:vs_summary} tổng hợp các chỉ số năng lực đo kiểm của mô-đun tìm kiếm trực quan theo từng phạm vi đo.
+
+\begin{table}[htbp]
+\centering
+\caption{Tổng hợp số liệu đo kiểm năng lực của mô-đun tìm kiếm trực quan}
+\label{tab:vs_summary}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{4.0cm}|p{4.5cm}|X|}
+\hline
+\textbf{Chỉ số} & \textbf{Kết quả} & \textbf{Phạm vi đo} \\
+\hline
+Kích thước vector FashionCLIP & 512 chiều & Đặc trưng ảnh và văn bản đã chuẩn hóa. \\
+\hline
+Pipeline tìm kiếm vùng cắt trên CPU & Trung bình 115,13 ms; p95 125,30 ms & 30 lượt lặp trên cùng một ảnh (chi tiết phân rã tại Bảng~\ref{tab:vs_cpu_breakdown}). \\
+\hline
+Độ trễ API tìm kiếm bằng ảnh & p50: 236,71 $\to$ 268,06 ms; p95: 318,39 $\to$ 324,54 ms & Đối chứng trên 300 truy vấn từ V1 toàn ảnh sang V2 định tuyến vùng cắt hoặc toàn ảnh (Bảng~\ref{tab:bench_300}). \\
+\hline
+Độ trễ Qdrant đo riêng & Chưa xác minh ở quy mô bàn giao & Tách khỏi số đo toàn API khi đối chiếu mục tiêu độ trễ truy vấn vector. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Thực nghiệm phân rã độ trễ của pipeline tìm kiếm vùng cắt V2 trên CPU được chạy đồng bộ trên máy trạm (AMD Ryzen 7 8840HS, 8 nhân 16 luồng, 16 GB RAM) với ảnh \texttt{model-1.jpg} ($48{,}2$ KB), gồm 5 lượt khởi động và 30 lượt đo liên tiếp ($N = 30$) theo giao thức tại Mục~\ref{sec:vs_latency_proto}. Bước tìm kiếm vector Top-200 trong phép đo phân rã lõi này được tính bằng độ tương đồng cosine trực tiếp trên mảng trong bộ nhớ (NumPy), không bao gồm độ trễ mạng truy vấn tới dịch vụ Qdrant. Kết quả phân rã từng khâu được trình bày trong Bảng~\ref{tab:vs_cpu_breakdown}.
+
+\begin{table}[htbp]
+\centering
+\caption{Phân rã độ trễ thực tế của pipeline tìm kiếm trực quan V2 trên CPU ($N = 30$ lượt đo đồng bộ, ảnh \texttt{model-1.jpg})}
+\label{tab:vs_cpu_breakdown}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{3.6cm}|X|c|c|c|c|}
+\hline
+\textbf{Khâu xử lý trong pipeline AI} & \textbf{Mô hình / kỹ thuật} & \textbf{Mean (ms)} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{Max (ms)} \\
+\hline
+1. Tiếp nhận và giải mã ảnh & Pillow / BytesIO Decode & 6,82 & 6,76 & 7,99 & 8,32 \\
+\hline
+2. Phát hiện đối tượng & YOLOv8n ONNX (CPU FP32, 640 px) & 50,71 & 51,04 & 57,00 & 58,15 \\
+\hline
+3. Đệm biên 10\% và cắt ảnh & NumPy Array / PIL Crop & 0,47 & 0,47 & 0,59 & 0,62 \\
+\hline
+4. Trích xuất vector đặc trưng & FashionCLIP ViT-B/32 (PyTorch CPU) & 56,84 & 57,11 & 61,02 & 63,43 \\
+\hline
+5. Tìm kiếm vector Top-200 & Cosine trong bộ nhớ (NumPy, không qua Qdrant) & 0,08 & 0,07 & 0,11 & 0,14 \\
+\hline
+6. Gom nhóm và tái xếp hạng & NormCos + AttrOverlap + LabelBonus & 0,21 & 0,21 & 0,27 & 0,31 \\
+\hline
+Tổng pipeline lõi AI & YOLOv8n + FashionCLIP trên CPU & 115,13 & 114,67 & 125,30 & 127,71 \\
+\hline
+\end{tabularx}
+\end{table}
+
+Phần lõi tính toán AI trên CPU đạt trung bình $115{,}13$ ms, trung vị $114{,}67$ ms và p95 $125{,}30$ ms, đáp ứng mục tiêu SLA đặt riêng cho phần suy luận AI ($\text{p95\_core} \le 150$ ms) trên cấu hình CPU máy trạm. Hai khâu chiếm phần lớn thời gian là phát hiện vùng bằng YOLOv8n ($50{,}71$ ms, khoảng $44\%$) và trích xuất vector FashionCLIP ($56{,}84$ ms, khoảng $49\%$). Ước lượng chi phí I/O tại thời điểm đo gồm 25--35 ms cho MinIO, 10--15 ms cho PostgreSQL và 5--10 ms cho HTTP giữa các dịch vụ; cộng vào p95 phần lõi cho khoảng 165--185 ms và cộng vào trung bình lõi cho khoảng 155--175 ms (đây là giá trị ước lượng, không phải phép đo toàn luồng trực tiếp). Các phép đo API trên Docker được báo cáo riêng tại Bảng~\ref{tab:w10_e2e_latency} và Bảng~\ref{tab:bench_300} do khác biệt về tập truy vấn, kích thước kho ảnh và đường chạy. Tối ưu CPU bằng lượng tử hóa (quantization) ONNX và xử lý theo lô (batching) là những hướng có thể khảo sát thêm ở các giai đoạn sau.
+
+\subsubsection{Kết quả đo chất lượng truy xuất trên bộ 108 truy vấn}
+
+Phép đo lịch sử sử dụng kho 1.000 sản phẩm và cấu hình truy xuất $N = 50$, đối chiếu với dữ liệu trong tệp \texttt{Evidence/\allowbreak W04/\allowbreak metrics.\allowbreak csv}. Bảng~\ref{tab:bench_108_results} trình bày giá trị từ phương án cơ sở đến phương án đề xuất; tỷ lệ khớp ở hạng nhất gộp tăng từ $37{,}96\%$ lên $75{,}00\%$ (đạt mục tiêu Recall@1 $\ge 40\%$), còn chỉ số mAP tăng từ $0{,}2015$ lên $0{,}3116$ nhưng vẫn thấp hơn ngưỡng $0{,}35$. Tiêu chí khớp của lượt đo này dựa trên nhãn danh mục và có phần giao với các thuộc tính dùng trong tái xếp hạng; ngoài ra, mục tiêu Recall@10 trên tập DeepFashion chưa được kiểm chứng trong phép đo này (trình bày thêm tại Mục~\ref{sec:limitations}).
+
+\begin{table}[htbp]
+\centering
+\caption{Đối chiếu phương án cơ sở trên 108 truy vấn danh mục ở cấu hình $N = 50$}
+\label{tab:bench_108_results}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|X|c|c|c|c|}
+\hline
+\textbf{Chế độ} & \textbf{Số truy vấn} & \textbf{Recall@1} & \textbf{Recall@10} & \textbf{mAP} \\
+\hline
+Tìm kiếm ngữ nghĩa & 50 & 20,00\% $\to$ 68,00\% & 44,00\% $\to$ 68,00\% & 0,1440 $\to$ 0,2921 \\
+\hline
+Tìm bằng ảnh & 29 & 72,41\% $\to$ 89,66\% & 82,76\% $\to$ 100,00\% & 0,2879 $\to$ 0,3846 \\
+\hline
+Tìm kiếm kết hợp & 29 & 34,48\% $\to$ 72,41\% & 44,83\% $\to$ 72,41\% & 0,2142 $\to$ 0,2723 \\
+\hline
+Tổng hợp & 108 & 37,96\% $\to$ 75,00\% & 54,63\% $\to$ 77,78\% & 0,2015 $\to$ 0,3116 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Kết quả thực nghiệm và chẩn đoán thử đồ ảo}\label{sec:vton_results}
+
+\subsubsection{Độ trễ và tài nguyên ở cấu hình DPM++ 20 bước}
+
+Các số liệu dưới đây được đo trên máy chủ Kaggle GPU Tesla T4 (16 GB VRAM), kích thước ảnh $768 \times 1024$, pipeline CatVTON FP16, 20 bước DPM++ 2M Karras. Bảng~\ref{tab:vton_latency_breakdown} phân rã độ trễ theo từng pha và Bảng~\ref{tab:vton_precision} đối sánh mức tiêu thụ tài nguyên theo kiểu dữ liệu số.
+
+\begin{table}[htbp]
+\centering
+\caption{Phân rã độ trễ theo từng giai đoạn của pipeline thử đồ ảo (DPM++ 2M Karras, 20 bước, FP16, 768$\times$1024, GPU Tesla T4)}
+\label{tab:vton_latency_breakdown}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.0cm}|c|c|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Giai đoạn trong pipeline} & \textbf{Thời gian (s)} & \textbf{Tỷ trọng} & \textbf{Bản chất hoạt động phần cứng} \\
+\hline
+Pha 1: Khởi động nguội (Cold-start) & 42,80 & 1 lần đầu & Nạp khoảng 4 GB trọng số từ đĩa lên VRAM (nhờ cache cục bộ); không tính vào E2E. \\
+\hline
+Pha 2: Tiền xử lý (Preprocessing) & 0,93 & 1,71\% & DensePose trích xuất IUV và SCHP phân đoạn ngữ nghĩa tạo mặt nạ. \\
+\hline
+Pha 3: Suy luận chính (UNet Inference) & 51,32 & 94,39\% & Vòng lặp khử nhiễu 20 bước DPM++ 2M Karras trên Tensor Cores của GPU (khoảng 50,65--53,10 s trên 25 cặp). \\
+\hline
+Pha 4: Hậu xử lý (Postprocessing) & 0,29 & 0,53\% & VAE Decoder chuyển tensor tiềm ẩn thành ảnh RGB và lưu ra đĩa. \\
+\hline
+Phần truyền tải qua cổng dịch vụ & 1,83 & 3,37\% & Độ trễ truyền ảnh và tuần tự hóa (serialization) qua FastAPI Gateway và đường hầm \texttt{ngrok} (\texttt{network\_\allowbreak transit\_\allowbreak overhead\_\allowbreak s = 1,83 s}). \\
+\hline
+Tổng độ trễ toàn trình (E2E) & 54,37 & 100,00\% & Trung bình 25 cặp (53,56--56,27 s; tổng xử lý nội bộ GPU đạt 52,54 s) theo \texttt{Evidence/\allowbreak W06/\allowbreak metrics.\allowbreak csv}. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Đối sánh mức tiêu thụ tài nguyên và thời gian theo kiểu dữ liệu trên GPU Tesla T4}
+\label{tab:vton_precision}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{3.0cm}|p{2.9cm}|c|X|}
+\hline
+\textbf{Kiểu dữ liệu} & \textbf{VRAM đỉnh / yêu cầu cấp phát} & \textbf{Thời gian UNet (s)} & \textbf{Trạng thái thực thi trên GPU Tesla T4} \\
+\hline
+FP32 (\texttt{torch.float32}) & 6,57 GB & 157,56 & Chạy thành công nhưng chậm do không tận dụng tối đa Tensor Cores. \\
+\hline
+FP16 (\texttt{torch.float16}) & 6,26 GB (thử nghiệm lược bỏ -- ablation đơn lẻ; ổn định 4,32--4,33 GB) & 51,32 -- 55,95 & Tối ưu nhất: chạy ổn định, chiếm chưa tới 40\% dung lượng card 16 GB. \\
+\hline
+BF16 (\texttt{torch.bfloat16}) & Yêu cầu $>$ 36,00 GB & Thất bại & Lỗi tràn bộ nhớ (\texttt{CUDA OutOfMemoryError}) do vượt ngưỡng 16 GB VRAM trên T4. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Độ chính xác FP16 giảm thời gian UNet từ $157{,}56$ giây xuống $55{,}95$ giây (tăng tốc $2{,}82$ lần) và là kiểu dữ liệu vận hành ổn định nhất trên Tesla T4; pha suy luận UNet chiếm $94{,}39\%$ tổng độ trễ trung bình 25 cặp nên là điểm tập trung chính khi tối ưu thời gian. Về chênh lệch số đo giữa hai bảng đối chiếu trong \texttt{Evidence/\allowbreak W06/}, mức $55{,}95$ giây (tổng $57{,}26$ giây, VRAM đỉnh $6{,}26$ GB) trích từ phép đo đơn lẻ đối chứng FP32/FP16/BF16 (\texttt{precision\_ablation.\allowbreak csv}), còn mức trung bình 25 cặp ở trạng thái vận hành ổn định (\texttt{profiling\_latency.\allowbreak csv}) đạt $51{,}32$ giây cho UNet (tổng nội bộ GPU $52{,}54$ giây, tổng E2E $54{,}37$ giây, VRAM đỉnh ổn định $4{,}32$ GB). Đối với lỗi BF16, GPU Tesla T4 thuộc kiến trúc Turing (Compute Capability $7{,}5$) không hỗ trợ nhân Tensor Core cho \texttt{bfloat16}; khi ép kiểu \texttt{torch.bfloat16} qua PyTorch~\cite{pytorch2024docs} trong \texttt{precision\_ablation.\allowbreak csv}, hệ thống yêu cầu cấp phát vượt $36{,}00$ GiB và dừng với lỗi \texttt{CUDA OutOfMemoryError}. Bảng~\ref{tab:vton_targets_dpm20} đối chiếu các mục tiêu định lượng ở phép đo DPM++ 20 bước (lưu ý độ trễ $54{,}37$ giây chưa tính trình duyệt, backend và hàng đợi; bản bàn giao dùng DDIM 50 bước và V3 được báo cáo riêng tại Bảng~\ref{tab:w10_e2e_latency}).
+
+\begin{table}[htbp]
+\centering
+\caption{Đối chiếu mục tiêu định lượng trong phép đo DPM++ 20 bước}
+\label{tab:vton_targets_dpm20}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{3.6cm}|X|p{3.3cm}|}
+\hline
+\textbf{Mục tiêu đánh giá thử đồ} & \textbf{Kết quả đo} & \textbf{Đánh giá} \\
+\hline
+Thời gian suy luận $\le$ 60 giây & 54,37 giây trung bình 25 cặp (UNet 51,32 giây; nội bộ GPU 52,54 giây) & Đạt ở DPM++ 20 bước. \\
+\hline
+VRAM đỉnh $\le$ 14 GB & 6,26 GB (ablation đơn lẻ) / 4,32 GB (ổn định 25 cặp FP16) & Đạt ở DPM++ 20 bước. \\
+\hline
+SSIM ngoài mặt nạ $\ge$ 0,75; LPIPS ngoài mặt nạ $\le$ 0,20 & SSIM $0{,}9868 \pm 0{,}0040$ (nhỏ nhất 0,9644); LPIPS $0{,}0343 \pm 0{,}0166$ (lớn nhất 0,1684); 100/100 cặp đạt (Bảng~\ref{tab:vton_100_stats}) & Đạt ở DPM++ 20 bước. \\
+\hline
+$\Delta\text{CLIP}, \Delta\text{DINO} > 0$ & $\Delta\text{CLIP} = +0{,}080$ (88/100 cặp $> 0$); $\Delta\text{DINO} = +0{,}140$ (84/100 cặp $> 0$) (Bảng~\ref{tab:vton_100_stats}) & Đạt về trung bình; còn 12 cặp $\Delta\text{CLIP} \le 0$ và 16 cặp $\Delta\text{DINO} \le 0$. \\
+\hline
+FID, KID thấp & Chưa đo FID và KID ở cấu hình này; KID của đối chứng V3 trình bày tại Bảng~\ref{tab:v3_vitonhd} & Chưa đánh giá. \\
+\hline
+Đánh giá thị giác & 52/100 cặp từ mức Tốt trở lên sau rà soát; chưa có điểm thang 1--5 trên năm tiêu chí & Đạt một phần. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Chất lượng sinh ảnh trên 100 cặp ghép khác cặp}
+
+Bảng~\ref{tab:vton_100_stats} tổng hợp kết quả đo trên 100 cặp ảnh ở chế độ ghép khác cặp (\texttt{unpaired}), chạy với DPM++ 20 bước, guidance $4{,}5$, hệ số làm mờ 9, seed 42, kích thước $768 \times 1024$ trên Tesla T4. Giá trị mốc thể hiện độ tương đồng giữa ảnh người gốc và ảnh áo đích, còn $\Delta$ là hiệu số giữa ảnh sinh và mốc này. Toàn bộ 100/100 cặp đều đạt ngưỡng bảo toàn vùng ngoài mặt nạ (SSIM trung bình $0{,}9868$ và LPIPS trung bình $0{,}0343$; trường hợp kém nhất là P-47 với LPIPS $0{,}1684$ và PSNR $23{,}87$ dB). Về chuyển đổi trang phục, $\Delta\text{CLIP}$ trung bình đạt $+0{,}080$ (88/100 cặp $> 0$) và $\Delta\text{DINO}$ trung bình đạt $+0{,}140$ (84/100 cặp $> 0$); một số cặp như P-01 có áo gốc và áo đích gần tông màu khiến mốc ban đầu cao sẵn. Trong xếp loại chất lượng ban đầu có 76/100 cặp từ mức Tốt trở lên; sau khi cập nhật 41 trường hợp được gắn cờ rà soát, phân bố ghi nhận 19 Xuất sắc, 20 Rất tốt, 13 Tốt, 5 Khá, 0 Trung bình, 30 Kém và 13 Lỗi nặng (52/100 cặp từ Tốt trở lên).
+
+\begin{table}[htbp]
+\centering
+\caption{Thống kê chất lượng sinh ảnh thử đồ ảo trên 100 cặp ghép khác cặp}
+\label{tab:vton_100_stats}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|X|c|c|c|c|c|}
+\hline
+\textbf{Chỉ số} & \textbf{Trung bình $\pm$ SD} & \textbf{Nhỏ nhất} & \textbf{Trung vị} & \textbf{Lớn nhất} & \textbf{Ngưỡng / số đạt} \\
+\hline
+SSIM ngoài mặt nạ $\uparrow$ & 0,9868 $\pm$ 0,0040 & 0,9644 & 0,9875 & 0,9932 & $\ge$ 0,75: 100/100 \\
+\hline
+LPIPS ngoài mặt nạ $\downarrow$ & 0,0343 $\pm$ 0,0166 & 0,0146 & 0,0323 & 0,1684 & $\le$ 0,20: 100/100 \\
+\hline
+PSNR ngoài mặt nạ (dB) $\uparrow$ & 39,00 $\pm$ 2,90 & 23,87 & 39,56 & 44,86 & Không đặt ngưỡng \\
+\hline
+CLIP ảnh sinh vs áo $\uparrow$ & 0,757 $\pm$ 0,061 & 0,600 & 0,759 & 0,874 & --- \\
+\hline
+CLIP mốc (ảnh gốc vs áo) & 0,677 $\pm$ 0,059 & 0,396 & 0,676 & 0,793 & --- \\
+\hline
+$\Delta\text{CLIP} \uparrow$ & +0,080 $\pm$ 0,069 & -0,060 & +0,071 & +0,276 & $>$ 0: 88/100 \\
+\hline
+DINO ảnh sinh vs áo $\uparrow$ & 0,493 $\pm$ 0,127 & 0,205 & 0,501 & 0,844 & --- \\
+\hline
+DINO mốc (ảnh gốc vs áo) & 0,353 $\pm$ 0,095 & 0,154 & 0,348 & 0,626 & --- \\
+\hline
+$\Delta\text{DINO} \uparrow$ & +0,140 $\pm$ 0,135 & -0,144 & +0,129 & +0,424 & $>$ 0: 84/100 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{So sánh bốn cấu hình, chấm mù và kiểm chứng chỉ số vùng áo}
+
+Phép đối chiếu được thực hiện trên hai GPU Tesla T4 theo giao thức ở Mục~\ref{sec:vton_proto}. Để phân biệt rõ ba mốc số liệu trên cùng 100 cặp của cấu hình $C_0'$: mức $43/100$ (Bảng~\ref{tab:vton_100_stats}) là tổng hai bậc Kém và Lỗi nặng ở lượt khảo sát mở 7 bậc ban đầu; mức $41/100$ là lượt rà chọn mẫu theo thang 4 bậc G/K/TB/Y để lọc nhóm phân tích cấu hình; còn mức $30{,}0\%$ ($30/100$ ở Bảng~\ref{tab:vton_4configs}) là tỷ lệ lỗi ở lượt chấm mù (blind evaluation) ẩn tên cấu hình, đóng vai trò thang thống nhất cho toàn bộ so sánh cấu hình và kiểm định McNemar. Phiếu chấm ẩn tên lưu 311 ảnh có nhãn, trong đó $C_0'$ và $C_2$ có đủ 100 ảnh mỗi nhánh; giữa hai lượt chấm nội bộ lặp lại trên $C_0'$, tỷ lệ trùng ở ngưỡng lỗi/đạt là $79{,}0\%$ và hệ số đồng thuận $\kappa$ của Cohen có trọng số bậc hai (quadratic weighted Cohen's kappa) trên bốn mức đạt $0{,}688$ (đo độ nhất quán giữa hai lượt chấm lặp, không phải giữa hai người chấm độc lập). Bảng~\ref{tab:vton_4configs} và Bảng~\ref{tab:vton_roc_spearman} tổng hợp kết quả chấm mù và các chỉ số tương quan tự động, được minh họa trực quan trong Hình~\ref{fig:ablation_4cfg} và Hình~\ref{fig:roc_de00}.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả chấm mù và các chỉ số tự động của bốn cấu hình CatVTON}
+\label{tab:vton_4configs}
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{1.6cm}|>{\raggedright\arraybackslash}X|c|p{1.8cm}|c|c|p{1.5cm}|p{1.5cm}|c|}
+\hline
+\textbf{Phạm vi} & \textbf{Cấu hình} & \textbf{$n$} & \textbf{Lỗi mù [95\% CI]} & \textbf{$\Delta E_{00}$ / $\Delta L^*$} & \textbf{HF dư} & \textbf{DINO / CLIP-I} & \textbf{LPIPS / SSIM} & \textbf{KID} \\
+\hline
+100 cặp khám phá & $C_0'$ (DPM++ 20, $g=4{,}5$) & 100 & 30,0\% [20,8; 40,2] & 17,77 / +13,77 & -5,01 & 0,4930 / 0,7571 & 0,0343 / 0,9868 & 0,0553 \\
+\hline
+100 cặp khám phá & $C_2 = \text{BL}$ (DDIM 50, $g=2{,}5$) & 100 & 33,0\% [23,0; 43,3] & 18,88 / +14,40 & -5,63 & 0,4888 / 0,7625 & 0,0184 / 0,9932 & 0,0274 \\
+\hline
+Tập 56 cặp & $C_0'$ (DPM++ 20, $g=4{,}5$) & 56 & 46,4\% [33,3; 60,0] & 26,69 / +21,01 & -1,95 & 0,4377 / 0,7375 & 0,0365 / 0,9858 & --- \\
+\hline
+Tập 56 cặp & $C_1$ (DPM++ 20, $g=2{,}5$) & 56 & 51,8\% [38,5; 64,9] & 27,93 / +19,73 & +0,29 & 0,4122 / 0,7188 & 0,0286 / 0,9904 & --- \\
+\hline
+Tập 56 cặp & $C_2 = \text{BL}$ (DDIM 50, $g=2{,}5$) & 56 & 48,2\% [34,9; 61,1] & 27,71 / +20,80 & -2,89 & 0,4570 / 0,7481 & 0,0187 / 0,9930 & --- \\
+\hline
+Tập 56 cặp & $C_3$ (DPM++ 20, $g=3{,}5$) & 55 & 50,9\% [38,0; 64,0] & 27,90 / +20,07 & -1,39 & 0,4434 / 0,7416 & 0,0247 / 0,9918 & --- \\
+\hline
+Áo tối (trong 56 cặp) & $C_0'$ (DPM++ 20, $g=4{,}5$) & 34 & 50,0\% [33,3; 68,8] & 34,90 / +40,35 & -0,40 & 0,4157 / 0,7309 & 0,0353 / 0,9853 & --- \\
+\hline
+Áo tối (trong 56 cặp) & $C_2 = \text{BL}$ (DDIM 50, $g=2{,}5$) & 34 & 44,1\% [28,6; 59,5] & 35,11 / +40,87 & -1,63 & 0,4525 / 0,7398 & 0,0182 / 0,9927 & --- \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Chỉ số ROC-AUC và tương quan Spearman theo nhãn chấm mù}
+\label{tab:vton_roc_spearman}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{4.6cm}|X|c|c|}
+\hline
+\textbf{Tập dữ liệu kiểm tra} & \textbf{Chỉ số tự động} & \textbf{ROC-AUC} & \textbf{Spearman $\rho$} \\
+\hline
+Toàn bộ 311 ảnh đã chấm mù (120 ảnh lỗi) & $-\text{DINO}$ vùng áo tách nền SCHP & 0,8434 & 0,6498 \\
+\hline
+Toàn bộ 311 ảnh đã chấm mù (120 ảnh lỗi) & $-\text{DINO}$ vùng hộp bao mặt nạ & 0,8068 & 0,5629 \\
+\hline
+Toàn bộ 311 ảnh đã chấm mù (120 ảnh lỗi) & Khoảng cách phân bố màu Lab (EMD) & 0,7930 & 0,6302 \\
+\hline
+Toàn bộ 311 ảnh đã chấm mù (120 ảnh lỗi) & Nhiễu tần số cao dư (HF excess) & 0,7742 & 0,5228 \\
+\hline
+Toàn bộ 311 ảnh đã chấm mù (120 ảnh lỗi) & $\Delta E_{00}$ vùng áo (CIEDE2000) & 0,7699 & 0,6047 \\
+\hline
+Toàn bộ 311 ảnh đã chấm mù (120 ảnh lỗi) & $-\text{CLIP-I}$ vùng hộp bao mặt nạ & 0,7580 & 0,4616 \\
+\hline
+Toàn bộ 311 ảnh đã chấm mù (120 ảnh lỗi) & LPIPS ngoài mặt nạ (chỉ kiểm tra nền) & 0,5854 & 0,1624 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Hinhve/fig20_catvton_4configs.png}
+    \caption{Kết quả so sánh bốn cấu hình CatVTON trên tập 56 cặp}
+    \label{fig:ablation_4cfg}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Hinhve/fig21_roc_delta_e00.png}
+    \caption{Đường cong ROC trên 311 ảnh chấm mù và độ lệch màu $\Delta E_{00}$ trên nhóm áo tối}
+    \label{fig:roc_de00}
+\end{figure}
+
+Trên đủ 100 cặp, cấu hình mặc định $C_2$ của CatVTON (DDIM 50 bước, guidance $2{,}5$, thời gian chạy trung vị $106{,}4$ giây khi bật chế độ tất định, VRAM đỉnh $4{,}43$ GB) có tỷ lệ lỗi chấm mù $33{,}0\%$ (khoảng tin cậy $95\%$: $[23{,}0\%; 43{,}3\%]$, trong đó nhóm áo tối lỗi $37{,}2\%$ và áo sáng lỗi $29{,}8\%$). So với $C_0'$ ($43{,}2$ giây), $C_2$ giữ vùng nền ngoài mặt nạ sạch hơn (LPIPS ngoài mặt nạ giảm từ $0{,}0343$ xuống $0{,}0184$) và giảm KID từ $0{,}0553$ xuống $0{,}0274$. Tuy nhiên, kiểm định McNemar~\cite{mcnemar1947note} giữa các cấu hình đều cho giá trị $p \ge 0{,}58$ ($C_1$ so với $C_0'$: $p = 0{,}5811$; $C_2$ so với $C_1$: $p = 0{,}7905$; $C_2$ so với $C_0'$ trên 100 cặp: $p = 0{,}6476$), chứng tỏ việc hạ guidance từ $4{,}5$ xuống $2{,}5$ hay tăng lên 50 bước DDIM không làm giảm đáng kể số trường hợp sai màu áo tối. Khi đánh giá chỉ số vùng áo, LPIPS ngoài mặt nạ chỉ đạt ROC-AUC $0{,}5854$ trên 311 ảnh đã chấm, trong khi DINO vùng áo tách nền SCHP đạt $0{,}8434$. Ngoài ra, phép mã hóa và giải mã khứ hồi (round-trip reconstruction) qua VAE trên 63 ảnh áo chỉ gây sai lệch trung bình $\Delta E_{00} = 0{,}34$, cho thấy sai lệch không bắt nguồn từ bước mã hóa áo mẫu.
+
+\subsubsection{Hiệu chỉnh màu vùng áo V3 trên VITON-HD và đối chứng LoRA}
+
+Bảng~\ref{tab:v3_vitonhd} báo cáo phép đối chứng giữa CatVTON gốc và CatVTON kết hợp V3 trên 100 cặp ghép khác cặp thuộc tập VITON-HD (nguồn: \texttt{Evidence/\allowbreak vton\_\allowbreak v3\_\allowbreak control\_\allowbreak benchmark/\allowbreak summary.\allowbreak json} và \texttt{per\_\allowbreak pair.\allowbreak csv}). V3 được kích hoạt ở 11/100 cặp và cả 11 cặp đều giảm $\Delta E_{00}$ so với áo danh mục trên vùng đo, với trung vị mức giảm trong nhóm kích hoạt đạt $31{,}43$ đơn vị (trên toàn bộ 100 cặp trung vị mức giảm bằng $0$ do 89 cặp không kích hoạt), đồng thời không ghi nhận thay đổi điểm ảnh ngoài vùng mặt nạ. Do mức chênh lệch KID nhỏ so với độ phân tán giữa các mẫu con, chỉ số này được diễn giải song hành cùng CLIP-I và ảnh trực quan.
+
+\begin{table}[htbp]
+\centering
+\caption{Đối chiếu CatVTON gốc và V3 trên 100 cặp VITON-HD}
+\label{tab:v3_vitonhd}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|X|c|c|}
+\hline
+\textbf{Chỉ số và phạm vi} & \textbf{CatVTON gốc} & \textbf{CatVTON + V3} \\
+\hline
+$\Delta E_{00}$ trung vị -- cả 100 cặp $\downarrow$ & 3,7916 & 3,3989 \\
+\hline
+$\Delta E_{00}$ trung vị -- 11 cặp kích hoạt $\downarrow$ & 34,6848 & 3,2506 \\
+\hline
+CLIP-I trung bình -- cả 100 cặp $\uparrow$ & 0,8213 & 0,8180 \\
+\hline
+LPIPS ngoài mặt nạ -- cả 100 cặp $\downarrow$ & 0,01051 & 0,01051 \\
+\hline
+KID trung bình -- cả 100 cặp $\downarrow$ & 0,000518 & 0,000476 \\
+\hline
+Độ trễ trung vị theo từng pha & 114,596 s (sinh ảnh) & +0,162 s (hậu xử lý V3) \\
+\hline
+\end{tabularx}
+\end{table}
+
+Hình~\ref{fig:v3_compare} minh họa đối chiếu trực quan giữa ảnh áo mẫu, ảnh sinh từ CatVTON gốc và ảnh sau hiệu chỉnh \texttt{V3\_post} (trước khi bổ sung bước phục hồi vải trắng), trong đó ảnh người nguồn thuộc tập dữ liệu VITON-HD bên ngoài. Ở hàng đầu là cặp \texttt{B-0057} chạy ở cấu hình DDIM 50 bước, guidance $2{,}5$, FP16 và seed 42; nhật ký ghi nhận $113{,}991$ giây suy luận và $0{,}895$ giây hậu xử lý, giúp $\Delta E_{00}$ vùng áo giảm từ $35{,}11$ xuống $2{,}86$. Các hàng còn lại (gồm \texttt{B-0042} và \texttt{B-0073}) minh họa rủi ro của bản \texttt{V3\_post} trước khi bổ sung bước phục hồi vải trắng: ở \texttt{B-0042} áo thun trắng bị kéo xám (đã khắc phục ở bản V3 hiện tại có phục hồi vải trắng, xem Hình~\ref{fig:b0042_isnet}), còn ở \texttt{B-0073} váy vàng chanh xuất hiện mảng loang đen. Cả hai ca này không làm tăng số ca tụt ngưỡng G/K $\to$ TB/Y trong Bảng~\ref{tab:v3_mask_visual} vì ở bản CatVTON gốc chúng đã ở mức TB (do lỗi vải sót ở tay và váy), nhưng được ghi nhận là suy giảm chất lượng cục bộ ngay trong mức TB.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth,height=0.46\textheight,keepaspectratio]{Hinhve/fig22_vton_v3_comparison.png}
+    \caption{Đối chiếu áo mẫu, CatVTON gốc và \texttt{V3\_post} trước khi bổ sung phục hồi vải trắng (thứ tự cột: áo mẫu -- CatVTON gốc [DDIM 50 bước, guidance 2,5, FP16] -- \texttt{V3\_post} [DDIM 50 bước, guidance 2,5, FP16]; ảnh người nguồn thuộc tập VITON-HD bên ngoài)}
+    \label{fig:v3_compare}
+\end{figure}
+
+Về cấu hình huấn luyện LoRA đối chứng, các bộ điều hợp được gắn vào các lớp self-attention (\texttt{attn1.\allowbreak to\_q}, \texttt{to\_k}, \texttt{to\_v}, \texttt{to\_out.0}) của UNet trên nền CatVTON \texttt{mix-48k-1024} ($768 \times 1024$, FP16) với $\text{rank} = 16$, $\alpha = 16{,}0$ và ngân sách 200 bước cập nhật optimizer trên Tesla T4 (0 bước bị bỏ qua do AMP), tập huấn luyện tách biệt hoàn toàn khỏi 100 cặp kiểm thử giữ riêng (held-out). Ba biến thể được khảo sát gồm LoRA cơ sở (tối ưu nhiễu MSE trên vùng vải, tập kiểm định -- validation giảm nhẹ $0{,}096763 \to 0{,}095411$), LoRA theo màu (bổ sung hàm mất mát màu trên 164/200 bước cập nhật) và LoRA Sobel (bổ sung hàm mất mát biên Sobel -- Sobel edge loss trên 143/200 bước, Sobel MAE trên 12 ảnh kiểm định $0{,}008216 \to 0{,}008299$). Bảng~\ref{tab:lora_compare} trình bày đối chứng với hai biến thể LoRA trên bộ 100 cặp nội bộ (\texttt{step6\_lora\_reuse\_summary.\allowbreak json}, tập dữ liệu khác với VITON-HD ở Bảng~\ref{tab:v3_vitonhd}). Hai biến thể LoRA thể hiện sự đánh đổi giữa độ tương đồng đặc trưng và độ lệch màu: LoRA theo màu tăng CLIP-I trung bình $0{,}0059$ so với LoRA cơ sở nhưng làm $\Delta E_{00}$ tăng thêm $0{,}3701$ và đều cao hơn CatVTON gốc. Do mục tiêu là giảm sai lệch màu mà không làm biến dạng đặc trưng toàn cục, hệ thống lựa chọn CatVTON gốc kết hợp mô-đun hậu xử lý V3.
+
+\begin{table}[htbp]
+\centering
+\caption{Độ lệch màu trên bộ 100 cặp nội bộ dùng để đối chiếu LoRA}
+\label{tab:lora_compare}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|X|c|c|}
+\hline
+\textbf{Biến thể} & \textbf{$\Delta E_{00}$ trung bình $\downarrow$} & \textbf{Chênh lệch so với CatVTON gốc} \\
+\hline
+CatVTON gốc & 17,5715 & Mốc đối chiếu \\
+\hline
+V3 (hậu xử lý) & 10,7495 & $-$6,8220 \\
+\hline
+LoRA cơ sở & 21,4800 & +3,9085 \\
+\hline
+LoRA theo màu & 21,8501 & +4,2786 \\
+\hline
+\end{tabularx}
+\end{table}
+
+Bảng~\ref{tab:v3_mask_visual} tổng hợp các lượt chấm thị giác đối với V3 và hai vòng kiểm chứng nới mặt nạ theo phom dáng. Trong đó, mốc $41/100$ là lượt rà cấu hình guidance $4{,}5$ trước Tuần 9, mốc $61/100$ là chấm CatVTON gốc trên bộ nội bộ 0b, và mốc $35/100$ là chấm phương án cơ sở trên VITON-HD ghép khác cặp; mức cải thiện được tính trong từng phép so ghép cặp độc lập. Đặt hai vòng thí nghiệm cạnh nhau làm rõ lý do giữ mặt nạ gốc: ở vòng thử nghiệm phát triển (16 lượt), nới đồng loạt cứu nhóm blazer dài ($8/8 \to 1/8$) nhưng kéo dài quá mức và làm tăng lỗi nhóm áo ngang eo ($3/8 \to 6/8$), chỉ khi chọn nhánh theo nhãn phom có sẵn mới giảm tổng TB/Y từ $11/16$ xuống $4/16$; tuy nhiên, khi kiểm lại độc lập trên tập con 0b với tiêu chí khóa sẵn, chỉ $2/4$ cặp blazer dài (\texttt{T-001}, \texttt{T-011}) cải thiện gấu ở cả hai seed (dưới ngưỡng $3/4$), tỷ lệ TB/Y nhóm dài giữ nguyên $8/8 \to 8/8$, phát sinh một lượt gấu cắt ngang (\texttt{T-001} seed 137) và nới cưỡng bức trên blazer dáng ngắn \texttt{T-052} kéo vạt xuống đùi ở cả hai seed. Vì mở mặt nạ chỉ hỗ trợ độ phủ gấu ở một phần ca dài mà không khắc phục lỗi sai kiểu áo, mất sọc hay sai màu, cấu hình bàn giao giữ nguyên V3 và mặt nạ gốc.
+
+\begin{table}[htbp]
+\centering
+\caption{Kết quả chấm thị giác V3 và kiểm chứng nới mặt nạ}
+\label{tab:v3_mask_visual}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{4.3cm}|>{\centering\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Dữ liệu và phép so} & \textbf{Mức TB/Y} & \textbf{Kết quả kèm theo và phạm vi kết luận} \\
+\hline
+VITON-HD ghép khác cặp, 100 cặp: CatVTON gốc và CatVTON + V3 (bản gốc) & 35/100 $\to$ 34/100 & Cứu 1 (\texttt{B-0057}); 0 ca tụt từ G/K xuống TB/Y (song phát sinh lỗi cục bộ trong nhóm đã ở mức TB như \texttt{B-0073} loang đen váy). Quy trình chấm ở Mục~\ref{sec:vton_proto}. \\
+\hline
+Tập nội bộ 0b, 100 cặp: CatVTON gốc và \texttt{V3\_post} trước phục hồi vải trắng & 61/100 $\to$ 59/100 & Cứu 2; 0 ca tụt G/K $\to$ TB/Y; trên 30 cặp có sửa, $\Delta E_{00}$ trung vị $33{,}25 \to 4{,}06$; thành viên nhóm trực tiếp rà và xác nhận 60 ảnh. \\
+\hline
+Thử nghiệm phát triển nới mặt nạ hông (8 cặp $\times$ 2 seed = 16 lượt: 4 blazer dài, 4 áo ngang eo; chung mã V3) & 11/16 $\to$ 7/16 $\to$ 4/16 & Ba nhánh: (1) V3 + mặt nạ mặc định: 11/16 TB/Y (dài 8/8, ngắn 3/8); (2) V3 + nới mọi mặt nạ: 7/16 (dài giảm còn 1/8, áo ngắn xấu đi 3/8 $\to$ 6/8); (3) chọn nhánh theo nhãn phom có sẵn: 4/16 (dài 1/8, ngắn giữ 3/8; gấu nhóm dài tốt hơn ở 8/8 lượt). \\
+\hline
+Kiểm lại nới mặt nạ theo phom trên tập con 0b (4 blazer dài $\times$ 2 seed = 8 lượt; kèm 2 ca đối chứng crop/phối lớp; chung mã V3) & 8/8 $\to$ 8/8 (nhóm dài); 12/12 $\to$ 12/12 (6 cặp theo quy tắc) & Chỉ 2/4 cặp blazer dài (\texttt{T-001}, \texttt{T-011}) có gấu tốt hơn ở cả hai seed, dưới ngưỡng 3/4 (5/8 lượt dài ưu tiên gấu nới, 3 lượt sai kiểu áo); phát sinh 1 lượt gấu cắt ngang (\texttt{T-001} seed 137); nới cưỡng bức \texttt{T-052} kéo vạt xuống đùi ở 2/2 seed. Giữ mặt nạ gốc. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Đối chứng nhánh hậu xử lý màu: V3 và IS-Net kèm hai cổng bảo vệ}
+
+Để kiểm tra rủi ro mặt nạ áo mẫu lấy nhầm nền tạp hoặc bỏ sót vùng áo sinh khi hậu xử lý màu, nhóm thực hiện đánh giá ứng viên thay mặt nạ tham chiếu bằng IS-Net kết hợp hai cổng bảo vệ (guardrail gates): (1) cổng phát hiện lỗ kín (enclosed-hole gate) $\ge 3\%$ trên mặt nạ áo mẫu IS-Net (trả ảnh CatVTON thô khi mặt nạ bị khoét lỗ lớn, ngưỡng đặt từ ca \texttt{D-0070}) và (2) cổng diện tích giao vùng áo sinh trên vùng inpaint $< 5\%$ (trả ảnh thô khi phân đoạn áo sinh gần như hỏng, ngưỡng đặt từ ca \texttt{D-0069}). Bảng~\ref{tab:v3_isnet_gates} trình bày tách biệt hai nhóm phép đo gồm bộ thử nền tổng hợp (synthetic background stress set) 72 lượt (từ 36 cặp ghép cùng cặp -- paired) và lượt chạy lại hồi cứu (retrospective rerun) trên 100 cặp VITON-HD ghép khác cặp (nguồn: \texttt{Evidence/\allowbreak catvton\_\allowbreak diagnosis/\allowbreak bon\_\allowbreak nhom\_\allowbreak loi/\allowbreak kiem\_\allowbreak tra\_\allowbreak vung\_\allowbreak lay\_\allowbreak mau/\allowbreak cong\_\allowbreak vung\_\allowbreak ao\_\allowbreak sinh/\allowbreak tong\_\allowbreak hop.\allowbreak json} và \texttt{mau\_\allowbreak 100\_\allowbreak unpaired/\allowbreak tong\_\allowbreak hop\_\allowbreak dinh\_\allowbreak luong.\allowbreak json}).
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\centering\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-8.1cm-8\tabcolsep-5\arrayrulewidth\relax}|}
+\caption{Đối chứng nhánh hậu xử lý màu V3 và IS-Net kèm hai cổng trên 72 lượt thay nền tổng hợp và 100 cặp VITON-HD ghép khác cặp}\label{tab:v3_isnet_gates}\\
+\hline
+\textbf{Nhóm phép đo và cấu hình} & \textbf{Chỉ số chính theo tiêu chí nhóm} & \textbf{$\Delta E_{00}$ trung vị $\downarrow$} & \textbf{Ghi chú phạm vi và đối chứng} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\textit{(Tiếp theo Bảng~\ref{tab:v3_isnet_gates})}}\\
+\hline
+\textbf{Nhóm phép đo và cấu hình} & \textbf{Chỉ số chính theo tiêu chí nhóm} & \textbf{$\Delta E_{00}$ trung vị $\downarrow$} & \textbf{Ghi chú phạm vi và đối chứng} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\multicolumn{4}{|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{\textbf{Nhóm A -- 72 lượt thay nền tổng hợp (từ 36 cặp paired; tiêu chí: số lượt $\Delta E_{00}$ tăng $> 2$ điểm so với ảnh thô)}} \\
+\hline
+CatVTON thô & 0/72 lượt xấu hơn $> 2\,\Delta E_{00}$ & 4,10 & Mốc đối chiếu so với áo trên ảnh người chuẩn. \\
+\hline
+V3 hiện tại & 19/72 lượt xấu hơn $> 2\,\Delta E_{00}$ & 5,10 & 1 lượt tốt hơn $> 2$ điểm; nền tạp lọt vào vùng lấy màu làm lệch tham chiếu. \\
+\hline
+V3 + IS-Net & 3/72 lượt xấu hơn $> 2\,\Delta E_{00}$ & 4,39 & Tránh được 17 lượt lỗi nền của V3; phát sinh lỗi khoét mất mảng vải sáng ở \texttt{D-0070}. \\
+\hline
+V3 + IS-Net + cổng lỗ kín $\ge 3\%$ & 2/72 lượt xấu hơn $> 2\,\Delta E_{00}$ & 4,28 & Ngưỡng 3\% đặt từ \texttt{D-0070}; khi mặt nạ có lỗ lớn trả ảnh CatVTON thô (\texttt{D-0070} về 2,10). \\
+\hline
+V3 + IS-Net + 2 cổng (thêm cổng áo sinh $< 5\%$) & 0/72 lượt xấu hơn $> 2\,\Delta E_{00}$ & 4,10 & Ngưỡng 5\% đặt từ \texttt{D-0069}; chặn nốt 2 lượt của \texttt{D-0069}; 0 lượt tốt hơn $> 2$ điểm trên bộ thử nền. \\
+\hline
+\multicolumn{4}{|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}|}{\textbf{Nhóm B -- 100 cặp VITON-HD ghép khác cặp (chạy lại mã V3 có phục hồi vải trắng; tiêu chí: chấm mù TB/Y và cứu / xấu đi)}} \\
+\hline
+CatVTON thô & 35/100 TB/Y & 3,79 & Mốc đối chiếu (DDIM 50 bước, guidance 2,5, seed 42; đo trên mặt nạ áo mẫu lưu sẵn). \\
+\hline
+V3 hiện tại (chạy lại có phục hồi vải trắng) & 34/100 TB/Y (1 cứu; 0 tụt G/K $\to$ TB/Y) & 3,47 & 9 cặp đổi điểm ảnh so với ảnh thô; cứu \texttt{B-0057}, giữ nguyên áo trắng \texttt{B-0042}, còn lỗi cục bộ trong nhóm TB (\texttt{B-0073}). Bảng~\ref{tab:v3_vitonhd} giữ nguyên bản V3 gốc ($3{,}7916 \to 3{,}3989$ trên 11 cặp). \\
+\hline
+V3 + IS-Net và 2 cổng & 34/100 TB/Y (1 cứu; 0 tụt G/K $\to$ TB/Y) & 3,55 & 9 cặp đổi điểm ảnh; cứu \texttt{B-0057} nhưng làm xám thân áo trắng ở \texttt{B-0042} và giữ lỗi loang váy \texttt{B-0073} trong nhóm TB (xem Mục~\ref{sec:error_analysis}). \\
+\end{longtable}
+\endgroup
+
+Đặt Nhóm A cạnh Nhóm B cho thấy dù IS-Net kèm hai cổng có tín hiệu tốt trên bộ thử nền tổng hợp (giảm số lượt tăng quá 2 $\Delta E_{00}$ từ $19 \to 3 \to 2 \to 0$, và trên 36 cặp paired đã khóa vẫn giữ $2/36$ lượt sửa màu tốt với trung vị $3{,}62$), phương án V3 hiện tại vẫn được chốt cho bản bàn giao vì hai lý do: thứ nhất, hai ca \texttt{D-0070} và \texttt{D-0069} được dùng trực tiếp để đặt ngưỡng $3\%$ và $5\%$ trên bộ thử nền; thứ hai, trên 100 cặp danh mục VITON-HD ghép khác cặp, IS-Net kèm hai cổng không giảm thêm số ảnh TB/Y so với V3 (cùng $34/100$) nhưng lại tạo lỗi lệch màu mới trên áo trắng \texttt{B-0042}.
+
+\subsection{Kết quả kiểm thử hệ thống, hàng đợi và bảo mật tải tệp}\label{sec:sys_sec_tests}
+
+\subsubsection{Kiểm thử tích hợp W10 và hiệu năng suy diễn trên Tesla T4}
+
+Bảng~\ref{tab:w10_e2e_latency} tổng hợp độ trễ API trên Docker Compose, hiệu năng hàng đợi thử đồ và các phép đo suy diễn thực tế trên GPU Tesla T4 (nguồn: \texttt{Evidence/\allowbreak W10/\allowbreak w10-\allowbreak e2e-\allowbreak benchmark.\allowbreak json}, \texttt{kaggle-\allowbreak catvton-\allowbreak benchmark.\allowbreak json}, \texttt{vector-\allowbreak pagination-\allowbreak benchmark.\allowbreak json} và \texttt{Evidence/\allowbreak vton\_e2e\_gpu/\allowbreak vton\_e2e\_gpu\_results.\allowbreak json}). Trên cụm Docker, 12 lượt tìm kiếm bổ sung đều trả mã HTTP 200, còn kịch bản hàng đợi VTON sử dụng dịch vụ GPU giả lập. Lượt đo riêng trên Tesla T4 ghi nhận thời gian nạp mô hình $22{,}11$ giây và VRAM đỉnh khoảng $4{,}32$ GB; các thời gian DPM++ 2M Karras trong Bảng~\ref{tab:w10_e2e_latency} không bao gồm V3 hay độ trễ trình duyệt. Phép đo phân trang trên 10.000 bản ghi tổng hợp với kích thước trang 20 cho thấy kích thước tải trả về (payload) trang đầu giảm từ 335.947 xuống 673 byte trong kịch bản mô phỏng, tách biệt với phép đo thực thi trên Docker 25 ảnh.
+
+\begin{table}[htbp]
+\centering
+\caption{Độ trễ API, kiểm thử hàng đợi và suy diễn CatVTON}
+\label{tab:w10_e2e_latency}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{2.9cm}|p{4.3cm}|p{2.3cm}|X|}
+\hline
+\textbf{Thành phần} & \textbf{Cỡ mẫu / cấu hình} & \textbf{Chỉ số} & \textbf{Giá trị} \\
+\hline
+Docker -- đánh chỉ mục & 25 ảnh & Hoàn tất & 25/25; 0 lỗi \\
+\hline
+Docker -- tìm ngữ nghĩa & 10 lượt & p95 API & 43,10 ms \\
+\hline
+Docker -- tìm theo ảnh & 10 lượt & p95 API & 129,32 ms \\
+\hline
+Docker -- ảnh tương tự & 10 lượt & p95 API & 95,67 ms \\
+\hline
+Docker -- tìm kết hợp & 10 lượt & p95 API & 278,00 ms \\
+\hline
+Docker -- hàng đợi VTON & 12 lượt gửi đồng thời; CatVTON giả lập & Nhận job / hoàn tất & 12/12; p95 nhận job 139,21 ms \\
+\hline
+Tesla T4 -- CatVTON gốc & 8 cặp; DPM++ 2M Karras, 12 bước; guidance 2,5; FP16; 768$\times$1024 & Mean / p95 tổng & 32,81 / 36,07 s \\
+\hline
+Tesla T4 -- CatVTON gốc & 8 cặp; DPM++ 2M Karras, 20 bước; guidance 4,5; FP16; 768$\times$1024 & Mean / p95 tổng & 56,27 / 56,55 s \\
+\hline
+Docker + Kaggle T4 -- VTON E2E thật & 3 cặp \texttt{upper} tuần tự; DDIM 50 bước + V3, FP16, guidance 2,5, 768$\times$1024; poll 2 s & Hoàn tất / trung vị E2E & 3/3 hoàn tất (HTTP 202: 129,00--612,00 ms); worker: 114,96 s; E2E trung vị: 115,18 s (111,78--117,22 s); PNG 768$\times$1024; không token trả 401 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsubsection{Kiểm thử bảo mật tệp tải lên và độ trễ bộ lọc}
+
+Các cơ chế kiểm soát tệp tải lên được đối chiếu theo hướng dẫn bảo mật của OWASP~\cite{owasp2024upload}, sử dụng kho lưu trữ đối tượng MinIO~\cite{minio2024docs} với phân tách xem xét giữa quyền đọc tại tầng lưu trữ và quyền truy cập qua API. Bộ kiểm thử tự động trên cả ba tầng (lưu trong \texttt{Evidence/\allowbreak W09/\allowbreak security-\allowbreak test-\allowbreak results.\allowbreak json} và \texttt{validator-\allowbreak latency-\allowbreak metrics.\allowbreak csv}) ở mốc kiểm thử bảo mật W09 ghi nhận toàn bộ 39 bài kiểm thử JUnit 5 bên Backend Java (trong đó có 24 bài về lọc tệp và quyền riêng tư), 11 bài \texttt{pytest} và 13 tình huống giả lập tệp độc hại bên FastAPI đều đạt; tính đến phiên bản phát hành \texttt{v1.2.0} (commit \texttt{af1ef41}), bộ kiểm thử tự động đã mở rộng lên 99 phương thức kiểm thử Java (trên 17 lớp JUnit 5) và 81 hàm kiểm thử Python (96 ca \texttt{pytest} trên 7 tệp), giao diện React biên dịch thành công trên Vite 8 (2.095 mô-đun) và cụm Docker Compose đã được xác minh chạy thông suốt toàn luồng. Chi tiết ma trận tình huống bảo mật (gồm 13 ca FastAPI cùng hai ca \texttt{TC-09} và \texttt{PRIV-02} bên Java Surefire) và thời gian xử lý của bộ lọc được trình bày tại Bảng~\ref{tab:security_13cases} và Bảng~\ref{tab:validator_latency}.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{1.6cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-8.8cm-10\tabcolsep-6\arrayrulewidth\relax}|>{\centering\arraybackslash}p{1.4cm}|>{\raggedright\arraybackslash}p{2.4cm}|}
+\caption{Kết quả kiểm thử 13 tình huống tệp độc hại và quyền riêng tư}\label{tab:security_13cases}\\
+\hline
+\textbf{Mã ca} & \textbf{Trường hợp kiểm tra} & \textbf{Dữ liệu đưa vào} & \textbf{HTTP} & \textbf{Kết quả} \\
+\hline
+\endfirsthead
+\multicolumn{5}{l}{\textit{(Tiếp theo Bảng~\ref{tab:security_13cases})}}\\
+\hline
+\textbf{Mã ca} & \textbf{Trường hợp kiểm tra} & \textbf{Dữ liệu đưa vào} & \textbf{HTTP} & \textbf{Kết quả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+TC-01a/b & Gửi tệp kịch bản và thực thi & \texttt{test\_script.php}, \texttt{test\_binary.exe} & 415 & Đạt (Java và AI) \\
+\hline
+TC-02 & Giả mạo kiểu MIME & Tệp văn bản đặt tên \texttt{malicious.jpg} (\texttt{image/jpeg}) & 415 & Đạt (Java và AI) \\
+\hline
+TC-03 & Ảnh JPEG ghép mã PHP & Ảnh JPEG thật gắn thêm \texttt{\textless?php ... ?\textgreater} ở cuối tệp & 415 & Đạt (Java và AI) \\
+\hline
+TC-04a/b & Đặt tên tệp \texttt{../} leo thư mục & \texttt{../\allowbreak ../\allowbreak etc/\allowbreak passwd.\allowbreak jpg}, \texttt{tryon/\allowbreak ../\allowbreak ../\allowbreak secret.\allowbreak json} & 400 & Đạt (Java và AI) \\
+\hline
+TC-05 & Gửi tệp vượt trần 10 MB & Dữ liệu nhị phân 10 MB + 1 byte (10.485.761 B) & 413 & Đạt (Java và AI) \\
+\hline
+TC-06 & Bom giải nén (Pixel Flood) & Tệp PNG khai báo IHDR $50000 \times 50000$ điểm ảnh & 400 & Đạt (chặn ở header) \\
+\hline
+TC-07 & Ảnh SVG chứa mã kịch bản & \texttt{xss.svg} (\texttt{image/svg+xml}) có thẻ \texttt{\textless svg onload=...\textgreater} & 415 & Đạt (Java và AI) \\
+\hline
+TC-08 & Tệp ảnh bị cắt cụt dữ liệu & Có byte đầu \texttt{FF D8 FF} nhưng phần pixel bị hỏng & 400 & Đạt (\texttt{CORRUPTED}) \\
+\hline
+TC-09 & Đọc/xóa lịch sử tài khoản khác & User B (\texttt{id=2}) gọi xem hoặc xóa \texttt{historyId} của User A & 403 & Đạt (\texttt{FORBIDDEN}) \\
+\hline
+TC-10a/b & Chèn Null-byte, CRLF và đuôi kép & \texttt{shell.\allowbreak php\allowbreak \textbackslash x00.\allowbreak jpg}, \texttt{upload.php.jpg}, tên chứa CRLF & 400 / 415 & Đạt (Java và AI) \\
+\hline
+PRIV-01/02 & Xóa EXIF GPS và dọn ảnh $>$ 7 ngày & Ảnh JPEG có tọa độ GPS; xóa lịch sử và chạy tác vụ định kỳ & 200 & Đạt (đã xóa sạch) \\
+\end{longtable}
+\endgroup
+
+\begin{table}[htbp]
+\centering
+\caption{Thời gian kiểm tra tệp và xóa EXIF trên CPU ($N = 50$ lần đo)}
+\label{tab:validator_latency}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}X|c|c|c|c|c|c|c|}
+\hline
+\textbf{Tệp thử nghiệm} & \textbf{MIME} & \textbf{Kích thước} & \textbf{Dung lượng (B)} & \textbf{Mean (ms)} & \textbf{p50 (ms)} & \textbf{p95 (ms)} & \textbf{Max (ms)} \\
+\hline
+\texttt{model-1.jpg} & \texttt{image/jpeg} & $962 \times 1500$ & 48.231 $\to$ 95.147 & 11,840 & 11,490 & 14,440 & 21,990 \\
+\hline
+\texttt{cloth-1.jpg} & \texttt{image/jpeg} & $1200 \times 1500$ & 91.339 $\to$ 166.480 & 16,150 & 16,350 & 20,160 & 21,740 \\
+\hline
+\texttt{cloth-2.webp} (ruột JPEG) & \texttt{image/webp} & $1735 \times 1735$ & 536.250 $\to$ 272.126 & 24,740 & 24,810 & 26,890 & 27,780 \\
+\hline
+\texttt{malicious\_\allowbreak mime\_\allowbreak spoof.\allowbreak jpg} & \texttt{image/jpeg} & Chặn trước giải mã & 30 $\to$ 0 & 0,004 & 0,003 & 0,005 & 0,061 \\
+\hline
+\texttt{pixel\_\allowbreak flood\_\allowbreak bomb\_\allowbreak 50kx50k.\allowbreak png} & \texttt{image/png} & Chặn IHDR (50k$\times$50k) & 69 $\to$ 0 & 0,021 & 0,016 & 0,033 & 0,182 \\
+\hline
+\end{tabularx}
+\end{table}
+
+Hình~\ref{fig:sec_latency} trực quan hóa phân bố thời gian xử lý của bộ lọc bảo mật trên CPU đối với cả ảnh hợp lệ và các tệp tấn công giả mạo. Đối với ảnh người mẫu và trang phục hợp lệ, toàn bộ quá trình kiểm tra chữ ký tệp nhị phân (magic bytes), giải mã thử và cắt bỏ siêu dữ liệu EXIF tiêu tốn trung bình từ $11{,}840$ đến $24{,}740$ ms (p95 dưới 27 ms), không gây trễ đáng kể so với thời gian sinh ảnh thử đồ. Trong khi đó, các tệp giả mạo MIME hoặc khai báo kích thước $50000 \times 50000$ điểm ảnh bị từ chối ngay tại bước đọc phần đầu trong khoảng $0{,}004$--$0{,}021$ ms mà không tiêu tốn bộ nhớ giải mã.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Hinhve/fig23_security_validator_latency.png}
+    \caption{Thời gian kiểm tra tệp và xóa EXIF của bộ lọc bảo mật trên CPU ($N = 50$)}
+    \label{fig:sec_latency}
+\end{figure}
+
+\section{Phân tích lỗi và thảo luận}\label{sec:error_analysis}
+
+Từ giai đoạn thiết kế, các nhóm trang phục dễ gây nhầm lẫn về hình dáng gồm áo thun, polo và áo sơ mi; áo dài truyền thống so với đầm phương Tây; đầm dạ hội và váy ngủ; cùng áo khoác và suit/blazer đã được gán bộ câu lệnh đặc tả chi tiết tại Bảng~\ref{tab:prompt_sensitive} thay cho mẫu chung ở Bảng~\ref{tab:prompt_templates}. Phần dưới đây phân tích sâu hơn các nguyên nhân lỗi còn tồn tại ở cả hai phân hệ tìm kiếm và thử đồ ảo.
+
+\subsection{Xử lý truy vấn tiếng Việt không dấu và hạn chế của nhánh dịch máy}
+
+Các đầu vào không dấu tiếng Việt như ``ao thun den ngan tay'' hay ``vay dam do tron'' không chứa ký tự mang dấu thanh, nên hàm kiểm tra ngôn ngữ trong \texttt{clip\_model.py} bỏ qua bước dịch MarianMT và chuyển trực tiếp chuỗi không dấu vào bộ mã hóa FashionCLIP. Trong thực nghiệm 300 truy vấn độc lập trên nhãn H\&M, nhánh cosine thuần túy đạt $0/45$ ở \texttt{Hit@5} trên nhóm không dấu; phép đối chứng hiện tại đánh giá toàn bộ pipeline nên chưa tách riêng ảnh hưởng của bộ mã hóa văn bản và tầng lọc. Phương án đề xuất sử dụng từ điển \texttt{\_UNACCENTED\_ALIASES} trong hàm \texttt{extract\_tags\_from\_text()} để ánh xạ cụm từ không dấu sang nhãn thuộc tính chuẩn (danh mục, màu sắc, họa tiết, độ dài tay) phục vụ lọc cứng trên Qdrant, qua đó nâng nhóm không dấu lên $15/45$ ở \texttt{Hit@1} và $35/45$ ở \texttt{Hit@5} ($35/37$ trên phần truy vấn có kết quả top 5 đủ nhãn H\&M).
+
+\subsection{Đối chiếu các trường hợp điển hình ở mốc 108 truy vấn}
+
+Bảng~\ref{tab:case_studies_w04} trích xuất bốn trường hợp điển hình từ lượt thực nghiệm lịch sử trên 108 truy vấn (mốc Tuần 4, khi thử nghiệm Soft Overlap và loại bỏ ngưỡng cắt Elbow Cut), trước khi hệ thống chuyển sang bộ lọc cứng payload Qdrant cho tìm kiếm ngữ nghĩa và \texttt{ComposedIntentParser} cho tìm kiếm kết hợp ở phiên bản bàn giao.
+
+\begin{table}[htbp]
+\centering
+\caption{Đối chiếu các trường hợp điển hình ở mốc thử nghiệm 108 truy vấn (W04)}
+\label{tab:case_studies_w04}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{1.3cm}|p{2.7cm}|p{3.0cm}|p{3.0cm}|X|}
+\hline
+\textbf{Chế độ} & \textbf{Truy vấn đầu vào} & \textbf{Kết quả cơ sở (thất bại)} & \textbf{Kết quả đề xuất (thành công)} & \textbf{Nguyên nhân kỹ thuật} \\
+\hline
+Văn bản & ``ao thun den ngan tay'' & Trả về \texttt{PRD-004342\_1} (áo len dài tay đen) & Trả về \texttt{PRD-019029\_1} (áo thun cộc tay đen) & Vector đặc CLIP khó phân biệt tay dài/ngắn; cải thiện nhờ Soft Overlap. \\
+\hline
+Văn bản & ``áo polo trắng có cổ'' & Trả về \texttt{PRD-011485\_1} (áo thun cổ tròn trắng) & Trả về \texttt{PRD-012626\_1} (áo polo dệt kim có cổ trắng) & Mật độ vector polo và áo thun gần nhau; cải thiện nhờ tăng trọng số cổ áo. \\
+\hline
+Theo ảnh & Ảnh áo sơ mi trắng & Trả về áo thun trắng ngắn tay (hạng 2) & Trả về áo sơ mi trắng dài tay (hạng 1) & Phương án cơ sở thiên về màu sắc; phương án đề xuất kiểm tra phom dáng và danh mục. \\
+\hline
+Kết hợp & Ảnh áo đỏ + ``đổi sang màu đen'' & Bị Elbow Cut loại nhầm ứng viên, chỉ còn 1 ảnh áo đỏ gốc & Trả về danh sách áo thun đen cùng phom dáng & Gỡ bỏ Elbow Cut, loại bỏ ảnh gốc và xếp hạng lại theo màu đen. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Nguyên nhân kỹ thuật trong không gian vector CLIP}
+
+Ba nguyên nhân phổ biến gây sai lệch truy xuất trong không gian nhúng (embedding space) CLIP gồm sự nhầm lẫn thuộc tính chi tiết (vector đặc -- dense vector phản ánh tốt ngữ cảnh tổng thể nhưng dễ nhiễu trước độ dài tay áo hay dáng cổ), sự chiếm ưu thế của màu sắc (tín hiệu màu có năng lượng thị giác cao khiến tìm kiếm thuần cosine trả về sản phẩm cùng màu nhưng sai loại như áo thun đỏ lấn át váy đỏ), và hiện tượng rò rỉ danh mục (category leakage) khi thiếu bộ lọc cứng vĩ mô. Trên bộ 108 truy vấn ban đầu, cấu hình đề xuất chưa trả về kết quả phù hợp trong 20 hạng đầu ở $16/50$ truy vấn văn bản và $8/29$ truy vấn kết hợp, còn ở tìm kiếm bằng ảnh có $3/29$ truy vấn đưa kết quả đúng ở hạng 2--10. Trên bộ đối chứng 300 truy vấn, tìm kiếm theo ảnh cải thiện nhóm đổi nền từ $27/50$ lên $48/50$ nhưng nhóm ảnh thu nhỏ chỉ đạt $12/50$ ở bản V2; tìm kiếm kết hợp tăng từ $8/60$ lên $41/60$ ở loại trừ họa tiết và từ $9/60$ lên $24/60$ ở đổi hai thuộc tính, trong khi nhóm nhiều lựa chọn giảm nhẹ từ $42/60$ xuống $41/60$ ở hạng nhất.
+
+\subsection{Phân tích lỗi của mô-đun thử đồ ảo}
+
+Ở mốc Tuần 7 trên 100 cặp ghép khác cặp, hệ thống gắn cờ 24/100 cặp theo chỉ số tự động (gồm 11 cặp chỉ giảm DINO, 8 cặp chỉ giảm CLIP, 4 cặp giảm đồng thời cả CLIP và DINO, và 1 cặp có LPIPS ngoài mặt nạ cao kèm giảm DINO), với kết quả rà soát thị giác gồm 3 Lỗi nặng, 7 Trung bình và 14 Khá. Cụ thể, ở cặp P-13 (\texttt{000118\_0.jpg} $\to$ \texttt{c88.jpg}), áo đích màu đen bị bệt sáng và mất phom quanh tay và ngực (PSNR $31{,}1$ dB, $\Delta\text{CLIP} = -0{,}045$, $\Delta\text{DINO} = -0{,}107$). Cặp P-47 (\texttt{000445\_0.jpg} $\to$ \texttt{c31.jpg}) ghi nhận sai lệch lớn nhất ở vùng bất biến do tràn mặt nạ ra nền và cơ thể (LPIPS ngoài mặt nạ $0{,}1684$, PSNR $23{,}87$ dB, $\Delta\text{CLIP} = +0{,}043$, $\Delta\text{DINO} = -0{,}032$). Cặp P-75 (\texttt{000724\_0.jpg} $\to$ \texttt{c91.jpg}) bị nhòe họa tiết và lệch ranh giới vai/cánh tay tại vùng inpainting (PSNR $32{,}0$ dB, $\Delta\text{CLIP} = -0{,}0025$, $\Delta\text{DINO} = -0{,}0429$). Ngoài ra, 16/100 cặp có $\Delta\text{DINO} \le 0$ (thấp nhất là P-28 đạt $-0{,}144$ và P-20 đạt $-0{,}133$), song cặp P-01 dù có $\Delta\text{DINO} = -0{,}035$ vẫn đạt mức Khá vì áo gốc và áo đích cùng tông đen trơn nên mốc DINO đã cao sẵn.
+
+Ở Tuần 9 (Bảng~\ref{tab:vton_4configs}), cấu hình mặc định $C_2$ ghi nhận $33/100$ trường hợp ở mức TB/Y. Bảng~\ref{tab:c2_error_groups} thống kê bốn nhóm lỗi của cấu hình $C_2$ trên 100 cặp cùng nguyên nhân và hướng xử lý tương ứng.
+
+\begin{table}[htbp]
+\centering
+\caption{Thống kê bốn nhóm lỗi còn lại của cấu hình C2 (CatVTON gốc, DDIM 50 bước, guidance 2,5, FP16) trên 100 cặp (33 ca lỗi)}
+\label{tab:c2_error_groups}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{3.2cm}|p{3.6cm}|p{3.6cm}|X|}
+\hline
+\textbf{Nhóm lỗi (số ca / tỷ lệ)} & \textbf{Biểu hiện trên ảnh} & \textbf{Nguyên nhân đã kiểm tra} & \textbf{Hướng xử lý dự kiến} \\
+\hline
+1. Áo tối bị bạc màu hoặc bệt hạt (19/33 ca -- 57,58\%; 17 mẫu áo: P-12, P-25, P-28, P-30, P-32, P-47, P-53, P-80...) & Áo mẫu màu đen hoặc xanh than đậm ($L^*$ khoảng 5--15) khi mặc lên người bị ngả sang xám hoặc nâu xám ($\Delta L^* = +40{,}9$, $\Delta E_{00} = 35{,}1$), dù nhiều ca giữ đúng dáng và logo ngực. & Giải mã khứ hồi VAE áo mẫu chỉ gây lệch nhỏ; phân tích latent phía người cho thấy vùng áo sáng lên trong quá trình sinh; chưa xác định riêng vai trò của nền trắng hay từng bước khử nhiễu. & Hiệu chỉnh màu V3 theo vùng áo và đánh giá đồng thời cả sai lệch màu lẫn lỗi thị giác. \\
+\hline
+2. Mất chi tiết nhỏ hoặc sai dáng áo (9/33 ca -- 27,27\%; các mẫu P-09, P-10, P-33, P-57, P-64, P-68, P-74, P-86...) & Áo sinh ra mất cổ sơ mi (P-64), mất dây rút trước bụng hoặc biến dạng tay áo ở tư thế khoanh tay, che người (P-57). & Mất chi tiết ở vùng nhỏ hoặc bị che khuất; ở một số ca chữ và sọc vẫn có trong latent áo mẫu nhưng suy giảm trên ảnh sinh. & Đối chiếu ảnh áo và các vùng cổ, ngực, tay; đo riêng mức độ giữ chi tiết. \\
+\hline
+3. Sai độ dài với áo khoác dài (3/33 ca -- 9,09\%; P-35, P-45, P-60) & Áo khoác dáng dài bị cắt cụt ngang eo theo chiều dài chiếc áo phông cũ của người mẫu, hoặc bị hở vùng bụng (P-60). & Mặt nạ dựa trên ảnh người và danh mục nên có thể dừng phía trên vị trí gấu của áo đích. & Thử nới vùng hông theo phom đã xác nhận và dùng blazer crop làm đối chứng. \\
+\hline
+4. Lem nhẹ ở rìa ngoài mặt nạ (2/33 ca -- 6,06\%; P-50, P-54) & Phần chân váy sát gấu áo bị nhòe nhẹ (P-50) hoặc lem biên khi thử đầm liền thân \texttt{overall} (P-54). & Biên mặt nạ và vùng phân đoạn là các yếu tố cần kiểm tra; một ảnh minh họa chưa đủ cô lập tác động của hệ số làm mờ. & Đo biến đổi vùng ngoài mặt nạ kết hợp quan sát tay và quần. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Về phạm vi hiệu quả của hậu xử lý V3, trên 11 cặp kích hoạt tại Bảng~\ref{tab:v3_vitonhd}, chỉ số CLIP-I trung bình giảm từ $0{,}7823$ xuống $0{,}7517$ mặc dù $\Delta E_{00}$ giảm mạnh. Như thể hiện tại Hình~\ref{fig:v3_compare}, màu đại diện có thể tiệp áo mẫu hơn trong khi chi tiết sọc, nét chữ hoặc màu phụ vẫn có thể sai lệch. Phạm vi chỉnh điểm ảnh phụ thuộc vào mặt nạ xác định được; khi mặt nạ lấy nhầm nền hoặc bỏ sót vải trắng, $\Delta E_{00}$ có thể giảm dù chất lượng nhìn trực quan kém đi, do đó cần kết hợp cả phiếu chấm thị giác và đối chiếu hình ảnh để xác định số trường hợp được cải thiện thực sự.
+
+\subsection{Chẩn đoán theo thành phần của pipeline thử đồ ảo}
+
+Các thí nghiệm chẩn đoán cô lập từng thành phần trong pipeline cho thấy lỗi có thể phát sinh ở cả bốn khâu đầu vào, mặt nạ, suy diễn và hậu xử lý. Ở khâu đầu vào, trong cặp \texttt{B-0038}, bộ phân đoạn SCHP LIP gán $82{,}6\%$ vùng giữa thân trên vào lớp \texttt{Dress}; khi quy tắc tách áo chỉ giữ lớp áo thân trên và áo khoác (lớp 5 và 7), phần cổ cao và vùng vải phía trên bị loại thành khoảng trắng ngay trước khi qua VAE. Cùng ảnh người, mặt nạ và seed 42, ảnh danh mục nguyên bản giữ được cổ cao còn bản đã tách tạo cổ khoét và lộ mảng trắng (Hình~\ref{fig:b0038_t074}, hàng trên). Trên phép thử tách áo danh mục gồm 24 lượt sinh (12 cặp chạy hai seed), tỷ lệ ảnh TB/Y sau rà soát giảm từ $9/24$ xuống $7/24$ (cứu 3 lượt, xấu đi 1 lượt), song tín hiệu cải thiện chưa lặp đều qua cả hai seed.
+
+Ở khâu mặt nạ và tiền xử lý người mẫu, trong cặp \texttt{T-074}, trên tổng số $4.157$ điểm ảnh viền ren được đánh dấu, mặt nạ gốc chỉ che $1.306$ điểm ảnh ($31{,}42\%$), để lộ $2.851$ điểm ảnh ren ngay phía trên quần đi vào ảnh trước VAE và giữ tín hiệu không thay đổi ở kênh mặt nạ. Khi mở đúng phần bị sót, 41 ô mặt nạ tiềm ẩn đổi trạng thái và số điểm ảnh ren lộ về $0$, giúp viền ren giảm rõ ở seed 42 (Hình~\ref{fig:b0038_t074}, hàng dưới) và giảm nhẹ ở seed 137. Ngược lại, ca đối chứng \texttt{T-068} cho thấy mặt nạ mặc định đã che $88{,}59\%$ vùng cổ ren được đánh dấu nhưng seed 42 vẫn sinh lại viền cổ dạng ren, chứng tỏ không thể quy toàn bộ lỗi sót áo cũ cho việc mặt nạ che thiếu. Đối với lỗi độ dài, lượt kiểm lại nới mặt nạ hông (Bảng~\ref{tab:v3_mask_visual}) cho thấy \texttt{T-011} cải thiện gấu ở cả hai seed nhưng \texttt{T-052} bị kéo dài quá mức khi nới cưỡng bức.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth,height=0.42\textheight,keepaspectratio]{Hinhve/fig25_vton_b0038_t074.png}
+    \caption{Đối chiếu mất vùng cổ do tách áo ở \texttt{B-0038} (hàng trên) và giảm viền ren cũ khi mở đúng vùng mặt nạ ở \texttt{T-074}, seed 42 (hàng dưới)}
+    \label{fig:b0038_t074}
+\end{figure}
+
+Ở khâu cấu hình suy diễn và theo dõi độ sáng qua các mốc, khi giữ $g = 2{,}5$ và đặt nửa áo của 4 kênh nhiễu tiềm ẩn về 0 tại đầu vào UNet nhánh vô điều kiện (unconditional branch) trên 8 ca thăm dò, có $3/8$ ca giảm $\Delta E_{00}$ (rõ nhất là \texttt{B-0019}: $27{,}81 \to 15{,}69$) và $5/8$ ca tăng $\Delta E_{00}$ (\texttt{B-0081}: $16{,}64 \to 27{,}95$). Do cả hai nhánh CFG đều nhận trạng thái nhiễu nửa áo, phần tín hiệu chung giữa hai dự đoán có thể bị triệt tiêu trong hiệu CFG; tuy nhiên tỷ lệ 3 giảm và 5 tăng cho thấy chưa đủ căn cứ kết luận tín hiệu áo luôn bị triệt tiêu, đồng thời việc đặt 0 có nguy cơ đưa nhánh vô điều kiện ra ngoài phân bố (out-of-distribution -- OOD). Riêng ở ca sai màu \texttt{B-0081}, Bảng~\ref{tab:b0081_l_trace} theo dõi độ sáng $L^*$ vùng áo qua năm mốc quan sát: áo mẫu gần như giữ nguyên độ sáng sau bước VAE mã hóa ($93{,}87 \to 93{,}57\,L^*$, tương đồng $\Delta E_{00}$ trung vị $0{,}31$ khi kiểm tra khứ hồi VAE trên 63 áo ở W09), trong khi nửa ảnh người từ dự đoán ảnh sạch $\hat{x}_0$ đã giảm mạnh xuống $71{,}57\,L^*$ ngay tại lượt DDIM thứ 15. Dữ kiện này định vị sai lệch sáng lớn đã xuất hiện ở phía người sau bước mã hóa áo đầu vào, còn việc tách riêng vai trò giữa UNet, bộ lập lịch và VAE giải mã nửa người cần thêm đối chứng trên cặp paired.
+
+\begin{table}[htbp]
+\centering
+\caption{Theo dõi độ sáng $L^*$ vùng áo của ca \texttt{B-0081} qua các mốc suy luận}
+\label{tab:b0081_l_trace}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{5.5cm}|c|X|}
+\hline
+\textbf{Điểm quan sát trên pipeline CatVTON} & \textbf{$L^*$ vùng áo} & \textbf{Nhận xét định vị sai lệch} \\
+\hline
+Áo mẫu đã chuẩn hóa đầu vào & 93,87 & Mốc độ sáng trắng gốc của áo mẫu. \\
+\hline
+Giải mã đúng latent áo truyền vào UNet & 93,57 & Chỉ lệch $0{,}30\,L^*$; bước VAE mã hóa áo gần như giữ nguyên độ sáng. \\
+\hline
+Nửa người từ dự đoán $\hat{x}_0$ ở lượt DDIM thứ 15 & 71,57 & Sai lệch lớn ($-22{,}0\,L^*$) đã xuất hiện ở phía người tại mốc quan sát đầu tiên. \\
+\hline
+Nửa người từ dự đoán $\hat{x}_0$ ở lượt DDIM thứ 30 & 69,75 & Độ sáng vùng áo trên nửa người tiếp tục giữ ở mức xám tối. \\
+\hline
+Ảnh người đầu ra cuối (sau 50 bước) & 70,09 & Trạng thái xám hóa được giữ đến ảnh đầu ra. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Về hiện tượng mất chi tiết và nghịch lý của chỉ số màu đơn lẻ, hai ca \texttt{B-0029} và \texttt{B-0019} (Hình~\ref{fig:b0029_b0019}) cho thấy tái tạo áo mẫu và chuyển chi tiết lên thân người là hai cơ chế khác nhau. Ở \texttt{B-0029}, chữ \texttt{GANT} và vòng chữ nhỏ phía trên vẫn đọc được sau VAE và trong nửa áo của dự đoán sạch ở bước 50, nhưng chữ nhỏ bị biến dạng khi vẽ lên nửa người; khi hạ guidance từ $2{,}5$ xuống $1{,}0$, vòng chữ mờ đi rõ rệt dù $\Delta E_{00}$ toàn vùng lại cải thiện từ $11{,}15$ xuống $7{,}16$, chứng tỏ không thể dùng riêng điểm màu để đánh giá mức độ giữ chữ. Ở \texttt{B-0019}, độ chênh $L^*$ giữa dải sọc sáng và tối là $52{,}24$ ở áo mẫu chuẩn hóa và $52{,}08$ sau VAE, nhưng bị nén xuống $21{,}51$ trên ảnh sinh mặc định; can thiệp CFG 4 kênh nâng độ chênh lên $37{,}25$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth,height=0.42\textheight,keepaspectratio]{Hinhve/fig26_vton_b0029_b0019.png}
+    \caption{Theo dõi chữ in ở \texttt{B-0029} (hàng trên) và độ tương phản dải sọc ở \texttt{B-0019} (hàng dưới) qua VAE, bước suy luận và thay đổi cấu hình CFG}
+    \label{fig:b0029_b0019}
+\end{figure}
+
+Đối với lỗi chọn vùng lấy màu ở nhánh hậu xử lý IS-Net (Nhóm B, Bảng~\ref{tab:v3_isnet_gates}), ca áo thun trắng in hình \texttt{B-0042} (Hình~\ref{fig:b0042_isnet}) minh họa trực tiếp rủi ro khi thay mặt nạ lấy màu của V3 bằng IS-Net. Trong ca này, mặt nạ IS-Net loại bỏ gần như toàn bộ phần vải trắng thân áo và giữ lại vùng họa tiết, làm độ sáng $L^*$ trung vị của vùng tham chiếu lấy màu giảm từ $93{,}92$ xuống $60{,}25$, khiến V3 kéo thân áo trắng trên ảnh người sang màu xám. Vì mặt nạ tham chiếu dùng để tính chỉ số ở ca này cũng bỏ phần lớn vải trắng, $\Delta E_{00}$ giảm từ $24{,}68$ xuống $4{,}38$ dù màu thân áo nhìn bằng mắt xấu đi rõ rệt, củng cố quyết định kết hợp chấm mù thị giác, kiểm tra trực quan và giữ V3 mặc định.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth,height=0.30\textheight,keepaspectratio]{Hinhve/fig27_vton_b0042_isnet.png}
+    \caption{Đối chiếu ca \texttt{B-0042} gồm ảnh áo gốc, vùng lấy màu của V3, vùng lấy màu của IS-Net và hai ảnh đầu ra tương ứng ($L^*$ vùng tham chiếu giảm từ 93,92 xuống 60,25 làm thân áo trắng bị kéo xám)}
+    \label{fig:b0042_isnet}
+\end{figure}
+
+Đối với các lỗi còn lại trên tập con 0b (Hình~\ref{fig:mask_compare}), mẫu \texttt{T-018} vẫn sinh thành áo tròng đầu ở cả hai mặt nạ và cả hai seed. Các kết quả chẩn đoán trên mô tả đúng phạm vi các ca và can thiệp đã đối chứng; không suy diễn tỷ lệ nguyên nhân của toàn bộ tập lỗi từ các ca ví dụ, và việc quy phần lỗi còn lại cho giới hạn kiến trúc mô hình nền tảng cần thêm các phép đối chứng tách biệt độc lập giữa đầu vào, mặt nạ và cấu hình suy diễn.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth,height=0.40\textheight,keepaspectratio]{Hinhve/fig24_vton_mask_comparison.png}
+    \caption{Đối chiếu ảnh người, áo mẫu và kết quả gấu áo giữa mặt nạ gốc và mặt nạ nới trên tập con 0b (DDIM 50 bước, guidance 2,5, FP16, seed 42; thứ tự cột: ảnh người -- áo mẫu -- V3 mặt nạ gốc -- V3 mặt nạ nới)}
+    \label{fig:mask_compare}
+\end{figure}

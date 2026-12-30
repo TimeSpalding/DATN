@@ -1,0 +1,40 @@
+\chapter*{PHỤ LỤC}
+\phantomsection
+\addcontentsline{toc}{chapter}{PHỤ LỤC}
+\markboth{PHỤ LỤC}{}
+
+\phantomsection
+\addcontentsline{toc}{section}{Phụ lục A. Cài đặt}
+\section*{Phụ lục A. Cài đặt}
+
+Quá trình triển khai hệ thống yêu cầu cấu hình các biến môi trường theo tệp mẫu \texttt{.env.example}, khởi động cụm dịch vụ bằng Docker Compose, thực thi sổ tay suy luận GPU trên Kaggle Tesla T4 và gán biến \texttt{CATVTON\_SERVICE\_URL} trỏ tới điểm cuối \texttt{/api/tryon} của phiên GPU đang hoạt động. Chi tiết tuần tự các bước khởi chạy được mô tả tại Mục~\ref{sec:deploy_env}.
+
+\phantomsection
+\addcontentsline{toc}{section}{Phụ lục B. Giao diện API}
+\section*{Phụ lục B. Giao diện API}
+
+Phân hệ thử đồ ảo cung cấp các điểm cuối chính gồm \texttt{POST /\allowbreak visual-\allowbreak search/\allowbreak v1/\allowbreak tryon} để khởi tạo tác vụ thử đồ, \texttt{GET /\allowbreak visual-\allowbreak search/\allowbreak v1/\allowbreak tryon/\allowbreak jobs/\allowbreak \{jobId\}} để truy vấn trạng thái xử lý, cùng \texttt{GET}/\texttt{DELETE /\allowbreak visual-\allowbreak search/\allowbreak v1/\allowbreak tryon/\allowbreak history} để quản lý lịch sử theo tài khoản người dùng. Lược đồ dữ liệu, tham số yêu cầu và định dạng phản hồi được đặc tả đầy đủ tại Mục~\ref{sec:database_api}.
+
+\phantomsection
+\addcontentsline{toc}{section}{Phụ lục C. Thực nghiệm thử đồ}
+\section*{Phụ lục C. Thực nghiệm thử đồ}
+
+Tập dữ liệu kiểm thử và giao thức đánh giá cho bài toán thử đồ ảo được trình bày tại Mục~\ref{sec:data_prep} và Mục~\ref{sec:exp_design}. Các bảng số liệu đối chứng giữa CatVTON gốc và mô-đun hậu xử lý V3, đối chứng với hai biến thể LoRA, kết quả chấm thị giác và kiểm chứng nới mặt nạ theo phom dáng được báo cáo chi tiết tại Mục~\ref{sec:vton_results}.
+
+\phantomsection
+\addcontentsline{toc}{section}{Phụ lục D. Phiên bản mã nguồn và công việc}
+\section*{Phụ lục D. Phiên bản mã nguồn và công việc}
+
+Bảng phân công công việc giữa các thành viên được trình bày ở phần đầu quyển báo cáo. Kho mã nguồn chính thức của đề tài được lưu trữ tại \url{https://github.com/TimeSpalding/DATN} (nhánh \texttt{main}, thẻ phát hành hoàn thiện \texttt{v1.2.0} tại commit \texttt{af1ef41}, tổng hợp đầy đủ mã nguồn tìm kiếm kết hợp, sổ tay DDIM 50 bước + V3 tại \texttt{backend-\allowbreak ai/\allowbreak notebooks/\allowbreak catvton-\allowbreak api-\allowbreak server.\allowbreak ipynb}, thư mục sổ tay thực nghiệm \texttt{backend-\allowbreak ai/\allowbreak notebooks/\allowbreak experiments/} và kho minh chứng); các phép đo phát triển trước đó đối chiếu tại mốc commit \texttt{9177351} trên nhánh \texttt{main} với kết quả kiểm thử được ghi kèm mốc đo tương ứng.
+
+Đối với dữ liệu đối chứng truy xuất độc lập, báo cáo phương pháp và kết quả chi tiết nằm tại tệp \texttt{benchmarks/\allowbreak hm\_independent\_300/\allowbreak BAO\_CAO\_BENCHMARK\_DOC\_LAP\_300.\allowbreak md}. Tập dữ liệu nguồn H\&M~\cite{hm2022recommendations} được đọc từ \texttt{raw/articles.csv}, sau đó kịch bản \texttt{build\_ground\_truth.\allowbreak py} tạo tệp \texttt{hm\_ground\_truth.\allowbreak csv}, kịch bản \texttt{prepare\_hm\_300.\allowbreak py} khởi tạo bộ truy vấn và kịch bản \texttt{run\_hm\_300.py} thực thi phép đo. Để tái lập kết quả tại Bảng~\ref{tab:bench_300}, cần sử dụng các thư mục \texttt{semantic/\allowbreak baseline\_pure\_vector\_20261215}, \texttt{semantic/\allowbreak best\_20261215}, \texttt{composed/\allowbreak baseline\_legacy\_20261215} và \texttt{composed/\allowbreak best\_20261215} trong \texttt{benchmarks/\allowbreak hm\_independent\_300}; dữ liệu đối chứng tìm kiếm bằng ảnh nằm tại \texttt{benchmarks/\allowbreak visual\_search\_300/\allowbreak image} với hai thư mục \texttt{baseline\_v1\_20261215} và \texttt{current\_20261214}. Trong mỗi thư mục, tệp \texttt{rows.jsonl} lưu thứ hạng và kết quả chấm từng truy vấn, còn tệp \texttt{summary.json} lưu các chỉ số tổng hợp.
+
+\phantomsection
+\addcontentsline{toc}{section}{Phụ lục E. Minh chứng}
+\section*{Phụ lục E. Minh chứng}
+
+Các tệp minh chứng thực nghiệm cốt lõi của hệ thống gồm \texttt{Evidence/\allowbreak W04/\allowbreak metrics.\allowbreak csv}, \texttt{Evidence/\allowbreak W06/\allowbreak metrics.\allowbreak csv}, \texttt{Evidence/\allowbreak W10/\allowbreak w10-\allowbreak e2e-\allowbreak benchmark.\allowbreak json}, \texttt{Evidence/\allowbreak W10/\allowbreak kaggle-\allowbreak catvton-\allowbreak benchmark.\allowbreak json}, \texttt{Evidence/\allowbreak vton\_\allowbreak v3\_\allowbreak control\_\allowbreak benchmark/\allowbreak summary.\allowbreak json} (kèm \texttt{per\_\allowbreak pair.\allowbreak csv}), \texttt{Evidence/\allowbreak vton\_\allowbreak e2e\_\allowbreak gpu/\allowbreak vton\_\allowbreak e2e\_\allowbreak gpu\_\allowbreak results.\allowbreak json} (kèm 3 ảnh PNG đầu--cuối thực tế thu từ Kaggle GPU Tesla T4), và \texttt{step6\_\allowbreak lora\_\allowbreak reuse\_\allowbreak summary.\allowbreak json} (lưu trong gói kết quả thực nghiệm Kaggle ngoài kho git).
+
+Minh chứng bổ sung cho phân hệ tìm kiếm đa phương thức được lưu tại \texttt{benchmarks/\allowbreak semantic\_search/\allowbreak results.\allowbreak json}, \texttt{holdout\_summary.\allowbreak json}, \texttt{benchmarks/\allowbreak image\_search/\allowbreak summary.\allowbreak json}, \texttt{runtime.json}, \texttt{benchmarks/\allowbreak composed\_search/\allowbreak catalog\_combinations\_results.\allowbreak json}, \texttt{catalog\_color\_release\_baseline\_results.\allowbreak json}, \texttt{catalog\_rank\_results.\allowbreak json} và \texttt{Evidence/\allowbreak composed\_search\_live\_recheck.\allowbreak json}. Minh chứng đối chứng xử lý tổ hợp độc lập với danh mục hệ thống nằm tại \texttt{Evidence/\allowbreak fashioniq\_constraints/\allowbreak results.\allowbreak json}, lưu kèm truy vấn, nhãn ảnh, mã băm SHA-256 của đầu vào và thứ tự kết quả của hai phương án.
+
+Minh chứng bổ sung cho phân hệ thử đồ ảo nằm trong thư mục \texttt{Evidence/\allowbreak catvton\_diagnosis/\allowbreak bon\_nhom\_loi/} (gồm giao thức, phân tích cơ chế, phiếu chấm theo cặp, thư mục kiểm chứng nới mặt nạ \texttt{blazer\_\allowbreak do\_\allowbreak dai\_\allowbreak 0b/\allowbreak tong\_\allowbreak hop.\allowbreak json}, cùng đối chứng nhánh IS-Net và hai cổng bảo vệ tại \texttt{kiem\_\allowbreak tra\_\allowbreak vung\_\allowbreak lay\_\allowbreak mau/\allowbreak cong\_\allowbreak vung\_\allowbreak ao\_\allowbreak sinh/\allowbreak tong\_\allowbreak hop.\allowbreak json} và \texttt{mau\_\allowbreak 100\_\allowbreak unpaired/\allowbreak tong\_\allowbreak hop\_\allowbreak dinh\_\allowbreak luong.\allowbreak json}).

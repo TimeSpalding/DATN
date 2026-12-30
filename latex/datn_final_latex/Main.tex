@@ -1,0 +1,256 @@
+\documentclass[a4paper,12pt,twoside,openany]{report}
+
+% ==================== PAGE GEOMETRY ====================
+\usepackage[top=2.5cm, bottom=2.5cm, inner=3cm, outer=2cm, headheight=18pt]{geometry}
+
+% ==================== ENCODING & FONTS ====================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{vietnam}
+\usepackage{times}
+\usepackage{scrextend}
+\usepackage{anyfontsize}
+\changefontsizes{13pt}
+
+% ==================== LINE & PARAGRAPH SPACING ====================
+\usepackage{setspace}
+\setstretch{1.25}
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{15pt}
+\usepackage{indentfirst}
+\raggedbottom
+
+% ==================== FLOAT & TABLE SPACING ====================
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.05}
+\renewcommand{\floatpagefraction}{0.85}
+\setcounter{topnumber}{4}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+% ==================== CORE PACKAGES ====================
+\usepackage{graphicx}
+\graphicspath{{Hinhve/}}
+\usepackage{booktabs}
+\usepackage{longtable}
+\setlength{\LTpre}{8pt}
+\setlength{\LTpost}{8pt}
+\setlength{\LTcapwidth}{\textwidth}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{float}
+\usepackage{pdflscape}
+\usepackage{listings}
+
+% ==================== URL & LINE BREAKING ====================
+\usepackage{xurl}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do_\do.\do=\do?\do\&\do:}
+\Urlmuskip=0mu plus 1mu
+\tolerance=1000
+\emergencystretch=24pt
+
+% ==================== LISTS ====================
+\usepackage{enumitem}
+\setlist{topsep=2pt, partopsep=0pt, itemsep=2pt, parsep=0pt, leftmargin=1.8em}
+\setlist[itemize,1]{label=\textbullet}
+\setlist[itemize,2]{label=--}
+\setlist[enumerate,1]{label=\arabic*.}
+\setlist[enumerate,2]{label=\alph*)}
+
+% ==================== CAPTIONS & NUMBERING ====================
+\usepackage{chngcntr}
+\counterwithout{figure}{chapter}
+\counterwithout{table}{chapter}
+\usepackage[font=small,labelfont=bf,labelsep=period,skip=4pt]{caption}
+\usepackage{subcaption}
+
+% ==================== HEADINGS & TOC ====================
+\usepackage{titlesec}
+\usepackage{titletoc}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\renewcommand{\chaptername}{Chương}
+\renewcommand{\contentsname}{MỤC LỤC}
+\renewcommand{\listfigurename}{DANH SÁCH HÌNH VẼ}
+\renewcommand{\listtablename}{DANH SÁCH BẢNG}
+\renewcommand{\bibname}{TÀI LIỆU THAM KHẢO}
+
+\renewcommand{\thechapter}{\Roman{chapter}}
+\renewcommand{\thesection}{\arabic{chapter}.\arabic{section}}
+\renewcommand{\thesubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesubsubsection}{\arabic{chapter}.\arabic{section}.\arabic{subsection}.\arabic{subsubsection}}
+
+\titleformat{\chapter}[hang]{\centering\fontsize{16pt}{20pt}\selectfont\bfseries}{CHƯƠNG \thechapter.\ }{0pt}{}
+\titleformat{name=\chapter,numberless}[hang]{\centering\fontsize{16pt}{20pt}\selectfont\bfseries}{}{0pt}{}
+\titlespacing*{\chapter}{0pt}{-15pt}{18pt}
+
+\titleformat{\section}[hang]{\fontsize{14pt}{17pt}\selectfont\bfseries}{\thesection\ \ }{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{6pt}
+
+\titleformat{\subsection}[hang]{\fontsize{13pt}{16pt}\selectfont\bfseries}{\thesubsection\ \ }{0pt}{}
+\titlespacing*{\subsection}{0pt}{8pt}{6pt}
+
+\titleformat{\subsubsection}[hang]{\fontsize{13pt}{16pt}\selectfont\bfseries\itshape}{\thesubsubsection\ \ }{0pt}{}
+\titlespacing*{\subsubsection}{0pt}{6pt}{6pt}
+
+\titlecontents{chapter}
+  [0cm]
+  {\bfseries\vspace{6pt}}
+  {CHƯƠNG \thecontentslabel.\ }
+  {}
+  {\titlerule*[0.3pc]{.}\contentspage}
+
+\titlecontents{section}
+  [0.5cm]
+  {\vspace{2pt}}
+  {\thecontentslabel\ \ }
+  {}
+  {\titlerule*[0.3pc]{.}\contentspage}
+
+\titlecontents{subsection}
+  [1.2cm]
+  {\vspace{1pt}}
+  {\thecontentslabel\ \ }
+  {}
+  {\titlerule*[0.3pc]{.}\contentspage}
+
+\titlecontents{figure}
+  [0cm]
+  {\vspace{2pt}}
+  {Hình~\thecontentslabel.\ }
+  {}
+  {\titlerule*[0.3pc]{.}\contentspage}
+
+\titlecontents{table}
+  [0cm]
+  {\vspace{2pt}}
+  {Bảng~\thecontentslabel.\ }
+  {}
+  {\titlerule*[0.3pc]{.}\contentspage}
+
+% ==================== HEADERS & FOOTERS ====================
+% Xóa toàn bộ tiêu đề đầu trang (header), chân trang (footer) và đường kẻ ngang;
+% chỉ giữ duy nhất số trang ở lề dưới để trang in gọn gàng.
+\usepackage{fancyhdr}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\fontsize{12pt}{14pt}\selectfont \thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+\fancypagestyle{mainstyle}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\fontsize{12pt}{14pt}\selectfont \thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+}
+
+\renewcommand{\chaptermark}[1]{}
+\renewcommand{\sectionmark}[1]{}
+
+% ==================== BIBLIOGRAPHY ====================
+\usepackage[backend=biber,style=ieee,sorting=none]{biblatex}
+\addbibresource{Bib/Tai_lieu_tham_khao.bib}
+
+% ==================== HYPERREF ====================
+\usepackage[plainpages=false,pdfpagelabels,hidelinks]{hyperref}
+\usepackage[all]{hypcap}
+\let\oldtextunderscore\_
+\renewcommand{\_}{\oldtextunderscore\texorpdfstring{\discretionary{}{}{}}{}}
+\hypersetup{
+  pdftitle={Xây dựng ứng dụng web quản lý cửa hàng quần áo tích hợp tìm kiếm đa phương thức và thử đồ ảo},
+  pdfauthor={Nhóm 8 -- Hội đồng Đồ án 11}
+}
+
+% ==================== LISTINGS SETTINGS ====================
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  columns=flexible
+}
+
+% ==================== DOCUMENT BODY ====================
+\begin{document}
+
+% Covers: Bia_ngoai la bia mem in roi (trang le); Bia_lot la trang dau tien cua ruot quyen (trang le i, lech phai khoi gay)
+\hypersetup{pageanchor=false}
+\input{Bia/Bia_ngoai}
+\newpage
+
+% Front matter (Roman numerals starting from Bia_lot = i [an so], De_cuong = ii, ...)
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\setcounter{page}{1}
+\pagestyle{plain}
+
+\input{Bia/Bia_lot}
+\newpage
+\input{Bia/De_cuong}
+\newpage
+\input{Bia/Phan_cong}
+\newpage
+\input{Bia/Loi_cam_on}
+\newpage
+\input{Bia/Nhan_xet_GVHD}
+\newpage
+\input{Bia/Nhan_xet_GVPB}
+\newpage
+
+\tableofcontents
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH SÁCH HÌNH VẼ}
+\listoffigures
+\clearpage
+
+\phantomsection
+\addcontentsline{toc}{chapter}{DANH SÁCH BẢNG}
+\listoftables
+\clearpage
+
+\input{Chuong/0_Thuat_ngu_viet_tat}
+\clearpage
+
+% Main matter (Arabic numerals starting at Mo dau = 1)
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\pagestyle{mainstyle}
+
+\input{Chuong/0_Mo_dau}
+\input{Chuong/1_Gioi_thieu}
+\input{Chuong/2_Co_so_ly_thuyet}
+\input{Chuong/3_Phan_tich_va_phuong_phap}
+\input{Chuong/4_Thiet_ke_he_thong}
+\input{Chuong/5_Cai_dat_va_thuc_nghiem}
+\input{Chuong/6_Ket_luan}
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{TÀI LIỆU THAM KHẢO}
+\markboth{TÀI LIỆU THAM KHẢO}{}
+\printbibliography[title={TÀI LIỆU THAM KHẢO}]
+
+\clearpage
+\input{Chuong/Phu_luc}
+
+\end{document}

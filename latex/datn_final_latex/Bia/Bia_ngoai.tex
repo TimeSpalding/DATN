@@ -1,0 +1,60 @@
+\thispagestyle{empty}
+\begingroup
+\setstretch{1.0}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\begin{tikzpicture}[remember picture, overlay]
+  % Khung gáy bên trái (x: 0.8cm .. 2.2cm)
+  \draw[line width=0.8pt]
+    ($(current page.north west) + (0.8cm,-1.5cm)$) rectangle
+    ($(current page.south west) + (2.2cm,1.5cm)$);
+
+  % Nội dung gáy xoay theo chiều kim đồng hồ (từ trên xuống dưới), giữ lề 0.6cm trong khung gáy
+  \node[rotate=-90, anchor=west, font=\fontsize{8pt}{9.5pt}\selectfont]
+    at ($(current page.north west) + (1.5cm,-2.1cm)$)
+    {NHÓM: 8 -- HỘI ĐỒNG ĐỒ ÁN 11; LÊ NHƯ TÙNG -- NGUYỄN ĐÌNH TIẾN};
+
+  \node[rotate=-90, anchor=east, font=\fontsize{7.8pt}{9.5pt}\selectfont]
+    at ($(current page.north west) + (1.5cm,-27.6cm)$)
+    {XÂY DỰNG ỨNG DỤNG WEB QUẢN LÝ CỬA HÀNG QUẦN ÁO TÍCH HỢP TÌM KIẾM ĐA PHƯƠNG THỨC VÀ THỬ ĐỒ ẢO};
+
+  % Khung bìa chính dịch phải khỏi gáy (x: 2.6cm .. 19.5cm)
+  \draw[line width=1.2pt]
+    ($(current page.north west) + (2.6cm,-1.5cm)$) rectangle
+    ($(current page.south east) + (-1.5cm,1.5cm)$);
+\end{tikzpicture}
+
+\vspace*{-0.3cm}
+{\centering
+  {\fontsize{13pt}{15pt}\selectfont\bfseries HỌC VIỆN CÔNG NGHỆ BƯU CHÍNH VIỄN THÔNG}\\[2pt]
+  {\fontsize{14pt}{16pt}\selectfont\bfseries KHOA CÔNG NGHỆ THÔNG TIN 1}\\[-5pt]
+  \rule{5.2cm}{0.6pt}\par}
+
+\vspace{3.0cm}
+{\centering
+  {\fontsize{22pt}{26pt}\selectfont\bfseries ĐỒ ÁN}\\[8pt]
+  {\fontsize{20pt}{24pt}\selectfont\bfseries TỐT NGHIỆP ĐẠI HỌC}\par}
+
+\vspace{1.8cm}
+{\centering
+  \begin{minipage}{0.9\textwidth}
+    \centering
+    {\fontsize{14pt}{19pt}\selectfont\bfseries
+      ``XÂY DỰNG ỨNG DỤNG WEB QUẢN LÝ CỬA HÀNG QUẦN ÁO TÍCH HỢP TÌM KIẾM ĐA PHƯƠNG THỨC VÀ THỬ ĐỒ ẢO''}
+  \end{minipage}\par}
+
+\vspace{2.8cm}
+\hspace*{1.8cm}
+\begin{tabular}{@{}ll@{}}
+  \textbf{\textit{Sinh viên thực hiện:}} & -- Lê Như Tùng (B22DCKH114) \\[4pt]
+                                          & -- Nguyễn Đình Tiến (B22DCKH108) \\[12pt]
+  \textbf{\textit{Giảng viên hướng dẫn:}} & TS. Nguyễn Tất Thắng \\
+\end{tabular}
+
+\vfill
+{\centering
+  {\fontsize{13pt}{16pt}\selectfont Hà Nội \hspace{0.3em} 2026}\par}
+\vspace*{0.4cm}
+
+\endgroup

@@ -1,0 +1,82 @@
+\chapter{KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN}
+
+\section{Đối chiếu kết quả với mục tiêu}
+
+Bảng~\ref{tab:final_objectives} tổng hợp kết quả thực hiện đối chiếu với các mục tiêu đã đặt ra theo cấu hình bàn giao và điều kiện đo thực tế. Các số liệu đạt được ở những cấu hình hoặc tập dữ liệu khác được ghi rõ phạm vi nhằm đảm bảo tính minh bạch khi đánh giá.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{4.0cm}|>{\raggedright\arraybackslash}p{4.6cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-11.5cm-8\tabcolsep-5\arrayrulewidth\relax}|}
+\caption{Mục tiêu, kết quả đo và trạng thái của hệ thống bàn giao}\label{tab:final_objectives}\\
+\hline
+\textbf{Mục tiêu} & \textbf{Kết quả} & \textbf{Phạm vi đánh giá} & \textbf{Trạng thái} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\textit{(Tiếp theo Bảng~\ref{tab:final_objectives})}}\\
+\hline
+\textbf{Mục tiêu} & \textbf{Kết quả} & \textbf{Phạm vi đánh giá} & \textbf{Trạng thái} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+Recall@10 $>$ 80\% trên DeepFashion & Chưa đo trên tập DeepFashion. & Thử nghiệm danh mục sử dụng dữ liệu của hệ thống. & Chưa đánh giá. \\
+\hline
+Recall@1 $\ge$ 40\%; mAP $\ge$ 0,35 ở lượt 108 truy vấn & Recall@1 đạt 75,00\%; mAP đạt 0,3116 ở cấu hình $N = 50$. & Bộ 108 truy vấn trên kho 1.000 sản phẩm; kết quả trên 300 truy vấn báo riêng tại Bảng~\ref{tab:bench_300}. & Đạt Recall@1; chưa đạt mAP. \\
+\hline
+Tìm kiếm văn bản dưới 200 ms & p50 đạt 400,75 ms; p95 đạt 638,82 ms. & Bản tìm kiếm ngữ nghĩa đề xuất; API cục bộ, 300 truy vấn, kho 11.028 ảnh. & Chưa đạt. \\
+\hline
+Tìm kiếm bằng ảnh dưới 500 ms & p50 đạt 268,06 ms; p95 đạt 324,54 ms. & Bản V2 trên 300 truy vấn ảnh biến đổi, gồm tuyến vùng cắt và toàn ảnh. & Đạt ở lượt đối chứng 300 truy vấn. \\
+\hline
+Qdrant dưới 100 ms & Chưa có phép đo cách ly Qdrant trên quy mô bàn giao. & Số đo API đầu--cuối và phép đo trên bộ nhớ ở các phạm vi khác. & Chưa xác minh. \\
+\hline
+Thời gian thử đồ không quá 60 giây & DDIM 50 bước có trung vị suy diễn 106--115 s; DPM++ 20 bước đạt trung bình 54,37 s (25 cặp). & Phép đo tại GPU và phép đo E2E thật qua Docker, RabbitMQ và Tesla T4 (3 cặp \texttt{upper} tuần tự, trung vị worker 114,96 s, trung vị E2E 115,18 s). & Chưa đạt ở cấu hình DDIM 50 bước. \\
+\hline
+VRAM đỉnh không quá 14 GB & 6,26 GB (ablation đơn lẻ) / 4,32 GB (ổn định 25 cặp) ở FP16 trên Tesla T4. & Đo với cấu hình đối chiếu DPM++ 20 bước và các đợt chạy ổn định FP16. & Đạt ở cấu hình đã đo. \\
+\hline
+Chất lượng thử đồ & 35/100 $\to$ 34/100 ảnh TB/Y; V3 giảm $\Delta E_{00}$ ở 11/100 cặp. & 100 cặp ghép khác cặp VITON-HD; FID chưa đo. & Giảm sai lệch màu ở nhóm kích hoạt. \\
+\hline
+An toàn tệp tải lên và kiểm thử tự động & Mốc W09: 39/39 JUnit, 11/11 \texttt{pytest}, 13/13 tình huống FastAPI; tại \texttt{v1.2.0} (\texttt{af1ef41}): 99 phương thức JUnit Java và 96 ca \texttt{pytest} Python (81 hàm). & Kiểm thử tự động toàn bộ bảo mật, tìm kiếm, hàng đợi, nghiệp vụ và khởi chạy Docker Compose. & Đạt trên bộ ca kiểm thử. \\
+\hline
+Luồng nghiệp vụ và thử đồ bất đồng bộ & Đã kiểm thử đơn hàng, API quản trị và hàng đợi; giao diện ghi nhận trên bản cục bộ. & Xác minh E2E thật 3/3 cặp \texttt{upper} qua Java API (HTTP 202), RabbitMQ, FastAPI worker, Tesla T4 (DDIM 50 bước + V3) và MinIO (PNG 768$\times$1024, chặn 401, trung vị E2E 115,18 s); tải 12 yêu cầu đồng thời dùng GPU giả lập. & Đã xác minh E2E (GPU thật 3/3 tuần tự; tải đồng thời giả lập 12/12). \\
+\end{longtable}
+\endgroup
+
+\section{Đóng góp chính và kết luận}
+
+Nhóm thực hiện đã xây dựng cơ chế bảo toàn quan hệ giữa các thuộc tính trong từng vế của truy vấn kết hợp, triển khai đường tìm kiếm theo vùng trang phục (crop-based branch) và xác định điều kiện định tuyến trở về toàn ảnh (fallback). Trên mô-đun thử đồ ảo, đề tài xây dựng quy trình chẩn đoán lỗi theo đầu vào, mặt nạ và cấu hình suy diễn, đồng thời kiểm chứng hiệu quả của bước hậu xử lý màu V3 bằng phép so ghép cặp (paired comparison). Toàn bộ luồng thử đồ được vận hành bất đồng bộ qua hàng đợi RabbitMQ kèm theo dõi trạng thái tác vụ và kiểm soát quyền truy cập kết quả.
+
+Trên các bộ đối chứng 300 truy vấn (Bảng~\ref{tab:bench_300}), số truy vấn khớp ở hạng nhất tăng từ 70 lên 135 ở tìm kiếm ngữ nghĩa, từ 200 lên 241 ở tìm kiếm bằng ảnh và từ 127 lên 179 ở tìm kiếm kết hợp, song hành cùng mức cải thiện rõ rệt ở \texttt{Hit@5}, \texttt{Hit@10} và \texttt{MRR@10}, đặc biệt ở các nhóm loại trừ họa tiết và đổi hai thuộc tính. Phân vị p95 độ trễ API tìm kiếm ngữ nghĩa tăng lên $638{,}82$ ms do bước lọc chặt hơn, trong khi tìm kiếm kết hợp giảm p95 từ $934{,}08$ ms xuống $308{,}87$ ms.
+
+Đối với phân hệ thử đồ ảo, cấu hình bàn giao sử dụng CatVTON với mặt nạ mặc định và mô-đun V3 cho nhóm áo thân trên nhờ khả năng giảm sai lệch màu trên nhóm kích hoạt (tuy số lượng ảnh ở mức TB/Y toàn tập giảm từ 35 xuống 34 và CLIP-I trung bình giảm nhẹ từ $0{,}8213$ xuống $0{,}8180$; hai phiên bản LoRA được ghi nhận làm đối chứng thực nghiệm). Các thử nghiệm can thiệp mặt nạ vùng hông cho thấy cải thiện vị trí gấu ở $2/4$ áo blazer dài trên cả hai seed khi kiểm lại, song cả nhóm dài vẫn ghi nhận $8/8$ lượt ở mức TB/Y trước và sau khi nới, đồng thời gây kéo dài ngoài ý muốn với áo dáng ngắn; vì vậy mặt nạ mặc định được giữ nguyên trong phiên bản bàn giao. Bảng~\ref{tab:final_objectives} tóm tắt mức độ đáp ứng từng mục tiêu theo cấu hình và tập dữ liệu đo kiểm.
+
+\section{Hạn chế}\label{sec:limitations}
+
+Về chất lượng truy xuất, tập nhãn H\&M dùng để đánh giá hai chế độ có văn bản là nguồn đối chiếu độc lập với \texttt{metadata\_ai} nhưng chỉ liên kết được với $8.060/11.028$ ảnh trong kho và còn thiếu một số thuộc tính. Các câu truy vấn văn bản được xây dựng theo mẫu chuẩn hóa, còn phép đo tìm kiếm bằng ảnh kiểm tra khả năng truy hồi mã ảnh nguồn sau các phép biến đổi nên vẫn cần bổ sung ảnh chụp thực tế ngoài kho để đánh giá khả năng tìm sản phẩm tương tự. Đối chiếu chéo tại Bảng~\ref{tab:hm_agreement} cho thấy mức đồng thuận giữa \texttt{metadata\_ai} và nhãn H\&M đạt $82{,}10\%$ ở màu sắc ($6.564/7.995$), $80{,}97\%$ ở họa tiết ($5.894/7.279$), $73{,}75\%$ ở độ dài tay áo ($2.155/2.922$), $69{,}39\%$ ở danh mục ($5.175/7.458$) và $69{,}37\%$ ở giới tính ($5.548/7.998$). Sai lệch dự đoán danh mục là nguồn lỗi khả dĩ đối với các truy vấn không nêu rõ loại trang phục, song việc định lượng đóng góp riêng cần thí nghiệm thay nhãn độc lập. Các lượt đối chứng chính so sánh giữa các phiên bản hoàn chỉnh nên chưa tách riêng tác động của từng khâu lọc, định tuyến hoặc tái xếp hạng.
+
+Về chất lượng thử đồ ảo, các tập dữ liệu 0b, VITON-HD và tập mẫu khó có cách chọn cặp và giao thức riêng. Các lượt đối chiếu V3 và nới mặt nạ sử dụng mô hình thị giác chấm sàng lọc ẩn danh kết hợp rà soát trực tiếp bằng mắt của thành viên nhóm trên toàn bộ các cặp có thay đổi điểm ảnh (30 cặp ở bộ 0b và 10 cặp ở VITON-HD); một số phiếu sàng lọc ban đầu chưa lưu định danh mô hình chấm và chưa có hai người chấm mù độc lập song song để ước lượng mức đồng thuận trên trọn bộ 100 cặp. Thực nghiệm nới mặt nạ với bốn cặp blazer dài sử dụng hai seed cho mỗi cặp trên đơn vị cặp người--áo. Ngay cả khi màu trung vị được cải thiện qua V3, ảnh sinh vẫn có nguy cơ sai lệch kiểu dáng, mất biểu trưng hoặc nhòe họa tiết; việc cô lập hoàn toàn phần lỗi còn lại cho mô hình nền tảng đòi hỏi thêm đối chứng độc lập giữa đầu vào, mặt nạ và cấu hình suy diễn.
+
+Về mặt vận hành, cấu hình DDIM 50 bước phụ thuộc vào GPU rời và phiên dịch vụ Kaggle bên ngoài. Hàng đợi RabbitMQ giúp giảm thời gian giữ kết nối HTTP bằng cách trả \texttt{jobId} trong 129--612 ms trên 3 lượt E2E thực tế, với trung vị hoàn tất 3/3 cặp \texttt{upper} tuần tự đạt $115{,}18$ giây (chi phí hàng đợi và truy vấn trạng thái định kỳ 2 giây chiếm khoảng $1{,}3$--$2{,}3$ giây). Tuy nhiên, kịch bản tải đồng thời 12 yêu cầu trên Docker sử dụng dịch vụ GPU giả lập, nên hành vi hàng đợi dưới tải đồng thời thực tế trên GPU thật cần được theo dõi bổ sung.
+
+Về quản trị, dữ liệu và giao diện, các API giỏ hàng, đơn hàng và quản trị đã được kiểm thử tự động nhưng hệ thống chưa có báo cáo kiểm thử chấp nhận người dùng (UAT) cho toàn bộ luồng nghiệp vụ và chưa bổ sung ảnh giao diện quản trị đã xác thực. Ở lớp lưu trữ, cấu hình Docker Compose đã áp dụng chính sách chặn truy cập ẩn danh (\texttt{Deny}) cho nhánh \texttt{tryon/*} trên MinIO, tuy nhiên môi trường triển khai quy mô lớn vẫn nên tách bucket riêng và cấp URL có thời hạn (presigned URL) cho ảnh cá nhân. Cơ chế \texttt{Partial Indexing Guard} đã xử lý trường hợp tập chỉ mục gần rỗng nhưng quá trình chuyển đổi chỉ mục vẫn cần thêm cơ chế đối soát độ đầy đủ (index completeness reconciliation); ở giao diện, thao tác thêm vào giỏ từ màn hình kết quả thử đồ hiện tự động chọn biến thể còn hàng đầu tiên thay vì cho phép chọn trực tiếp kích cỡ và màu sắc ngay tại màn hình kết quả.
+
+\section{Hướng phát triển}
+
+\subsection{Kiểm định chất lượng tìm kiếm trực quan trên bản phát hành}
+
+Hệ thống cần được mở rộng tập kiểm thử với ảnh chụp thực tế ngoài kho danh mục và các câu truy vấn tiếng Việt tự nhiên không theo mẫu cố định. Bên cạnh đó, cần bổ sung gán nhãn thị giác độc lập cho nhóm ảnh nằm ngoài tập H\&M cũng như các trường hợp thiếu thuộc tính, đồng thời đo độ trễ hệ thống dưới tải đồng thời và tách biệt ảnh hưởng của bước cắt vùng khỏi bước tái xếp hạng.
+
+\subsection{Kiểm định thử đồ ảo ở cấu hình triển khai}
+
+Cần thực hiện phép đo trực tiếp bản triển khai thực tế với DDIM 50 bước và V3 xuyên suốt từ trình duyệt, hàng đợi đến máy chủ GPU, ghi nhận tách biệt thời gian chờ trong hàng đợi, thời gian suy diễn và thời gian hậu xử lý. Tập kiểm chứng cần được phân loại chi tiết theo kiểu áo, ưu tiên các trường hợp sinh sai phom, che khuất cổ tay và trang phục nhiều họa tiết.
+
+\subsection{Mở rộng phạm vi đánh giá thử đồ}
+
+Phạm vi đánh giá cần mở rộng sang các danh mục quần, chân váy, trang phục có họa tiết đa sắc và tư thế tay che khuất thân áo, đồng thời bổ sung người chấm độc lập để đo mức độ nhất quán trong đánh giá chất lượng thị giác.
+
+\subsection{Mở rộng vận hành và bảo mật}
+
+Ở tầng vận hành, hệ thống cần tách riêng bucket lưu trữ kết hợp đường dẫn có thời hạn (presigned URL) cho ảnh cá nhân của người dùng trên môi trường sản xuất, thực hiện kiểm thử chấp nhận người dùng (UAT) toàn luồng, đồng thời đo hiệu năng hàng đợi khi tải tăng cao để cấu hình số lượng tiến trình worker phù hợp với tài nguyên GPU thực tế.

@@ -1,0 +1,308 @@
+\chapter{PHÂN TÍCH YÊU CẦU, DỮ LIỆU VÀ PHƯƠNG PHÁP}
+\label{chap:analysis}
+
+\section{Phân tích yêu cầu hệ thống}
+
+\subsection{Tác nhân và ca sử dụng của hệ thống}
+
+Hệ thống phục vụ hai nhóm tác nhân (actor) người dùng chính cùng một tác nhân lập lịch nền (background scheduler) với các luồng nghiệp vụ tách biệt. Nhóm tác nhân thứ nhất là khách hàng, đại diện cho người dùng cuối trực tiếp trải nghiệm quy trình mua sắm trực tuyến, bao gồm tìm kiếm sản phẩm đa phương thức (văn bản, hình ảnh và tìm kiếm kết hợp), thử đồ ảo, quản lý giỏ hàng, đặt hàng và theo dõi lịch sử cá nhân. Nhóm tác nhân thứ hai là quản trị viên, đảm nhận vai trò điều hành nền tảng, bao gồm quản lý danh mục sản phẩm, quản lý đơn hàng và nạp dữ liệu kèm lập chỉ mục ảnh hàng loạt vào cơ sở dữ liệu vector. Bên cạnh đó, tác nhân hệ thống lập lịch vận hành định kỳ để dọn dẹp dữ liệu thử đồ quá hạn lưu trữ và đánh dấu các tác vụ treo. Chi tiết phân rã các ca sử dụng (Use Case) theo từng tác nhân được minh họa trên Hình~\ref{fig:usecase_actors}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Hinhve/fig08_usecase_detailed.png}
+    \caption{Biểu đồ ca sử dụng tổng quát của hệ thống theo các tác nhân}
+    \label{fig:usecase_actors}
+\end{figure}
+
+\subsection{Yêu cầu chức năng}
+
+Các yêu cầu chức năng cốt lõi cùng mô tả nghiệp vụ và tiêu chí nghiệm thu của toàn hệ thống được tổng hợp trong Bảng~\ref{tab:fr}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\caption{Yêu cầu chức năng của hệ thống}
+\label{tab:fr}
+\begin{tabular}{p{1.6cm}p{2.7cm}p{4.3cm}p{5.2cm}}
+\toprule
+\textbf{Mã} & \textbf{Tên yêu cầu} & \textbf{Mô tả} & \textbf{Tiêu chí nghiệm thu} \\
+\midrule
+FR-01 & Xác thực và phân quyền & Người dùng đăng nhập và truy cập các chức năng phù hợp với vai trò được cấp. & Đăng nhập hợp lệ được cấp JWT; refresh token lưu trong cookie \texttt{HttpOnly}; tài khoản thường bị từ chối khi gọi API quản trị. \\
+FR-02 & Quản lý sản phẩm & Quản trị viên quản lý danh sách sản phẩm và các biến thể trong danh mục. & Hỗ trợ thêm, chỉnh sửa và ngừng hiển thị sản phẩm; ảnh sản phẩm tải lên được lưu trữ trong MinIO. \\
+FR-03 & Tìm kiếm đa phương thức & Khách hàng tìm sản phẩm bằng ảnh, văn bản tiếng Việt hoặc kết hợp ảnh với mô tả. & Trả về danh sách sản phẩm xếp hạng theo đầu vào của từng chế độ; truy vấn tiếng Việt có dấu được dịch sang tiếng Anh bằng MarianMT. \\
+FR-04 & Thử đồ ảo & Khách hàng ghép thử ảnh sản phẩm lên ảnh cá nhân. & Trả về mã HTTP~202 kèm \texttt{jobId}; người dùng theo dõi trạng thái, nhận ảnh khi hoàn tất (\texttt{COMPLETED}) và xem lại trong lịch sử. \\
+FR-05 & Đặt hàng và tồn kho & Khách hàng thanh toán giỏ hàng với dữ liệu tồn kho chính xác. & Giao dịch ACID trừ đúng số lượng tồn kho và ngăn ngừa hiện tượng bán âm khi nhiều người dùng đặt hàng đồng thời. \\
+FR-06 & Tìm kiếm ảnh theo vùng cắt & Hệ thống tự phát hiện và cắt đúng món đồ cần tìm (hỗ trợ chỉ định \texttt{targetCategory}) trong ảnh phức tạp. & Khi có vùng cắt phù hợp, trích xuất vector bằng FashionCLIP và truy vấn Qdrant; tự chuyển sang toàn ảnh nếu thiếu vùng cắt hoặc số ứng viên dưới ngưỡng. \\
+FR-07 & Luồng mua sắm đầu--cuối & Khách hàng thao tác liền mạch từ tìm kiếm ảnh $\to$ xem sản phẩm $\to$ thử đồ $\to$ thêm vào túi $\to$ đặt hàng. & Nút thử trực tuyến ở \texttt{ProductDetail} điều hướng sang \texttt{/try-on} kèm đối tượng \texttt{selectedGarment} qua \texttt{location.state}; nút thêm vào túi ở \texttt{ResultViewer} nạp biến thể khả dụng đầu tiên vào \texttt{CartDrawer}; bước thanh toán trừ tồn kho và trả \texttt{orderNumber}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Yêu cầu phi chức năng}
+
+Bên cạnh các chức năng nghiệp vụ, hệ thống cần đáp ứng các ràng buộc về hiệu năng, độ tin cậy, bảo mật và tính khả dụng như trình bày trong Bảng~\ref{tab:nfr}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\caption{Yêu cầu phi chức năng của hệ thống}
+\label{tab:nfr}
+\begin{tabular}{p{1.4cm}p{2.0cm}p{3.4cm}p{7.0cm}}
+\toprule
+\textbf{Mã} & \textbf{Phân loại} & \textbf{Tên yêu cầu} & \textbf{Tiêu chí nghiệm thu} \\
+\midrule
+NFR-01 & Hiệu năng & Độ trễ truy xuất và API tìm kiếm & Mục tiêu truy vấn riêng tại Qdrant dưới 100~ms; độ trễ toàn API tìm kiếm văn bản dưới 200~ms và phân vị p95 của API tìm kiếm bằng ảnh dưới 500~ms. Kết quả được báo cáo tách biệt theo từng phạm vi đo. \\
+NFR-02 & Độ tin cậy & Tự động dọn dẹp dữ liệu tạm & Khi người dùng xóa lịch sử, hệ thống xóa tệp ảnh trong nhánh \texttt{tryon/*} trên MinIO (giữ nguyên ảnh sản phẩm danh mục); tác vụ định kỳ tự xóa bản ghi thử đồ cũ hơn 7 ngày. \\
+NFR-03 & Bảo mật & Kiểm tra Magic Bytes và xóa EXIF & Từ chối tệp vượt quá 10~MB (HTTP~413), vượt quá 25 triệu điểm ảnh (HTTP~400), sai Magic Bytes, chứa mã PHP/SVG hoặc đuôi kép (HTTP~415); xóa EXIF với p95 dưới 30~ms; chặn đọc lịch sử tài khoản khác (HTTP~403 với thử đồ, HTTP~404 với lịch sử tìm kiếm). \\
+NFR-04 & Tính khả dụng & Xử lý lỗi hạ tầng an toàn & Khi máy chủ GPU Kaggle gián đoạn hoặc quá thời gian chờ, giao diện hiển thị thông báo lỗi thân thiện và không làm gián đoạn luồng mua sắm chung. \\
+NFR-05 & Hiệu năng & Thời gian và tài nguyên thử đồ ảo & Mục tiêu suy diễn $\le 60$~giây/cặp và VRAM đỉnh $\le 14$~GB trên GPU Tesla T4. Các ngưỡng chờ tại trình duyệt, worker AI và máy chủ Java được mô tả tại Mục~\ref{sec:api_tryon}. \\
+NFR-06 & Hiệu năng & Độ trễ lõi AI của Visual Search V2 & Phân vị p95 của phần suy luận AI (YOLOv8n kết hợp FashionCLIP trên CPU) $\le 150$~ms; toàn luồng HTTP có mục tiêu 150~ms và được đánh giá tách biệt. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Dữ liệu kiểm thử và quy trình tiền xử lý}
+\label{sec:data_prep}
+
+\subsection{Nguồn và phạm vi của các tập dữ liệu thực nghiệm}
+
+Dữ liệu thực nghiệm cho bài toán truy xuất được phân tách thành kho ứng viên (candidate gallery) và tập truy vấn độc lập. Các phép thực nghiệm thử đồ ảo giữ cố định ảnh đầu vào và cấu hình suy diễn trong từng lượt đối chứng. Riêng hai phương án tinh chỉnh (fine-tuning) LoRA sử dụng tập huấn luyện (training set) và tập kiểm định (validation set) tách biệt hoàn toàn khỏi các bộ đối chiếu chất lượng ảnh trình bày tại Mục~\ref{sec:vton_proto}.
+
+Đối với bài toán truy xuất ảnh thời trang, bộ dữ liệu DeepFashion~\cite{liu2016deepfashion} đóng vai trò tập tham chiếu cho giai đoạn định hướng ban đầu, trong khi các phép đối chứng chính thức trong báo cáo sử dụng trực tiếp kho ảnh sản phẩm của hệ thống kèm tiêu chí chấm theo từng giao thức. Cụ thể, lượt khảo sát ban đầu thực hiện trên 1.000 sản phẩm trong cơ sở dữ liệu với 108 truy vấn thiết kế thủ công (cơ cấu nêu tại Bảng~\ref{tab:bench_108}). Phép kiểm thử tích hợp trên Docker sử dụng 25 ảnh mẫu để xác minh luồng xử lý đầu--cuối. Lượt đối chứng truy xuất chính thức sử dụng kho 11.028 ảnh đã lập chỉ mục cùng 300 truy vấn độc lập cho mỗi chế độ tìm kiếm; cấu trúc kho ảnh và nguồn nhãn đối chiếu được mô tả chi tiết tại Mục~\ref{sec:eval_catalog}. Về nguồn gốc và phạm vi sử dụng dữ liệu, trong 11.028 ảnh kho sản phẩm có 8.060 ảnh (73,1\%) thuộc tập dữ liệu công khai H\&M Personalized Fashion Recommendations trên Kaggle~\cite{hm2022recommendations} (sử dụng thuần túy cho mục đích nghiên cứu, đánh giá học thuật phi thương mại theo điều khoản cuộc thi) và 2.968 ảnh danh mục thời trang thu thập bổ sung nội bộ phục vụ kiểm thử hệ thống.
+
+Đối với bài toán thử đồ ảo, tập dữ liệu VITON-HD~\cite{choi2021vitonhd} cung cấp danh sách cặp ảnh kiểm thử tiêu chuẩn, bên cạnh tập Dress Code~\cite{morelli2022dresscode} được tham khảo cho bối cảnh đa dạng loại trang phục trong các công trình liên quan. Phép kiểm chứng mô-đun V3 sử dụng 100 cặp ghép khác cặp (unpaired) trích từ danh sách kiểm thử của VITON-HD, trong khi bộ dữ liệu nội bộ 0b gồm 100 cặp được sử dụng trong các phép đối chiếu V3 và LoRA với mã cặp, quy tắc chọn mẫu và kết quả lưu trữ riêng theo từng bộ. Ngoài ra, lượt kiểm chứng nới mặt nạ vùng hông chọn 6 cặp từ bộ 0b dựa theo phom áo trước khi sinh (gồm 4 áo blazer dáng dài, 1 áo blazer dáng ngắn và 1 trường hợp phối nhiều lớp chưa rõ độ dài), mỗi cặp chạy trên hai hạt giống ngẫu nhiên nhằm phục vụ quyết định giữ hoặc loại bỏ cấu hình nới trong phạm vi tập đã thử.
+
+\subsection{Đặc tả tập dữ liệu (Dataset Card)}
+\label{sec:datacard}
+
+Cấu trúc lưu trữ biểu diễn của mỗi ảnh sản phẩm trong cơ sở dữ liệu quan hệ và cơ sở dữ liệu vector được chuẩn hóa theo bộ thuộc tính đặc tả trong Bảng~\ref{tab:datacard}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\caption{Mô tả dataset card của hệ thống}
+\label{tab:datacard}
+\begin{tabular}{p{2.7cm}p{2.0cm}p{5.5cm}p{3.6cm}}
+\toprule
+\textbf{Thuộc tính} & \textbf{Kiểu dữ liệu} & \textbf{Mô tả ý nghĩa} & \textbf{Ví dụ} \\
+\midrule
+\texttt{image\_id} & BIGINT / Long & Mã định danh số nguyên duy nhất của ảnh trong PostgreSQL và Point ID trong collection \texttt{images} của Qdrant (ID vùng cắt trong \texttt{images\_v2} suy ra từ \texttt{image\_id} và chỉ số vùng). & \texttt{10590} \\
+\texttt{original\_filename} & String & Tên tệp ảnh gốc khi tải lên hệ thống. & \texttt{0774833003.jpg} \\
+\texttt{category} & Enum & Nhóm danh mục trang phục (\texttt{Tops}, \texttt{Bottoms}, v.v.). & \texttt{Tops} \\
+\texttt{description} & Text & Đoạn văn mô tả đặc điểm của sản phẩm. & ``Áo thun tay ngắn cổ tròn màu xanh dương...'' \\
+\texttt{vector\_embedding} & Float[512] & Vector đặc trưng 512 chiều trích xuất từ mô hình FashionCLIP. & \texttt{[0.\allowbreak 012, -0.\allowbreak 45, 0.\allowbreak 88, ...]} \\
+\texttt{metadata\_ai} & JSON & Bộ 11 thuộc tính thời trang tự động bóc tách và Việt hóa (\texttt{category}, \texttt{color}, \texttt{pattern}, \texttt{style}, \texttt{material}, \texttt{fit}, \texttt{gender}, \texttt{sleeve}, \texttt{neckline}, \texttt{brand}, \texttt{view\_angle}). & \texttt{\{"category": "áo thun", "color": "xanh dương", ...\}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Kho sản phẩm thử nghiệm cho đánh giá truy xuất}
+\label{sec:eval_catalog}
+
+Kho ứng viên phục vụ lượt đối chứng truy xuất chính bao gồm 11.028 ảnh đã lập chỉ mục, với phân bố chi tiết theo từng nhóm danh mục trình bày trong Bảng~\ref{tab:catalog_dist}. Để thiết lập nhãn đối chiếu khách quan, các trường danh mục, màu sắc và họa tiết được chuẩn hóa từ tệp \texttt{articles.csv} của bộ dữ liệu H\&M Personalized Fashion Recommendations~\cite{hm2022recommendations} (gồm 105.542 dòng sản phẩm), đồng thời trích xuất bổ sung thông tin độ dài tay áo từ phần mô tả khi có dữ liệu. Thông qua phép ghép mã \texttt{article\_id} với tên tệp ảnh gốc và ánh xạ sang \texttt{image\_id}, có 8.060/11.028 ảnh được liên kết trực tiếp với nhãn H\&M; các ảnh còn lại vẫn được giữ nguyên trong kho ứng viên để bảo toàn độ khó thực tế của không gian tìm kiếm.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\caption{Phân bố danh mục của 11.028 ảnh trong kho truy xuất}
+\label{tab:catalog_dist}
+\begin{tabular}{p{9.2cm}rr}
+\toprule
+\textbf{Nhóm danh mục} & \textbf{Số ảnh} & \textbf{Tỷ lệ} \\
+\midrule
+Quần (quần short: 1.096; quần âu: 778; quần jean: 475) & 2.349 & 21,30\% \\
+Áo thun, áo ba lỗ và croptop (áo thun: 1.001; ba lỗ: 422; croptop: 253) & 1.676 & 15,20\% \\
+Váy đầm và chân váy (váy đầm: 1.146; chân váy: 305; váy ngủ: 14) & 1.465 & 13,28\% \\
+Áo len & 1.410 & 12,79\% \\
+Áo khoác, hoodie, áo choàng và đồ vest (hoodie: 426; áo khoác: 425; áo choàng: 193; đồ vest: 154) & 1.198 & 10,86\% \\
+Áo sơ mi & 1.133 & 10,27\% \\
+Áo thể thao và áo đá bóng (thể thao: 534; đá bóng: 437) & 971 & 8,80\% \\
+Áo polo & 805 & 7,30\% \\
+Khác (áo dài: 12; túi xách: 5; mũ: 3; giày sneaker: 1) & 21 & 0,19\% \\
+\midrule
+Tổng cộng (sai số làm tròn 0,01\%) & 11.028 & 100,00\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Chuẩn hóa dữ liệu Catalog v2}
+
+Nhằm đáp ứng đồng thời hai bài toán tìm kiếm trực quan và thử đồ ảo, kho dữ liệu sản phẩm được chuẩn hóa thành định dạng Catalog v2 với hai thành phần song song. Thành phần thứ nhất là ảnh trang phục sạch, gồm ảnh sản phẩm chụp trải phẳng hoặc trên ma-nơ-canh với phông nền trắng hoặc tách nền trong suốt và không chứa người mẫu, phục vụ làm đầu vào cho mô hình CatVTON. Thành phần thứ hai là vector đặc trưng vùng cắt lưu trong collection \texttt{images\_v2} của Qdrant, gồm vector 512 chiều trích xuất từ vùng cắt đối tượng sạch bằng FashionCLIP ViT-B/32 kèm 6 trường siêu dữ liệu liên kết (\texttt{image\_id}, \texttt{box\_index}, \texttt{label}, \texttt{confidence}, \texttt{is\_fallback}, \texttt{area\_ratio}); trong khi 11 thuộc tính thời trang đầy đủ (\texttt{metadata\_ai}) được lưu trong PostgreSQL và collection \texttt{images}.
+
+\section{Phương pháp và thuật toán đề xuất}
+\label{sec:proposed_method}
+
+\subsection{Sơ đồ luồng xử lý của hệ thống}
+
+Luồng xử lý tổng quát kết nối từ thao tác người dùng trên giao diện web qua tầng điều phối nghiệp vụ đến các nhánh tìm kiếm đa phương thức và thử đồ ảo bất đồng bộ được thể hiện trên Hình~\ref{fig:flowchart}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Hinhve/fig09_system_flowchart.png}
+    \caption{Sơ đồ luồng xử lý của hệ thống}
+    \label{fig:flowchart}
+\end{figure}
+
+\subsection{Cấu hình thí nghiệm của các mô-đun AI}
+
+Cấu hình áp dụng tại các thành phần lõi của hai phân hệ tìm kiếm và thử đồ ảo cùng vai trò chức năng tương ứng được tóm tắt trong Bảng~\ref{tab:exp_configs}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\caption{Mô tả cấu hình thí nghiệm của các mô-đun AI}
+\label{tab:exp_configs}
+\begin{tabular}{p{2.6cm}p{2.5cm}p{4.8cm}p{3.9cm}}
+\toprule
+\textbf{Chế độ / Phép đo} & \textbf{Thành phần} & \textbf{Cấu hình áp dụng hoặc đã đo} & \textbf{Vai trò trong hệ thống} \\
+\midrule
+Tìm kiếm ngữ nghĩa & Lọc và truy xuất & Qdrant lọc theo thuộc tính và xếp hạng theo độ tương đồng vector; tự động nới bộ lọc khi tập kết quả rỗng. & Tìm kiếm sản phẩm từ mô tả tiếng Việt. \\
+Tìm kiếm bằng ảnh V2 & Phát hiện và cắt vùng & YOLOv8n ONNX; mặc định đệm 10\% mỗi cạnh của hộp phát hiện; dự phòng dùng ảnh đầy đủ nếu thiếu vùng cắt hoặc thiếu ứng viên. & Tập trung vào trang phục mục tiêu với ngưỡng thông thường là 5 ID ảnh ứng viên khác nhau. \\
+Tìm kiếm bằng ảnh V2 & Tái xếp hạng & $0{,}50 \times \text{cosine chuẩn hóa} + 0{,}40 \times \text{độ khớp thuộc tính} + 0{,}10$ nếu khớp nhãn vùng cắt. & Kết hợp tương đồng thị giác với mức khớp thuộc tính và nhãn trang phục. \\
+Tìm kiếm kết hợp & Trộn vector và xử lý ý định & Trọng số mặc định $0{,}6$ cho vector ảnh và $0{,}4$ cho vector văn bản; chuẩn hóa $L_2$ sau khi trộn. & Xử lý yêu cầu giữ, đổi, loại trừ hoặc chọn giữa các tổ hợp thuộc tính. \\
+Thử đồ ảo & Cấu hình suy diễn & Notebook bàn giao dùng DDIM 50 bước, $g = 2{,}5$ và FP16; DPM++ 2M Karras 12 hoặc 20 bước thuộc các lượt khảo sát trước. & Đối chiếu chất lượng, thời gian suy diễn và tài nguyên theo từng cấu hình. \\
+Thử đồ ảo & Hiệu chỉnh màu V3 & Kích hoạt xét hiệu chỉnh khi trang phục thuộc nhóm \texttt{upper}, dùng mặt nạ gốc và $\Delta E_{00}$ vùng áo đạt ngưỡng 20. & Giảm sai lệch màu so với áo tham chiếu ở các ca đủ điều kiện. \\
+Đối chiếu tài nguyên VTON & Kiểu dữ liệu trên Tesla T4 & Đã đo hoàn chỉnh FP32 và FP16; lượt thử BF16 không hoàn tất. & So sánh thời gian suy diễn và VRAM đỉnh ở các lượt chạy hoàn tất. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Thiết kế thí nghiệm và tiêu chí đánh giá}
+\label{sec:exp_design}
+
+\subsection{Giao thức đánh giá và bộ benchmark 108 truy vấn}
+\label{sec:bench_108}
+
+Lượt đánh giá ban đầu so sánh trực tiếp phương án cơ sở và phương án truy xuất hai tầng trên cùng kho 1.000 sản phẩm và cùng bộ 108 truy vấn có cơ cấu trình bày tại Bảng~\ref{tab:bench_108}. Lượt chạy này sử dụng vector đặc trưng 512 chiều từ FashionCLIP kết hợp mô hình MarianMT cho khâu dịch Việt--Anh. Giao thức đo kiểm lại qua API trên tập 300 truy vấn cho mỗi chế độ được trình bày tại Mục~\ref{sec:fair_comp}.
+
+\begin{table}[htbp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.22}
+\caption{Cơ cấu bộ benchmark 108 truy vấn}
+\label{tab:bench_108}
+\begin{tabular}{p{4.3cm}rp{7.8cm}}
+\toprule
+\textbf{Nhóm truy vấn} & \textbf{Số lượng} & \textbf{Mô tả} \\
+\midrule
+Text -- Standard & 25 & Truy vấn chuẩn về chủng loại và màu sắc cơ bản. \\
+Text -- Hard: unaccented & 8 & Tiếng Việt không dấu, ví dụ ``ao thun den ngan tay'', ``vay dam hoa nhi mau den''. \\
+Text -- Hard: fine\_grained & 5 & Cặp thuộc tính nhạy cảm, ví dụ phân biệt ``áo polo có cổ'' với ``áo thun cổ tròn''. \\
+Text -- Hard: multi\_attribute & 5 & Đa thuộc tính kết hợp, ví dụ ``áo thun trơn màu đỏ ngắn tay cổ tròn''. \\
+Text -- Hard: slang & 7 & Phương ngữ hoặc từ lóng, ví dụ ``áo phông'', ``áo hai dây'', ``áo sát nách'', ``đầm liền''. \\
+Image-to-Image & 29 & Mẫu sản phẩm đại diện lấy ngẫu nhiên từ kho, tìm sản phẩm tương đồng về phom dáng và màu sắc. \\
+Composed (CIR) & 29 & Ảnh tham chiếu kèm yêu cầu điều chỉnh thuộc tính, ví dụ ảnh áo thun đỏ kèm câu ``đổi sang màu đen''. \\
+\midrule
+Tổng cộng & 108 & 50 Text + 29 Image + 29 CIR \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Quy chuẩn gán nhãn đối chiếu}
+
+Tiêu chí khớp được thiết lập riêng theo đặc thù của từng bộ truy vấn. Ở bộ 108 truy vấn, điều kiện phù hợp dựa trên danh mục và các thuộc tính nêu trong câu truy vấn như màu sắc, họa tiết, độ dài tay áo hoặc kiểu cổ áo.
+
+Đối với lượt đối chứng chính 300 truy vấn cho từng chế độ, quy chuẩn được xác định chặt chẽ như sau. Ở chế độ tìm kiếm ngữ nghĩa (Semantic Search), 300 truy vấn tiếng Việt được xây dựng từ các mẫu câu theo nhãn H\&M, chia thành năm nhóm gồm danh mục và màu sắc (75 truy vấn), văn bản không dấu (45), họa tiết (60), độ dài tay áo (60) và đa thuộc tính (60); ảnh kết quả được tính là khớp khi các thuộc tính H\&M đã chuẩn hóa đáp ứng đầy đủ điều kiện của truy vấn. Ở chế độ tìm kiếm kết hợp (Composed Search), 300 ảnh tham chiếu H\&M được ghép với 300 câu yêu cầu chỉnh sửa thuộc tính chia đều năm nhóm (60 ca mỗi nhóm), gồm đổi màu với loại áo ngầm định, giữ loại và đổi màu, loại trừ họa tiết, đổi đồng thời hai thuộc tính và chọn giữa nhiều phương án; tiêu chí chấm kiểm tra các thuộc tính cần giữ, đổi hoặc loại trừ, đồng thời không tính khớp nếu ảnh tham chiếu gốc xuất hiện lại. Ở chế độ tìm kiếm bằng ảnh (Search by Image), 300 truy vấn được sinh từ 294 ảnh nguồn, chia đều cho sáu phép biến đổi gồm cắt khung (cropping), thay nền (background replacement), nén ảnh (JPEG compression), che khuất (occlusion), chỉnh ánh sáng (lighting change) và thu nhỏ (downscaling); đáp án đúng là chính xác mã định danh ảnh nguồn trong chỉ mục, trong khi bộ 108 truy vấn áp dụng giao thức riêng đánh giá mức độ tương đồng sản phẩm.
+
+\subsection{Các chỉ số đánh giá truy xuất}
+
+Đợt đánh giá trên 108 truy vấn sử dụng bốn chỉ số gồm Hit@k, MRR, mAP và NDCG@10, trong khi lượt đối chứng chính trên 300 truy vấn của mỗi chế độ báo cáo Hit@1, Hit@5, Hit@10 và MRR@10. Các kết quả thiếu nhãn đối chiếu, thiếu thuộc tính cần chấm hoặc không được trả về đều không tính là lượt khớp xác nhận, qua đó giữ cố định mẫu số của Hit@k giữa hai phiên bản đối sánh.
+
+Đối với chỉ số Hit@k, mỗi truy vấn nhận điểm 1 nếu xuất hiện ít nhất một kết quả phù hợp trong $k$ vị trí đầu và nhận điểm 0 trong trường hợp ngược lại; giá trị tổng hợp là tỷ lệ truy vấn đạt trên toàn tập. Trong các hồ sơ đo đạc giai đoạn đầu, phép đo này còn được ký hiệu là Recall@k, và với bài toán tìm kiếm bằng ảnh có duy nhất một ID đích cho mỗi truy vấn, hai cách tính cho giá trị tương đồng nhau.
+
+Chỉ số thứ hạng nghịch đảo trung bình (Mean Reciprocal Rank -- MRR) đánh giá vị trí xuất hiện của kết quả phù hợp đầu tiên theo Công thức~\eqref{eq:mrr}:
+\begin{equation}
+\label{eq:mrr}
+\text{MRR} = \frac{1}{|Q|} \sum_{q \in Q} \frac{1}{\text{rank}_q}
+\end{equation}
+trong đó $\text{rank}_q$ là thứ hạng của kết quả phù hợp đầu tiên đối với truy vấn $q$; truy vấn không tìm thấy kết quả phù hợp trong phạm vi chấm đóng góp giá trị 0, còn biến thể MRR@10 chỉ xét trong 10 vị trí đầu tiên.
+
+Chỉ số độ chính xác trung bình (Mean Average Precision -- mAP) là trung bình cộng của giá trị $\text{AP}(q)$ trên toàn bộ tập truy vấn, trong đó $\text{AP}(q)$ tính theo Công thức~\eqref{eq:ap}:
+\begin{equation}
+\label{eq:ap}
+\text{AP}(q) = \frac{1}{|\text{Rel}_q|} \sum_{k=1}^{N} P(k) \cdot \text{rel}(k)
+\end{equation}
+với $P(k)$ là độ chính xác tại vị trí $k$, $\text{rel}(k) \in \{0, 1\}$ cho biết kết quả tại vị trí $k$ có phù hợp hay không và $|\text{Rel}_q|$ là tổng số kết quả phù hợp của truy vấn $q$.
+
+Cuối cùng, chỉ số lợi ích tích lũy chiết khấu chuẩn hóa tại 10 vị trí đầu (Normalized Discounted Cumulative Gain -- NDCG@10) được xác định thông qua Công thức~\eqref{eq:dcg} và Công thức~\eqref{eq:ndcg}:
+\begin{equation}
+\label{eq:dcg}
+\text{DCG}@10 = \sum_{i=1}^{10} \frac{\text{rel}_i}{\log_2(i + 1)}
+\end{equation}
+\begin{equation}
+\label{eq:ndcg}
+\text{NDCG}@10 = \frac{\text{DCG}@10}{\text{IDCG}@10}
+\end{equation}
+trong đó $\text{rel}_i$ biểu thị mức độ phù hợp của kết quả ở vị trí thứ $i$ và $\text{IDCG}@10$ là giá trị DCG@10 lý tưởng khi sắp xếp giảm dần theo mức độ phù hợp.
+
+\subsection{Phương pháp đối sánh công bằng}
+\label{sec:fair_comp}
+
+Trong lượt đối chứng ban đầu trên bộ 108 truy vấn, cả hai phiên bản sử dụng chung kho dữ liệu, tập truy vấn, mô hình mã hóa và quy trình tiền xử lý văn bản. Phương án cơ sở xếp hạng hoàn toàn theo tích vô hướng giữa vector truy vấn và vector sản phẩm đã chuẩn hóa như trong Công thức~\eqref{eq:score_base}:
+\begin{equation}
+\label{eq:score_base}
+\text{Score}_{\text{Base}} = v_{\text{query}} \cdot v_{\text{item}}
+\end{equation}
+
+Phương án truy xuất hai tầng đề xuất lấy tập tối đa 50 ứng viên ở tầng đầu theo độ tương đồng cosine, sau đó tái xếp hạng bằng cách kết hợp thêm mức độ khớp thuộc tính; một cấu hình kết hợp điển hình cho truy vấn văn bản được minh họa qua Công thức~\eqref{eq:score_prop}:
+\begin{equation}
+\label{eq:score_prop}
+\text{Score}_{\text{Prop}} = 0{,}60 \times \text{Score}_{\text{Cosine}} + 0{,}40 \times \text{Score}_{\text{AttributeOverlap}}
+\end{equation}
+trong khi cấu hình áp dụng cho từng tuyến API ở phiên bản bàn giao được tổng hợp tại Mục~\ref{sec:proposed_method}.
+
+Ở các phép kiểm chứng chuyên biệt theo thành phần, chế độ Composed Search sử dụng bộ 40 truy vấn cố định kiểm tra các yêu cầu đổi, giữ, loại trừ và đa lựa chọn, kèm bộ 16 truy vấn đổi màu và bộ kiểm tra giữ kiểu dáng riêng biệt. Chế độ Search by Image đối chiếu giữa phương án toàn ảnh và phương án cắt vùng V2 trên cùng 18 ảnh biến đổi với cùng ID ảnh đích, ghi nhận Recall@1/5/10 và độ trễ API. Chế độ Semantic Search kiểm tra bộ 40 truy vấn cố định trước và sau khi sửa bộ lọc Qdrant, đồng thời kiểm định bản sau sửa trên bộ 15 truy vấn có tiêu chí thị giác kèm một câu truy vấn ngoài danh mục.
+
+Đối với lượt đối chứng chính qua API Spring Boot trên 300 truy vấn mỗi chế độ, hai phiên bản dùng chung tệp manifest, thứ tự truy vấn và tiêu chí chấm. Cụ thể, tìm kiếm ngữ nghĩa đối chiếu giữa cosine thuần với phương án lọc thuộc tính có nới lọc; tìm kiếm bằng ảnh đối chiếu giữa V1 toàn ảnh với V2 định tuyến giữa vùng cắt và toàn ảnh; tìm kiếm kết hợp đối chiếu giữa bộ xử lý đời trước với bản tích hợp \texttt{ComposedIntentParser} cùng điều kiện \texttt{must}/\texttt{must\_not}. Độ trễ API được báo cáo theo trung vị (p50) và phân vị thứ 95 (95th percentile -- p95). Về nguồn nhãn, hai chế độ dùng văn bản tạo truy vấn và chấm điểm từ nhãn H\&M đã chuẩn hóa, còn trường \texttt{metadata\_ai} phục vụ truy xuất trong hệ thống và được kiểm tra riêng khi phân tích sai khác giữa hai nguồn nhãn; hai lượt đo của mỗi chế độ đều có chung mã băm (hash) SHA-256 của tệp kê khai (manifest) và bảng nhãn H\&M, đồng thời nhật ký tìm kiếm bằng ảnh ghi nhận chung dấu vân tay dữ liệu (data fingerprint) của kho đích và ảnh đầu vào. Minh chứng của lượt 108 truy vấn lưu tại \texttt{Evidence/\allowbreak W04/\allowbreak test-\allowbreak results.\allowbreak json} và \texttt{Evidence/\allowbreak W04/\allowbreak metrics.\allowbreak csv}; hồ sơ đối chứng chính lưu tại \texttt{benchmarks/\allowbreak hm\_independent\_300} và \texttt{benchmarks/\allowbreak visual\_search\_300/\allowbreak image}.
+
+\subsection{Giao thức đánh giá thử đồ ảo}
+\label{sec:vton_proto}
+
+Mỗi phép so sánh chất lượng thử đồ ảo được thực hiện trên cùng tập cặp người--áo nhằm đo mức độ bảo toàn vùng ngoài mặt nạ, mức độ tương đồng với áo mẫu và độ lệch màu. Các lượt đánh giá thị giác áp dụng thang bốn mức gồm G (tốt), K (lỗi nhỏ), TB (lỗi rõ) và Y (lỗi nặng), trong đó các mức TB và Y được tính là ảnh lỗi. Về tập mẫu, lượt khảo sát tuần 7 và tuần 9 dùng 100 cặp gồm 92 ca thân trên (\texttt{upper}) và 8 ca toàn thân (\texttt{overall}); bộ 0b dùng để đối chiếu V3 và LoRA gồm 86 ca thân trên và 14 ca toàn thân; bên cạnh tập kiểm chứng màu riêng trích từ VITON-HD ở chế độ ghép khác cặp. Độ đo SSIM và LPIPS ngoài mặt nạ đánh giá biến đổi ở vùng cần giữ nguyên, CLIP-I và DINO đo mức tương đồng đặc trưng với áo tham chiếu, còn $\Delta E_{00}$ đo độ lệch màu đại diện trên vùng áo và chịu ảnh hưởng bởi mặt nạ phân đoạn cùng điều kiện ánh sáng. Trong các phép đối chiếu V3 trên VITON-HD, bộ 0b và thử nghiệm nới mặt nạ, mô hình thị giác đánh giá thực hiện bước chấm sàng lọc ẩn danh (blind screening) theo thang G/K/TB/Y, sau đó thành viên nhóm trực tiếp rà kiểm tra bằng mắt toàn bộ các cặp có thay đổi điểm ảnh (60 ảnh thuộc 30 cặp thay đổi trên bộ 0b và 10 cặp thay đổi điểm ảnh trên 100 cặp VITON-HD; 90 cặp VITON-HD còn lại trùng từng điểm ảnh giữa các nhánh). Các lượt đánh giá này chưa có hai người chấm mù độc lập (independent blind annotators) song song trên toàn bộ 100 cặp để tính hệ số đồng thuận (inter-rater agreement). Các phép đo phân rã độ trễ theo pha (khởi động nguội -- cold start, tiền xử lý -- preprocessing, suy diễn UNet -- inference, hậu xử lý -- postprocessing) và mức tiêu thụ VRAM đỉnh theo kiểu dữ liệu được trình bày tại Mục~\ref{sec:exp_results}.
+
+Hệ thống các chỉ số định lượng đánh giá chất lượng ảnh thử đồ theo ba chiều kỹ thuật được tóm tắt trong Bảng~\ref{tab:vton_metrics}.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.22}
+\caption{Các chỉ số đánh giá chất lượng thử đồ ảo}
+\label{tab:vton_metrics}
+\begin{tabular}{p{3.0cm}p{3.4cm}p{2.0cm}p{5.4cm}}
+\toprule
+\textbf{Nhóm mục tiêu} & \textbf{Chỉ số đo lường} & \textbf{Hướng tối ưu} & \textbf{Ý nghĩa kỹ thuật} \\
+\midrule
+Chiều 1: Bảo toàn vùng bất biến (ngoài trang phục) & SSIM ngoài mặt nạ~\cite{wang2004ssim} (Structural Similarity) & $\uparrow$ Cao & Đo độ tương đồng cấu trúc giữa ảnh sinh và ảnh người gốc tại vùng ngoài mặt nạ. \\
+ & LPIPS ngoài mặt nạ~\cite{zhang2018lpips} (Learned Perceptual) & $\downarrow$ Thấp & Đo chênh lệch cảm nhận qua đặc trưng mạng AlexNet trên vùng ngoài mặt nạ; cách xử lý biên phụ thuộc giao thức từng lượt đo. \\
+\midrule
+Chiều 2: Truyền tải đặc trưng trang phục (vùng trong trang phục) & CLIP Score và $\Delta\text{CLIP}$~\cite{radford2021clip} & $\uparrow$ Cao ($\Delta > 0$) & Đo độ tương đồng ngữ nghĩa thời trang giữa ảnh sinh và ảnh áo gốc; $\Delta\text{CLIP}$ là mức tăng so với ảnh người gốc. \\
+ & DINO Score và $\Delta\text{DINO}$~\cite{caron2021dino} & $\uparrow$ Cao ($\Delta > 0$) & Đặc trưng tự giám sát DINO-ViT nhạy với cấu trúc hình khối, họa tiết và phom dáng; đánh giá qua mức tăng $\Delta\text{DINO}$. \\
+ & $\Delta E_{00}$ CIEDE2000~\cite{sharma2005ciede2000} và Lab EMD & $\downarrow$ Thấp & Đo độ lệch màu trung vị và khoảng cách phân bố màu Lab giữa vùng áo trên ảnh sinh (tách bằng SCHP~\cite{li2022schp}) với ảnh áo mẫu để kiểm tra hiện tượng bạc màu ở áo tối. \\
+ & Nhiễu tần số cao (HF dư) và DINO tách nền & HF $\downarrow$ Thấp / DINO $\uparrow$ Cao & Đo mức nhiễu hạt bề mặt vải và độ tương đồng cấu trúc áo sau khi che trắng phần nền và da tay. \\
+\midrule
+Chiều 3: Chất lượng ảnh và tự nhiên phân phối & FID~\cite{heusel2017fid} (Fréchet Inception Distance) & $\downarrow$ Thấp & Đo khoảng cách giữa phân phối đặc trưng Inception của ảnh sinh và ảnh thật (chưa thực hiện đo FID trong báo cáo). \\
+ & KID~\cite{binkowski2018kid} (Kernel Inception Distance) & $\downarrow$ Thấp & Đo chênh lệch phân phối đặc trưng bằng nhân đa thức; đã đo KID toàn ảnh trong đối chứng V3 trên 100 cặp VITON-HD. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Trong phép đối chiếu cấu hình suy diễn CatVTON, bốn cấu hình cùng cố định seed 42, kích thước ảnh $768 \times 1024$, độ làm mờ mặt nạ bằng 9 và mặt nạ từng cặp. Ba cấu hình dùng bộ giải DPM++ 20 bước với hệ số $g$ lần lượt là $4{,}5$ (C0$'$), $2{,}5$ (C1) và $3{,}5$ (C3), trong khi cấu hình C2 dùng DDIM 50 bước với $g = 2{,}5$. Tập khảo sát gồm 41 cặp từng gặp lỗi và 15 cặp tốt làm đối chứng; phiếu chấm mù ghi nhận 311 ảnh có nhãn gồm 100 ảnh C0$'$, 56 ảnh C1, 100 ảnh C2 và 55 ảnh C3 (thiếu bản ghi C3 tại cặp P-73). Kiểm định McNemar hai phía (two-sided exact McNemar test)~\cite{mcnemar1947note} được áp dụng trên các cặp có đủ nhãn của hai cấu hình so sánh, kèm khoảng tin cậy 95\% (95\% confidence interval) ước lượng bằng 10.000 lượt lấy mẫu lặp lại theo cụm mã áo (cluster bootstrap); ngoài ra, một phép kiểm tra mã hóa--giải mã khứ hồi (VAE round-trip reconstruction) riêng trên 63 ảnh áo được thực hiện để khảo sát độ lệch màu phát sinh qua VAE.
+
+Đối với đối chứng hiệu chỉnh màu V3 và LoRA, phép đo V3 chính thức sử dụng 100 cặp ghép khác cặp từ \texttt{test\_pairs.txt} của VITON-HD với ảnh người duy nhất theo seed chọn mẫu 2026; CatVTON sinh ảnh $768 \times 1024$ ở cấu hình DDIM 50 bước, $g = 2{,}5$, seed 42 và độ làm mờ mặt nạ 9, sau đó hai nhánh dùng chung ảnh sinh gốc và nhánh V3 bổ sung bước hậu xử lý nhằm cô lập tác động hiệu chỉnh màu. Chỉ số $\Delta E_{00}$ được tính giữa hai màu đại diện trong không gian Lab của áo mẫu và vùng áo phân đoạn trên ảnh sinh, kết hợp cùng CLIP-I vùng áo, LPIPS ngoài mặt nạ và KID toàn ảnh trên cả toàn tập 100 cặp lẫn nhóm cặp được V3 kích hoạt. Phép đối chứng LoRA sử dụng một bộ 100 cặp nội bộ riêng để so sánh bốn biến thể gồm CatVTON gốc, V3, LoRA cơ sở và LoRA theo màu trên cùng cấu hình DDIM 50 bước; do tập này đã được tham khảo trong quá trình phát triển phương pháp, kết quả đóng vai trò bằng chứng phục vụ lựa chọn kỹ thuật. Cuối cùng, phép đối chứng nới mặt nạ vùng hông thực hiện trên 6 cặp chọn theo phom từ bộ 0b với hai hạt giống 42 và 137, giữ nguyên các tham số DDIM 50 bước, $g = 2{,}5$, độ làm mờ 9 và mã V3 để chấm riêng độ dài gấu áo, lỗi TB/Y và lỗi phát sinh mới ở tay, quần hoặc đường gấu theo điều kiện chấp thuận đặt trước là cải thiện gấu áo ở cả hai seed trên ít nhất 3/4 cặp blazer dài mà không gây tác dụng phụ rõ rệt.
+
+\subsection{Giao thức đo phân rã độ trễ Visual Search V2}
+\label{sec:vs_latency_proto}
+
+Phép đo phân rã độ trễ trên CPU được thực hiện nhằm định lượng chi phí thời gian tại từng công đoạn của luồng tìm kiếm bằng ảnh theo vùng cắt V2. Thí nghiệm vận hành trên phần cứng CPU AMD Ryzen~7 8840HS (8 nhân, 16 luồng) với dung lượng RAM 16~GB, sử dụng ảnh truy vấn mẫu \texttt{model-1.jpg} (dung lượng 48,2~KB). Sau 5 lượt chạy làm nóng hệ thống (warm-up runs), bộ đo ghi nhận 30 lượt xử lý đồng bộ liên tiếp trên cùng ảnh mẫu (kịch bản tổng quát \texttt{scripts/\allowbreak benchmark\_\allowbreak latency.\allowbreak py} trong kho mã nguồn cho phép cấu hình số lượt làm nóng và lượt đo mở rộng lên $N = 50$), phân tách qua sáu giai đoạn gồm giải mã ảnh, phát hiện trang phục, đệm viền (padding) và cắt ảnh, trích xuất đặc trưng, truy vấn vector trong bộ nhớ và tái xếp hạng. Các giá trị trung bình, trung vị (p50), phân vị 95 (p95) và cực đại được báo cáo cho từng khâu và toàn quy trình, trong khi các phân vị độ trễ toàn API qua Spring Boot trên tập truy vấn được đo tách biệt và trình bày tại Mục~\ref{sec:exp_results}.
+
+\subsection{Giao thức kiểm thử bảo mật tệp tải lên và tích hợp Docker}
+\label{sec:sec_docker_proto}
+
+Kiểm thử bảo mật tệp tải lên và quyền riêng tư được tự động hóa ở mốc tuần 9 thông qua 39 bài kiểm thử JUnit~5 và MockMvc ở phía backend Java kết hợp 11 bài kiểm thử \texttt{pytest} cùng tập lệnh \texttt{scripts/\allowbreak run\_w9\_security\_suite.\allowbreak py} ở phía backend AI (tổng bộ kiểm thử tự động toàn dự án sau đó được mở rộng thêm qua các đợt hoàn thiện nghiệp vụ và tìm kiếm kết hợp). Tập kịch bản bảo mật gồm 13 tình huống giả lập tấn công bên FastAPI kết hợp kiểm thử IDOR và dọn dữ liệu quá hạn bên Java, bao gồm tải lên tệp thực thi \texttt{.php}, \texttt{.exe}, giả mạo \texttt{Content-Type}, chèn mã PHP vào phần cuối ảnh JPEG, tải tệp SVG chứa thẻ \texttt{script}, tấn công leo thư mục (path traversal) \texttt{../../}, gửi tệp vượt quá giới hạn 10~MB, tạo ảnh PNG khai báo kích thước $50000 \times 50000$ điểm ảnh (bom điểm ảnh -- pixel bomb / decompression bomb), cắt cụt dữ liệu ảnh (truncated image), truy cập hoặc xóa lịch sử của tài khoản khác, kiểm tra xóa tọa độ GPS trong EXIF và tự động xóa bản ghi quá 7 ngày. Song song đó, phép đo thời gian lọc tệp chạy trên cùng CPU AMD Ryzen~7 8840HS với $N = 50$ lượt đo liên tiếp cho 3 ảnh hợp lệ (kích thước từ $962 \times 1500$ đến $1735 \times 1735$, có 5 lượt làm nóng) cùng 2 mẫu giả mạo hoặc bom điểm ảnh (chạy trực tiếp không làm nóng), báo cáo các chỉ số Mean, p50, p95 và Max theo đơn vị miligiây.
+
+Đối với kiểm thử tích hợp hệ thống trên Docker cục bộ, kịch bản sử dụng 25 ảnh sản phẩm để đánh chỉ mục và thực thi truy vấn, trong đó mỗi chế độ tìm kiếm tại Bảng~\ref{tab:w10_e2e_latency} được đo 10 lượt. Kịch bản thử đồ kiểm tra phản hồi HTTP~202, cơ chế thăm dò trạng thái (polling) và trạng thái kết thúc với 12 lượt gửi yêu cầu đồng thời tới một dịch vụ HTTP giả lập GPU; các số đo thực thi trên GPU thực tế được thu thập tách biệt từ sổ tay Kaggle Notebook.

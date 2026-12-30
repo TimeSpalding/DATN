@@ -1,0 +1,866 @@
+\documentclass[aspectratio=169,9pt]{beamer}
+
+% =========================================================================
+% THƯ VIỆN CHUẨN (BIÊN DỊCH BẰNG PDFLATEX, PHONG CÁCH PTIT RED MERLOT)
+% =========================================================================
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{vietnam}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{tikz}
+
+% =========================================================================
+% BẢNG MÀU THEO MẪU PTIT RED MERLOT (SimplePlusAIC)
+% =========================================================================
+\definecolor{MerlotDark}{HTML}{580000}
+\definecolor{Merlot}{HTML}{7A0000}
+\definecolor{MerlotLine}{HTML}{B20000}
+\definecolor{MerlotTint}{HTML}{F2EAEA}
+\definecolor{TitleGray}{HTML}{454545}
+\definecolor{BodyText}{HTML}{1F1F1F}
+\definecolor{MutedGray}{HTML}{666666}
+\definecolor{RowAlt}{HTML}{F5F5F5}
+\definecolor{SlateBlock}{HTML}{3F4E62}
+\definecolor{SlateTint}{HTML}{F1F4F7}
+
+\usefonttheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=0.72cm, text margin right=0.72cm}
+
+\setbeamercolor{normal text}{fg=BodyText,bg=white}
+\setbeamercolor{structure}{fg=Merlot}
+\setbeamercolor{alerted text}{fg=MerlotLine}
+\setbeamercolor{frametitle}{fg=TitleGray,bg=white}
+\setbeamercolor{itemize item}{fg=Merlot}
+\setbeamercolor{itemize subitem}{fg=TitleGray}
+\setbeamercolor{enumerate item}{fg=Merlot}
+
+\setbeamercolor{block title}{bg=Merlot,fg=white}
+\setbeamercolor{block body}{bg=MerlotTint,fg=BodyText}
+\setbeamercolor{block title example}{bg=SlateBlock,fg=white}
+\setbeamercolor{block body example}{bg=SlateTint,fg=BodyText}
+\setbeamercolor{block title alerted}{bg=TitleGray,fg=white}
+\setbeamercolor{block body alerted}{bg=RowAlt,fg=BodyText}
+\setbeamertemplate{blocks}[default]
+
+\setbeamertemplate{itemize item}{\raisebox{0.15ex}{\tiny$\bullet$}}
+\setbeamertemplate{itemize subitem}{--}
+
+% Tiêu đề slide nội dung gọn cao + logo PTIT góc phải
+\setbeamertemplate{frametitle}{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=north east, inner sep=0pt] at ([xshift=-0.46cm, yshift=-0.18cm]current page.north east)
+      {\includegraphics[height=1.00cm]{ptit_logo.png}};
+  \end{tikzpicture}%
+  \vspace{0.14cm}%
+  \begin{minipage}[t]{0.86\textwidth}%
+    \raggedright\fontsize{14}{16}\selectfont\bfseries\color{TitleGray}\insertframetitle%
+  \end{minipage}%
+  \vspace{0.04cm}%
+}
+
+% Chân trang tối giản giống mẫu PTIT Red Merlot
+\setbeamertemplate{footline}{%
+  \hbox{%
+    \begin{beamercolorbox}[wd=0.7\paperwidth,ht=0.34cm,dp=0.14cm,leftskip=0.72cm]{}%
+      {\fontsize{7.5}{8.5}\selectfont\color{MutedGray}Khoa CNTT 1 -- PTIT}%
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=0.3\paperwidth,ht=0.34cm,dp=0.14cm,rightskip=0.72cm]{}%
+      \hfill{\fontsize{7.5}{8.5}\selectfont\color{MutedGray}\insertframenumber/\inserttotalframenumber}%
+    \end{beamercolorbox}%
+  }%
+}
+
+% Thu gọn khoảng cách block và bảng
+\addtobeamertemplate{block begin}{\setlength{\parskip}{0pt}}{}
+\setlength{\aboverulesep}{1pt}
+\setlength{\belowrulesep}{1pt}
+\setlength{\extrarowheight}{1.2pt}
+\setlength{\tabcolsep}{4pt}
+\newcommand{\hi}[1]{\textcolor{Merlot}{\textbf{#1}}}
+\newcommand{\colheader}[1]{{\normalsize\bfseries\color{Merlot}#1}\\[3pt]}
+
+% Trang chuyển mục giống mẫu Red Merlot
+\newcommand{\makesection}[1]{%
+  \section{#1}%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=center, inner sep=0pt] at (current page.center)
+        {\includegraphics[width=\paperwidth,height=\paperheight]{bg_section_wm.png}};
+      \node[anchor=north east, inner sep=0pt] at ([xshift=-0.46cm, yshift=-0.18cm]current page.north east)
+        {\includegraphics[height=1.00cm]{ptit_logo.png}};
+      \node[anchor=south west, inner sep=0pt, text width=14.2cm] at ([xshift=0.72cm, yshift=3.15cm]current page.south west)
+        {\fontsize{20}{24}\selectfont\bfseries\color{TitleGray}#1};
+      \draw[MerlotLine, line width=2.4pt] ([xshift=0.72cm, yshift=2.76cm]current page.south west)
+        -- ([xshift=-0.72cm, yshift=2.76cm]current page.south east);
+      \node[anchor=south west, inner sep=0pt] at ([xshift=0.72cm, yshift=0.22cm]current page.south west)
+        {\fontsize{7.5}{8.5}\selectfont\color{MutedGray}Khoa CNTT 1 -- PTIT};
+    \end{tikzpicture}
+  \end{frame}
+}
+
+% Trang bìa và trang cảm ơn nền Merlot đậm
+\newcommand{\maketitleslide}{%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=center, inner sep=0pt] at (current page.center)
+        {\includegraphics[width=\paperwidth,height=\paperheight]{bg_title_merlot.png}};
+      \node[anchor=north west, inner sep=0pt] at ([xshift=0.95cm, yshift=-0.70cm]current page.north west)
+        {\includegraphics[height=1.18cm]{ptit_header_white.png}};
+      \node[anchor=west, inner sep=0pt, text width=14.4cm, align=left] at ([xshift=0.95cm, yshift=0.45cm]current page.west)
+        {{\fontsize{15.8}{21.5}\selectfont\bfseries\color{white}
+          Xây dựng ứng dụng web quản lý cửa hàng quần áo\\
+          tích hợp tìm kiếm đa phương thức và thử đồ ảo}\\[12pt]
+         {\fontsize{10.5}{13}\selectfont\bfseries\color{white!92}
+          ĐỒ ÁN TỐT NGHIỆP ĐẠI HỌC -- HỘI ĐỒNG ĐỒ ÁN 11, NHÓM 8}};
+      \node[anchor=south west, inner sep=0pt, text width=14.0cm, align=left] at ([xshift=0.95cm, yshift=1.15cm]current page.south west)
+        {{\fontsize{9.5}{14}\selectfont\bfseries\color{white}
+          Sinh viên thực hiện:\\
+          \hspace*{0.35cm}Lê Như Tùng (B22DCKH114) \quad -- \quad Nguyễn Đình Tiến (B22DCKH108)\\
+          Giảng viên hướng dẫn: TS. Nguyễn Tất Thắng\\
+          Lớp: D22CQKH02-B -- Ngành Khoa học máy tính (Khóa 2022--2027)}};
+      \node[anchor=south west, inner sep=0pt] at ([xshift=0.95cm, yshift=0.32cm]current page.south west)
+        {\fontsize{8.5}{10}\selectfont\color{white!88}Khoa CNTT 1 -- PTIT};
+      \node[anchor=south east, inner sep=0pt] at ([xshift=-0.95cm, yshift=0.32cm]current page.south east)
+        {\fontsize{8.5}{10}\selectfont\color{white!88}12/2026};
+    \end{tikzpicture}
+  \end{frame}
+}
+
+\newcommand{\makefinalslide}{%
+  \begin{frame}[plain]
+    \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=center, inner sep=0pt] at (current page.center)
+        {\includegraphics[width=\paperwidth,height=\paperheight]{bg_title_merlot.png}};
+      \node[anchor=north west, inner sep=0pt] at ([xshift=0.95cm, yshift=-0.70cm]current page.north west)
+        {\includegraphics[height=1.18cm]{ptit_header_white.png}};
+      \node[anchor=west, inner sep=0pt, text width=14.0cm, align=left] at ([xshift=0.95cm, yshift=0.35cm]current page.west)
+        {{\fontsize{22}{27}\selectfont\bfseries\color{white}
+          Trân trọng cảm ơn quý thầy cô!}\\[8pt]
+         {\fontsize{11}{14}\selectfont\color{white!90}Kính mời Hội đồng đặt câu hỏi}};
+      \node[anchor=south west, inner sep=0pt, text width=14.0cm, align=left] at ([xshift=0.95cm, yshift=1.15cm]current page.south west)
+        {{\fontsize{9.5}{14}\selectfont\bfseries\color{white}
+          Sinh viên thực hiện:\\
+          \hspace*{0.35cm}Lê Như Tùng (B22DCKH114) \quad -- \quad Nguyễn Đình Tiến (B22DCKH108)\\
+          Giảng viên hướng dẫn: TS. Nguyễn Tất Thắng\\
+          Lớp: D22CQKH02-B -- Ngành Khoa học máy tính (Khóa 2022--2027)}};
+      \node[anchor=south west, inner sep=0pt] at ([xshift=0.95cm, yshift=0.32cm]current page.south west)
+        {\fontsize{8.5}{10}\selectfont\color{white!88}Khoa CNTT 1 -- PTIT};
+      \node[anchor=south east, inner sep=0pt] at ([xshift=-0.95cm, yshift=0.32cm]current page.south east)
+        {\fontsize{8.5}{10}\selectfont\color{white!88}12/2026};
+    \end{tikzpicture}
+  \end{frame}
+}
+
+% =========================================================================
+% NỘI DUNG TRÌNH BÀY (TRANG TRỌNG, SÚC TÍCH, BÁM SÁT KHUNG DATN.DOCX)
+% =========================================================================
+
+\begin{document}
+
+\maketitleslide
+
+% --- NỘI DUNG ---
+\begin{frame}[t]{Nội dung trình bày}
+  \vspace{0.1cm}
+  {\fontsize{10.5}{14}\selectfont\color{TitleGray}
+  \begin{enumerate}\setlength{\itemsep}{4pt}
+    \item \textbf{Tổng quan kiến trúc hệ thống}
+    \item \textbf{Lập chỉ mục (Indexing)}
+      {\fontsize{8.5}{11}\selectfont\color{BodyText}\\\hspace*{0.3cm}Luồng xử lý, FashionCLIP và gán nhãn Zero-shot, YOLOv8n và hai collection Qdrant}
+    \item \textbf{Tìm kiếm ngữ nghĩa tiếng Việt}
+      {\fontsize{8.5}{11}\selectfont\color{BodyText}\\\hspace*{0.3cm}Phương án cơ sở, pipeline phiên bản cuối, Hard Filter, kết quả đối chứng}
+    \item \textbf{Tìm kiếm bằng ảnh (Crop-based V2)}
+      {\fontsize{8.5}{11}\selectfont\color{BodyText}\\\hspace*{0.3cm}Hạn chế của V1, YOLOv8n, tái xếp hạng Hybrid, kết quả đối chứng}
+    \item \textbf{Tìm kiếm kết hợp ảnh và văn bản (Composed Search)}
+      {\fontsize{8.5}{11}\selectfont\color{BodyText}\\\hspace*{0.3cm}ComposedIntentParser, truy xuất hai nhánh, tái xếp hạng, kết quả đối chứng}
+    \item \textbf{Thử đồ ảo (CatVTON và V3)}
+      {\fontsize{8.5}{11}\selectfont\color{BodyText}\\\hspace*{0.3cm}Cơ chế sinh ảnh, chẩn đoán bốn nhóm lỗi, hiệu chỉnh màu V3, tích hợp hệ thống}
+    \item \textbf{Kết luận}
+  \end{enumerate}}
+\end{frame}
+
+% --- TỔNG QUAN ---
+\begin{frame}[t]{1. Tổng quan kiến trúc hệ thống}
+  \vspace{2pt}
+  \begin{center}
+    \includegraphics[width=0.98\textwidth,height=0.66\textheight,keepaspectratio]{v2_architecture.png}
+  \end{center}
+  \vspace{-2pt}
+  \centering
+  {\footnotesize\color{MutedGray}Tầng nghiệp vụ (Spring Boot), tầng suy diễn AI (FastAPI, CatVTON GPU) và lưu trữ vector (Qdrant) được tách thành các dịch vụ độc lập.}
+\end{frame}
+
+% =========================================================================
+\makesection{2. Lập chỉ mục (Indexing)}
+
+\begin{frame}[t]{Luồng lập chỉ mục ảnh sản phẩm}
+  \begin{center}
+    \includegraphics[width=0.99\textwidth,height=0.60\textheight,keepaspectratio]{v3_indexing.png}
+  \end{center}
+  \vspace{2pt}
+  {\footnotesize Đặc trưng được trích xuất ngay khi sản phẩm được đưa vào hệ thống và lưu trong Qdrant. Khi có truy vấn mới, hệ thống chỉ mã hóa truy vấn rồi tìm trên các vector đã lưu.}
+\end{frame}
+
+\begin{frame}[t]{FashionCLIP và gán nhãn Zero-shot}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{FashionCLIP: hai bộ mã hóa}
+        \renewcommand{\arraystretch}{1.15}
+        {\footnotesize
+        \begin{tabularx}{\linewidth}{@{}lXX@{}}
+          \toprule
+          \textbf{Bộ mã hóa} & \textbf{Đầu vào} & \textbf{Đầu ra} \\
+          \midrule
+          Image Encoder & Hình ảnh & Vector 512 chiều \\
+          Text Encoder & Văn bản & Vector 512 chiều \\
+          \bottomrule
+        \end{tabularx}}
+      \end{block}
+      \vspace{3pt}
+      \begin{exampleblock}{Gán nhãn Zero-shot}
+        {\footnotesize
+        Mỗi nhóm thuộc tính có tập prompt đại diện (ví dụ nhóm màu: đỏ, xanh, đen, trắng). Nhãn có độ tương đồng cao nhất với vector ảnh được chọn (ví dụ: \textbf{xanh}).\\[2pt]
+        Áp dụng cho \textbf{11 nhóm thuộc tính}: danh mục, màu sắc, họa tiết, chất liệu, phong cách, phom dáng, giới tính, tay áo, cổ áo, thương hiệu và góc chụp.}
+      \end{exampleblock}
+    \end{column}
+    \hfill
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Kết quả lưu dưới dạng \texttt{metadata\_ai}}
+        {\footnotesize\ttfamily
+        \begin{tabular}{@{}l@{}}
+          \{\\
+          \ \ "category": "áo sơ mi",\\
+          \ \ "color": "xanh dương",\\
+          \ \ "sleeve": "dài tay",\\
+          \ \ "pattern": "trơn"\\
+          \}
+        \end{tabular}}
+        \vspace{2pt}\\
+        {\footnotesize Dữ liệu này phục vụ bộ lọc và tái xếp hạng trong các chế độ tìm kiếm.}
+      \end{block}
+      \vspace{3pt}
+      \begin{alertblock}{Hạn chế của Zero-shot}
+        {\footnotesize
+        Đối chiếu với nhãn H\&M độc lập cho thấy sai số, rõ nhất ở nhóm danh mục và giới tính. Đây là một nguyên nhân khiến kết quả vẫn có thể sai thuộc tính.}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{YOLOv8n và hai collection Qdrant}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Nhánh vùng trang phục}
+        {\footnotesize
+        \begin{enumerate}\setlength{\itemsep}{2pt}
+          \item Phát hiện các vùng trang phục.
+          \item Lọc bounding box theo ngưỡng tin cậy 0,35.
+          \item Loại bounding box trùng bằng NMS.
+          \item Mở rộng biên cắt thêm 10\% mỗi cạnh.
+          \item Đưa từng vùng cắt vào FashionCLIP.
+          \item Lưu vector của từng vùng vào Qdrant.
+        \end{enumerate}}
+      \end{block}
+      \vspace{3pt}
+      {\footnotesize Một ảnh có thể tạo ra nhiều vector vùng trang phục.}
+    \end{column}
+    \hfill
+    \begin{column}{0.50\textwidth}
+      \colheader{Hai collection Qdrant}
+      \renewcommand{\arraystretch}{1.18}
+      {\footnotesize
+      \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.3cm}XX@{}}
+        \toprule
+        \textbf{Đặc điểm} & \texttt{images} & \texttt{images\_v2} \\
+        \midrule
+        Đối tượng mã hóa & Toàn ảnh & Vùng trang phục \\
+        \rowcolor{RowAlt} Kích thước vector & 512 chiều & 512 chiều \\
+        Số vector mỗi ảnh & Một & Một hoặc nhiều \\
+        \rowcolor{RowAlt} Vai trò & Truy xuất toàn ảnh và dự phòng & Truy xuất theo vùng trang phục \\
+        \bottomrule
+      \end{tabularx}}
+      \vspace{6pt}
+      {\footnotesize Ví dụ: ảnh gốc ID 125 tạo một điểm trong \texttt{images} và nhiều điểm (mỗi vùng một điểm) trong \texttt{images\_v2}.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+\makesection{3. Tìm kiếm ngữ nghĩa tiếng Việt}
+
+\begin{frame}[t]{Phương án cơ sở và hạn chế}
+  \begin{center}
+    \includegraphics[width=0.98\textwidth,height=0.16\textheight,keepaspectratio]{v3_baseline.png}
+  \end{center}
+  \vspace{4pt}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Cơ chế của phương án cơ sở}
+        {\footnotesize
+        Câu truy vấn được mã hóa thành vector $v_q$; hệ thống tìm các vector ảnh $v_i$ có độ tương đồng cosine cao nhất:
+        \[ \text{score}(v_q, v_i) = \cos(v_q, v_i) \]
+        Điểm càng cao thì ảnh càng gần với văn bản trong không gian đặc trưng của FashionCLIP.}
+      \end{block}
+    \end{column}
+    \hfill
+    \begin{column}{0.50\textwidth}
+      \begin{alertblock}{Vấn đề của phương án cơ sở}
+        {\footnotesize
+        Độ tương đồng vector có thể bị chi phối bởi một số đặc trưng nổi bật.
+        \renewcommand{\arraystretch}{1.15}
+        \begin{tabularx}{\linewidth}{@{}lX@{}}
+          \toprule
+          Truy vấn & \textit{``áo thun màu đen ngắn tay''} \\
+          Yêu cầu & Áo thun, màu đen, tay ngắn \\
+          Kết quả đầu & \textbf{Áo len đen dài tay} (sai danh mục và tay áo) \\
+          \bottomrule
+        \end{tabularx}\\[3pt]
+        Đây là nguyên nhân bổ sung bộ lọc thuộc tính trước khi xếp hạng.}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Pipeline Semantic Search của phiên bản cuối}
+  \begin{center}
+    \includegraphics[width=0.98\textwidth,height=0.78\textheight,keepaspectratio]{v3_semantic.png}
+  \end{center}
+\end{frame}
+
+\begin{frame}[t]{Trích xuất thuộc tính, Hard Filter và dự phòng}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Chuẩn hóa và trích xuất thuộc tính}
+        {\footnotesize
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Chuẩn hóa Unicode NFC, chuyển chữ thường, bỏ cụm mở đầu thường gặp.
+          \item Đối sánh từ trái sang phải theo từ điển alias và từ vựng 11 thuộc tính, ưu tiên cụm dài nhất.
+          \item Ví dụ: \textit{``toi muon tim ao phong mau do tay ngan''} được nhận diện đúng các thuộc tính, tương thích với \texttt{metadata\_ai}.
+        \end{itemize}}
+      \end{block}
+      \vspace{3pt}
+      \begin{exampleblock}{Gemini 2.5 Flash}
+        {\footnotesize
+        Chỉ được gọi khi chưa xác định danh mục hoặc còn cụm từ chưa nhận diện. Giá trị trả về được kiểm tra theo bộ từ vựng hợp lệ; thuộc tính đã nhận diện bằng từ điển được ưu tiên giữ lại. Ví dụ: \textit{``áo sơ mi đỏ để đi phỏng vấn''} được bổ sung phong cách trang trọng.}
+      \end{exampleblock}
+    \end{column}
+    \hfill
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Prompt và Hard Filter}
+        {\footnotesize
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Nhãn tiếng Việt ánh xạ sang prompt tiếng Anh, ví dụ: \texttt{a photo of a garment, Red, T-shirt, Short sleeve}.
+          \item Cùng tập thuộc tính tạo bộ lọc payload trên Qdrant: \texttt{AND} giữa các nhóm, \texttt{OR} trong cùng nhóm.
+          \item Ứng viên thỏa điều kiện được xếp hạng theo cosine (HNSW).
+        \end{itemize}}
+      \end{block}
+      \vspace{3pt}
+      \begin{alertblock}{Fallback hai tầng}
+        {\footnotesize
+        Lượt chính mặc định ưu tiên ảnh mặt trước. Khi không có ứng viên: \textbf{tầng 1} bỏ điều kiện góc chụp; \textbf{tầng 2} bỏ toàn bộ điều kiện lọc và xếp hạng theo độ tương đồng vector. Đây là đánh đổi giữa độ chính xác thuộc tính và khả năng trả về kết quả.}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Kết quả đối chứng Semantic Search (300 truy vấn)}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.55\textwidth}
+      \renewcommand{\arraystretch}{1.25}
+      {\footnotesize
+      \begin{tabularx}{\linewidth}{@{}Xccc@{}}
+        \toprule
+        \textbf{Chỉ số} & \textbf{Baseline} & \textbf{Đề xuất} & \textbf{Chênh lệch} \\
+        \midrule
+        Hit@1 & 70/300 & \hi{135/300} & \hi{+21,67\%} \\
+        \rowcolor{RowAlt} Hit@5 & 121/300 & \hi{241/300} & \hi{+40,00\%} \\
+        Hit@10 & 142/300 & \hi{260/300} & \hi{+39,33\%} \\
+        \rowcolor{RowAlt} MRR@10 & 0,3006 & \hi{0,5948} & \hi{+0,2942} \\
+        p95 API & 441,14 ms & 638,82 ms & +197,68 ms \\
+        \bottomrule
+      \end{tabularx}}
+    \end{column}
+    \hfill
+    \begin{column}{0.41\textwidth}
+      \begin{block}{Nhận xét}
+        {\footnotesize
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item Nhóm truy vấn tiếng Việt không dấu: Hit@5 tăng từ \hi{0/45 lên 35/45}.
+          \item Đáp án xây dựng từ nhãn H\&M độc lập; kiểm định McNemar $p = 2{,}98 \times 10^{-14}$.
+          \item Độ trễ tăng do bổ sung các bước lọc và truy xuất.
+        \end{itemize}}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+\makesection{4. Tìm kiếm bằng ảnh (Crop-based V2)}
+
+\begin{frame}[t]{Phương án cơ sở V1 và phương án cải tiến V2}
+  \begin{center}
+    \includegraphics[width=0.98\textwidth,height=0.66\textheight,keepaspectratio]{v3_image_v1v2.png}
+  \end{center}
+  \vspace{1pt}
+  {\footnotesize V1 mã hóa cả nền, người mẫu và trang phục khác trong ảnh. V2 xác định vùng trang phục bằng YOLOv8n trước khi trích xuất đặc trưng.}
+\end{frame}
+
+\begin{frame}[t]{YOLOv8n trong Search by Image V2}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Xử lý bằng YOLOv8n (ONNX, CPU)}
+        {\footnotesize
+        \begin{enumerate}\setlength{\itemsep}{2pt}
+          \item Resize $640 \times 640$ theo letterbox để giữ tỷ lệ.
+          \item Chuẩn hóa giá trị pixel về $[0, 1]$.
+          \item Chạy YOLOv8n để phát hiện trang phục.
+          \item Loại dự đoán có confidence dưới 0,35.
+          \item Áp dụng NMS với ngưỡng IoU 0,50, giữ bounding box tin cậy cao hơn trong các hộp chồng lấn.
+          \item Chuyển tọa độ về kích thước ảnh gốc.
+        \end{enumerate}}
+      \end{block}
+    \end{column}
+    \hfill
+    \begin{column}{0.46\textwidth}
+      \begin{exampleblock}{Chọn vùng mục tiêu}
+        {\footnotesize
+        Nếu người dùng chọn áo hoặc quần, ưu tiên vùng thuộc danh mục đó. Nếu không chỉ định, chọn vùng có điểm lớn nhất:
+        \[ S_{\text{region}} = \text{Conf} \times \text{AreaRatio} \]
+        Vùng vừa có độ tin cậy cao vừa chiếm diện tích đáng kể được ưu tiên.}
+      \end{exampleblock}
+      \vspace{3pt}
+      \begin{block}{Mở rộng biên 10\%}
+        {\footnotesize
+        Bounding box dự đoán có thể sát đối tượng, làm mất cổ áo, tay áo hoặc gấu áo; biên được mở rộng 10\% và giới hạn trong ảnh gốc. Vùng cắt hình chữ nhật vẫn có thể chứa một phần da, nền hoặc trang phục khác.}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Gom kết quả và tái xếp hạng Hybrid}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Gom kết quả theo ảnh gốc}
+        {\footnotesize
+        Một ảnh sản phẩm có thể có nhiều điểm trong \texttt{images\_v2}. Hệ thống gom theo \texttt{image\_id} và giữ điểm cosine cao nhất; ảnh 125 chỉ xuất hiện một lần với điểm 0,91.}
+      \end{block}
+      \vspace{3pt}
+      \begin{alertblock}{Dự phòng về toàn ảnh}
+        {\footnotesize
+        Chuyển sang vector toàn ảnh và truy xuất \texttt{images} khi ảnh quá nhỏ, trang phục bị che khuất, người mặc nhiều lớp áo, không có vùng đủ tin cậy, hoặc \texttt{images\_v2} trả quá ít ID phân biệt (ngưỡng thông thường là 5).}
+      \end{alertblock}
+    \end{column}
+    \hfill
+    \begin{column}{0.49\textwidth}
+      \begin{exampleblock}{Tái xếp hạng gồm ba thành phần}
+        {\footnotesize
+        \[ S_{\text{hybrid}} = 0{,}50\,S_{\text{cos}} + 0{,}40\,S_{\text{attr}} + 0{,}10\,S_{\text{label}} \]
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item \textbf{Normalized Cosine}: chuẩn hóa Min-Max điểm cosine của tập ứng viên (trọng số 50\%).
+          \item \textbf{Attribute Overlap}: đối chiếu thuộc tính Zero-shot của ảnh truy vấn với \texttt{metadata\_ai}; danh mục có trọng số 2, các thuộc tính còn lại trọng số 1.
+          \item \textbf{Label Bonus}: cộng 0,10 điểm nếu nhãn vùng YOLO của ứng viên khớp với vùng truy vấn.
+        \end{itemize}}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Kết quả đối chứng Search by Image (300 truy vấn)}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.45\textwidth}
+      {\footnotesize\textbf{Chỉ số tổng hợp}}\\[3pt]
+      \renewcommand{\arraystretch}{1.22}
+      {\footnotesize
+      \begin{tabularx}{\linewidth}{@{}Xccc@{}}
+        \toprule
+        \textbf{Chỉ số} & \textbf{V1} & \textbf{V2} & \textbf{Chênh lệch} \\
+        \midrule
+        Hit@1 & 66,67\% & \hi{80,33\%} & \hi{+13,66\%} \\
+        \rowcolor{RowAlt} Hit@5 & 81,67\% & \hi{84,67\%} & \hi{+3,00\%} \\
+        MRR@10 & 0,7284 & \hi{0,8229} & \hi{+0,0945} \\
+        \rowcolor{RowAlt} p95 API & 318,39 ms & 324,54 ms & +6,15 ms \\
+        \bottomrule
+      \end{tabularx}}
+      \vspace{5pt}
+      {\scriptsize\color{MutedGray}Đáp án là ID ảnh gốc: kết quả phản ánh khả năng tìm lại ảnh nguồn sau biến đổi; ảnh chụp bên ngoài cần được đánh giá thêm.}
+    \end{column}
+    \hfill
+    \begin{column}{0.51\textwidth}
+      {\footnotesize\textbf{Top-1 theo 6 nhóm biến đổi (50 truy vấn mỗi nhóm)}}\\[3pt]
+      \renewcommand{\arraystretch}{1.12}
+      {\footnotesize
+      \begin{tabularx}{\linewidth}{@{}Xccc@{}}
+        \toprule
+        \textbf{Nhóm} & \textbf{V1} & \textbf{V2} & \textbf{Cải thiện} \\
+        \midrule
+        \textbf{Đổi nền} & 27/50 & \hi{48/50} & \hi{+21} \\
+        \rowcolor{RowAlt} Nén JPEG & 42/50 & \hi{47/50} & +5 \\
+        Cắt ảnh & 45/50 & \hi{50/50} & +5 \\
+        \rowcolor{RowAlt} Thay đổi ánh sáng & 32/50 & \hi{36/50} & +4 \\
+        Che khuất một phần & 46/50 & \hi{48/50} & +2 \\
+        \rowcolor{RowAlt} Thu nhỏ ảnh & 8/50 & \hi{12/50} & +4 \\
+        \midrule
+        \textbf{Tổng cộng} & \textbf{200/300} & \hi{241/300} & \hi{+41} \\
+        \bottomrule
+      \end{tabularx}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+\makesection{5. Tìm kiếm kết hợp ảnh và văn bản}
+
+\begin{frame}[t]{Bài toán Composed Search và vấn đề của phương án cơ sở}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Bài toán Composed Image Retrieval}
+        {\footnotesize
+        Người dùng cung cấp ảnh tham chiếu (áo sơ mi trắng, dài tay, kẻ sọc) và yêu cầu: \textit{``Giữ nguyên kiểu áo, đổi sang màu đen, bỏ họa tiết sọc.''} Hệ thống cần tìm sản phẩm giống ảnh tham chiếu về kiểu dáng và đáp ứng yêu cầu thay đổi bằng văn bản.}
+      \end{block}
+      \vspace{3pt}
+      \begin{alertblock}{Phương án cơ sở}
+        {\footnotesize
+        Kết hợp vector ảnh tham chiếu và vector văn bản bằng FashionCLIP. Vector tổng hợp vẫn có thể trả ảnh gần về thị giác nhưng vi phạm yêu cầu (áo trắng hoặc áo đen kẻ sọc).}
+      \end{alertblock}
+    \end{column}
+    \hfill
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Sai quan hệ giữa các thuộc tính}
+        {\footnotesize
+        Truy vấn: \textit{``Áo sơ mi đen tay dài hoặc trắng tay ngắn''}.\\[2pt]
+        Nếu tách riêng màu (đen hoặc trắng) và tay áo (dài hoặc ngắn), hệ thống chấp nhận cả \textbf{bốn tổ hợp} do mất quan hệ giữa màu sắc và tay áo trong từng vế. Yêu cầu đúng phải được biểu diễn:
+        \[ (\text{đen} \wedge \text{dài tay}) \vee (\text{trắng} \wedge \text{ngắn tay}) \]
+        Đây là vấn đề trực tiếp dẫn đến việc xây dựng \texttt{ComposedIntentParser}.}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Pipeline Composed Search hoàn chỉnh}
+  \begin{center}
+    \includegraphics[width=0.98\textwidth,height=0.78\textheight,keepaspectratio]{v3_composed.png}
+  \end{center}
+\end{frame}
+
+\begin{frame}[t]{ComposedIntentParser, truy xuất hai nhánh và tái xếp hạng}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.49\textwidth}
+      \begin{block}{ComposedIntentParser}
+        {\footnotesize
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Biểu diễn yêu cầu dưới dạng cấu trúc với bốn thao tác: \texttt{Keep}, \texttt{Change}, \texttt{Exclude}, \texttt{Alternatives (OR)}.
+          \item Thuộc tính trích xuất bằng từ điển nhãn, alias tiếng Việt và quy tắc ranh giới các vế; quan hệ thuộc tính trong từng lựa chọn được bảo toàn.
+        \end{itemize}}
+      \end{block}
+      \vspace{3pt}
+      \begin{exampleblock}{Mô tả mục tiêu và kết hợp vector}
+        {\footnotesize
+        Thuộc tính được cập nhật theo ý định và chuyển thành prompt tiếng Anh chuẩn hóa; ánh xạ trực tiếp từ nhãn giúp giảm chi phí gọi MarianMT. Cấu hình mặc định:
+        \[ v = 0{,}6\,v_{\text{img}} + 0{,}4\,v_{\text{text}} \]}
+      \end{exampleblock}
+    \end{column}
+    \hfill
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Truy xuất hai nhánh}
+        {\footnotesize
+        Nhánh tương đồng truy xuất theo vector kết hợp. Nhánh thuộc tính dùng bộ lọc Qdrant: \texttt{must} (cần đáp ứng), \texttt{must\_not} (loại trừ), \texttt{should} (tổ hợp lựa chọn). Hai nhánh được hợp nhất, loại trùng, vì sản phẩm đúng thuộc tính có thể nằm ngoài nhóm cosine gần nhất.}
+      \end{block}
+      \vspace{3pt}
+      \begin{alertblock}{Tái xếp hạng ứng viên}
+        {\footnotesize
+        \[ S = 0{,}35\,S_{\text{cos}} + 0{,}65\,S_{\text{attr}} \]
+        Ứng viên được kiểm tra theo Keep, Change, Exclude và Alternatives. Với truy vấn đổi màu giữ kiểu áo, Top-5 được tái xếp hạng để ưu tiên tay áo, cổ áo và họa tiết.}
+      \end{alertblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Kết quả đối chứng Composed Search (300 truy vấn)}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}
+      {\footnotesize\textbf{Hit@1 theo 5 nhóm truy vấn (60 truy vấn mỗi nhóm)}}\\[3pt]
+      \renewcommand{\arraystretch}{1.15}
+      {\footnotesize
+      \begin{tabularx}{\linewidth}{@{}Xcc@{}}
+        \toprule
+        \textbf{Nhóm truy vấn} & \textbf{Baseline} & \textbf{Đề xuất} \\
+        \midrule
+        Loại trừ họa tiết & 8/60 & \hi{41/60} \\
+        \rowcolor{RowAlt} Đổi đồng thời hai thuộc tính & 9/60 & \hi{24/60} \\
+        Giữ danh mục, đổi màu & 33/60 & \hi{37/60} \\
+        \rowcolor{RowAlt} Đổi màu ngầm định & 35/60 & \hi{36/60} \\
+        Nhiều lựa chọn OR & 42/60 & 41/60 \\
+        \midrule
+        \textbf{Tổng cộng} & \textbf{127/300} & \hi{179/300} \\
+        \bottomrule
+      \end{tabularx}}
+    \end{column}
+    \hfill
+    \begin{column}{0.48\textwidth}
+      {\footnotesize\textbf{Chỉ số tổng hợp}}\\[3pt]
+      \renewcommand{\arraystretch}{1.15}
+      {\footnotesize
+      \begin{tabularx}{\linewidth}{@{}Xcc@{}}
+        \toprule
+        \textbf{Chỉ số} & \textbf{Baseline} & \textbf{Đề xuất} \\
+        \midrule
+        Hit@1 & 42,33\% & \hi{59,67\%} \\
+        \rowcolor{RowAlt} Hit@5 & 63,00\% & \hi{92,67\%} \\
+        MRR@10 & 0,5188 & \hi{0,7363} \\
+        \rowcolor{RowAlt} Độ trễ p50 & 722,49 ms & \hi{237,27 ms} \\
+        Độ trễ p95 & 934,08 ms & \hi{308,87 ms} \\
+        \bottomrule
+      \end{tabularx}}
+      \vspace{5pt}
+      \begin{exampleblock}{Phép kiểm riêng cho logic tổ hợp (24 truy vấn)}
+        {\scriptsize Top-1 tăng \hi{11/24 $\to$ 24/24}; số vị trí ghép chéo thuộc tính trong Top-5 giảm \hi{56 $\to$ 0}.}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =========================================================================
+\makesection{6. Thử đồ ảo (CatVTON và V3)}
+
+\begin{frame}[t]{CatVTON (1/2): Chuẩn bị đầu vào cho UNet}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.56\textwidth}
+      \centering
+      \includegraphics[width=0.98\linewidth,height=0.72\textheight,keepaspectratio]{v3_catvton_a.png}
+    \end{column}
+    \hfill
+    \begin{column}{0.41\textwidth}
+      \begin{block}{CatVTON}
+        {\scriptsize
+        Mô hình khuếch tán tiềm ẩn phát triển từ Stable Diffusion Inpainting. Đầu vào gồm ảnh người, ảnh trang phục và mặt nạ vùng cần thay thế.}
+      \end{block}
+      \vspace{2pt}
+      \begin{exampleblock}{Mặt nạ tác động qua hai đường}
+        {\scriptsize
+        \begin{itemize}\setlength{\itemsep}{1.5pt}
+          \item Che thông tin trang phục cũ trước khi đưa ảnh người vào VAE.
+          \item Đưa mặt nạ đã thu nhỏ trực tiếp vào UNet.
+        \end{itemize}}
+      \end{exampleblock}
+      \vspace{2pt}
+      \begin{block}{Ghép latent}
+        {\scriptsize
+        VAE giảm kích thước không gian tám lần mỗi chiều. Latent người ($p$) và latent trang phục ($g$) được ghép theo chiều cao: $p \oplus g \in \mathbb{R}^{4 \times 256 \times 96}$.}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{CatVTON (2/2): Khử nhiễu, giải mã và hiệu chỉnh màu}
+  \begin{center}
+    \includegraphics[width=0.98\textwidth,height=0.26\textheight,keepaspectratio]{v3_catvton_b.png}
+  \end{center}
+  \vspace{3pt}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.46\textwidth}
+      {\footnotesize\textbf{Đầu vào của UNet (ba khối)}}\\[3pt]
+      \renewcommand{\arraystretch}{1.12}
+      {\footnotesize
+      \begin{tabularx}{\linewidth}{@{}Xc@{}}
+        \toprule
+        \textbf{Thành phần} & \textbf{Kích thước} \\
+        \midrule
+        Latent nhiễu đang cập nhật & $4 \times 256 \times 96$ \\
+        \rowcolor{RowAlt} Mặt nạ & $1 \times 256 \times 96$ \\
+        Latent ảnh điều kiện & $4 \times 256 \times 96$ \\
+        \midrule
+        \textbf{Tổng cộng} & \textbf{$9 \times 256 \times 96$} \\
+        \bottomrule
+      \end{tabularx}}
+    \end{column}
+    \hfill
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Self-attention, CFG và cấu hình}
+        {\scriptsize
+        \begin{itemize}\setlength{\itemsep}{2pt}
+          \item Latent người và áo ghép theo chiều không gian nên tương tác qua self-attention; pipeline bỏ cross-attention văn bản.
+          \item CFG dự đoán nhiễu ở hai nhánh (có và không có latent áo điều kiện).
+          \item Cấu hình: DDIM 50 bước, guidance scale 2,5, FP16 trên Tesla T4, khoảng 106--115 giây mỗi ảnh.
+        \end{itemize}}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Chẩn đoán lỗi CatVTON (1/2): Mặt nạ và sai màu}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.53\textwidth}
+      {\small\hi{Lỗi 1: Sai trang phục do đầu vào và mặt nạ}}\\[3pt]
+      {\footnotesize
+      \begin{itemize}\setlength{\itemsep}{1.5pt}
+        \item \textbf{B-0038}: Bộ phân đoạn nhận nhầm áo cổ cao thành lớp \textit{Dress}, phần cổ áo bị loại ngay từ ảnh đầu vào.
+        \item \textbf{T-074}: Viền ren cần loại bỏ \textbf{4.157 px}, mặt nạ gốc chỉ che \textbf{1.306 px}, còn sót \textbf{2.851 px} đi vào VAE.
+      \end{itemize}}
+      \vspace{3pt}
+      \centering
+      \includegraphics[width=0.98\linewidth,height=0.46\textheight,keepaspectratio]{vton_err1_mask.jpg}
+    \end{column}
+    \hfill
+    \begin{column}{0.43\textwidth}
+      {\small\hi{Lỗi 2: Sai màu trong suy diễn (ca B-0081)}}\\[3pt]
+      \renewcommand{\arraystretch}{1.15}
+      {\footnotesize
+      \begin{tabularx}{\linewidth}{@{}Xc@{}}
+        \toprule
+        \textbf{Giai đoạn đo} & \textbf{Độ sáng $L^*$} \\
+        \midrule
+        Áo mẫu & 93,87 \\
+        \rowcolor{RowAlt} Áo sau VAE encode/decode & \hi{93,57} \\
+        Dự đoán phía người ở DDIM 15 & 71,57 \\
+        \rowcolor{RowAlt} Dự đoán ở DDIM 30 & 69,75 \\
+        Ảnh cuối & 70,09 \\
+        \bottomrule
+      \end{tabularx}}
+      \vspace{6pt}
+      \begin{block}{Nhận định}
+        {\scriptsize Màu trắng được giữ gần nguyên vẹn qua VAE; sai lệch độ sáng lớn xuất hiện ở phía người tại lượt DDIM 15. Đây là căn cứ để khảo sát suy diễn và phục hồi màu sau sinh ảnh.}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Chẩn đoán lỗi CatVTON (2/2): Chi tiết và độ dài}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.48\textwidth}
+      {\small\hi{Lỗi 3: Mất chi tiết và họa tiết}}\\[3pt]
+      {\footnotesize
+      \begin{itemize}\setlength{\itemsep}{1.5pt}
+        \item \textbf{B-0019}: Độ tương phản giữa sọc sáng và sọc tối còn giữ trong latent áo (52,24 $\to$ 52,08) nhưng suy giảm rõ khi sinh trang phục trên cơ thể (\hi{21,51}).
+        \item Mô hình phải học tương ứng giữa trang phục phẳng và trang phục biến dạng theo tư thế người mặc.
+      \end{itemize}}
+      \vspace{3pt}
+      \centering
+      \includegraphics[width=0.98\linewidth,height=0.50\textheight,keepaspectratio]{vton_err3_detail.jpg}
+    \end{column}
+    \hfill
+    \begin{column}{0.48\textwidth}
+      {\small\hi{Lỗi 4: Sai độ dài trang phục}}\\[3pt]
+      {\footnotesize
+      \begin{itemize}\setlength{\itemsep}{1.5pt}
+        \item AutoMasker xác định vùng thay thế chủ yếu dựa trên ảnh người và danh mục trang phục, nên mặt nạ có thể kết thúc sớm với blazer dài qua hông.
+        \item Nới mặt nạ xuống vùng hông cải thiện một số áo dài nhưng áo ngắn có nguy cơ bị kéo dài hoặc thay đổi quần; phiên bản bàn giao giữ mặt nạ mặc định.
+      \end{itemize}}
+      \vspace{3pt}
+      \centering
+      \includegraphics[width=0.98\linewidth,height=0.50\textheight,keepaspectratio]{vton_err4_length.jpg}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Hiệu chỉnh màu V3 và đối chứng LoRA}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Phương pháp V3 (hậu xử lý sau CatVTON)}
+        {\fontsize{6.9}{8.4}\selectfont
+        \begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\topsep}{0pt}\setlength{\parsep}{0pt}
+          \item Giới hạn vùng chỉnh: giao mặt nạ áo sinh và mặt nạ inpainting.
+          \item Chuyển đổi RGB sang không gian màu Lab.
+          \item Đo $\Delta E_{00}$ trung vị; kích hoạt khi \hi{$\Delta E_{00} \ge 20$}.
+          \item Tách nền màu và chi tiết bằng Gaussian smoothing; chỉnh $L^*, a^*, b^*$.
+          \item Giảm cường độ tại vùng tương phản cao; pha trộn biên mềm.
+          \item Chuyển về sRGB; giữ nguyên pixel CatVTON ngoài vùng chỉnh.
+        \end{enumerate}}
+      \end{block}
+      \vspace{2pt}
+      {\scriptsize\textbf{Đối chứng LoRA (rank 16, $\alpha = 16$, 200 bước)}}\\[1pt]
+      \renewcommand{\arraystretch}{1.0}
+      {\scriptsize
+      \begin{tabularx}{\linewidth}{@{}Xc@{}}
+        \toprule
+        \textbf{Phương án} & \textbf{$\Delta E_{00}$ trung bình $\downarrow$} \\
+        \midrule
+        CatVTON gốc & 17,57 \\
+        \rowcolor{RowAlt} V3 & \hi{10,75} \\
+        LoRA cơ sở & 21,48 \\
+        \rowcolor{RowAlt} LoRA theo màu & 21,85 \\
+        \bottomrule
+      \end{tabularx}}
+    \end{column}
+    \hfill
+    \begin{column}{0.46\textwidth}
+      \centering
+      \includegraphics[width=0.98\linewidth,height=0.50\textheight,keepaspectratio]{vton_v3_examples.png}\\[3pt]
+      {\scriptsize\color{MutedGray}Minh họa V3 khôi phục màu đen (T-023) và xanh đậm (T-048).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Kết quả V3 trên VITON-HD và tích hợp hệ thống}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.54\textwidth}
+      {\footnotesize\textbf{Kiểm thử 100 cặp ghép khác cặp (unpaired)}}\\[3pt]
+      \renewcommand{\arraystretch}{1.14}
+      {\scriptsize
+      \begin{tabularx}{\linewidth}{@{}Xcc@{}}
+        \toprule
+        \textbf{Chỉ số} & \textbf{CatVTON gốc} & \textbf{+ V3 gốc} \\
+        \midrule
+        $\Delta E_{00}$ trung vị, 11 cặp kích hoạt $\downarrow$ & 34,68 & \hi{3,25} \\
+        \rowcolor{RowAlt} $\Delta E_{00}$ trung vị, toàn bộ 100 cặp $\downarrow$ & 3,79 & \hi{3,40} \\
+        CLIP-I $\uparrow$ & 0,8213 & 0,8180 \\
+        \rowcolor{RowAlt} LPIPS ngoài mask $\downarrow$ & 0,01051 & 0,01051 \\
+        Ảnh lỗi TB/Y $\downarrow$ & 35/100 & \hi{34/100} \\
+        \rowcolor{RowAlt} Chi phí hậu xử lý & -- & 0,162 giây \\
+        \bottomrule
+      \end{tabularx}}
+    \end{column}
+    \hfill
+    \begin{column}{0.42\textwidth}
+      \begin{exampleblock}{Phiên bản phục hồi vải trắng}
+        {\scriptsize V3 hiện tại kích hoạt trên 9/100 cặp, $\Delta E_{00}$ trung vị toàn tập khoảng 3,47 và giữ nguyên 34/100 ảnh TB/Y.}
+      \end{exampleblock}
+    \end{column}
+  \end{columns}
+  \vspace{4pt}
+  {\footnotesize\textbf{Tích hợp bất đồng bộ}} \quad {\scriptsize (DDIM 50 bước mất khoảng 106--115 giây trên T4; người dùng nhận \texttt{jobId} và giao diện polling trạng thái; kiểm thử đầu--cuối với GPU thật hoàn thành 3/3 ca, trung vị 115,18 giây)}\\[2pt]
+  \begin{center}
+    \includegraphics[width=0.90\textwidth,height=0.22\textheight,keepaspectratio]{v3_tryon_async.png}
+  \end{center}
+\end{frame}
+
+% =========================================================================
+\begin{frame}[t]{Kết luận}
+  \begin{columns}[T,totalwidth=\textwidth]
+    \begin{column}{0.54\textwidth}
+      \colheader{Kết quả đạt được}
+      {\footnotesize
+      \begin{itemize}\setlength{\itemsep}{5pt}
+        \item \textbf{Lập chỉ mục}: FashionCLIP 512 chiều, Zero-shot tạo \texttt{metadata\_ai}, hai collection \texttt{images} và \texttt{images\_v2}.
+        \item \textbf{Semantic Search}: Hard Filter kết hợp cosine nâng Hit@1 \hi{70 $\to$ 135/300}.
+        \item \textbf{Search by Image V2}: YOLOv8n và tái xếp hạng Hybrid nâng Hit@1 \hi{200 $\to$ 241/300}.
+        \item \textbf{Composed Search V2}: \texttt{ComposedIntentParser} nâng Hit@1 \hi{127 $\to$ 179/300}, độ trễ trung vị giảm khoảng ba lần.
+        \item \textbf{Thử đồ ảo}: chẩn đoán bốn nhóm lỗi; V3 giảm $\Delta E_{00}$ nhóm kích hoạt \hi{34,68 $\to$ 3,25}.
+      \end{itemize}}
+    \end{column}
+    \hfill
+    \begin{column}{0.42\textwidth}
+      \colheader{Hạn chế}
+      \begin{block}{Các vấn đề còn lại}
+        {\footnotesize
+        \begin{itemize}\setlength{\itemsep}{3pt}
+          \item Nhãn Zero-shot còn sai số, ảnh hưởng tới lọc cứng.
+          \item Benchmark ảnh dùng ID ảnh gốc làm đáp án; cần bổ sung ảnh chụp ngoài hệ thống.
+          \item Thời gian suy diễn CatVTON còn dài (DDIM 50 bước).
+        \end{itemize}}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\makefinalslide
+
+\end{document}

@@ -1,0 +1,632 @@
+\chapter{PHÂN TÍCH THIẾT KẾ HỆ THỐNG}
+
+\section{Kiến trúc tổng thể}
+
+\subsection{Kiến trúc 4 tầng của mô-đun tìm kiếm trực quan}
+
+Hệ thống được thiết kế theo kiến trúc vi dịch vụ (microservices) phân tán 4 tầng, nhằm tối ưu hóa sự phối hợp giữa tầng xử lý nghiệp vụ trên nền tảng Java và tầng suy luận trí tuệ nhân tạo trên nền tảng Python. Hình~\ref{fig:vs_arch} chi tiết hóa riêng phân hệ tìm kiếm trực quan trong kiến trúc tổng thể đã trình bày tại Hình~\ref{fig:arch_overall}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Hinhve/fig10_visual_search_layers.png}
+    \caption{Luồng truy xuất và phân trang của mô-đun tìm kiếm trực quan}
+    \label{fig:vs_arch}
+\end{figure}
+
+Tại tầng trình diễn (presentation tier, giao diện Frontend xây dựng bằng React 19 và Tailwind CSS 4), giao diện gồm thành phần \texttt{SearchResult} hỗ trợ cuộn vô hạn (infinite scroll) và hiển thị điểm tương đồng theo bố cục Masonry, \texttt{SearchModulesWorkspace} tích hợp ba chế độ tìm kiếm (theo ảnh, kết hợp và theo mô tả) cùng hộp thoại cắt vùng ảnh (\texttt{CropModal}) và nhập liệu giọng nói, thành phần \texttt{ComposedSearchSummary} hiển thị ý định đã phân tách cùng cảnh báo làm rõ và tùy chọn xem kết quả gần đúng, và hộp thoại \texttt{SearchDetailModal} kích hoạt tìm kiếm kết hợp. Tầng này giao tiếp với tầng nghiệp vụ thông qua giao thức HTTP REST và biểu mẫu đa phần (multipart).
+
+Tại tầng điều phối nghiệp vụ (Spring Boot), bộ điều khiển tiếp nhận yêu cầu tìm kiếm và chuyển qua thành phần \texttt{AiEmbeddingClient}. Ở cấu hình mặc định, \texttt{AiEmbeddingClient} gửi yêu cầu gọi thủ tục từ xa (RPC) qua RabbitMQ và chờ phản hồi trong giới hạn thời gian chờ; khi tắt hàng đợi thông điệp, hệ thống sử dụng đường kết nối REST dự phòng. Tại tầng xử lý AI (FastAPI và các tiến trình tiêu thụ thông điệp -- message consumer), các tiến trình thực thi bước trích xuất đặc trưng, truy xuất và tái xếp hạng. Tác vụ đánh chỉ mục được gửi qua một hàng đợi tách biệt, đồng thời cơ chế quét định kỳ vẫn duy trì hoạt động để xử lý các bản ghi tồn đọng.
+
+Tại tầng lưu trữ, Qdrant lưu giữ các vector đặc trưng và thuộc tính tìm kiếm, PostgreSQL quản lý siêu dữ liệu và nghiệp vụ, còn MinIO lưu trữ tệp ảnh. Với truy vấn ngữ nghĩa theo văn bản, Qdrant nhận trực tiếp tham số phân trang (\texttt{offset} và \texttt{limit}). Với các luồng truy vấn bằng ảnh, hệ thống lấy tối đa 200 ứng viên để tái xếp hạng trước khi trả về một trang kết quả, sau đó máy chủ Java chỉ nạp siêu dữ liệu của đúng trang hiện tại. Mô-đun tìm kiếm theo vùng cắt V2 sử dụng bộ dò đối tượng YOLOv8n ONNX cùng tập chỉ mục \texttt{images\_v2} song song với tập chỉ mục \texttt{images}. Kết quả đo độ trễ lõi của mô-đun cắt vùng ở Tuần 8 và phép đo đầu--cuối (E2E) ở Tuần 10 được thực hiện theo hai giao thức độc lập.
+
+\subsection{Kiến trúc 4 tầng của phân hệ thử đồ ảo}
+
+Phân hệ thử đồ ảo tạo tác vụ bất đồng bộ để trình duyệt nhận được mã công việc ngay sau khi yêu cầu được tiếp nhận. Hình~\ref{fig:tryon_mq} trình bày luồng gửi yêu cầu, xử lý qua hàng đợi và trả kết quả của phân hệ này.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth]{Hinhve/fig11_tryon_async_rabbitmq.png}
+    \caption{Luồng thử đồ bất đồng bộ qua RabbitMQ}
+    \label{fig:tryon_mq}
+\end{figure}
+
+Ở tầng trình diễn (tầng 1 -- Client Tier), giao diện cho phép người dùng tải lên ảnh người mẫu cá nhân (\texttt{person\_image}) và ảnh trang phục (\texttt{cloth\_image}), lựa chọn loại trang phục (\texttt{upper}, \texttt{lower} hoặc \texttt{overall}), theo dõi thời gian xử lý và quan sát ảnh kết quả. Giao diện gửi yêu cầu \texttt{POST} đa phần, nhận mã trạng thái HTTP 202 kèm theo mã tác vụ \texttt{jobId}, sau đó truy vấn trạng thái định kỳ qua \texttt{GET /\allowbreak tryon/\allowbreak jobs/\allowbreak \{jobId\}} mỗi 2 giây trong cửa sổ mặc định 300 giây.
+
+Ở tầng lõi nghiệp vụ và lưu trữ (tầng 2 -- Core Business Tier), dịch vụ \texttt{TryOnService} trong Spring Boot kiểm tra quyền sở hữu và tính hợp lệ của tệp tải lên, lưu bản ghi ở trạng thái \texttt{QUEUED} vào cơ sở dữ liệu rồi phát thông điệp qua RabbitMQ ngay sau khi giao dịch cơ sở dữ liệu được xác nhận (commit). Thời gian quá hạn mặc định để Java đánh dấu một tác vụ tồn đọng là 10 phút. Dịch vụ MinIO S3 (cổng 9000) lưu ảnh trong bucket \texttt{images} tại các thư mục con \texttt{tryon/person/}, \texttt{tryon/cloth/} và \texttt{tryon/result/}. PostgreSQL lưu lịch sử thử đồ gắn với người dùng, mã \texttt{job\_id}, trạng thái, đường dẫn ảnh và thời gian xử lý; kết quả từ hàng đợi \texttt{ai.tryon.results} được cập nhật bởi bộ lắng nghe sự kiện (message listener) \texttt{TryOnResultListener}.
+
+Ở tầng cổng AI (tầng 3 -- AI Gateway Tier), tiến trình tiêu thụ FastAPI đọc thông điệp từ hàng đợi \texttt{ai.tryon.requests} với tham số \texttt{prefetch=1}, tải hai tệp ảnh đầu vào từ MinIO rồi gọi máy chủ GPU thông qua HTTP. Với một tiến trình tiêu thụ duy nhất, các cặp ảnh được gửi tuần tự đến đường ống suy luận GPU. Sau khi nhận ảnh kết quả, worker lưu tệp PNG vào MinIO và phát thông điệp trạng thái \texttt{COMPLETED} hoặc \texttt{FAILED}; các thông điệp bị từ chối có thể được chuyển vào hàng đợi thư chết (Dead-Letter Queue -- DLQ) \texttt{ai.tryon.dlq}. Trạng thái trung gian \texttt{PROCESSING} đã được thiết kế ở tầng backend nghiệp vụ nhưng worker hiện chưa phát sự kiện cập nhật trung gian ở luồng này.
+
+Ở tầng suy luận GPU (tầng 4 -- GPU Inference Tier), máy chủ GPU vận hành sổ tay thực thi \texttt{backend-\allowbreak ai/\allowbreak notebooks/\allowbreak catvton-\allowbreak api-\allowbreak server.\allowbreak ipynb} trên nền tảng Kaggle, với đường dẫn API được khai báo qua biến môi trường \texttt{CATVTON\_SERVICE\_URL}. Sổ tay này sử dụng CatVTON độ phân giải $768 \times 1024$, độ chính xác bán phần (half-precision -- FP16), bộ giải DDIM 50 bước (\texttt{DEMO\_STEPS = 50} được áp dụng cố định tại máy chủ GPU ngay cả khi tham số mặc định gửi từ tầng ứng dụng vẫn giữ mức 12 bước của đợt khảo sát trước), hệ số dẫn hướng (guidance scale) mặc định $2{,}5$ và hạt giống ngẫu nhiên (\texttt{seed}) 42; mô-đun hậu xử lý màu V3 (kèm phục hồi vải trắng) được kích hoạt sau bước sinh ảnh khi loại trang phục là \texttt{upper} và chế độ mặt nạ là \texttt{baseline}. Ở các mốc đầu, luồng xử lý đồng bộ từng được sử dụng để đo hiệu năng, còn kiến trúc bàn giao tiếp nhận yêu cầu qua RabbitMQ; do đó, thời gian xử lý ảnh trên GPU và độ trễ đầu--cuối qua ứng dụng web được đo kiểm tách biệt.
+
+\subsection{Kiến trúc tích hợp và luồng nghiệp vụ đầu--cuối}
+
+Kiến trúc tích hợp MVP kết nối phân hệ tìm kiếm trực quan, phân hệ thử đồ ảo và nghiệp vụ thương mại điện tử xuyên suốt bốn tầng gồm giao diện, nghiệp vụ, xử lý AI và suy luận GPU. Tầng giao diện người dùng được xây dựng bằng React 19, Vite 8, Tailwind CSS 4 và TanStack React Query, tổ chức thành các trang chức năng chính gồm danh mục (\texttt{Catalog}), chi tiết sản phẩm (\texttt{ProductDetail}), phòng thử đồ (\texttt{FittingStudio}), giỏ hàng và đơn hàng (\texttt{CartDrawer}, \texttt{Checkout}, \texttt{Orders}), kết quả tìm kiếm (\texttt{SearchResult}) và khu vực quản trị (\texttt{Admin}).
+
+Tầng lõi nghiệp vụ và lưu trữ gồm Backend Java (cổng 8080) phụ trách quản lý danh mục, biến thể kích cỡ và màu sắc, tồn kho, giỏ hàng và đơn đặt hàng; PostgreSQL 16 lưu dữ liệu quan hệ cùng siêu dữ liệu AI; và MinIO S3 (cổng 9000) lưu ảnh gốc sản phẩm cùng ảnh thử đồ. Dịch vụ FastAPI thực thi quy trình tìm kiếm và cung cấp các tiến trình tiêu thụ RabbitMQ cho thử đồ, tìm kiếm và đánh chỉ mục trên các hàng đợi riêng biệt. Dịch vụ GPU thực thi CatVTON và áp dụng hậu xử lý màu V3 trong phiên bản sổ tay cập nhật, phụ thuộc vào loại trang phục, chế độ mặt nạ và ngưỡng kích hoạt sai lệch màu.
+
+Luồng dữ liệu nghiệp vụ đầu--cuối diễn ra theo năm bước tuần tự qua các thành phần giao diện (\texttt{ProductDetail.jsx} $\to$ \texttt{FittingStudio.jsx} $\to$ \texttt{ResultViewer.jsx} $\to$ \texttt{CartDrawer} $\to$ \texttt{Checkout.jsx}) kết nối Backend Spring Boot và Backend AI FastAPI:
+\begin{enumerate}
+    \item Tìm kiếm bằng ảnh: người dùng tải ảnh trang phục lên khu vực tìm kiếm; hệ thống AI tự động phát hiện, cắt vùng trang phục mục tiêu và truy xuất các sản phẩm tương đồng trong danh mục cửa hàng.
+    \item Xem chi tiết sản phẩm hoặc ảnh kết quả: người dùng mở hộp thoại chi tiết tìm kiếm để tiếp tục dùng ảnh làm truy vấn mới hoặc chọn nút ``Ướm thử tại phòng thử đồ''.
+    \item Thử đồ trực tuyến: trang \texttt{/try-on} tiếp nhận đối tượng \texttt{selectedGarment} qua \texttt{location.state} và nạp ảnh trang phục đã chọn; người dùng chọn ảnh người mẫu, gửi tác vụ thử đồ và quan sát ảnh kết quả khi tác vụ hoàn tất.
+    \item Thêm vào giỏ hàng từ kết quả thử: tại thành phần \texttt{ResultViewer.jsx}, người dùng chọn nút ``Thêm vào túi'' để nạp biến thể còn hàng đầu tiên của sản phẩm tương ứng vào giỏ hàng.
+    \item Đặt hàng và trừ tồn kho: người dùng mở giỏ hàng, chọn ``Thanh toán'' và xác nhận thông tin giao hàng; máy chủ Java ghi nhận đơn hàng trong giao dịch ACID, sử dụng khóa bi quan để trừ tồn kho biến thể và phản hồi mã đơn hàng.
+\end{enumerate}
+
+\section{Thiết kế cơ sở dữ liệu và API}\label{sec:database_api}
+
+\subsection{Các thực thể và lược đồ chính của hệ thống}
+
+Hệ thống phân tách dữ liệu theo đặc thù giao dịch và đặc thù truy xuất vector. Cơ sở dữ liệu quan hệ PostgreSQL đảm bảo tính toàn vẹn giao dịch (ACID) với 16 bảng thực thể chia thành bốn nhóm chính khớp với tầng ánh xạ JPA trong mã nguồn Backend Java: nhóm định danh gồm \texttt{users} (lưu quyền hạn trực tiếp qua cột \texttt{role}); nhóm danh mục và lưu trữ ảnh gồm \texttt{categories}, \texttt{products}, \texttt{product\_variants}, \texttt{product\_images}, \texttt{images}, \texttt{image\_ocr}, \texttt{indexing\_jobs} và \texttt{indexing\_job\_items}; nhóm giao dịch gồm \texttt{carts}, \texttt{cart\_items}, \texttt{orders} và \texttt{order\_items}; cùng nhóm cá nhân hóa gồm \texttt{tryon\_history}, \texttt{search\_history} và \texttt{bookmarks}.
+
+Ở tầng không gian vector, Qdrant quản lý hai tập chỉ mục tách biệt. Tập \texttt{images} lưu vector đặc trưng 512 chiều cho toàn bộ ảnh kèm phần dữ liệu phụ trợ (payload) gồm \texttt{image\_id}, \texttt{original\_filename}, \texttt{uploaded\_by} và trường \texttt{metadata\_ai} định dạng JSON chứa 11 thuộc tính thời trang đã được chuẩn hóa tiếng Việt (\texttt{category}, \texttt{color}, \texttt{pattern}, \texttt{style}, \texttt{material}, \texttt{fit}, \texttt{gender}, \texttt{sleeve}, \texttt{neckline}, \texttt{brand}, \texttt{view\_angle}) để phục vụ lọc và tái xếp hạng. Tập \texttt{images\_v2} lưu vector 512 chiều cho từng vùng cắt trang phục, kèm mã ảnh gốc, chỉ số vùng, nhãn phát hiện, độ tin cậy, cờ ảnh đầy đủ và tỷ lệ diện tích; các thuộc tính danh mục phục vụ lọc hoặc xếp hạng được tra cứu theo mã ảnh gốc. Bộ lọc payload của Qdrant~\cite{qdrant2024filtering} sử dụng điều kiện \texttt{must} (khớp song song cả khóa lồng \texttt{metadata\_ai.<key>} và khóa phẳng tương thích ngược), kết hợp khớp chính xác từng nhãn và khớp danh sách đối với các từ khóa bao quát (chẳng hạn từ khóa ``quần'' gộp quần âu, quần jean và quần short).
+
+\subsection{Biểu đồ quan hệ thực thể và đặc tả bảng dữ liệu}
+
+Hình~\ref{fig:erd} trình bày sơ đồ tổng quan các nhóm quan hệ dữ liệu nghiệp vụ chính trong cơ sở dữ liệu PostgreSQL; cấu trúc chi tiết các cột cốt lõi, khóa chính, khóa ngoại và ràng buộc của từng bảng thực thể được đặc tả ở các bảng dữ liệu ngay bên dưới.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.95\textwidth,height=0.45\textheight,keepaspectratio]{Hinhve/fig12_erd_database.png}
+    \caption{Sơ đồ quan hệ dữ liệu nghiệp vụ (ERD)}
+    \label{fig:erd}
+\end{figure}
+
+\subsubsection{Đặc tả cấu trúc các bảng dữ liệu}
+
+Các bảng từ Bảng~\ref{tab:schema_users} đến Bảng~\ref{tab:schema_tryon_history} đặc tả các cột cốt lõi phục vụ luồng nghiệp vụ và truy xuất dữ liệu khớp với các lớp thực thể JPA (dấu thời gian \texttt{created\_at}/\texttt{updated\_at} được gán tự động qua \texttt{@PrePersist}/\texttt{@PreUpdate}). Bảng~\ref{tab:schema_users} mô tả cấu trúc bảng \texttt{users} dùng cho xác thực và quản lý tài khoản người dùng.
+
+\begin{table}[htbp]
+\centering
+\caption{Cấu trúc bảng dữ liệu \texttt{users}}
+\label{tab:schema_users}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+\hline
+\texttt{id} & \texttt{BIGSERIAL} & \texttt{PRIMARY KEY} & Khóa chính tự tăng. \\
+\hline
+\texttt{username} & \texttt{VARCHAR(100)} & \texttt{NOT NULL, UNIQUE} & Tên tài khoản đăng nhập. \\
+\hline
+\texttt{email} & \texttt{VARCHAR(255)} & \texttt{NOT NULL, UNIQUE} & Thư điện tử định danh. \\
+\hline
+\texttt{password\_hash} & \texttt{VARCHAR(255)} & \texttt{NOT NULL} & Mật khẩu băm (BCrypt). \\
+\hline
+\texttt{role} & \texttt{VARCHAR(20)} & \texttt{NOT NULL, DEFAULT 'USER'} & Quyền hạn: \texttt{USER}, \texttt{ADMIN}. \\
+\hline
+\texttt{status} & \texttt{VARCHAR(20)} & \texttt{NOT NULL, DEFAULT 'ACTIVE'} & Trạng thái: \texttt{ACTIVE}, \texttt{INACTIVE}, \texttt{BLOCKED}. \\
+\hline
+\texttt{created\_at} & \texttt{TIMESTAMP} & \texttt{NOT NULL} & Thời điểm tạo tài khoản (\texttt{@PrePersist}). \\
+\hline
+\texttt{updated\_at} & \texttt{TIMESTAMP} & \texttt{NOT NULL} & Thời điểm cập nhật cuối (\texttt{@PreUpdate}). \\
+\hline
+\end{tabularx}
+\end{table}
+
+Bảng~\ref{tab:schema_categories} mô tả bảng \texttt{categories} quản lý danh mục sản phẩm theo cấu trúc phân cấp cây thông qua khóa ngoại tự tham chiếu \texttt{parent\_id}.
+
+\begin{table}[htbp]
+\centering
+\caption{Cấu trúc bảng dữ liệu \texttt{categories}}
+\label{tab:schema_categories}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+\hline
+\texttt{id} & \texttt{BIGSERIAL} & \texttt{PRIMARY KEY} & Khóa chính. \\
+\hline
+\texttt{code} & \texttt{VARCHAR(50)} & \texttt{NOT NULL, UNIQUE} & Mã định danh danh mục (ví dụ \texttt{SHIRT\_MENS}). \\
+\hline
+\texttt{name} & \texttt{VARCHAR(255)} & \texttt{NOT NULL} & Tên hiển thị (ví dụ ``Áo sơ mi nam''). \\
+\hline
+\texttt{parent\_id} & \texttt{BIGINT} & \texttt{FOREIGN KEY (categories.\allowbreak id)} & Khóa ngoại danh mục cha (hỗ trợ phân cấp cây). \\
+\hline
+\texttt{active} & \texttt{BOOLEAN} & \texttt{NOT NULL, DEFAULT TRUE} & Trạng thái hiển thị. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Bảng~\ref{tab:schema_products} và Bảng~\ref{tab:schema_variants} lưu trữ thông tin hàng hóa cơ sở và từng biến thể chi tiết theo kích cỡ, màu sắc, tồn kho thực tế và cột \texttt{version} phục vụ khóa lạc quan (optimistic locking -- \texttt{@Version}).
+
+\begin{table}[htbp]
+\centering
+\caption{Cấu trúc bảng dữ liệu \texttt{products}}
+\label{tab:schema_products}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+\hline
+\texttt{id} & \texttt{BIGSERIAL} & \texttt{PRIMARY KEY} & Khóa chính. \\
+\hline
+\texttt{category\_id} & \texttt{BIGINT} & \texttt{NOT NULL, FK (categories.\allowbreak id)} & Danh mục sở thuộc. \\
+\hline
+\texttt{sku} & \texttt{VARCHAR(100)} & \texttt{NOT NULL, UNIQUE} & Mã sản phẩm lưu kho duy nhất. \\
+\hline
+\texttt{name} & \texttt{VARCHAR(500)} & \texttt{NOT NULL} & Tên sản phẩm hiển thị. \\
+\hline
+\texttt{description} & \texttt{TEXT} & \texttt{NULL} & Mô tả chi tiết chất liệu, phom dáng. \\
+\hline
+\texttt{base\_price} & \texttt{NUMERIC(14, 2)} & \texttt{NOT NULL} & Giá niêm yết cơ sở (VND). \\
+\hline
+\texttt{status} & \texttt{VARCHAR(30)} & \texttt{NOT NULL, DEFAULT 'ACTIVE'} & Trạng thái: \texttt{ACTIVE}, \texttt{INACTIVE}, \texttt{OUT\_OF\_STOCK}, \texttt{ARCHIVED}. \\
+\hline
+\texttt{version} & \texttt{BIGINT} & \texttt{NOT NULL (\texttt{@Version})} & Số phiên bản khóa lạc quan chống ghi đè đồng thời. \\
+\hline
+\texttt{created\_at} & \texttt{TIMESTAMP} & \texttt{NOT NULL} & Thời gian tạo. \\
+\hline
+\texttt{updated\_at} & \texttt{TIMESTAMP} & \texttt{NOT NULL} & Thời gian sửa đổi. \\
+\hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Cấu trúc bảng dữ liệu \texttt{product\_variants}}
+\label{tab:schema_variants}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+\hline
+\texttt{id} & \texttt{BIGSERIAL} & \texttt{PRIMARY KEY} & Khóa chính. \\
+\hline
+\texttt{product\_id} & \texttt{BIGINT} & \texttt{NOT NULL, FK (products.\allowbreak id)} & Khóa ngoại liên kết sản phẩm gốc. \\
+\hline
+\texttt{sku} & \texttt{VARCHAR(120)} & \texttt{NOT NULL, UNIQUE} & Mã SKU biến thể (ví dụ \texttt{TSHIRT-BLK-L}). \\
+\hline
+\texttt{size} & \texttt{VARCHAR(20)} & \texttt{NOT NULL} & Kích thước: \texttt{S}, \texttt{M}, \texttt{L}, \texttt{XL}, \texttt{XXL}. \\
+\hline
+\texttt{color} & \texttt{VARCHAR(100)} & \texttt{NULL} & Tên màu sắc: \texttt{Black}, \texttt{White}, \texttt{Navy}. \\
+\hline
+\texttt{stock\_quantity} & \texttt{INTEGER} & \texttt{NOT NULL} & Số lượng tồn kho thực tế (kiểm soát không âm bằng khóa bi quan ở tầng nghiệp vụ). \\
+\hline
+\texttt{price\_override} & \texttt{NUMERIC(14, 2)} & \texttt{NULL} & Giá ghi đè (nếu khác \texttt{base\_price}). \\
+\hline
+\texttt{active} & \texttt{BOOLEAN} & \texttt{NOT NULL, DEFAULT TRUE} & Trạng thái kinh doanh biến thể. \\
+\hline
+\texttt{version} & \texttt{BIGINT} & \texttt{NOT NULL (\texttt{@Version})} & Số phiên bản khóa lạc quan của biến thể. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Bảng~\ref{tab:schema_images} đặc tả bảng \texttt{images} dùng để theo dõi tệp ảnh trong MinIO, trạng thái đánh chỉ mục vector và 11 trường thuộc tính thời trang bóc tách tự động trong cột \texttt{metadata\_ai}. Bảng~\ref{tab:schema_product_images} liên kết nhiều ảnh cho mỗi sản phẩm kèm thứ tự hiển thị và cờ ảnh đại diện.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-9.4cm-8\tabcolsep-5\arrayrulewidth\relax}|}
+\caption{Cấu trúc bảng dữ liệu \texttt{images}}\label{tab:schema_images}\\
+\hline
+\textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\textit{(Tiếp theo Bảng~\ref{tab:schema_images})}}\\
+\hline
+\textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\texttt{id} & \texttt{BIGSERIAL} & \texttt{PRIMARY KEY} & Khóa chính (đồng thời là Point ID trong Qdrant). \\
+\hline
+\texttt{uploaded\_by} & \texttt{BIGINT} & \texttt{NULL, FK (users.\allowbreak id)} & Người tải lên (Admin hoặc User). \\
+\hline
+\texttt{original\_filename} & \texttt{VARCHAR(500)} & \texttt{NULL} & Tên tệp gốc khi tải lên. \\
+\hline
+\texttt{storage\_path} & \texttt{VARCHAR(1000)} & \texttt{NOT NULL} & Đường dẫn đối tượng trong MinIO. \\
+\hline
+\texttt{thumbnail\_path} & \texttt{VARCHAR(1000)} & \texttt{NULL} & Đường dẫn ảnh thu nhỏ tối ưu hiển thị. \\
+\hline
+\texttt{mime\_type} & \texttt{VARCHAR(100)} & \texttt{NULL} & Định dạng tệp (\texttt{image/jpeg}, \texttt{image/png}). \\
+\hline
+\texttt{file\_size} & \texttt{BIGINT} & \texttt{NULL} & Kích thước tệp (bytes). \\
+\hline
+\texttt{width} & \texttt{INTEGER} & \texttt{NULL} & Chiều rộng ảnh (pixels). \\
+\hline
+\texttt{height} & \texttt{INTEGER} & \texttt{NULL} & Chiều cao ảnh (pixels). \\
+\hline
+\texttt{checksum} & \texttt{VARCHAR(128)} & \texttt{NULL, UNIQUE} & Mã kiểm tra UUIDv3 từ nội dung tệp (\texttt{UUID.\allowbreak nameUUIDFromBytes}) chống nạp trùng. \\
+\hline
+\texttt{index\_status} & \texttt{VARCHAR(20)} & \texttt{NULL} & Trạng thái chỉ mục: \texttt{PENDING}, \texttt{PROCESSING}, \texttt{INDEXED}, \texttt{FAILED}, \texttt{DELETED} (nhận \texttt{NULL} với ảnh truy vấn tạm). \\
+\hline
+\texttt{indexed\_at} & \texttt{TIMESTAMP} & \texttt{NULL} & Thời điểm hoàn thành đánh chỉ mục vector. \\
+\hline
+\texttt{metadata\_ai} & \texttt{JSON} & \texttt{NULL} & Thuộc tính thời trang bóc tách tự động (11 nhóm thuộc tính). \\
+\hline
+\texttt{is\_deleted} & \texttt{BOOLEAN} & \texttt{NOT NULL, DEFAULT FALSE} & Cờ xóa mềm (soft delete). \\
+\hline
+\texttt{deleted\_at} & \texttt{TIMESTAMP} & \texttt{NULL} & Thời điểm đưa vào thùng rác. \\
+\hline
+\texttt{created\_at} & \texttt{TIMESTAMP} & \texttt{NOT NULL} & Thời điểm tạo bản ghi. \\
+\hline
+\texttt{updated\_at} & \texttt{TIMESTAMP} & \texttt{NOT NULL} & Thời điểm cập nhật cuối. \\
+\end{longtable}
+\endgroup
+
+\begin{table}[htbp]
+\centering
+\caption{Cấu trúc bảng dữ liệu \texttt{product\_images}}
+\label{tab:schema_product_images}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+\hline
+\texttt{id} & \texttt{BIGSERIAL} & \texttt{PRIMARY KEY} & Khóa chính. \\
+\hline
+\texttt{product\_id} & \texttt{BIGINT} & \texttt{NOT NULL, FK (products.\allowbreak id)} & Khóa ngoại tới sản phẩm. \\
+\hline
+\texttt{image\_id} & \texttt{BIGINT} & \texttt{NULL, FK (images.\allowbreak id)} & Khóa ngoại tùy chọn tới ảnh trong bảng \texttt{images}. \\
+\hline
+\texttt{image\_url} & \texttt{VARCHAR(1000)} & \texttt{NOT NULL} & Đường dẫn hiển thị ảnh sản phẩm. \\
+\hline
+\texttt{is\_primary} & \texttt{BOOLEAN} & \texttt{NOT NULL, DEFAULT FALSE} & Xác định ảnh đại diện chính của sản phẩm. \\
+\hline
+\texttt{sort\_order} & \texttt{INTEGER} & \texttt{NOT NULL, DEFAULT 0} & Thứ tự sắp xếp hiển thị trong bộ sưu tập. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Bảng~\ref{tab:schema_tryon_history} mô tả bảng \texttt{tryon\_history} lưu trữ thông tin các tác vụ thử đồ ảo của từng tài khoản. Chính sách dọn dẹp ảnh sử dụng trường \texttt{created\_at} với thời gian lưu mặc định là 7 ngày, đồng thời cơ chế đánh dấu tác vụ quá hạn sử dụng ngưỡng riêng có thể cấu hình.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.5cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-9.4cm-8\tabcolsep-5\arrayrulewidth\relax}|}
+\caption{Cấu trúc bảng dữ liệu \texttt{tryon\_history}}\label{tab:schema_tryon_history}\\
+\hline
+\textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\textit{(Tiếp theo Bảng~\ref{tab:schema_tryon_history})}}\\
+\hline
+\textbf{Tên cột} & \textbf{Kiểu dữ liệu} & \textbf{Ràng buộc} & \textbf{Mô tả} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+\texttt{id} & \texttt{BIGSERIAL} & \texttt{PRIMARY KEY} & Khóa chính. \\
+\hline
+\texttt{user\_id} & \texttt{BIGINT} & \texttt{NOT NULL} (FK logic \texttt{users.\allowbreak id}) & Mã người dùng thực hiện thử đồ. \\
+\hline
+\texttt{person\_image\_path} & \texttt{VARCHAR(1000)} & \texttt{NULL} & Đường dẫn ảnh người mẫu trong MinIO (\texttt{tryon/person/}). \\
+\hline
+\texttt{cloth\_image\_path} & \texttt{VARCHAR(1000)} & \texttt{NULL} & Đường dẫn ảnh trang phục trong MinIO (\texttt{tryon/cloth/}). \\
+\hline
+\texttt{result\_image\_path} & \texttt{VARCHAR(1000)} & \texttt{NULL} & Đường dẫn ảnh kết quả trong MinIO (\texttt{tryon/result/}). \\
+\hline
+\texttt{category} & \texttt{VARCHAR(20)} & \texttt{NULL} & Phân loại trang phục: \texttt{upper}, \texttt{lower}, \texttt{overall}. \\
+\hline
+\texttt{status} & \texttt{VARCHAR(20)} & \texttt{NULL} & Trạng thái job: \texttt{QUEUED}, \texttt{PROCESSING}, \texttt{COMPLETED}, \texttt{FAILED}. \\
+\hline
+\texttt{job\_id} & \texttt{VARCHAR(64)} & \texttt{UNIQUE} (có thể \texttt{NULL} với dữ liệu cũ) & Mã tra cứu job dùng trong \texttt{GET /\allowbreak tryon/\allowbreak jobs/\allowbreak \{jobId\}}. \\
+\hline
+\texttt{created\_at} & \texttt{TIMESTAMP} & \texttt{NOT NULL} & Thời điểm thực hiện yêu cầu. \\
+\hline
+\texttt{processing\_time\_ms} & \texttt{BIGINT} & \texttt{NULL} & Thời gian xử lý thực tế (ms), trả về qua \texttt{processingTimeMs}. \\
+\hline
+\texttt{error\_message} & \texttt{VARCHAR(500)} & \texttt{NULL} & Thông tin lỗi rút gọn khi job thất bại. \\
+\end{longtable}
+\endgroup
+
+Bên cạnh bảy bảng chính trên, nghiệp vụ giỏ hàng sử dụng hai bảng \texttt{carts} (liên kết 1--1 qua \texttt{user\_id}) và \texttt{cart\_items} (chứa khóa ngoại \texttt{cart\_id}, \texttt{variant\_id} và số lượng \texttt{quantity}). Nghiệp vụ đơn hàng sử dụng bảng \texttt{orders} (lưu \texttt{order\_number} duy nhất, \texttt{total\_amount}, trạng thái \texttt{order\_status} gồm \texttt{PENDING}, \texttt{CONFIRMED}, \texttt{PROCESSING}, \texttt{SHIPPING}, \texttt{DELIVERED}, \texttt{CANCELLED}, phương thức thanh toán, \texttt{shipping\_address}, \texttt{phone\_number} và cột khóa lạc quan \texttt{version}) cùng bảng \texttt{order\_items} để lưu vết bất biến đơn giá tại thời điểm đặt hàng (\texttt{unit\_price}), số lượng (\texttt{quantity}) và thành tiền (\texttt{subtotal}).
+
+\subsection{Luồng xử lý và đặc tả ca sử dụng}
+
+Hình~\ref{fig:indexing} mô tả luồng đánh chỉ mục giữa các thành phần trong hệ thống; tiến trình FastAPI nhận tác vụ qua RabbitMQ và đồng thời quét các bản ghi chờ định kỳ mỗi 60 giây.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Hinhve/fig13_indexing_flow.png}
+    \caption{Luồng tiếp nhận và xử lý tác vụ đánh chỉ mục}
+    \label{fig:indexing}
+\end{figure}
+
+Trong quy trình đánh chỉ mục, worker FastAPI truy vấn PostgreSQL để lấy theo lô các bản ghi có trạng thái \texttt{index\_status = 'PROCESSING'} (mặc định 16 bản ghi và 4 luồng tải trong mã Python; cấu hình Docker Compose đặt 24 bản ghi và 8 luồng tải thông qua hai biến \texttt{INDEXING\_SCAN\_LIMIT} và \texttt{INDEXING\_DOWNLOAD\_WORKERS}). Ảnh được tải song song từ MinIO bằng \texttt{ThreadPoolExecutor} (4--64 luồng), sau đó giải mã và tạo ảnh thu nhỏ kích thước tối đa $1000 \times 1000$ điểm ảnh. Mô-đun FashionCLIP sinh ma trận nhúng $B \times 512$ qua hàm \texttt{get\_image\_embeddings} và dự đoán thuộc tính cho toàn bộ lô bằng phép nhân ma trận khối trong \texttt{predict\_all\_attributes\_batch}. Worker tiếp tục quét biểu thức chính quy \texttt{\_BRAND\_(.*?)\_BRAND\_} để ghi đè tên thương hiệu nếu có, rồi nạp điểm (với \texttt{Point ID = image.\allowbreak id}, vector đặc trưng và payload) vào Qdrant. Cuối chu kỳ, PostgreSQL được cập nhật \texttt{index\_status = 'INDEXED'}, trường \texttt{metadata\_ai} và dấu thời gian \texttt{indexed\_at}, đồng thời bộ nhớ RAM và VRAM GPU được thu hồi qua lệnh \texttt{torch.\allowbreak cuda.\allowbreak empty\_cache}.
+
+Về đặc tả ca sử dụng thử đồ ảo, khách hàng đã đăng nhập cung cấp ảnh người và ảnh áo hợp lệ; hệ thống tiếp nhận yêu cầu, trả mã tác vụ để giao diện tra cứu trạng thái định kỳ và hiển thị ảnh kết quả trong phòng thử cùng lịch sử cá nhân khi hoàn tất hoặc thông báo lỗi nếu tác vụ thất bại hay quá hạn. Đối với ca sử dụng đặt hàng, khách hàng có giỏ hàng và địa chỉ giao hàng hợp lệ tiến hành xác nhận đơn; hệ thống kiểm tra tồn kho theo biến thể bằng khóa bi quan, tạo đơn hàng, trừ số lượng tồn kho và trả mã đơn hàng, hoặc từ chối giao dịch khi thiếu hàng.
+
+\subsection{Đặc tả API tích hợp thử đồ ảo}\label{sec:api_tryon}
+
+Bảng~\ref{tab:api_tryon} mô tả các điểm cuối API tiếp nhận yêu cầu, truy vấn trạng thái tác vụ và đọc ảnh thử đồ ở tầng Spring Boot cũng như điểm cuối suy luận GPU mà worker gọi phía sau RabbitMQ.
+
+\begin{table}[htbp]
+\centering
+\caption{Đặc tả API tích hợp thử đồ ảo}
+\label{tab:api_tryon}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.5cm}|>{\raggedright\arraybackslash}p{3.9cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Thành phần} & \textbf{Endpoint} & \textbf{Tham số / cấu hình} & \textbf{Dữ liệu trả về} \\
+\hline
+Spring Boot -- tạo job & \texttt{POST /\allowbreak visual-\allowbreak search/\allowbreak v1/\allowbreak tryon} & Multipart: \texttt{person\_image}, \texttt{cloth\_image}, \texttt{category} (\texttt{upper}, \texttt{lower}, \texttt{overall}); cần đăng nhập. & HTTP 202; trường \texttt{data} gồm \texttt{jobId}, \texttt{historyId}, trạng thái \texttt{QUEUED} và \texttt{category}. \\
+\hline
+Spring Boot -- theo dõi job & \texttt{GET /\allowbreak visual-\allowbreak search/\allowbreak v1/\allowbreak tryon/\allowbreak jobs/\allowbreak \{jobId\}} & Kiểm tra quyền sở hữu; giao diện hỏi trạng thái mỗi 2 giây. & HTTP 200 khi tra cứu thành công; gồm trạng thái, URL ảnh, độ trễ hoặc thông báo lỗi. \\
+\hline
+Máy chủ GPU -- worker gọi & \texttt{POST /api/tryon} & Multipart; cấu hình bàn giao FP16, DDIM 50 bước, guidance $2{,}5$, ảnh $768 \times 1024$; V3 áp dụng cho \texttt{upper} với mặt nạ \texttt{baseline}. & Ảnh PNG và các header đo đạc; sổ tay V3 ghi header \texttt{X-V3-Status}. \\
+\hline
+Spring Boot -- quản lý lịch sử & \texttt{GET}/\texttt{DELETE /\allowbreak visual-\allowbreak search/\allowbreak v1/\allowbreak tryon/\allowbreak history} và \texttt{/\allowbreak \{historyId\}/\allowbreak image/\allowbreak \{imageType\}} & Xác thực và kiểm tra quyền sở hữu bản ghi (trả HTTP 403 nếu khác chủ). & Danh sách lịch sử, tệp ảnh cá nhân hoặc xóa đồng thời bản ghi và tệp MinIO. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Trong cấu hình Docker Compose, biến \texttt{CATVTON\_TIMEOUT\_SECONDS} được đặt mặc định 240 giây cho lượt gọi dịch vụ GPU, cửa sổ hỏi trạng thái ở giao diện là 300 giây kể từ lúc nhận \texttt{jobId}, và Backend Java đánh dấu tác vụ tồn đọng sau 10 phút theo cấu hình mặc định. Đây là ba giới hạn thời gian độc lập ở ba tầng dịch vụ khác nhau. Hình~\ref{fig:api_tryon} minh họa cấu trúc phản hồi JSON rút gọn khi tạo tác vụ và khi truy vấn kết quả hoàn tất.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.90\textwidth]{Hinhve/fig14_api_tryon_response.png}
+    \caption{Ví dụ phản hồi API tạo tác vụ và truy vấn trạng thái thử đồ}
+    \label{fig:api_tryon}
+\end{figure}
+
+\subsection{Tổng hợp các API thương mại điện tử và API tích hợp đã kiểm thử}
+
+Bảng~\ref{tab:api_mvp} tổng hợp các điểm cuối API nghiệp vụ thương mại điện tử và các điểm cuối AI đã được xác minh tương ứng với từng phạm vi kiểm thử. Theo tệp \texttt{backend-\allowbreak java/\allowbreak src/\allowbreak main/\allowbreak resources/\allowbreak application.\allowbreak yaml}, tiền tố đường dẫn ngữ cảnh toàn cục của Backend Java là \texttt{/visual-search/v1}, kết hợp với chú thích \texttt{@RequestMapping("/\allowbreak tryon")} tại \texttt{TryOnController.\allowbreak java}, nên đường dẫn đầy đủ mà trình khách gọi là \texttt{POST /\allowbreak visual-\allowbreak search/\allowbreak v1/\allowbreak tryon}.
+
+\begin{table}[htbp]
+\centering
+\caption{Các API thương mại điện tử và API tích hợp đã kiểm thử}
+\label{tab:api_mvp}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.2cm}|>{\raggedright\arraybackslash}p{4.3cm}|>{\raggedright\arraybackslash}p{4.2cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Tầng dịch vụ} & \textbf{Phương thức và Endpoint} & \textbf{Chức năng nghiệp vụ} & \textbf{Trạng thái kiểm thử} \\
+\hline
+Backend Java & \texttt{GET /\allowbreak visual-\allowbreak search/\allowbreak v1/\allowbreak categories} & Lấy danh mục sản phẩm (\texttt{upper}, \texttt{lower}, \texttt{dress}, \texttt{outerwear}, \texttt{accessories}). & 200 OK (Đạt). \\
+\hline
+Backend Java & \texttt{GET /\allowbreak visual-\allowbreak search/\allowbreak v1/\allowbreak products/\allowbreak \{id\}} & Lấy chi tiết sản phẩm, bảng màu, kích cỡ và tồn kho. & 200 OK (Đạt). \\
+\hline
+Backend Java & \texttt{POST /\allowbreak visual-\allowbreak search/\allowbreak v1/\allowbreak orders/\allowbreak checkout} & Đặt hàng (hỗ trợ cả khách vãng lai), tạo đơn hàng mới và trừ tồn kho bằng khóa bi quan. & 201 Created (Đạt). \\
+\hline
+Backend Java & \texttt{POST /\allowbreak visual-\allowbreak search/\allowbreak v1/\allowbreak tryon} & Tiếp nhận ảnh người và áo, lưu MinIO và tạo tác vụ bất đồng bộ. & HTTP 202 khi tạo job; đã kiểm thử điều phối qua RabbitMQ. \\
+\hline
+Backend AI & \texttt{POST /\allowbreak api/\allowbreak v1/\allowbreak search/\allowbreak by-\allowbreak image} & Tìm kiếm theo vùng cắt bằng YOLOv8n ONNX và tái xếp hạng. & 200 OK (Đạt). \\
+\hline
+GPU Kaggle & \texttt{POST /api/tryon} & Đo lịch sử trên T4 với DPM++ 20 bước; bản bàn giao dùng DDIM 50 bước và V3 cho thân trên. & Đã xác minh E2E qua Docker, RabbitMQ và T4 (3/3 cặp \texttt{upper}, HTTP 202 trong 129--612 ms, trung vị E2E $115{,}18$ s). \\
+\hline
+\end{tabularx}
+\end{table}
+
+\section{Thiết kế các mô-đun AI và thuật toán}
+
+\subsection{Mô hình nền tảng FashionCLIP (ViT-B/32)}
+
+Hệ thống nạp trọng số \texttt{patrickjohncyh/\allowbreak fashion-\allowbreak clip} ở chế độ suy luận thông qua thư viện CLIP của Hugging Face Transformers~\cite{hf2024clip}. Đây là biến thể CLIP được tinh chỉnh chuyên biệt cho miền thời trang~\cite{chia2022fashionclip}. Hai bộ mã hóa ảnh và văn bản ánh xạ đầu vào về không gian vector chung 512 chiều; mọi vector đều được chuẩn hóa theo chuẩn $L_2$ nhằm phục vụ phép đo tương đồng cosine và đối chiếu ảnh với các câu lệnh thuộc tính.
+
+\subsection{Kỹ thuật tạo câu lệnh cho gắn nhãn zero-shot}
+
+Mỗi nhãn thuộc tính được đưa vào một mẫu câu mô tả (prompt template) rồi mã hóa bằng bộ mã hóa văn bản của FashionCLIP. Hệ thống tính điểm tương đồng cosine giữa vector ảnh và các vector nhãn trong từng nhóm thuộc tính, sau đó chọn nhãn có điểm cao nhất. Bảng~\ref{tab:prompt_templates} trình bày bộ mẫu câu lệnh chuẩn hóa cho 11 nhóm thuộc tính ở cấp độ tổng quát (khi chạy thực tế, ba nhóm \texttt{category}, \texttt{neckline} và \texttt{sleeve} sử dụng tập câu lệnh chi tiết mở rộng \texttt{\_CATEGORY\_PROMPTS}, \texttt{\_NECKLINE\_PROMPTS} và \texttt{\_SLEEVE\_PROMPTS} ghi đè mẫu tổng quát để tăng độ phân tách).
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|>{\centering\arraybackslash}p{0.8cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{5.5cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-8.6cm-8\tabcolsep-5\arrayrulewidth\relax}|}
+\caption{Các mẫu câu lệnh (prompt templates) chuẩn hóa cho 11 nhóm thuộc tính}\label{tab:prompt_templates}\\
+\hline
+\textbf{STT} & \textbf{Nhóm thuộc tính} & \textbf{Cấu trúc mẫu câu lệnh} & \textbf{Ngữ cảnh kích hoạt và ý nghĩa} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\textit{(Tiếp theo Bảng~\ref{tab:prompt_templates})}}\\
+\hline
+\textbf{STT} & \textbf{Nhóm thuộc tính} & \textbf{Cấu trúc mẫu câu lệnh} & \textbf{Ngữ cảnh kích hoạt và ý nghĩa} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+1 & \texttt{category} & \texttt{"a photo of a \{label\}"} & Nhận diện chủng loại trang phục cơ bản. \\
+\hline
+2 & \texttt{color} & \texttt{"a photo of a \{label\} colored clothing item"} & Định danh màu sắc chủ đạo của trang phục. \\
+\hline
+3 & \texttt{pattern} & \texttt{"a photo of a \{label\} pattern clothing item"} & Bắt hoa văn (kẻ sọc, chấm bi, trơn, hoa). \\
+\hline
+4 & \texttt{style} & \texttt{"a photo of a \{label\} style outfit"} & Định hình phong cách (Casual, Vintage, Y2K). \\
+\hline
+5 & \texttt{material} & \texttt{"a photo of a \{label\} fabric clothing item"} & Chất liệu dệt (denim, da, cotton, lụa, len). \\
+\hline
+6 & \texttt{fit} & \texttt{"a photo of a \{label\} fit clothing item"} & Phom dáng trang phục (Oversized, Slim, Regular). \\
+\hline
+7 & \texttt{gender} & \texttt{"a photo of \{label\} fashion clothing"} & Giới tính đối tượng (Mens, Womens, Unisex, Kids). \\
+\hline
+8 & \texttt{sleeve} & \texttt{"a photo of a \{label\} clothing item"} & Chiều dài tay áo (ngắn tay, dài tay, sát nách). \\
+\hline
+9 & \texttt{neckline} & \texttt{"a photo of a clothing item with a \{label\} neckline"} & Kiểu cổ áo (cổ bẻ: Collared, không cổ: Collarless). \\
+\hline
+10 & \texttt{brand} & \texttt{"a photo of a \{label\} brand clothing item"} & Nhận diện thương hiệu (Nike, Adidas, Gucci). \\
+\hline
+11 & \texttt{view\_angle} & \texttt{"a \{label\} photo of the clothing item"} & Góc chụp danh mục (Front view, Back view, Side view). \\
+\end{longtable}
+\endgroup
+
+Đối với những nhóm trang phục dễ gây nhầm lẫn về hình dáng hoặc ngữ nghĩa, hệ thống sử dụng bộ câu lệnh mô tả chi tiết hơn như được đặc tả tại Bảng~\ref{tab:prompt_sensitive}.
+
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{5.9cm}|>{\raggedright\arraybackslash}p{\dimexpr\textwidth-10.6cm-8\tabcolsep-5\arrayrulewidth\relax}|}
+\caption{Đặc tả chi tiết các nhóm nhạy cảm}\label{tab:prompt_sensitive}\\
+\hline
+\textbf{Cặp phân loại nhạy cảm} & \textbf{Nhãn đích} & \textbf{Mẫu câu lệnh mô tả chi tiết} & \textbf{Đặc trưng then chốt để phân tách} \\
+\hline
+\endfirsthead
+\multicolumn{4}{l}{\textit{(Tiếp theo Bảng~\ref{tab:prompt_sensitive})}}\\
+\hline
+\textbf{Cặp phân loại nhạy cảm} & \textbf{Nhãn đích} & \textbf{Mẫu câu lệnh mô tả chi tiết} & \textbf{Đặc trưng then chốt để phân tách} \\
+\hline
+\endhead
+\hline
+\endfoot
+\hline
+\endlastfoot
+Áo thun, polo và áo sơ mi & \texttt{T-shirt} & \texttt{"a plain T-\allowbreak shirt with a round crew neck and no collar, no buttons, simple casual everyday top"} & Cổ tròn, không có khuy, không có bẻ cổ. \\
+\hline
+Áo thun, polo và áo sơ mi & \texttt{Polo shirt} & \texttt{"a polo shirt with a small ribbed polo collar and 2 or 3 buttons at the neck opening, sporty casual style"} & Có cổ bẻ dệt kim bo viền, 2--3 nút ở ngực áo. \\
+\hline
+Áo thun, polo và áo sơ mi & \texttt{Shirt} & \texttt{"a lightweight formal button-\allowbreak up dress shirt with a stiff spread collar, a full button placket running down the front, worn as a single layer without side hand pockets, not a blazer, not a suit jacket"} & Cổ cứng ép phom, nẹp khuy cúc chạy dọc suốt thân áo. \\
+\hline
+Trang phục truyền thống & \texttt{Ao Dai} & \texttt{"a traditional Vietnamese Ao Dai, a long fitted tunic dress with a mandarin collar, floor-\allowbreak length front and back panels split into two high side slits at the waist, always worn over loose flowing wide-\allowbreak leg trousers visible underneath, unlike western dresses"} & Cổ tàu khép kín, tà xẻ cao ngang hông, mặc kèm quần lụa ống rộng. \\
+\hline
+Đầm dạ hội và váy ngủ & \texttt{Dress} & \texttt{"a women's formal or casual dress, such as an evening gown, sundress, or cocktail dress, covering the body from shoulder to knee or lower, not sleepwear, not lingerie"} & Trang phục mặc ngoài trang trọng, độ dài tới gối hoặc chân, không phải đồ ngủ. \\
+\hline
+Đầm dạ hội và váy ngủ & \texttt{Nightgown} & \texttt{"a women's nightgown or slip dress sleepwear, lingerie, usually made of silk, satin or lace, with thin spaghetti straps, worn for sleeping in bed, relaxed fit, not a formal evening gown, not a casual sundress"} & Dây áo hai dây mảnh, chất liệu lụa, satin hoặc ren chuyên dụng cho phòng ngủ. \\
+\hline
+Áo khoác và suit/blazer & \texttt{Suit} & \texttt{"a tailored suit jacket or blazer featuring a structured V-\allowbreak neck lapel collar, structured padded shoulders, a single or double-\allowbreak breasted button closure, and flap pockets, often worn over a dress shirt and tie, displayed on a mannequin or person"} & Cổ ve chữ V, đệm mút vai dựng đứng, túi nắp gập. \\
+\end{longtable}
+\endgroup
+
+\subsection{Quy trình đánh chỉ mục hàng loạt và trích xuất đặc trưng danh mục}
+
+Tiến trình đánh chỉ mục đọc ảnh sản phẩm từ MinIO và xử lý theo lô như minh họa trong Hình~\ref{fig:indexing}. Kết quả tạo ra đồng thời vector đặc trưng ảnh để truy xuất và các nhãn thuộc tính để lọc hoặc tái xếp hạng. Trước hết, \texttt{ThreadPoolExecutor} thực hiện tải đồng thời nhiều tệp ảnh từ MinIO nhằm giảm thời gian chờ đọc mạng trong mỗi lô. Tiếp theo, đối với từng nhóm thuộc tính, hệ thống nhân ma trận vector ảnh của cả lô $T_{\text{batch}}$ với ma trận chuyển vị của tập vector từ điển nhãn đã chuẩn hóa $V_{\text{vocab}}^\top$ theo công thức~\eqref{eq:batch_sims}:
+\begin{equation}\label{eq:batch_sims}
+\text{Sims} = T_{\text{batch}} \times V_{\text{vocab}}^\top
+\end{equation}
+
+Hệ thống áp dụng phép toán $\arg\max$ theo chiều nhãn trên ma trận $\text{Sims}$ để chọn nhãn có điểm cosine cao nhất cho mỗi ảnh trong nhóm thuộc tính đang xét. Khi tên tệp chứa chuỗi đánh dấu \texttt{\_BRAND\_<tên\_hãng>\_BRAND\_}, hệ thống tách tên thương hiệu từ tên tệp, ghi đè siêu dữ liệu và bổ sung giá trị đó vào từ điển truy vấn của phiên chạy.
+
+\subsection{Tìm kiếm bằng hình ảnh (image-to-image)}
+
+Khi nhận ảnh truy vấn, Spring Boot kiểm tra và làm sạch dữ liệu ảnh, lưu tệp vào MinIO và tạo ảnh thu nhỏ phục vụ hiển thị. Dịch vụ AI đọc ảnh truy vấn từ đường dẫn lưu trữ để trích xuất đặc trưng. Đối với ảnh người dùng tải lên, dịch vụ AI phát hiện vùng trang phục bằng YOLOv8n ONNX và cắt vùng có đệm viền, sau đó dùng FashionCLIP mã hóa vùng cắt để truy xuất trên chỉ mục \texttt{images\_v2}; nếu điều kiện sử dụng vùng cắt chưa đạt, hệ thống chuyển sang truy vấn chỉ mục \texttt{images} bằng vector toàn ảnh (tính lại từ toàn khung ảnh). Các ứng viên thu được được gộp theo mã ảnh gốc và tái xếp hạng trước khi trả kết quả. Chi tiết về điều kiện dự phòng, công thức tính điểm và lựa chọn vùng cắt được trình bày tại Mục~\ref{sec:fallback_2tier}, Mục~\ref{sec:hybrid_rerank} và Mục~\ref{sec:crop_v2}.
+
+\subsection{Tìm kiếm bằng văn bản (text-to-image)}
+
+Truy vấn văn bản đi qua bước phân tích để tạo đồng thời vector ngữ nghĩa và bộ thuộc tính phục vụ lọc cứng (hard filtering). Đầu vào tiếng Việt được chuẩn hóa theo chuẩn Unicode NFC nhằm đảm bảo so khớp nhất quán các ký tự mang dấu. Tiếp đó, bộ trích xuất thuộc tính sử dụng từ điển và tập quy tắc để nhận diện các cách viết và từ đồng nghĩa của thuộc tính thời trang; chẳng hạn cụm ``áo sơ mi'' được ưu tiên cao hơn từ ``áo'' khi xác định loại trang phục, còn màu ``xanh'' có thể được mở rộng thành xanh dương và xanh lá nếu truy vấn thiếu thông tin phân biệt.
+
+Khi bộ quy tắc chưa nhận diện được danh mục và nhánh cấu hình tương ứng được kích hoạt, hệ thống sử dụng thêm Gemini 2.5 Flash~\cite{google2024gemini} như một nhánh bổ sung và chỉ chấp nhận các giá trị thuộc từ điển thuộc tính cho phép; trường hợp khóa API chưa cấu hình hoặc lời gọi thất bại, hệ thống vẫn tiếp tục xử lý bằng vector và các thuộc tính đã tách được. Đối với truy vấn nhận diện là tiếng Việt, hệ thống kết hợp từ điển thuật ngữ thời trang và mô hình dịch máy MarianMT~\cite{junczys2018marian} để chuyển ngữ sang tiếng Anh trước khi mã hóa bằng FashionCLIP, sau đó Qdrant thực hiện lọc thuộc tính và xếp hạng theo độ tương đồng vector.
+
+\subsection{Chuỗi dự phòng hai tầng (two-tier fallback)}\label{sec:fallback_2tier}
+
+Tuyến tìm kiếm bằng văn bản ưu tiên ảnh chụp mặt trước bằng cách tự động bổ sung bộ lọc góc chụp khi câu truy vấn không nêu rõ góc nhìn. Nếu phép lọc chặt không trả về ứng viên nào, hệ thống thực hiện nới lỏng theo hai tầng liên tiếp: tầng thứ nhất gỡ bỏ điều kiện góc chụp do hệ thống tự thêm; tầng thứ hai, khi bộ lọc thuộc tính còn lại vẫn không khớp ứng viên nào, chuyển sang truy xuất thuần túy bằng vector ngữ nghĩa.
+
+Đối với tìm kiếm bằng hình ảnh, cơ chế dự phòng hoạt động độc lập theo số lượng ứng viên vùng cắt. Tuyến vùng cắt chỉ được giữ lại khi phát hiện được vùng hợp lệ và số mã ảnh gốc phân biệt thu được sau khi gộp theo \texttt{image\_id} đạt ít nhất $\min(5, \text{kích thước cửa sổ xếp hạng})$; nếu thiếu vùng cắt hợp lệ hoặc không đủ số ứng viên tối thiểu, hệ thống chuyển sang truy xuất trên chỉ mục ảnh đầy đủ \texttt{images}.
+
+\subsection{Tái xếp hạng đa tiêu chí (hybrid multi-criteria reranking)}\label{sec:hybrid_rerank}
+
+Trong luồng tìm kiếm bằng ảnh tải lên, dịch vụ AI lấy ứng viên trong cửa sổ tối đa 200 phần tử tùy theo giới hạn của yêu cầu. Kết quả từ chỉ mục vùng cắt được gộp theo mã ảnh gốc và giữ lại vùng có điểm tương đồng cosine cao nhất cho mỗi ảnh. Điểm xếp hạng cuối cùng của các ứng viên hợp lệ được tính theo công thức~\eqref{eq:hybrid_score}:
+\begin{equation}\label{eq:hybrid_score}
+\text{Score} = 0{,}50 \times \text{NormCos} + 0{,}40 \times \text{AttrOverlap} + 0{,}10 \times \text{LabelBonus}
+\end{equation}
+
+Trong công thức~\eqref{eq:hybrid_score}, $\text{NormCos}$ là điểm cosine được chuẩn hóa cực tiểu--cực đại (min--max normalization) trên tập ứng viên hợp lệ (với mẫu số dự phòng $10^{-6}$ khi khoảng điểm bằng $0$). Thành phần $\text{AttrOverlap}$ đo tỷ lệ khớp có trọng số trên các thuộc tính dự đoán được của ảnh truy vấn gồm danh mục, màu sắc, họa tiết, tay áo, cổ áo, phong cách và đối tượng sử dụng, trong đó danh mục có trọng số gấp đôi các thuộc tính còn lại. Thành phần $\text{LabelBonus}$ nhận giá trị $1$ khi nhãn nhóm trang phục của vùng truy vấn khớp với nhãn vùng của ứng viên trong \texttt{images\_v2}, và nhận giá trị $0$ trong các trường hợp còn lại. Tuyến tìm ảnh tương tự từ mã danh mục sử dụng công thức riêng với trọng số $0{,}35$ cho cosine chuẩn hóa và $0{,}65$ cho độ khớp thuộc tính, tuyến văn bản xếp theo cosine sau lọc, còn tìm kiếm kết hợp được trình bày ở Mục~\ref{sec:cir}.
+
+\subsection{Tìm kiếm kết hợp ảnh và văn bản}\label{sec:cir}
+
+Tìm kiếm kết hợp tiếp nhận đồng thời một ảnh tham chiếu (tải lên hoặc chọn từ danh mục) và một câu mô tả điều chỉnh. Bộ phân tích ý định nhận diện các thuộc tính cần giữ nguyên, thuộc tính cần thay đổi, điều kiện loại trừ hoặc các vế lựa chọn tổ hợp. Hình~\ref{fig:cir_flow} trình bày luồng kết hợp tín hiệu ảnh, văn bản và ràng buộc thuộc tính.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{Hinhve/fig15_composed_search_flow.png}
+    \caption{Luồng xử lý tìm kiếm kết hợp ảnh và văn bản}
+    \label{fig:cir_flow}
+\end{figure}
+
+Vector truy vấn kết hợp được tạo từ hai vector ảnh và văn bản đã chuẩn hóa theo công thức~\eqref{eq:cir_vector}, với trọng số ảnh mặc định $w = 0{,}6$:
+\begin{equation}\label{eq:cir_vector}
+V = \text{Norm}\!\left(w \times V_{\text{ảnh}} + (1 - w) \times V_{\text{văn bản}}\right)
+\end{equation}
+
+Vector văn bản $V_{\text{văn bản}}$ được mã hóa từ mô tả mục tiêu bằng FashionCLIP sau bước dịch Việt--Anh khi cần thiết. Nếu ảnh tham chiếu thuộc danh mục đã có vector trong Qdrant, hệ thống tái sử dụng trực tiếp vector đó; nếu chưa có, dịch vụ AI đọc tệp ảnh từ đường dẫn lưu trữ và mã hóa lại. Mỗi vế lựa chọn giữ nguyên tập thuộc tính đi kèm với nhau (chẳng hạn truy vấn ``đen tay dài hoặc trắng tay ngắn'' tạo thành hai tổ hợp điều kiện độc lập). Khi yêu cầu giữ kiểu dáng và chỉ đổi màu sắc, hệ thống ưu tiên trong năm kết quả đầu tiên các sản phẩm có tay áo, cổ áo và họa tiết tương đồng với ảnh tham chiếu. Qdrant truy xuất ứng viên theo vector kết hợp và truy vấn bổ sung theo vector thuộc tính đích cùng bộ lọc khi có ràng buộc; sau khi gộp ứng viên, loại bỏ chính ảnh tham chiếu nếu có mã định danh và kiểm tra nhãn danh mục, hệ thống xếp hạng theo mức độ đáp ứng điều kiện, điểm cosine và độ khớp thuộc tính, đồng thời cung cấp kết quả gần đúng (\texttt{includeClosest}) hoặc phản hồi trạng thái cần làm rõ (\texttt{needsClarification}) khi không thể xác minh yêu cầu.
+
+\subsection{Pipeline CatVTON và tối ưu độ trễ suy diễn}\label{sec:vton_optim}
+
+Phân hệ thử đồ sử dụng AutoMasker dựa trên DensePose và SCHP để tạo mặt nạ vùng trang phục cần thay thế, sau đó CatVTON thực hiện khử nhiễu trong không gian tiềm ẩn (latent space) và bộ giải mã VAE tái tạo ảnh thử đồ ở không gian ảnh. Trong sổ tay bàn giao \texttt{backend-\allowbreak ai/\allowbreak notebooks/\allowbreak catvton-\allowbreak api-\allowbreak server.\allowbreak ipynb}, cấu hình sử dụng bộ giải DDIM 50 bước, kích thước $768 \times 1024$ và độ chính xác FP16, với các tham số mặc định gồm \texttt{seed=42}, \texttt{guidance}~$2{,}5$ và làm mờ biên mặt nạ \texttt{baseline} với hệ số $9$.
+
+Để đánh giá độ chính xác số trên Tesla T4, đối chứng FP32 và FP16 ghi nhận thời gian suy luận trung bình lần lượt là $157{,}56$ giây và $55{,}95$ giây (tốc độ nhanh hơn khoảng $2{,}82$ lần trong phép đo này), với mức VRAM đỉnh tương ứng là $6{,}57$ GB và $6{,}26$ GB (ở các đợt chạy ổn định nhiều cặp FP16 trên T4, mức VRAM đỉnh ổn định khoảng $4{,}32$--$4{,}33$ GB). Bộ lập lịch DPM++ 2M Karras ở 12 và 20 bước được khảo sát ở giai đoạn đo hiệu năng nhằm quan sát sự đánh đổi giữa thời gian thực thi và chất lượng sinh ảnh; bản sổ tay API bàn giao thống nhất dùng mặc định DDIM 50 bước kết hợp V3. Bên cạnh đó, máy chủ lưu đệm (cache) đầu ra DensePose và SCHP theo ảnh người để tái sử dụng khi thử nhiều trang phục trên cùng một người mẫu, làm mờ biên mặt nạ trước khi suy luận và đặt \texttt{skip\_safety\_check=True} trong cấu hình đánh giá nội bộ. Bảng~\ref{tab:vton_optim} tổng hợp các kỹ thuật tối ưu độ trễ đã triển khai cùng phạm vi minh chứng tương ứng.
+
+\begin{table}[htbp]
+\centering
+\caption{Các kỹ thuật tối ưu độ trễ đã triển khai cho CatVTON}
+\label{tab:vton_optim}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{|p{3.2cm}|p{4.3cm}|X|}
+\hline
+\textbf{Kỹ thuật / cấu hình} & \textbf{Vai trò} & \textbf{Phạm vi minh chứng} \\
+\hline
+Suy luận FP16 & Giảm thời gian suy luận và nhu cầu bộ nhớ. & Trên Tesla T4, chuyển từ FP32 sang FP16 giúp giảm thời gian suy luận trung bình từ $157{,}56$ giây xuống $55{,}95$ giây và VRAM đỉnh từ $6{,}57$ GB xuống $6{,}26$ GB. \\
+\hline
+DDIM 50 bước & Cấu hình sổ tay trình diễn và đối chứng màu V3. & Kết quả chất lượng và thời gian được đọc theo giao thức dùng DDIM 50 bước. \\
+\hline
+DPM++ 2M Karras & Khảo sát suy luận ở 12 và 20 bước. & Kết quả thuộc các cấu hình khảo sát tương ứng, thay đổi đồng thời bộ lập lịch và số bước khi so sánh với DDIM 50 bước. \\
+\hline
+Lưu đệm DensePose và SCHP & Tái sử dụng kết quả tiền xử lý khi giữ nguyên ảnh người. & Đánh giá thông qua thời gian tiền xử lý và trạng thái trúng bộ nhớ đệm (cache hit) khi được ghi nhận. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Nhằm khắc phục hiện tượng sai lệch màu trên nhóm trang phục thân trên, mô-đun hậu xử lý màu V3 (triển khai trong \texttt{scripts/\allowbreak vton\_\allowbreak color\_\allowbreak v3.\allowbreak py} và đồng bộ vào sổ tay suy diễn) được áp dụng sau khi CatVTON sinh ảnh đối với yêu cầu loại \texttt{upper} và chế độ mặt nạ \texttt{baseline}. Thuật toán vận hành trên không gian màu CIE $L^*a^*b^*$ theo sáu bước chuẩn hóa:
+\begin{enumerate}
+    \item Xác định vùng đo: phân đoạn tiền cảnh áo mẫu $M_c$ bằng lọc khoảng cách màu Lab so với viền nền (kèm phục hồi giới hạn vải trắng khi tỷ lệ điểm ảnh trắng khôi phục đạt ít nhất $5\%$ khung hình); trích mặt nạ áo sinh $M_g$ từ SCHP (LIP/ATR giao vùng giãn inpainting $15 \times 15$) và đặt vùng hiệu chỉnh $W = M_g \cap M_{\text{inpaint}}$ (giữ nguyên ảnh gốc nếu $|W| < 250$ hoặc $|M_c| < 200$ điểm ảnh).
+    \item Cổng kích hoạt $\Delta E_{00}$: chuyển ảnh áo mẫu và ảnh sinh sang không gian CIE $L^*a^*b^*$, tính trung vị màu $m_c = \text{med}(\text{Lab}_c[M_c])$ và $m_g = \text{med}(\text{Lab}_g[\text{erode}(W)])$, rồi tính sai lệch CIEDE2000 $\Delta E_{00}(m_c, m_g)$; nếu $\Delta E_{00} < 20{,}0$ thì dừng và giữ nguyên ảnh CatVTON.
+    \item Tách nền vải khỏi họa tiết: nếu áo tối có họa tiết sáng ($L^*_c < 35$ và tỷ lệ điểm ảnh sáng vượt trung vị trên 24 đơn vị đạt ít nhất $0{,}8\%$) hoặc áo sáng có họa tiết tối ($L^*_c > 55$), thực hiện cắt phân vị (quantile trimming) để loại điểm ảnh họa tiết khi ước lượng trung vị nền vải $(m_{\text{tgt}}, m_{\text{src}})$ và khoảng tứ phân vị độ sáng (interquartile range -- $\text{IQR}_L$).
+    \item Ánh xạ tách tần số thấp--cao (low/high frequency separation) trong Lab: tách độ sáng ảnh sinh thành nền mượt $L_{\text{base}}$ (lọc Gauss chuẩn hóa trong mặt nạ $W$ với $\sigma = \max(3, \min(H, W)/90)$) và chi tiết nếp gấp $L_{\text{detail}} = L_{\text{gen}} - L_{\text{base}}$, sau đó ánh xạ độ sáng theo công thức $L_{\text{map}} = m_{\text{tgt},L} + (L_{\text{base}} - m_{\text{src},L})\,s_L + L_{\text{detail}}\,g_{\text{detail}}$, trong đó $s_L = \text{clip}(\text{IQR}_{\text{tgt},L} / \text{IQR}_{\text{src},L}, 0{,}28, 1{,}08)$ và $g_{\text{detail}} = \text{clip}(1{,}15\,\text{IQR}_{\text{hf},c} / \text{IQR}_{\text{hf},g}, 0{,}35, 0{,}96)$; hai kênh sắc độ $(a^*, b^*)$ áp dụng cùng dạng với hệ số co nền và chi tiết là $(0{,}18 / 0{,}35)$ cho áo tối trung tính ($L^* < 26$, $C^* < 6{,}5$) và $(0{,}55 / 0{,}70)$ cho các màu còn lại.
+    \item Pha trộn mặt nạ mềm (soft alpha blending) bảo vệ họa tiết: tính trọng số bảo vệ họa tiết cục bộ $w_{\text{motif}}$ và mặt nạ mềm $\alpha = \text{clip}(\text{Gauss}_{\sigma=1{,}6}(\text{erode}(W)) \cdot W \cdot 0{,}90 \cdot (1 - w_{\text{motif}}), 0, 1)$, rồi pha trộn $\text{Lab}_{\text{out}} = (1 - \alpha)\,\text{Lab}_g + \alpha\,\text{Lab}_{\text{map}}$.
+    \item Chuyển ngược bảo vệ dải màu: đưa $\text{Lab}_{\text{out}}$ về không gian sRGB bằng thuật toán chia đôi 6 vòng thu hẹp sắc độ $(a^*, b^*)$ tại các điểm vượt dải màu (gamut), cuối cùng khóa cứng toàn bộ điểm ảnh ngoài vùng $W$ bằng ảnh CatVTON gốc.
+\end{enumerate}
+
+Sổ tay suy diễn ghi nhận trạng thái hậu xử lý qua header \texttt{X-V3-Status} (cho biết ảnh đã hiệu chỉnh, giữ nguyên, ngoài phạm vi hoặc gặp lỗi); khi phát sinh lỗi hậu xử lý, hệ thống trả về ảnh gốc từ CatVTON. Các kết quả đối chứng V3 trên VITON-HD, đánh giá thị giác, kiểm chứng nới mặt nạ và đối chứng nhánh IS-Net được báo cáo chi tiết tại Bảng~\ref{tab:v3_vitonhd}, Bảng~\ref{tab:v3_mask_visual} và Bảng~\ref{tab:v3_isnet_gates}.
+
+\subsection{Pipeline tìm kiếm trực quan theo vùng cắt V2}\label{sec:crop_v2}
+
+Pipeline tìm kiếm theo vùng cắt V2 trích xuất đặc trưng trực tiếp trên vùng trang phục nhằm giảm nhiễu từ hậu cảnh và các vật thể phụ trong ảnh; độ trễ phân rã của từng khâu trên CPU được đo tách biệt tại Bảng~\ref{tab:vs_cpu_breakdown}. Bộ dò YOLOv8n ONNX chạy trên CPU thông qua ONNX Runtime~\cite{onnxruntime2024docs} với trọng số cộng đồng \texttt{louisJLN/\allowbreak yolo8-\allowbreak fashionpedia}~\cite{louisjln2024yolo8fashionpedia} huấn luyện trên tập Fashionpedia~\cite{jia2020fashionpedia}, lọc 13 lớp trang phục đầu ra và ánh xạ về ba nhóm \texttt{upper\_clothes}, \texttt{lower\_clothes} và \texttt{dress}. Khung bao phát hiện được mở rộng mặc định $10\%$ theo mỗi cạnh (trong giới hạn khung ảnh) để giữ trọn đường viền cổ, tay hoặc gấu trang phục.
+
+Tuyến web tự động chọn vùng có tích giữa tỷ lệ diện tích và độ tin cậy cao nhất trong các vùng hợp lệ vượt ngưỡng mặc định $0{,}35$, trong khi API nội bộ FastAPI hỗ trợ tham số \texttt{targetCategory} để giới hạn nhóm trang phục; nếu không tìm thấy vùng đạt ngưỡng, bộ dò chuyển về chế độ toàn ảnh. Vùng cắt sau đó được FashionCLIP mã hóa thành vector 512 chiều chuẩn hóa (hàm \texttt{\_extract\_feature\_tensor()} xử lý cả đầu ra có cấu trúc \texttt{pooler\_output}), rồi truy vấn chỉ mục \texttt{images\_v2} trên Qdrant, gộp ứng viên theo mã ảnh gốc và tính điểm theo công thức ở Mục~\ref{sec:hybrid_rerank} hoặc chuyển dự phòng về toàn ảnh theo Mục~\ref{sec:fallback_2tier}. Phép thử so sánh trên 18 truy vấn và đối chứng 300 truy vấn ảnh biến đổi được báo cáo lần lượt tại Bảng~\ref{tab:component_tests} và Bảng~\ref{tab:bench_300}.
+
+\section{Bảo mật, riêng tư và rủi ro}
+
+Hệ thống sử dụng mã thông báo (token) JWT ký bằng khóa đối xứng (symmetric key) HMAC qua thư viện JJWT (hàm \texttt{signWith(secretKey)} tự động chọn HS256, HS384 hoặc HS512 tùy độ dài khóa; Access Token có thời hạn 24 giờ, Refresh Token lưu trong HttpOnly Cookie kèm cờ \texttt{Secure} và \texttt{SameSite=Lax}), kết hợp cơ chế phân quyền (authorization) \texttt{@PreAuthorize} cho hai vai trò \texttt{ROLE\_USER} và \texttt{ROLE\_ADMIN}. Ba luồng chức năng tiếp nhận tệp trực tiếp từ người dùng gồm thử đồ ảo, tìm kiếm bằng ảnh và tải ảnh sản phẩm đều tiềm ẩn nguy cơ tiếp nhận tệp giả mạo hoặc rò rỉ dữ liệu cá nhân nhúng trong ảnh.
+
+Về các dữ liệu nhạy cảm cần bảo vệ, hệ thống xử lý ba nhóm thông tin gồm ảnh chụp toàn thân và khuôn mặt người dùng tải lên, siêu dữ liệu EXIF/XMP gắn sẵn trong ảnh chụp từ thiết bị di động (như tọa độ GPS, tên thiết bị, thời điểm chụp), và lịch sử thử đồ hoặc lịch sử tìm kiếm theo từng tài khoản. Để phòng ngừa rủi ro ở cả ba tầng kiến trúc, giao diện React chỉ cho phép chọn tệp JPEG, PNG hoặc WebP, chặn sớm tệp vượt quá 10 MB và hiển thị trực tiếp mã lỗi từ máy chủ (400, 403, 413, 415) thay vì chuyển sang dữ liệu giả lập. Ở Backend Java (\texttt{ImageUploadSecurityValidator.\allowbreak java} và \texttt{MinIOService.java}), hệ thống giới hạn dung lượng 10 MB (trả mã 413), từ chối tên tệp chứa ký tự bất thường, byte rỗng (Null-byte), chuỗi leo thư mục \texttt{../} (mã 400) hoặc phần mở rộng kép như \texttt{upload.php.jpg} (mã 415); sau đó đọc trực tiếp các byte nhận diện đầu tệp (Magic Bytes), quét chuỗi mã kịch bản nhúng kèm (\texttt{\textless?php}, \texttt{\textless script}, \texttt{\textless svg}), đọc kích thước từ phần đầu qua \texttt{ImageReader} trước khi giải mã để chặn ảnh quá lớn (giới hạn $8192 \times 8192$ và 25 triệu điểm ảnh), giải mã thử để loại ảnh hỏng và lưu lên MinIO dưới tên UUIDv4 ngẫu nhiên. Ở Backend AI (\texttt{backend-\allowbreak ai/\allowbreak app/\allowbreak security/\allowbreak file\_validator.\allowbreak py}), FastAPI đọc luồng tải lên theo từng khối nhỏ để ngắt ngay khi vượt 10 MB, kiểm tra lại Magic Bytes, đặt \texttt{Image.\allowbreak MAX\_IMAGE\_PIXELS = 25000000} (tương ứng 25 triệu điểm ảnh) và kiểm tra chống leo thư mục cùng ký tự điều khiển đối với đường dẫn đọc từ MinIO.
+
+Đối với việc xóa siêu dữ liệu EXIF, chống truy cập trái phép theo mã đối tượng (IDOR) và dọn dẹp tự động, bộ lọc tại Backend Java xoay ảnh về đúng chiều theo cờ \texttt{Orientation} rồi loại bỏ các phân đoạn siêu dữ liệu \texttt{APP1..APP13}, \texttt{APP15}, \texttt{COM} trên JPEG, các khối \texttt{eXIf}, \texttt{tEXt}, \texttt{zTXt}, \texttt{iTXt} trên PNG và \texttt{EXIF}, \texttt{XMP} trên WebP trước khi lưu xuống MinIO. Khi truy vấn hoặc xóa lịch sử, \texttt{TryOnService} đối chiếu \texttt{userId} đang đăng nhập với chủ sở hữu bản ghi và trả về \texttt{403 FORBIDDEN} nếu không khớp, còn \texttt{SearchHistoryService} trả về \texttt{404 NOT\_FOUND} để tránh lộ sự tồn tại bản ghi của tài khoản khác; khi xóa lịch sử, hệ thống xóa cả các tệp ảnh riêng tư thuộc nhánh \texttt{tryon/*} và ảnh tìm kiếm tạm (những bản ghi có \texttt{indexStatus = null}) trên MinIO nhưng giữ nguyên ảnh sản phẩm danh mục (lưu ở gốc bucket dưới tên \texttt{<uuid>.<ext>}). Đồng thời, tác vụ định kỳ \texttt{@Scheduled} xóa cả bản ghi cơ sở dữ liệu và tệp MinIO của các lượt thử đồ quá 7 ngày (cấu hình \texttt{app.\allowbreak tryon.\allowbreak retention-\allowbreak days: 7} trong \texttt{application.yaml}). Ở lớp lưu trữ, cấu hình \texttt{docker-compose.yml} đã áp dụng chính sách truy cập MinIO tường minh (\texttt{mc anonymous set-json}) cho phép đọc ẩn danh ảnh sản phẩm danh mục và chặn (\texttt{Deny}) hoàn toàn truy cập ẩn danh đối với tiền tố \texttt{tryon/*} chứa ảnh người dùng và ảnh kết quả thử đồ. Bảng~\ref{tab:security_risks} tổng hợp năm nhóm nguy cơ bảo mật tệp tải lên và biện pháp xử lý tương ứng.
+
+\begin{table}[htbp]
+\centering
+\caption{Các nguy cơ mất an toàn khi nhận tệp ảnh và cách xử lý trong hệ thống}
+\label{tab:security_risks}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{4.7cm}|>{\raggedright\arraybackslash}X|}
+\hline
+\textbf{Nguy cơ bảo mật} & \textbf{Cách thức khai thác} & \textbf{Cách xử lý trong hệ thống} \\
+\hline
+Tải lên mã độc hoặc ảnh ghép mã (Polyglot) & Gửi tệp \texttt{.php}, \texttt{.exe}, đặt phần mở rộng kép \texttt{.php.jpg} hoặc gắn đoạn \texttt{\textless?php} vào cuối tệp JPEG hợp lệ. & So khớp Magic Bytes thực tế, chặn phần mở rộng kép, quét chuỗi kịch bản, ghi lại ảnh sạch và đổi tên lưu trữ thành UUIDv4 (trả mã 415). \\
+\hline
+Tràn bộ nhớ bằng tệp lớn hoặc bom giải nén (decompression bomb) & Gửi tệp vượt quá 10 MB hoặc tệp PNG vài chục byte nhưng khai báo phần đầu $50000 \times 50000$ điểm ảnh. & Ngắt luồng đọc ngay khi vượt 10 MB (mã 413); đọc kích thước từ phần đầu trước khi giải mã điểm ảnh, chặn ảnh trên 25 triệu điểm ảnh (mã 400). \\
+\hline
+Leo thang thư mục (path traversal) và chèn tiêu đề (header injection) & Đặt tên tệp \texttt{../\allowbreak ../\allowbreak etc/\allowbreak passwd.\allowbreak jpg}, chèn ký tự Null-byte, xuống dòng CRLF hoặc chỉnh đường dẫn MinIO. & Kiểm tra tên tệp đầu vào, loại bỏ ký tự CRLF ở \texttt{Content-\allowbreak Disposition} và kiểm tra chống leo thư mục, ký tự điều khiển tại cả Java và Python (mã 400). \\
+\hline
+Chèn mã độc giao diện qua ảnh vector SVG & Tải tệp \texttt{.svg} chứa thẻ \texttt{\textless script} hoặc thuộc tính \texttt{onload} thực thi trên trình duyệt. & Loại định dạng SVG khỏi danh sách cho phép và chặn nội dung chứa \texttt{\textless svg}, \texttt{\textless script} (mã 415). \\
+\hline
+Lộ tọa độ GPS cá nhân và xem trộm lịch sử (IDOR) & Đọc thẻ EXIF GPS còn sót trong ảnh chụp điện thoại hoặc thay đổi \texttt{historyId} trên URL để xem ảnh tài khoản khác. & Cắt bỏ các phân đoạn EXIF/XMP ngay khi nhận tệp; đối chiếu \texttt{userId} (mã 403 với thử đồ, mã 404 với lịch sử tìm kiếm); chặn ẩn danh \texttt{tryon/*} trên MinIO; xóa tệp khi xóa lịch sử và sau 7 ngày. \\
+\hline
+\end{tabularx}
+\end{table}
+
+Về quản lý cấu hình và khóa bí mật, các thông số gồm khóa ký JWT, mật khẩu PostgreSQL và RabbitMQ, thông tin xác thực MinIO và tài khoản quản trị được cung cấp thông qua biến môi trường theo mẫu khai báo trong tệp \texttt{.env.example}. Cả Backend Java và Python đều kiểm tra các biến thiếu hoặc yếu khi khởi động theo cấu hình môi trường. Bộ kiểm tra khởi động \texttt{SecurityConfigValidator} chỉ lưu mã băm SHA-256 của các chuỗi khóa mẫu/cũ để chủ động từ chối khởi chạy nếu cấu hình môi trường tái sử dụng khóa yếu; tệp kiểm thử đơn vị \texttt{SecurityConfigHardeningTest} chỉ ghép chuỗi mẫu phát triển cục bộ để xác minh cơ chế từ chối này hoạt động đúng, không chứa khóa triển khai thực tế.
